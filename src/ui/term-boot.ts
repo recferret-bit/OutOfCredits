@@ -1,3 +1,4 @@
+import { DEFAULT_PIXEL_PARAMS } from '../shaders/pixel-art.js';
 import { el } from './dom-lite.js';
 import { mountPixelBlit, type PixelBlit } from './term-boot-pixel.js';
 import { readInitialShaderState } from './visual-lab-state.js';
@@ -27,9 +28,14 @@ export function startMatrixRain(host: HTMLElement): () => void {
   wrap.id = 'tty-matrix';
   wrap.setAttribute('aria-hidden', 'true');
   host.append(wrap);
-  const lab = readInitialShaderState();
   const ratio = Math.min(2, window.devicePixelRatio || 1);
-  const blit = lab.pixelOn ? mountPixelBlit(lab.pixel, ratio) : null;
+  const pixel = import.meta.env.DEV
+    ? (() => {
+        const lab = readInitialShaderState();
+        return lab.pixelOn ? lab.pixel : null;
+      })()
+    : DEFAULT_PIXEL_PARAMS;
+  const blit = pixel ? mountPixelBlit(pixel, ratio) : null;
   const source = blit ? el('canvas', 'tty-matrix-src') : view;
   const ctx = source.getContext('2d');
   if (!ctx) {

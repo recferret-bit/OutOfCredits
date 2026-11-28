@@ -5,7 +5,7 @@ import type { LabConfig } from '../chapters/session-lab-types.js';
 import type { ExecRecord } from '../contracts/exec-record.js';
 import type { KernelEvent } from '../contracts/events.js';
 import type { Session } from '../game/session.js';
-import type { GameSnapshot, TickResult, TutorialState } from '../game/types.js';
+import type { CommandResult, GameSnapshot, TickResult, TutorialState } from '../game/types.js';
 import type { ComicStage } from '../renderer/comic-stage.js';
 import type { ChapterMapDialog } from '../ui/chapter-map.js';
 import type { CodeEditor } from '../ui/code-editor.js';
@@ -20,12 +20,14 @@ import type { TutorialCard } from '../ui/tutorial.js';
 import { createPlayBus, type PlayEventBus } from './events.js';
 import { createPlayLifecycle, type PlayLifecycle } from './lifecycle.js';
 
+const STORY_DEV_KEYS = import.meta.env.DEV ? ' F2 dev panel, F8 shaders, F9 CRT, F10 pixel.' : '';
+
 export const STORY = [
   '\x1b[1;93mOUT OF CREDITS\x1b[0m',
   'Midnight. Your AI agents decided they needed a pair of hands.',
   '\x1b[1;96mKRAKOOM.\x1b[0m They pulled you into your own machine and put you to work.',
   'Five floors of malware stand between you and the desk. A clean \x1b[1;93mexit\x1b[0m takes you home.',
-  'Type \x1b[1;93mhelp\x1b[0m.  \x1b[2m? Hint if stuck. F2 dev panel, F8 shaders, F9 CRT, F10 pixel.\x1b[0m',
+  `Type \x1b[1;93mhelp\x1b[0m.  \x1b[2m? Hint if stuck.${STORY_DEV_KEYS}\x1b[0m`,
   '',
 ].join('\n');
 
@@ -48,17 +50,8 @@ export const BANNER_MS = 520;
 
 const SKIP_KEY = 'credits.skipIntro';
 
-export type GiveItem = 'energy' | 'ram' | 'ssd';
-/** Optional debug hook the game module may add; the dev panel enables its buttons only if present. */
-export type DebugGive = (item: GiveItem, amount?: number) => TickResult | GameSnapshot;
 /** Optional: end the floor-1 tutorial early. The "skip tutorial" link appears only if the session has it. */
 export type SkipTutorial = () => TickResult | GameSnapshot | void;
-
-export interface ShaderLab {
-  toggle(): void;
-  togglePixel(): boolean;
-  toggleCrt(): boolean;
-}
 
 export interface PlayDom {
   mount: HTMLElement;
@@ -66,8 +59,6 @@ export interface PlayDom {
   termDockEl: HTMLElement | null;
   editorPaneEl: HTMLElement | null;
   termEl: HTMLElement;
-  inspectorEl: HTMLElement;
-  toggleBtn: HTMLElement;
   hudEl: HTMLElement;
   statsEl: HTMLElement;
   captionEl: HTMLElement;
@@ -163,7 +154,7 @@ export class Play {
   sessionSeq = 1;
   shell!: Shell;
   tutorial!: TutorialCard;
-  lab!: ShaderLab;
+  onExec: ((line: string, res: CommandResult) => void) | null = null;
   /** Monotonic counter invalidating stale enemy-turn stagger timers from earlier event batches. */
   applySeq = 0;
 
@@ -172,7 +163,6 @@ export class Play {
     readonly stage: ComicStage,
     public session: Session,
     public activeBanner: string,
-    public debugGive: DebugGive | undefined,
     public skipTutorial: SkipTutorial | undefined,
     public skipIntroPref: boolean,
   ) {

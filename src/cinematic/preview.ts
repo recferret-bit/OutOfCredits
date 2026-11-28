@@ -1,5 +1,3 @@
-import '../contracts/migrate-storage.js';
-import type { AppBus, MusicSurface } from '../contracts/app-bus.js';
 /**
  * `/cinematic.html`: standalone preview & freeze-frame studio for any comix in `comix/<slug>/`.
  *   ?play=<slug>             start that comix immediately (otherwise show a dynamic catalog menu)
@@ -10,6 +8,7 @@ import type { AppBus, MusicSurface } from '../contracts/app-bus.js';
  *   &rank=S|A|B|C  &time=<s>  &commands=<n>  &shortcuts=a,b   scorecard stats
  * `window.__cinematic` exposes `{ state, which, manifests, text(), children(), seek(), sceneView(), ... }`.
  */
+import type { AppBus, MusicSurface } from '../contracts/app-bus.js';
 import { COMIX_MANIFESTS, playComix, type ComixStats, type DebugOptions } from './index.js';
 import { cineScene } from './audio.js';
 import { EditorSelectionOverlay, pickComixElementAt, type ComixElementRef } from './editor-select.js';
@@ -29,73 +28,90 @@ export interface EditorCallbacks {
   onSelectElement?: (sel: ComixElementRef | null) => void;
 }
 
-const params = new URLSearchParams(location.search);
-const host = document.getElementById('host')!;
-const menu = document.getElementById('menu')!;
-const listHost = document.getElementById('menu-list') ?? menu;
-
-let activeRunner: Runner | null = null;
-let activeWorld: ComixWorld | null = null;
-let editorCbs: EditorCallbacks | null = null;
-const selectionOverlay = new EditorSelectionOverlay();
-const viewState: SceneViewState = { zoom: 1, panX: 0, panY: 0 };
-const state = { state: 'idle' as 'idle' | 'playing' | 'done', which: '' };
+interface PreviewRuntime {
+  host: HTMLElement;
+  menu: HTMLElement;
+  listHost: HTMLElement;
+  activeRunner: Runner | null;
+  activeWorld: ComixWorld | null;
+  editorCbs: EditorCallbacks | null;
+  selectionOverlay: EditorSelectionOverlay;
+  viewState: SceneViewState;
+  state: { state: 'idle' | 'playing' | 'done'; which: string };
+  stats: ComixStats;
+  previewBaseOpts: { muted: boolean; skippable: boolean };
+  previewBus: AppBus | null;
+  debug: DebugOptions;
+}
 
 const round2 = (v: number): number => Math.round(v * 100) / 100;
 const clampZoom = (z: number): number => Math.max(0.25, Math.min(6, z));
 
-function applySceneView(next: Partial<SceneViewState>): SceneViewState {
-  if (next.zoom !== undefined && Number.isFinite(next.zoom)) viewState.zoom = clampZoom(next.zoom);
-  if (next.panX !== undefined && Number.isFinite(next.panX)) viewState.panX = next.panX;
-  if (next.panY !== undefined && Number.isFinite(next.panY)) viewState.panY = next.panY;
-  const stage = activeWorld?.stage;
-  if (stage) {
-    stage.sceneZoom = viewState.zoom;
-    stage.scenePanX = viewState.panX;
-    stage.scenePanY = viewState.panY;
-    const clamped = stage.syncClampedPan();
-    viewState.panX = clamped.panX;
-    viewState.panY = clamped.panY;
-    activeRunner?.redraw();
-  }
-  const snap = { ...viewState };
-  editorCbs?.onSceneView?.(snap);
+function commitStagePan(rt: PreviewRuntime, stage: NonNullable<ComixWorld['stage']>): SceneViewState {
+  const clamped = stage.syncClampedPan();
+  rt.viewState.panX = clamped.panX;
+  rt.viewState.panY = clamped.panY;
+  rt.activeRunner?.redraw();
+  const snap = { ...rt.viewState };
+  rt.editorCbs?.onSceneView?.(snap);
   return snap;
 }
 
-function installEditorInteractions(): void {
-  host.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      editorCbs?.onPageWheelZoom?.(Math.exp(-e.deltaY * 0.0015));
-      return;
-    }
-    const stage = activeWorld?.stage;
-    if (!stage) return;
+function applySceneView(rt: PreviewRuntime, next: Partial<SceneViewState>): SceneViewState {
+  if (next.zoom !== undefined && Number.isFinite(next.zoom)) rt.viewState.zoom = clampZoom(next.zoom);
+  if (next.panX !== undefined && Number.isFinite(next.panX)) rt.viewState.panX = next.panX;
+  if (next.panY !== undefined && Number.isFinite(next.panY)) rt.viewState.panY = next.panY;
+  const stage = rt.activeWorld?.stage;
+  if (stage) {
+    stage.sceneZoom = rt.viewState.zoom;
+    stage.scenePanX = rt.viewState.panX;
+    stage.scenePanY = rt.viewState.panY;
+    return commitStagePan(rt, stage);
+  }
+  const snap = { ...rt.viewState };
+  rt.editorCbs?.onSceneView?.(snap);
+  return snap;
+}
+
+function handleWheel(rt: PreviewRuntime, e: WheelEvent): void {
+  if (e.ctrlKey || e.metaKey) {
     e.preventDefault();
-    const z1 = clampZoom(viewState.zoom * Math.exp(-e.deltaY * 0.0015));
-    const curId = activeWorld?.current;
-    const panelEl = curId ? host.querySelector<HTMLElement>(`[data-panel="${curId}"]`) : null;
-    const rect = panelEl?.getBoundingClientRect();
-    const v0 = stage.effectiveView();
-    stage.sceneZoom = z1;
-    viewState.zoom = z1;
-    if (rect && rect.width > 1 && rect.height > 1 &&
-        e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const v1 = stage.effectiveView();
-      viewState.panX += nx * (v1.w - v0.w);
-      viewState.panY += ny * (v1.h - v0.h);
-      stage.scenePanX = viewState.panX;
-      stage.scenePanY = viewState.panY;
-    }
-    const clamped = stage.syncClampedPan();
-    viewState.panX = clamped.panX;
-    viewState.panY = clamped.panY;
-    activeRunner?.redraw();
-    editorCbs?.onSceneView?.({ ...viewState });
-  }, { passive: false });
+    rt.editorCbs?.onPageWheelZoom?.(Math.exp(-e.deltaY * 0.0015));
+    return;
+  }
+  const stage = rt.activeWorld?.stage;
+  if (!stage) return;
+  e.preventDefault();
+  const z1 = clampZoom(rt.viewState.zoom * Math.exp(-e.deltaY * 0.0015));
+  const curId = rt.activeWorld?.current;
+  const panelEl = curId ? rt.host.querySelector<HTMLElement>(`[data-panel="${curId}"]`) : null;
+  const rect = panelEl?.getBoundingClientRect();
+  const v0 = stage.effectiveView();
+  stage.sceneZoom = z1;
+  rt.viewState.zoom = z1;
+  if (
+    rect &&
+    rect.width > 1 &&
+    rect.height > 1 &&
+    e.clientX >= rect.left &&
+    e.clientX <= rect.right &&
+    e.clientY >= rect.top &&
+    e.clientY <= rect.bottom
+  ) {
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    const v1 = stage.effectiveView();
+    rt.viewState.panX += nx * (v1.w - v0.w);
+    rt.viewState.panY += ny * (v1.h - v0.h);
+    stage.scenePanX = rt.viewState.panX;
+    stage.scenePanY = rt.viewState.panY;
+  }
+  commitStagePan(rt, stage);
+}
+
+function installEditorInteractions(rt: PreviewRuntime): void {
+  const { host } = rt;
+  host.addEventListener('wheel', (e) => handleWheel(rt, e), { passive: false });
 
   interface DragState {
     id: number;
@@ -110,10 +126,10 @@ function installEditorInteractions(): void {
   host.addEventListener('pointerdown', (e) => {
     if ((e.target as HTMLElement | null)?.closest('.htc-controls')) return;
     const canPan = Boolean(
-      activeWorld?.stage &&
-        (e.button === 1 || e.altKey || (e.button === 0 && (activeRunner?.frozen || activeRunner?.paused))),
+      rt.activeWorld?.stage &&
+        (e.button === 1 || e.altKey || (e.button === 0 && (rt.activeRunner?.frozen || rt.activeRunner?.paused))),
     );
-    const canPick = e.button === 0 && !e.altKey && Boolean(activeWorld);
+    const canPick = e.button === 0 && !e.altKey && Boolean(rt.activeWorld);
     if (!canPan && !canPick) return;
     if (canPan) e.preventDefault();
     drag = {
@@ -136,14 +152,14 @@ function installEditorInteractions(): void {
       host.style.cursor = 'grabbing';
     }
     if (!drag.canPan) return;
-    const stage = activeWorld?.stage;
+    const stage = rt.activeWorld?.stage;
     if (!stage) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
     drag.x = e.clientX;
     drag.y = e.clientY;
     const upp = stage.unitsPerPx;
-    applySceneView({ panX: viewState.panX + dx * upp, panY: viewState.panY + dy * upp });
+    applySceneView(rt, { panX: rt.viewState.panX + dx * upp, panY: rt.viewState.panY + dy * upp });
   });
   const endDrag = (e: PointerEvent, pickOnTap: boolean): void => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -151,153 +167,172 @@ function installEditorInteractions(): void {
     drag = null;
     if (host.hasPointerCapture(e.pointerId)) host.releasePointerCapture(e.pointerId);
     host.style.cursor = '';
-    if (pickOnTap && !cur.moved && e.button === 0 && !e.altKey && activeWorld) {
-      const sel = pickComixElementAt(activeWorld, e.clientX, e.clientY);
-      selectionOverlay.setSelected(sel, activeWorld);
-      editorCbs?.onSelectElement?.(sel);
+    if (pickOnTap && !cur.moved && e.button === 0 && !e.altKey && rt.activeWorld) {
+      const sel = pickComixElementAt(rt.activeWorld, e.clientX, e.clientY);
+      rt.selectionOverlay.setSelected(sel, rt.activeWorld);
+      rt.editorCbs?.onSelectElement?.(sel);
     }
   };
   host.addEventListener('pointerup', (e) => endDrag(e, true));
   host.addEventListener('pointercancel', (e) => endDrag(e, false));
 }
 
-(window as unknown as { __cinematic: unknown }).__cinematic = {
-  get state() {
-    return state.state;
-  },
-  get which() {
-    return state.which;
-  },
-  get time() {
-    return activeRunner?.time ?? 0;
-  },
-  get paused() {
-    return activeRunner?.paused ?? false;
-  },
-  get frozen() {
-    return activeRunner?.frozen ?? false;
-  },
-  get currentPanel() {
-    return host.querySelector<HTMLElement>('[data-active-panel]')?.dataset.activePanel ?? '';
-  },
-  seek(targetSec: number): boolean {
-    if (!activeRunner || state.state !== 'playing') return false;
-    activeRunner.seek(targetSec);
-    return true;
-  },
-  setPaused(p: boolean): boolean {
-    if (!activeRunner || state.state !== 'playing') return false;
-    activeRunner.setPaused(p);
-    return true;
-  },
-  playFromStart(): boolean {
-    if (!activeRunner || state.state !== 'playing') return false;
-    activeRunner.playFromStart();
-    return true;
-  },
-  sceneView: (): SceneViewState => ({ ...viewState }),
-  setSceneView: (next: Partial<SceneViewState>): SceneViewState => applySceneView(next),
-  resetSceneView: (): SceneViewState => applySceneView({ zoom: 1, panX: 0, panY: 0 }),
-  effectiveShot: (): { x: number; y: number; w: number; h: number } | null => {
-    const stage = activeWorld?.stage;
-    if (!stage) return null;
-    const s = stage.effectiveView();
-    return { x: round2(s.x), y: round2(s.y), w: round2(s.w), h: round2(s.h) };
-  },
-  onEditorCallbacks: (cbs: EditorCallbacks): void => {
-    editorCbs = cbs;
-  },
-  selectedElement: (): ComixElementRef | null => selectionOverlay.getSelected(),
-  selectElement: (ref: ComixElementRef | null): ComixElementRef | null => {
-    selectionOverlay.setSelected(ref, activeWorld);
-    return selectionOverlay.getSelected();
-  },
-  pickAt: (clientX: number, clientY: number): ComixElementRef | null => {
-    if (!activeWorld) return null;
-    const sel = pickComixElementAt(activeWorld, clientX, clientY);
-    selectionOverlay.setSelected(sel, activeWorld);
-    editorCbs?.onSelectElement?.(sel);
-    return sel;
-  },
-  manifests: () => COMIX_MANIFESTS.map((m) => ({ id: m.id, title: m.title, durationSec: m.durationSec, pages: m.pages.length })),
-  text: () => host.innerText,
-  children: () => host.childElementCount,
-};
-
-const stats: ComixStats = {
-  rank: ['S', 'A', 'B', 'C'].includes(params.get('rank') ?? '') ? (params.get('rank') as string) : 'A',
-  timeSec: Number(params.get('time') ?? 1234),
-  commands: Number(params.get('commands') ?? 87),
-  shortcuts: (params.get('shortcuts') ?? 'ls -la,chmod +x,kill -9,cd -,!!,tab-complete').split(',').filter(Boolean),
-};
-
-const previewBaseOpts = { muted: params.get('muted') === '1', skippable: params.get('skippable') !== '0' };
-const freeze = params.has('t') ? Number(params.get('t')) : undefined;
-let previewBus: AppBus | null = null;
-const debug: DebugOptions = {
-  onRunner: (r) => {
-    activeRunner = r;
-  },
-  onWorld: (w) => {
-    activeWorld = w;
-    if (w.stage) {
-      w.stage.sceneZoom = viewState.zoom;
-      w.stage.scenePanX = viewState.panX;
-      w.stage.scenePanY = viewState.panY;
-    }
-    if (debug.editor) {
-      selectionOverlay.attach(w);
-      selectionOverlay.update(w);
-    }
-  },
-  onDraw: (w) => {
-    if (debug.editor) selectionOverlay.update(w);
-  },
-};
-if (freeze !== undefined && Number.isFinite(freeze)) debug.freezeAt = freeze;
-if (params.get('draft') === '1') debug.draft = true;
-if (params.get('editor') === '1') {
-  debug.editor = true;
-  installEditorInteractions();
+function attachWindowCinematic(rt: PreviewRuntime): void {
+  (window as unknown as { __cinematic: unknown }).__cinematic = {
+    get state() {
+      return rt.state.state;
+    },
+    get which() {
+      return rt.state.which;
+    },
+    get time() {
+      return rt.activeRunner?.time ?? 0;
+    },
+    get paused() {
+      return rt.activeRunner?.paused ?? false;
+    },
+    get frozen() {
+      return rt.activeRunner?.frozen ?? false;
+    },
+    get currentPanel() {
+      return rt.host.querySelector<HTMLElement>('[data-active-panel]')?.dataset.activePanel ?? '';
+    },
+    seek(targetSec: number): boolean {
+      if (!rt.activeRunner || rt.state.state !== 'playing') return false;
+      rt.activeRunner.seek(targetSec);
+      return true;
+    },
+    setPaused(p: boolean): boolean {
+      if (!rt.activeRunner || rt.state.state !== 'playing') return false;
+      rt.activeRunner.setPaused(p);
+      return true;
+    },
+    playFromStart(): boolean {
+      if (!rt.activeRunner || rt.state.state !== 'playing') return false;
+      rt.activeRunner.playFromStart();
+      return true;
+    },
+    sceneView: (): SceneViewState => ({ ...rt.viewState }),
+    setSceneView: (next: Partial<SceneViewState>): SceneViewState => applySceneView(rt, next),
+    resetSceneView: (): SceneViewState => applySceneView(rt, { zoom: 1, panX: 0, panY: 0 }),
+    effectiveShot: (): { x: number; y: number; w: number; h: number } | null => {
+      const stage = rt.activeWorld?.stage;
+      if (!stage) return null;
+      const s = stage.effectiveView();
+      return { x: round2(s.x), y: round2(s.y), w: round2(s.w), h: round2(s.h) };
+    },
+    onEditorCallbacks: (cbs: EditorCallbacks): void => {
+      rt.editorCbs = cbs;
+    },
+    selectedElement: (): ComixElementRef | null => rt.selectionOverlay.getSelected(),
+    selectElement: (ref: ComixElementRef | null): ComixElementRef | null => {
+      rt.selectionOverlay.setSelected(ref, rt.activeWorld);
+      return rt.selectionOverlay.getSelected();
+    },
+    pickAt: (clientX: number, clientY: number): ComixElementRef | null => {
+      if (!rt.activeWorld) return null;
+      const sel = pickComixElementAt(rt.activeWorld, clientX, clientY);
+      rt.selectionOverlay.setSelected(sel, rt.activeWorld);
+      rt.editorCbs?.onSelectElement?.(sel);
+      return sel;
+    },
+    manifests: () => COMIX_MANIFESTS.map((m) => ({ id: m.id, title: m.title, durationSec: m.durationSec, pages: m.pages.length })),
+    text: () => rt.host.innerText,
+    children: () => rt.host.childElementCount,
+  };
 }
 
-async function play(which: string): Promise<void> {
-  menu.hidden = true;
-  state.state = 'playing';
-  state.which = which;
-  const silent = previewBaseOpts.muted || debug.freezeAt !== undefined;
+async function playSequence(rt: PreviewRuntime, which: string): Promise<void> {
+  rt.menu.hidden = true;
+  rt.state.state = 'playing';
+  rt.state.which = which;
+  const silent = rt.previewBaseOpts.muted || rt.debug.freezeAt !== undefined;
   const role = COMIX_MANIFESTS.find((m) => m.id === which)?.role;
   const surface: MusicSurface = role === 'opening' ? 'cine-intro' : role === 'ending' ? 'cine-outro' : 'comic';
   if (!silent) {
-    previewBus?.emit({ kind: 'scene', scene: cineScene(surface) });
+    rt.previewBus?.emit({ kind: 'scene', scene: cineScene(surface) });
   }
   try {
-    await playComix(which, host, { ...previewBaseOpts, bus: previewBus ?? undefined }, stats, debug);
+    await playComix(which, rt.host, { ...rt.previewBaseOpts, bus: rt.previewBus ?? undefined }, rt.stats, rt.debug);
   } finally {
-    activeRunner = null;
-    activeWorld = null;
+    rt.activeRunner = null;
+    rt.activeWorld = null;
     if (!silent) {
-      previewBus?.emit({ kind: 'scene', scene: cineScene('play') });
+      rt.previewBus?.emit({ kind: 'scene', scene: cineScene('play') });
     }
   }
-  state.state = 'done';
-  menu.hidden = false;
+  rt.state.state = 'done';
+  rt.menu.hidden = false;
 }
 
 export function bootCinematicPreview(bus: AppBus | null = null): void {
-  previewBus = bus;
+  const params = new URLSearchParams(location.search);
+  const host = document.getElementById('host')!;
+  const menu = document.getElementById('menu')!;
+  const listHost = document.getElementById('menu-list') ?? menu;
+
+  const rt: PreviewRuntime = {
+    host,
+    menu,
+    listHost,
+    activeRunner: null,
+    activeWorld: null,
+    editorCbs: null,
+    selectionOverlay: new EditorSelectionOverlay(),
+    viewState: { zoom: 1, panX: 0, panY: 0 },
+    state: { state: 'idle', which: '' },
+    stats: {
+      rank: ['S', 'A', 'B', 'C'].includes(params.get('rank') ?? '') ? (params.get('rank') as string) : 'A',
+      timeSec: Number(params.get('time') ?? 1234),
+      commands: Number(params.get('commands') ?? 87),
+      shortcuts: (params.get('shortcuts') ?? 'ls -la,chmod +x,kill -9,cd -,!!,tab-complete').split(',').filter(Boolean),
+    },
+    previewBaseOpts: { muted: params.get('muted') === '1', skippable: params.get('skippable') !== '0' },
+    previewBus: bus,
+    debug: {
+      onRunner: (r) => {
+        rt.activeRunner = r;
+      },
+      onWorld: (w) => {
+        rt.activeWorld = w;
+        if (w.stage) {
+          w.stage.sceneZoom = rt.viewState.zoom;
+          w.stage.scenePanX = rt.viewState.panX;
+          w.stage.scenePanY = rt.viewState.panY;
+        }
+        if (rt.debug.editor) {
+          rt.selectionOverlay.attach(w);
+          rt.selectionOverlay.update(w);
+        }
+      },
+      onDraw: (w) => {
+        if (rt.debug.editor) rt.selectionOverlay.update(w);
+      },
+    },
+  };
+
+  const freeze = params.has('t') ? Number(params.get('t')) : undefined;
+  if (freeze !== undefined && Number.isFinite(freeze)) rt.debug.freezeAt = freeze;
+  if (params.get('draft') === '1') rt.debug.draft = true;
+  if (params.get('editor') === '1') {
+    rt.debug.editor = true;
+    installEditorInteractions(rt);
+  }
+
+  attachWindowCinematic(rt);
+
   if (!listHost.childElementCount) {
     for (const manifest of COMIX_MANIFESTS) {
       const btn = el('button', '', `PLAY ${manifest.title.toUpperCase()} (${manifest.durationSec}s · ${manifest.pages.length}p)`);
       btn.type = 'button';
       btn.dataset.play = manifest.id;
-      btn.addEventListener('click', () => void play(manifest.id));
+      btn.addEventListener('click', () => void playSequence(rt, manifest.id));
       listHost.appendChild(btn);
     }
   }
   const requested = params.get('play');
-  if (requested && (debug.draft || COMIX_MANIFESTS.some((m) => m.id === requested))) {
-    void play(requested);
+  if (requested && (rt.debug.draft || COMIX_MANIFESTS.some((m) => m.id === requested))) {
+    void playSequence(rt, requested);
   } else {
     menu.hidden = false;
   }

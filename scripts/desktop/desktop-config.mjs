@@ -112,6 +112,7 @@ export function parseDesktopFlags(argv = process.argv.slice(2)) {
     writeAppIdTxt: !noSteam && (steamDev || has('--write-appid-txt')),
     target: val('--target', ''),
     checkOnly: has('--check'),
+    distOnly: has('--dist-only'),
     clean: has('--clean'),
     dryRun: has('--dry-run'),
     portableOnly: has('--portable-only'),

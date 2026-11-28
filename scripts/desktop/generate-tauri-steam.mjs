@@ -4,7 +4,7 @@
 //   node scripts/desktop/generate-tauri-steam.mjs --steam-dev         sets Spacewar dev App ID 480 + writes steam_appid.txt
 //   node scripts/desktop/generate-tauri-steam.mjs --app-id <id>       sets production Steam App ID
 //   node scripts/desktop/generate-tauri-steam.mjs --check             exits 1 if existing output differs from canonical templates
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { REPO_ROOT, extractAchievementsFromSource, isDirectCliRun, parseDesktopFlags } from './desktop-config.mjs';
 import { buildTauriIconSet } from './icon-gen.mjs';
@@ -28,10 +28,6 @@ export function materializePlayStaticRoutes(distDir) {
     count += 1;
   };
   const playHtml = join(distDir, 'play.html');
-  const editorHtml = join(distDir, 'chapter-editor.html');
-  const comixEditorHtml = join(distDir, 'comix-editor.html');
-  const terminalLabHtml = join(distDir, 'terminal-lab.html');
-
   if (existsSync(playHtml)) {
     copyRoute(playHtml, join(distDir, 'play', 'index.html'));
     for (let floor = 1; floor <= 5; floor++) {
@@ -45,47 +41,13 @@ export function materializePlayStaticRoutes(distDir) {
       if (!existsSync(manifestPath)) continue;
       const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
       copyRoute(playHtml, join(distDir, 'play', slug, 'index.html'));
-      copyRoute(editorHtml, join(distDir, 'editor', slug, 'index.html'));
       for (const lvl of manifest.levels ?? []) {
         if (!lvl?.id) continue;
         copyRoute(playHtml, join(distDir, 'play', slug, lvl.id, 'index.html'));
-        copyRoute(editorHtml, join(distDir, 'editor', slug, lvl.id, 'index.html'));
       }
     }
   }
-  const comixDir = join(REPO_ROOT, 'comix');
-  if (existsSync(comixDir) && existsSync(comixEditorHtml)) {
-    for (const slug of readdirSync(comixDir)) {
-      const pagesDir = join(comixDir, slug, 'pages');
-      if (!statSync(join(comixDir, slug)).isDirectory()) continue;
-      copyRoute(comixEditorHtml, join(distDir, 'comix-editor', slug, 'index.html'));
-      if (existsSync(pagesDir)) {
-        for (const pageSlug of readdirSync(pagesDir)) {
-          if (statSync(join(pagesDir, pageSlug)).isDirectory()) {
-            copyRoute(comixEditorHtml, join(distDir, 'comix-editor', slug, pageSlug, 'index.html'));
-          }
-        }
-      }
-    }
-  }
-  const labsDir = join(REPO_ROOT, 'scripts/harness/terminal-lab');
-  if (existsSync(labsDir) && existsSync(terminalLabHtml)) {
-    for (const file of readdirSync(labsDir)) {
-      if (file.endsWith('.lab.json')) {
-        const labId = file.slice(0, -'.lab.json'.length);
-        copyRoute(terminalLabHtml, join(distDir, 'terminal-lab', labId, 'index.html'));
-      }
-    }
-  }
-  for (const [pageFile, routeDir] of [
-    ['chapter-editor.html', 'editor'],
-    ['comix-editor.html', 'comix-editor'],
-    ['terminal-lab.html', 'terminal-lab'],
-    ['laptop-lab.html', 'laptop-lab'],
-    ['manual.html', 'manual'],
-  ]) {
-    copyRoute(join(distDir, pageFile), join(distDir, routeDir, 'index.html'));
-  }
+  copyRoute(join(distDir, 'manual.html'), join(distDir, 'manual', 'index.html'));
   return count;
 }
 
@@ -153,7 +115,7 @@ if (isDirectCliRun(import.meta.url)) {
     console.log(
       `generated ${relOut} (${res.count} files, ${res.achievementsCount} ACH_* keys synced${
         cfg.steamAppId ? `, steamAppId=${cfg.steamAppId}` : ', standalone + optional steam feature'
-      }${res.routed ? `, ${res.routed} static /play & studio routes` : ''})`,
+      }${res.routed ? `, ${res.routed} static /play & /manual routes` : ''})`,
     );
   }
 }

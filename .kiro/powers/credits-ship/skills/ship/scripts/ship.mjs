@@ -30,6 +30,7 @@ const DEFAULT_SITE_NAME = 'out-of-credits';
 const GATES = [
   ['npm', ['run', 'quality']],
   ['node', ['scripts/harness/generate-chapter.mjs', '--verify']],
+  ['node', ['scripts/harness/play-browser.mjs', '--nointro']],
   ['npm', ['run', 'build']],
 ];
 
@@ -193,9 +194,9 @@ function deploy(target, { prod }) {
   return record;
 }
 
-function play(url) {
-  const ok = run('node', ['scripts/harness/play-browser.mjs', '--url', url, '--nointro']).ok;
-  if (!ok) console.error(`\nFAIL     the chapter did not play to the end on ${url}`);
+function verifyLive(url) {
+  const ok = run('node', ['scripts/desktop/verify-live-url.mjs', '--url', url]).ok;
+  if (!ok) console.error(`\nFAIL     live URL verification failed on ${url}`);
   return ok;
 }
 
@@ -223,7 +224,8 @@ function preview(opts) {
   const record = deploy(siteTarget(opts), { prod: false });
   if (!record) return 1;
   writeJson(sitePath, { siteId: record.siteId, siteName: record.siteName });
-  if (!play(record.deployUrl)) return 1;
+  if (!verifyLive(record.deployUrl)) return 1;
+  writeJson(sitePath, { siteId: record.siteId, siteName: record.siteName });
   writeJson(stampPath, { ...before, deployId: record.deployId, siteId: record.siteId, url: record.deployUrl, at: new Date().toISOString() });
   console.log(`\nPASS     preview ${record.deployUrl}`);
   console.log(before.dirty
@@ -242,11 +244,11 @@ function prod() {
   const record = deploy(['--site', stamp.siteId], { prod: true });
   if (!record) return 1;
   const url = record.url ?? record.deployUrl;
-  if (!play(url)) {
-    console.error(`ROLLBACK production now serves deploy ${record.deployId}, which did not play. To restore the previous one: Netlify app > the site > Deploys > the last good production deploy > "Publish deploy", or  npx netlify-cli@27.20.0 api restoreSiteDeploy --data '{"site_id":"${record.siteId}","deploy_id":"<previous deploy id>"}'`);
+  if (!verifyLive(url)) {
+    console.error(`ROLLBACK production now serves deploy ${record.deployId}, which failed live verification. To restore the previous one: Netlify app > the site > Deploys > the last good production deploy > "Publish deploy", or  npx netlify-cli@27.20.0 api restoreSiteDeploy --data '{"site_id":"${record.siteId}","deploy_id":"<previous deploy id>"}'`);
     return 1;
   }
-  console.log(`\nPASS     production ${url}  (the build played on preview ${stamp.url})`);
+  console.log(`\nPASS     production ${url}  (verified on preview ${stamp.url})`);
   console.log(`NEXT     check that README.md and the GitHub About website point at ${url}`);
   return 0;
 }
@@ -254,14 +256,14 @@ function prod() {
 function previewDryRun() {
   if (!runGates()) return 1;
   const state = currentState();
-  console.log(`\nPASS     dry run: gates and build passed. Would upload dist/ (${state.distHash}) from ${short(state.commit)}${state.dirty ? ' (uncommitted changes)' : ''} as a draft deploy, then play it.`);
+  console.log(`\nPASS     dry run: gates, chapter playthrough, and hardened build passed. Would upload dist/ (${state.distHash}) from ${short(state.commit)}${state.dirty ? ' (uncommitted changes)' : ''} as a draft deploy, then run verify-live-url.`);
   return 0;
 }
 
 function prodDryRun() {
   const stamp = promotableStamp();
   if (!stamp) return 1;
-  console.log(`\nPASS     dry run: would promote the build played on ${stamp.url} (site ${stamp.siteId}) to production. Nothing was uploaded.`);
+  console.log(`\nPASS     dry run: would promote the build verified on ${stamp.url} (site ${stamp.siteId}) to production. Nothing was uploaded.`);
   return 0;
 }
 

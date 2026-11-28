@@ -10,7 +10,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23140f12'/%3E%3Crect x='2' y='3' width='12' height='9' fill='%23ffd166'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%23140f12'/%3E%3Crect x='7' y='9' width='5' height='1' fill='%23ff6a13'/%3E%3C/svg%3E" />
     <style>
       html, body { height: 100%; margin: 0; background: #07080a; overflow: hidden; }
-      body.hud-hidden #topbar, body.hud-hidden #sandbox-toggle-btn,
+      body.hud-hidden #topbar,
       body.term-off #terminal-bezel, body.cine #page, .hidden { visibility: hidden; }
       #stage-caption { display: none; }
     </style>
@@ -31,8 +31,11 @@
           </div>
           <div id="hud"></div>
         </div>
+        <!-- dev-only:start -->
+        <style>body.hud-hidden #sandbox-toggle-btn { visibility: hidden; }</style>
         <button id="sandbox-toggle-btn" type="button" title="Shortcut: F2">F2</button>
         <aside id="dev-inspector" class="hidden"></aside>
+        <!-- dev-only:end -->
         <div id="outro"></div>
       </div>
       <div id="terminal-dock">

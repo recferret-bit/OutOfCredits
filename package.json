@@ -25,7 +25,7 @@
     "stop": "node scripts/harness/stack.mjs stop",
     "restart": "node scripts/harness/stack.mjs restart",
     "status": "node scripts/harness/stack.mjs status",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && node scripts/desktop/verify-desktop-bundle.mjs --dist-only",
     "preview": "vite preview",
     "lint": "npm run quality:lint",
     "test": "node scripts/harness/classic-unit.mjs && node scripts/harness/architecture-unit.mjs && node scripts/harness/battle-unit.mjs && node scripts/harness/audio-unit.mjs && node scripts/harness/editor-unit-test.mjs && node scripts/harness/terminal-lab-unit.mjs && node scripts/harness/laptop-unit.mjs && node scripts/harness/manual-unit.mjs && node scripts/harness/hub-unit.mjs && node scripts/harness/legacy-keys-unit.mjs && node scripts/desktop/desktop-unit.mjs && node scripts/harness/social-unit.mjs && node scripts/harness/generate-chapter.mjs --verify && node scripts/harness/generate-comix.mjs --verify",

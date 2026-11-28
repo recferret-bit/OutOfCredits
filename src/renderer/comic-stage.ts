@@ -189,7 +189,7 @@ export class ComicStage {
     window.addEventListener('resize', () => this.resize());
     this.renderer.setAnimationLoop((now) => this.frame(now));
     this.running = true;
-    installStageDevHook(this);
+    if (import.meta.env.DEV) installStageDevHook(this);
   }
 
   resize(): void {

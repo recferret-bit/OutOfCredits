@@ -1,8 +1,8 @@
 import { AssetRegistry } from '../assets/asset-registry.js';
 import { CHAPTER_MANIFESTS, getChapterPack, hasChapterProgress, readChapterProgress } from '../chapters/catalog.js';
 import { createChapterSession, isChapterSession } from '../chapters/chapter-session.js';
-import { readDraftPack } from '../chapters/draft.js';
 import { hydrateFromDesktopSaveBundle } from '../chapters/portable-save.js';
+import type { LabConfig } from '../chapters/session-lab-types.js';
 import {
   isTauriDesktop,
   querySteamStatus,
@@ -10,12 +10,11 @@ import {
   wireExternalLinksForDesktop,
   wireSteamWishlistLink,
 } from '../chapters/steam-bridge.js';
+import type { ChapterPack } from '../chapters/types.js';
 import { createSession, type Session } from '../game/session.js';
 import { ComicStage } from '../renderer/comic-stage.js';
-import { readInitialShaderState } from '../ui/visual-lab.js';
-import { labConfigFor } from './lab.js';
 import { readPlayRoute } from './route.js';
-import { Play, chapterBanner, readSkipPref, type DebugGive, type PlayDom, type SkipTutorial } from './state.js';
+import { Play, chapterBanner, readSkipPref, type PlayDom, type SkipTutorial } from './state.js';
 
 function requirePlayDom(editorMode: boolean): PlayDom {
   const mount = document.getElementById('stage-mount');
@@ -23,8 +22,6 @@ function requirePlayDom(editorMode: boolean): PlayDom {
   const termDockEl = document.getElementById('terminal-dock');
   const editorPaneEl = document.getElementById('code-editor-pane');
   const termEl = document.getElementById('terminal-panel');
-  const inspectorEl = document.getElementById('dev-inspector');
-  const toggleBtn = document.getElementById('sandbox-toggle-btn');
   const hudEl = document.getElementById('hud');
   const statsEl = document.getElementById('outro');
   const captionEl = document.getElementById('stage-caption');
@@ -35,27 +32,34 @@ function requirePlayDom(editorMode: boolean): PlayDom {
   // The terminal stays dark and HUD stays hidden until the intro & floor page-flip reveal complete.
   document.body.classList.add('term-off', 'hud-hidden');
   if (editorMode) document.body.classList.add('stage-only');
-  if (!mount || !stageWrap || !termEl || !inspectorEl || !toggleBtn || !hudEl || !statsEl || !captionEl || !cineEl) {
+  if (!mount || !stageWrap || !termEl || !hudEl || !statsEl || !captionEl || !cineEl) {
     throw new Error('Missing shell nodes');
   }
   return {
-    mount, stageWrap, termDockEl, editorPaneEl, termEl, inspectorEl, toggleBtn, hudEl, statsEl, captionEl, cineEl, mastheadSubEl, manualBtnEl, manualModalEl,
+    mount, stageWrap, termDockEl, editorPaneEl, termEl, hudEl, statsEl, captionEl, cineEl, mastheadSubEl, manualBtnEl, manualModalEl,
   };
 }
 
 async function loadStage(mount: HTMLElement): Promise<ComicStage> {
   const registry = new AssetRegistry();
   await registry.reloadAll();
-  const boot = readInitialShaderState();
   const stage = new ComicStage(mount, registry);
   stage.buildScene();
-  stage.pixelOn = boot.pixelOn;
-  stage.crtOn = boot.crtOn;
-  stage.setPixelParams(boot.pixel);
-  stage.setCrtParams(boot.crt);
-  stage.setInk(boot.ink);
-  stage.setStorm(boot.stormOn, boot.storm);
-  stage.setZoom(boot.zoom);
+  if (import.meta.env.DEV) {
+    const { readInitialShaderState } = await import('../ui/visual-lab.js');
+    const boot = readInitialShaderState();
+    stage.pixelOn = boot.pixelOn;
+    stage.crtOn = boot.crtOn;
+    stage.setPixelParams(boot.pixel);
+    stage.setCrtParams(boot.crt);
+    stage.setInk(boot.ink);
+    stage.setStorm(boot.stormOn, boot.storm);
+    stage.setZoom(boot.zoom);
+  } else {
+    stage.setInk({ outline: 1, halftone: 0.85 });
+    stage.setStorm(true, 0.65);
+    stage.setZoom(1);
+  }
   stage.applyConfigVisuals();
   return stage;
 }
@@ -63,17 +67,27 @@ async function loadStage(mount: HTMLElement): Promise<ComicStage> {
 export async function bootPlay(): Promise<Play> {
   const route = readPlayRoute(location.pathname, location.search);
   const urlParams = route.search;
-  const editorMode = urlParams.get('editor') === '1';
+  const editorMode = import.meta.env.DEV && urlParams.get('editor') === '1';
   const dom = requirePlayDom(editorMode);
   const stage = await loadStage(dom.mount);
   const levelParam = route.level;
   const floorParam = route.floor;
   const chapterParam = route.chapter || CHAPTER_MANIFESTS[0]?.id || '';
-  // `?draft=1` plays the chapter editor's unsaved pack; its progress and scrap are never recorded.
-  const draft = urlParams.get('draft') === '1' ? readDraftPack(chapterParam) : null;
+  let draft: ChapterPack | null = null;
+  let lab: LabConfig | null = null;
+  if (import.meta.env.DEV) {
+    // `?draft=1` plays the chapter editor's unsaved pack; its progress and scrap are never recorded.
+    if (urlParams.get('draft') === '1') {
+      const { readDraftPack } = await import('../chapters/draft.js');
+      draft = readDraftPack(chapterParam);
+    }
+    if (draft !== null && urlParams.get('lab') === '1') {
+      const { labConfigFor } = await import('./lab.js');
+      lab = labConfigFor(urlParams, true, chapterParam);
+    }
+  }
   const pack = draft ?? getChapterPack(chapterParam);
-  const lab = labConfigFor(urlParams, draft !== null, chapterParam);
-  const isPreview = draft !== null || editorMode || urlParams.get('preview') === '1';
+  const isPreview = import.meta.env.DEV && (draft !== null || editorMode || urlParams.get('preview') === '1');
   if (!isPreview && !lab) await hydrateFromDesktopSaveBundle();
   const chapterManifest = lab?.classic ? undefined : pack?.manifest;
   const session: Session = lab?.classic
@@ -93,7 +107,6 @@ export async function bootPlay(): Promise<Play> {
   if (!isChapterSession(session) && !lab?.classic && floorParam >= 2 && floorParam <= 5) {
     session.debugTeleport(floorParam as 1 | 2 | 3 | 4 | 5);
   }
-  if (urlParams.get('dev') === '1') dom.inspectorEl.classList.remove('hidden');
   wireExternalLinksForDesktop();
   if (dom.mastheadSubEl) {
     const label = chapterManifest ? `${chapterManifest.badge} // ${chapterManifest.title}` : 'CLASSIC FLOORS';
@@ -131,7 +144,6 @@ export async function bootPlay(): Promise<Play> {
     });
   }
 
-  const debugGive = (session as Session & { debugGive?: DebugGive }).debugGive?.bind(session);
   const skipTutorial = (session as Session & { skipTutorial?: SkipTutorial }).skipTutorial?.bind(session);
   const directMidJump =
     (Boolean(levelParam) && (!isChapterSession(session) || session.getCurrentLevel().index > 1)) ||
@@ -142,7 +154,7 @@ export async function bootPlay(): Promise<Play> {
     ((Boolean(lab) || directMidJump || (isChapterSession(session) && hasChapterProgress(readChapterProgress(), chapterParam))) &&
       urlParams.get('intro') !== '1');
 
-  const play = new Play(dom, stage, session, chapterBanner(session, chapterManifest), debugGive, skipTutorial, skipIntroPref);
+  const play = new Play(dom, stage, session, chapterBanner(session, chapterManifest), skipTutorial, skipIntroPref);
   play.terminalLab = lab;
   play.preview = isPreview;
   play.editorMode = editorMode;

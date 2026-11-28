@@ -6,7 +6,7 @@ Only these may sit at the root; `npm run quality:root` (`scripts/quality/check-r
 
 | Entry | What belongs there |
 |---|---|
-| `pages/` | Every HTML entry page. It is the Vite root, so `pages/storybook.html` is served at `/storybook.html`. |
+| `pages/` | HTML entries (`npm start` serves all 17; `npm run build` bundles only the 10 player pages, excluding dev/lab/storybook). |
 | `src/` | TypeScript source (pages load it as `<script type="module" src="/src/...">`; `vite.config.ts` maps `/src/` to it). |
 | `scripts/` | Node tooling: `harness/`, `hooks/`, `quality/`. |
 | `social/` | Declarative social media campaigns, research, video/screenshot/infographic/audio specs (`media/specs/`) & git-ignored renders (`media/out/`). |
@@ -19,7 +19,7 @@ Only these may sit at the root; `npm run quality:root` (`scripts/quality/check-r
 | files | Only tool configs that must live at the root (`package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `.gitignore`) plus `AGENTS.md`, `CLAUDE.md`, `README.md` and `LICENSE` (the open source licence the Kiroween rules require; GitHub detects it at the root). |
 
 Rules:
-- A new page is a new `pages/<name>.html` plus an entry in `build.rollupOptions.input` of `vite.config.ts`. Never put HTML at the root.
+- A new player page needs `pages/<name>.html` + `build.rollupOptions.input` in `vite.config.ts` (dev pages omit `input`). Never put HTML at the root.
 - A new doc goes in `docs/`, never at the root. Generated output (`dist/`, `scripts/harness/out/`) stays git-ignored.
 - Harness scripts start the page server with `startPageServer()` from `scripts/harness/lib/load.mjs`, which uses `vite.config.ts`. Do not pass `root:` to Vite yourself.
 - Changing the allowed root entries means changing `check-root.mjs` and this table in the same commit.
@@ -42,11 +42,11 @@ src/
   comix-editor/   # /comix-editor: schema forms, bidirectional element selection, layout map, preview & 60fps verifier
   ui/             # terminal, HUD (items strip), dialog box, editor, interactive field manual book
   sandbox/        # dev inspector
-  pages/          # chapter select, comic reader, and field manual page scripts
+  pages/          # standalone field manual page script
   chapter-editor/ # /editor: workstation studio, schema-driven chapter forms, centered game preview, checks (schema.ts is the field table)
   terminal-lab/   # /terminal-lab: test bench for the terminal (lab model, palette, runner, Node and browser drivers, panels); reuses editor-core and the chapter editor's field tables
   laptop/         # /laptop-lab: the developer's laptop emulator. domain (state machine, window reducer, tasks, checks) <- runtime (sandboxed runner, loop guard, sound) <- ui (CSS 3D laptop, desktop, apps) <- lab
-  hub/            # the landing: app.ts (the one entry) + router.ts (in-page tab switching), hub.ts (Home) and page-{desktop,achievements,comix}.ts (each exports `mount()`), nav.ts + tabs.ts (shared header), waitlist-dialog.ts, boot.ts, comix-tiles.ts, roadmap.ts, trophy-rack.ts, portable-saves.ts, waitlist.ts
+  hub/            # the landing: app.ts (the one entry) + router.ts (in-page tab switching), hub.ts (Home) and page-{desktop,achievements,comix,chapters,workshop}.ts (each exports `mount()`), nav.ts + tabs.ts (shared header + deep-link/legacy redirects), focus.ts, chapters-dossier.ts, workshop-binder.ts, waitlist-dialog.ts, boot.ts, comix-tiles.ts, roadmap.ts, trophy-rack.ts, portable-saves.ts, waitlist.ts
   play/           # play page composition (bootstrap). main.ts only starts it
   styles/         # game.css, hub.css, manual-book.css, editor-workstation.css, chapter-editor.css, comix-editor.css, terminal-lab.css, laptop.css, laptop-lab.css
   main.ts         # play page (/)
@@ -57,7 +57,7 @@ chapters/<chapter-slug>/     # LEVEL GEN data, one chapter for Kiroween
   chapter.manifest.json
   story/comix.spec.json, dialogs.json, out/
   levels/level-XX-<slug>/level.spec.json, LEVEL.md
-pages/                       # HTML entry pages: index.html (Home), desktop.html, achievements.html, comix.html, play.html, manual.html (/manual), hub.html, chapter-editor.html (/editor), comix-editor.html (/comix-editor), terminal-lab.html (/terminal-lab), laptop-lab.html (/laptop-lab), audio-lab.html (/audio-lab), dev.html, chapters.html, comic.html, cinematic.html, storybook.html
+pages/                       # HTML entry pages: index.html (Home), desktop.html, achievements.html, comix.html, chapters.html (Current Chapter), workshop.html (Workshop), play.html, manual.html (/manual), hub.html, chapter-editor.html (/editor), comix-editor.html (/comix-editor), terminal-lab.html (/terminal-lab), laptop-lab.html (/laptop-lab), audio-lab.html (/audio-lab), dev.html, comic.html, cinematic.html, storybook.html
 public/assets/               # external sprites/meshes (ai-mesh-pipeline)
 public/sfx/                  # ElevenLabs SFX v3 takes: one file per cue for most (`name.mp3`), a few numbered variants (`key_press` 3, `key_backspace` 2: `name_2.mp3`), 10 per voice line (`kiro_advice`, `taunt_<agent>_<n>.mp3`), plus manifest.json
 public/music/                # ElevenLabs Music v2.5 beds, three takes per cue from one locked plan, plus plans/ and manifest.json

@@ -10,7 +10,6 @@ import {
   FLOOR_NAMES,
   type Play,
   chapterBanner,
-  type DebugGive,
   type SkipTutorial,
 } from './state.js';
 
@@ -64,7 +63,6 @@ export function swapPlaySession(play: Play, opts: SwapPlaySessionOptions): GameS
   mountPlayAudio(play);
   syncPlayAudio(play);
   play.activeBanner = chapterBanner(next, manifest);
-  play.debugGive = (next as Session & { debugGive?: DebugGive }).debugGive?.bind(next);
   play.skipTutorial = (next as Session & { skipTutorial?: SkipTutorial }).skipTutorial?.bind(next);
   play.sessionSeq += 1;
   if (play.dom.mastheadSubEl) {

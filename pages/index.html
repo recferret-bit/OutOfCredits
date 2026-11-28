@@ -32,6 +32,7 @@
       (function () {
         var params = new URLSearchParams(location.search);
         var p = location.pathname;
+        <!-- dev-only:start -->
         if (p === '/editor' || p.indexOf('/editor/') === 0) {
           location.replace('/chapter-editor.html' + location.search + location.hash);
           return;
@@ -48,6 +49,7 @@
           location.replace('/laptop-lab.html' + location.search + location.hash);
           return;
         }
+        <!-- dev-only:end -->
         if (p === '/manual' || p === '/manual/') {
           location.replace('/manual.html' + location.search + location.hash);
           return;
@@ -62,7 +64,11 @@
           location.replace('/play.html' + (pq ? '?' + pq : '') + location.hash);
           return;
         }
-        var play = ['chapter', 'level', 'floor', 'nointro', 'skipIntro', 'chaos', 'play', 'dev'].some(function (k) { return params.has(k); });
+        var playKeys = ['chapter', 'level', 'floor', 'nointro', 'skipIntro', 'chaos', 'play'];
+        <!-- dev-only:start -->
+        playKeys.push('dev');
+        <!-- dev-only:end -->
+        var play = playKeys.some(function (k) { return params.has(k); });
         if (!play) return;
         var parts = ['/play'];
         if (params.get('chapter')) parts.push(encodeURIComponent(params.get('chapter')));
@@ -304,21 +310,35 @@
           <span class="door-go">Read Issue #1 Comix</span>
         </a>
 
-        <a class="door-card" href="/chapters.html?chapter=chapter-01-kiroween">
+        <a class="door-card" href="/chapters.html">
           <div>
             <div class="door-card-top">
-              <span class="door-kicker teal">METAGAME &amp; SELECTOR</span>
+              <span class="door-kicker teal">CURRENT CHAPTER</span>
               <span>11 Sectors</span>
             </div>
-            <h3>Level Select, Rig Workshop &amp; Grimoire</h3>
+            <h3>Current Chapter Sector Select</h3>
             <p>
-              Replay any sector for an <code>S</code> Rank, take on Chaos Contracts, equip
-              <code>~/.bashrc</code> perks, and browse the Command Grimoire &amp; Malware Dossier.
+              Replay any sector for an <code>S</code> Rank, toggle Chaos Contracts, inspect active threats, and deploy directly into the terminal.
             </p>
           </div>
-          <span class="door-go">Open Selector &amp; Workshop</span>
+          <span class="door-go">Open Current Chapter</span>
         </a>
 
+        <a class="door-card" href="/workshop.html">
+          <div>
+            <div class="door-card-top">
+              <span class="door-kicker teal">RIG WORKSHOP</span>
+              <span>~/.bashrc + Binder</span>
+            </div>
+            <h3>Rig Workshop, Grimoire &amp; Dossier</h3>
+            <p>
+              Spend Silicon Scrap on persistent <code>~/.bashrc</code> perks and browse the De-Vibed Command Grimoire &amp; Malware Dossier.
+            </p>
+          </div>
+          <span class="door-go">Open Workshop</span>
+        </a>
+
+        <!-- dev-only:start -->
         <a class="door-card" href="/dev.html">
           <div>
             <div class="door-card-top">
@@ -333,6 +353,7 @@
           </div>
           <span class="door-go">Inspect Creator Tools</span>
         </a>
+        <!-- dev-only:end -->
 
         <div id="home-manual-door-slot" class="door-card door-card-wide" aria-disabled="true">
           <div>

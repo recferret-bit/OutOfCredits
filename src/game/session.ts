@@ -486,11 +486,13 @@ class Game implements LabSession, Host, ClassicShellHost {
   }
 
   debugHeal(): GameSnapshot {
+    if (!import.meta.env.DEV) return this.snapshot();
     this.run.hp = maxHp(this);
     return this.snapshot();
   }
 
   debugDamage(amount = 10): TickResult {
+    if (!import.meta.env.DEV) return this.heard('', []);
     const dmg = Math.max(1, Math.round(amount));
     this.run.hp = Math.max(0, this.run.hp - dmg);
     const events: KernelEvent[] = [
@@ -500,6 +502,7 @@ class Game implements LabSession, Host, ClassicShellHost {
   }
 
   debugGive(item: PickupType, amount?: number): TickResult {
+    if (!import.meta.env.DEV) return this.heard('', []);
     const events: KernelEvent[] = [];
     const text = applyPickup(this, item, amount ?? PICKUP_INFO[item].amount, `debug-${item}`, events);
     return this.heard(text, events);

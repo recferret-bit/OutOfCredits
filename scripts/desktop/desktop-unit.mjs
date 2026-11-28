@@ -26,7 +26,70 @@ import {
   stageSteamRedistributableForBuild,
 } from './build-tauri-steam.mjs';
 import { runGenerateTauri } from './generate-tauri-steam.mjs';
-import { verifyDistOffline, verifyTauriDir } from './verify-desktop-bundle.mjs';
+import { verifyDistOffline, verifyDistProdHygiene, verifyTauriDir } from './verify-desktop-bundle.mjs';
+import { checkHttpRoutes, parseLiveCli, resolveStaticDistPath } from './verify-live-url.mjs';
+
+async function assertProdHygieneGuards(fakeDist, standaloneDir, achievements) {
+  const restoreOrRemove = (relPath, fn) => {
+    const full = join(fakeDist, relPath);
+    mkdirSync(join(full, '..'), { recursive: true });
+    writeFileSync(full, '');
+    try {
+      fn(full);
+    } finally {
+      rmSync(full, { recursive: true, force: true });
+    }
+  };
+  writeFileSync(join(fakeDist, 'dev.html'), '<!doctype html><html><body>dev</body></html>');
+  assert.ok(verifyDistProdHygiene(fakeDist).some((m) => m.includes('dev.html')), 'Must flag dev.html in dist/');
+  rmSync(join(fakeDist, 'dev.html'));
+
+  mkdirSync(join(fakeDist, 'editor'), { recursive: true });
+  writeFileSync(join(fakeDist, 'editor/index.html'), '<html></html>');
+  assert.ok(verifyDistProdHygiene(fakeDist).some((m) => m.includes('dist/editor/')), 'Must flag dist/editor/ static route');
+  rmSync(join(fakeDist, 'editor'), { recursive: true, force: true });
+
+  restoreOrRemove('_redirects', (p) => {
+    writeFileSync(p, '/play /play.html 200\n/editor /chapter-editor.html 200\n');
+    assert.ok(verifyDistProdHygiene(fakeDist).some((m) => m.includes('_redirects')), 'Must flag /editor rewrite in _redirects');
+  });
+  restoreOrRemove('assets/dev-inspector-deadbeef.css', (p) => {
+    writeFileSync(p, 'body{}');
+    assert.ok(verifyDistProdHygiene(fakeDist).some((m) => m.includes('dev-inspector-deadbeef.css')), 'Must flag dev chunk filename');
+  });
+  rmSync(join(fakeDist, 'assets'), { recursive: true, force: true });
+
+  restoreOrRemove('assets/app.js', (p) => {
+    writeFileSync(p, 'window.__game={};const k="credits.editor.draft:foo";');
+    const issues = verifyDistProdHygiene(fakeDist);
+    assert.ok(issues.some((m) => m.includes('.__game')), 'Must flag window.__game global');
+    assert.ok(issues.some((m) => m.includes('credits.editor.draft:')), 'Must flag draft localStorage key');
+  });
+  rmSync(join(fakeDist, 'assets'), { recursive: true, force: true });
+
+  restoreOrRemove('leak.html', (p) => {
+    writeFileSync(p, '<!-- dev-only:start --><a href="/dev.html">dev</a>');
+    const issues = verifyDistProdHygiene(fakeDist);
+    assert.ok(issues.some((m) => m.includes('dev-only marker')), 'Must flag unstripped dev-only marker');
+    assert.ok(issues.some((m) => m.includes('/dev.html')), 'Must flag /dev.html link');
+  });
+
+  const cargoPath = join(standaloneDir, 'Cargo.toml');
+  const origCargo = readFileSync(cargoPath, 'utf8');
+  writeFileSync(cargoPath, origCargo.replace('features = []', 'features = ["devtools"]'));
+  assert.ok(verifyTauriDir(standaloneDir, achievements).some((m) => m.includes('devtools')), 'Must forbid devtools feature in Cargo.toml');
+  writeFileSync(cargoPath, origCargo);
+
+  assert.equal(parseLiveCli(['--url', 'https://out-of-credits.netlify.app']).mode, 'url');
+  assert.equal(resolveStaticDistPath(fakeDist, '/play/chapter-01-kiroween'), join(fakeDist, 'play.html'));
+  assert.equal(resolveStaticDistPath(fakeDist, '/editor'), null);
+  const routeCheck = await checkHttpRoutes('https://mock.local', async (targetUrl) => {
+    const path = new URL(targetUrl).pathname;
+    if (path === '/dev.html' || path === '/editor') return { status: 404, headers: new Map(), text: async () => '' };
+    return { status: 200, headers: new Map([['content-type', 'text/html']]), text: async () => '<html><body>ok</body></html>' };
+  });
+  assert.ok(routeCheck.some((m) => m.includes('/storybook.html')), 'HTTP checker must flag unexpected 200 on excluded dev route');
+}
 
 const scratch = mkdtempSync(join(tmpdir(), 'haunted-desktop-unit-'));
 
@@ -41,6 +104,7 @@ try {
   assert.equal(isDirectCliRun(pathToFileURL(spacedPath).href, spacedPath), true, 'isDirectCliRun must handle paths with spaces & URL encoding');
   assert.equal(isDirectCliRun(pathToFileURL(spacedPath).href, join(scratch, 'other.mjs')), false);
   assert.equal(parseDesktopFlags(['--version', 'v0.2.3-rc.1']).version, '0.2.3-rc.1', 'Leading v must normalize cleanly');
+  assert.equal(parseDesktopFlags(['--dist-only']).distOnly, true, '--dist-only flag must parse');
   assert.equal(deriveWixVersion('0.1.0'), '0.1.0');
   assert.equal(deriveWixVersion('v0.2.3-rc.2'), '0.2.3.2', 'Pre-release SemVer must map to numeric WiX MSI version');
   assert.equal(deriveWixVersion('0.2.3-alpha'), '0.2.3.0');
@@ -75,20 +139,20 @@ try {
   mkdirSync(join(fakeDist, 'fonts'), { recursive: true });
   for (const page of [
     'index.html',
+    'hub.html',
     'play.html',
     'chapters.html',
+    'workshop.html',
     'comic.html',
     'desktop.html',
     'achievements.html',
     'comix.html',
-    'chapter-editor.html',
-    'comix-editor.html',
-    'terminal-lab.html',
-    'laptop-lab.html',
+    'cinematic.html',
     'manual.html',
   ]) {
     writeFileSync(join(fakeDist, page), '<!doctype html><html><head><link rel="stylesheet" href="/assets/app.css"></head><body>ok</body></html>');
   }
+  writeFileSync(join(fakeDist, '_redirects'), '/play /play.html 200\n/play/* /play.html 200\n/manual /manual.html 200\n');
   writeFileSync(join(fakeDist, 'assets-app.css'), '@font-face { font-family: "Chakra Petch"; src: url("/fonts/a.woff2"); }');
   for (const fontFile of readdirOrCopiedFonts(join(REPO_ROOT, 'public/fonts'), join(fakeDist, 'fonts'))) {
     assert.ok(existsSync(fontFile));
@@ -98,20 +162,12 @@ try {
   const gen1 = runGenerateTauri(standaloneCfg);
   assert.equal(gen1.achievementsCount, 15);
   assert.equal(existsSync(join(standaloneDir, 'steam_appid.txt')), false, 'Standalone mode must not write steam_appid.txt');
-  assert.ok(gen1.routed >= 20, 'Static /play, /play/floor/*, /editor, /comix-editor, /terminal-lab, /laptop-lab routes must be materialized');
+  assert.ok(gen1.routed >= 19, 'Static /play, /play/floor/*, /play/<ch>/<lvl>, and /manual routes must be materialized');
   assert.ok(existsSync(join(fakeDist, 'play/chapter-01-kiroween/index.html')));
   assert.ok(existsSync(join(fakeDist, 'play/floor/2/index.html')));
-  for (const studioRoute of [
-    'editor',
-    'editor/chapter-01-kiroween',
-    'editor/chapter-01-kiroween/level-01-tutorial-awakening',
-    'comix-editor',
-    'comix-editor/intro',
-    'terminal-lab',
-    'laptop-lab',
-    'manual',
-  ]) {
-    assert.ok(existsSync(join(fakeDist, studioRoute, 'index.html')), `Missing static route dist/${studioRoute}/index.html`);
+  assert.ok(existsSync(join(fakeDist, 'manual/index.html')), 'Missing static route dist/manual/index.html');
+  for (const forbiddenDir of ['editor', 'comix-editor', 'terminal-lab', 'laptop-lab', 'audio-lab', 'dev', 'storybook']) {
+    assert.equal(existsSync(join(fakeDist, forbiddenDir)), false, `Studio route dist/${forbiddenDir} must not be materialized`);
   }
 
   const checkRes = runGenerateTauri(parseDesktopFlags(['--out', standaloneDir, '--dist', fakeDist, '--check']));
@@ -184,6 +240,8 @@ try {
   const statsIssues = verifyTauriDir(standaloneDir, achievements);
   assert.ok(statsIssues.some((msg) => msg.includes('request_current_stats')), 'Verifier must require ISteamUserStats::RequestCurrentStats');
   writeFileSync(steamRsPath, origSteamRs);
+
+  await assertProdHygieneGuards(fakeDist, standaloneDir, achievements);
 
   // Also verify real `dist/` if built on disk.
   if (existsSync(join(REPO_ROOT, 'dist/index.html'))) {

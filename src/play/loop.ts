@@ -5,8 +5,6 @@ import { setHudHidden } from '../ui/screen.js';
 import { colourise } from '../ui/terminal.js';
 import { mountTutorial, taunt } from '../ui/tutorial.js';
 import { syncPlayAudio } from './audio-sync.js';
-import { exposeLabHooks } from './lab.js';
-import { exposeStageEditorHooks } from './stage-editor.js';
 import { LEVEL_TRANSITION_MS, closeOtherModals, type Play } from './state.js';
 import { syncTerminalPresence } from './term-reveal.js';
 
@@ -254,83 +252,9 @@ export function wirePlayLoop(play: Play): void {
   });
 }
 
-function emitHookKernelEvent(play: Play, ev: KernelEvent): void {
-  applyEvents(play, [ev], play.session.snapshot());
-  if (play.session.bus) {
-    play.session.bus.emit({ kind: 'kernel', event: ev });
-  }
-}
-
-function exposePlayHooks(play: Play): void {
-  // Automation hooks for headless playthroughs. Keep them stable.
-  (window as unknown as { __game?: unknown }).__game = {
-    exec: (line: string) => play.session.exec(line),
-    tick: () => play.session.tick(),
-    snapshot: () => play.session.snapshot(),
-    events: () => play.eventLog,
-    completeLaptopTasks: () => {
-      const res = play.session.completePendingLaptopTasks?.();
-      if (!res) return false;
-      applyTick(play, res);
-      return true;
-    },
-  };
-  (window as unknown as { __editor?: unknown }).__editor = {
-    isOpen: () => play.codeEditor?.isOpen() ?? false,
-    close: () => play.codeEditor?.close(),
-  };
-  (window as unknown as { __menu?: unknown }).__menu = {
-    open: () => play.events.emit({ kind: 'modal', modal: 'menu', action: 'open' }),
-    close: () => play.events.emit({ kind: 'modal', modal: 'menu', action: 'close' }),
-    isOpen: () => play.menu?.isOpen() ?? false,
-  };
-  (window as unknown as { __hint?: unknown }).__hint = {
-    open: () => play.events.emit({ kind: 'modal', modal: 'hint', action: 'open' }),
-    close: () => play.events.emit({ kind: 'modal', modal: 'hint', action: 'close' }),
-    isOpen: () => play.hintDialog?.isOpen() ?? false,
-  };
-  (window as unknown as { __manual?: unknown }).__manual = {
-    isOpen: () => play.manualBook?.isOpen() ?? false,
-    open: (queryOrPage?: string | number) => play.events.emit({ kind: 'modal', modal: 'manual', action: 'open', query: queryOrPage }),
-    close: () => play.events.emit({ kind: 'modal', modal: 'manual', action: 'close' }),
-  };
-  (window as unknown as { __map?: unknown }).__map = {
-    isOpen: () => play.chapterMap?.isOpen() ?? false,
-    open: (queryOrIndex?: string | number) => play.events.emit({ kind: 'modal', modal: 'map', action: 'open', query: queryOrIndex }),
-    close: () => play.events.emit({ kind: 'modal', modal: 'map', action: 'close' }),
-  };
-  (window as unknown as { __laptopOverlay?: unknown }).__laptopOverlay = {
-    isOpen: () => Boolean(play.laptopOverlay),
-    /** The laptop's lifecycle state while open (`closed`, `opening`, `desktop`, ...), else null. */
-    state: () => play.laptopOverlay?.state() ?? null,
-    open: () => play.events.emit({ kind: 'modal', modal: 'laptop', action: 'open' }),
-    close: () => play.events.emit({ kind: 'modal', modal: 'laptop', action: 'close' }),
-    runTask: (id: string) => play.laptopOverlay?.runTask?.(id) ?? Promise.resolve(false),
-  };
-  (window as unknown as { __term?: unknown }).__term = {
-    submit: (line: string) => play.shell.submit(line),
-    input: (data: string) => play.shell.term.input(data, true),
-    busy: () => play.shell.busy(),
-    print: (text: string) => play.shell.printAbove(text),
-    emit: (ev: KernelEvent) => emitHookKernelEvent(play, ev),
-    phase: () => play.lifecycle.phase(),
-    paused: () => [...play.lifecycle.reasons],
-    statsOpen: () => play.dom.statsEl.classList.contains('open'),
-    text: () => {
-      const buf = play.shell.term.buffer.active;
-      const lines: string[] = [];
-      for (let i = 0; i < buf.length; i++) lines.push(buf.getLine(i)?.translateToString(true) ?? '');
-      return lines.join('\n').trimEnd();
-    },
-  };
-}
-
 export function armPlayClock(play: Play): void {
   window.setInterval(() => {
     if (play.aiPaused) return;
     applyTick(play, play.session.tick());
   }, 1000);
-  exposePlayHooks(play);
-  exposeLabHooks(play);
-  exposeStageEditorHooks(play);
 }

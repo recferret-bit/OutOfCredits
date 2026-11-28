@@ -2,115 +2,15 @@
 // Real headless Chrome smoke test for the startup landing funnel (`/`), native <dialog> waitlist validation,
 // live trophy rack & portable JSON save import, offline zero-CDN network check, and `/chapters.html?tab=achievements`.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { projectRoot, startPageServer } from '../harness/lib/load.mjs';
+import { findChrome, launchChromeCdp, makeEvaluator } from './cdp-lite.mjs';
 import { verifyLandingManualLinks, verifyManualTargetPage, verifySteamOpensInPlace, verifyTabSwitching } from './landing-tabs-check.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const outDir = resolve(projectRoot, 'scripts/harness/out');
-
-function findChrome() {
-  return [
-    process.env.CHROME_BIN,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/Applications/Chromium.app/Contents/MacOS/Chromium',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-  ].find((p) => p && existsSync(p));
-}
-
-function connectCdp(wsUrl) {
-  return new Promise((res, rej) => {
-    const ws = new WebSocket(wsUrl);
-    let nextId = 1;
-    const pending = new Map();
-    const listeners = [];
-    ws.addEventListener('open', () =>
-      res({
-        send(method, params = {}) {
-          const id = nextId++;
-          ws.send(JSON.stringify({ id, method, params }));
-          return new Promise((ok, fail) => pending.set(id, { ok, fail, method }));
-        },
-        on: (fn) => listeners.push(fn),
-        close: () => ws.close(),
-      }),
-    );
-    ws.addEventListener('error', () => rej(new Error('CDP websocket error')));
-    ws.addEventListener('message', (ev) => {
-      const msg = JSON.parse(ev.data);
-      if (msg.id && pending.has(msg.id)) {
-        const entry = pending.get(msg.id);
-        pending.delete(msg.id);
-        if (msg.error) entry.fail(new Error(`${entry.method}: ${msg.error.message}`));
-        else entry.ok(msg.result);
-      } else if (msg.method) {
-        listeners.forEach((fn) => fn(msg));
-      }
-    });
-  });
-}
-
-async function launchChromeCdp(chromePath, profile, origin, errors, externalUrls) {
-  const chrome = spawn(
-    chromePath,
-    [
-      '--headless=new',
-      '--remote-debugging-port=0',
-      `--user-data-dir=${profile}`,
-      '--window-size=1440,900',
-      '--no-first-run',
-      '--no-default-browser-check',
-      '--disable-extensions',
-      'about:blank',
-    ],
-    { stdio: ['ignore', 'ignore', 'pipe'] },
-  );
-
-  const debugPort = await new Promise((res, rej) => {
-    let buf = '';
-    chrome.stderr.on('data', (d) => {
-      buf += d;
-      const m = /DevTools listening on ws:\/\/[^:]+:(\d+)\//.exec(buf);
-      if (m) res(Number(m[1]));
-    });
-    chrome.on('exit', (c) => rej(new Error(`Chrome exited (${c}): ${buf}`)));
-  });
-
-  const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json/list`)).json();
-  const page = targets.find((t) => t.type === 'page');
-  const cdp = await connectCdp(page.webSocketDebuggerUrl);
-
-  cdp.on((msg) => {
-    if (msg.method === 'Runtime.exceptionThrown') {
-      errors.push(`exception: ${msg.params.exceptionDetails?.text}`);
-    } else if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') {
-      errors.push(`console.error: ${msg.params.args.map((a) => a.value ?? a.description ?? '').join(' ')}`);
-    } else if (msg.method === 'Network.requestWillBeSent') {
-      const u = String(msg.params.request?.url ?? '');
-      if (/^https?:\/\//i.test(u) && !u.startsWith(origin)) externalUrls.push(u);
-    }
-  });
-
-  await cdp.send('Runtime.enable');
-  await cdp.send('Page.enable');
-  await cdp.send('Network.enable');
-  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-  return { chrome, cdp };
-}
-
-function makeEvaluator(cdp) {
-  return async (expression) => {
-    const r = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
-    return r.result.value;
-  };
-}
 
 async function measureContrast(evalJs, selector) {
   return evalJs(`(() => {
@@ -225,7 +125,7 @@ const SAMPLE_BUNDLE_JS = `{
   achievements: { schemaVersion: 1, unlocked: { first_boot: { id: 'first_boot', steamApiName: 'ACH_FIRST_BOOT', unlockedAt: 1700000000000 }, campaign_clear: { id: 'campaign_clear', steamApiName: 'ACH_CAMPAIGN_CLEAR', unlockedAt: 1700000001000 } }, stats: { malwareKilled: 3, sectorsCleared: 1, sRanksEarned: 1, clearedMechanics: ['terminal'], loadedCores: [] } },
 }`;
 
-/** The header every tab page shares: six items, the current tab marked, Steam as a button that opens the waitlist dialog in place. */
+/** The header every tab page shares: seven items, the current tab marked, Steam as a button that opens the waitlist dialog in place. */
 async function checkHeader(evalJs, path, currentLabel, steamKind) {
   const h = await evalJs(`(() => ({
     items: [...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim()),
@@ -236,7 +136,11 @@ async function checkHeader(evalJs, path, currentLabel, steamKind) {
     skip: Boolean(document.querySelector('#hub-header a.skip-link[href="#main-heading"]')) && Boolean(document.getElementById('main-heading')),
     hrefs: Object.fromEntries([...document.querySelectorAll('#hub-header .hub-nav-links a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])),
   }))()`);
-  assert.deepEqual(h.items, ['Play Free Demo', 'Steam Coming Soon', 'Desktop Builds', 'Achievements', 'Comix', 'Chapters & Workshop'], `${path}: header items`);
+  assert.deepEqual(
+    h.items,
+    ['Play Free Demo', 'Steam Coming Soon', 'Desktop Builds', 'Achievements', 'Comix', 'Current Chapter', 'Workshop'],
+    `${path}: header items`,
+  );
   assert.deepEqual(h.current, [currentLabel], `${path}: exactly the own tab is aria-current`);
   assert.equal(h.steam, steamKind, `${path}: Steam Coming Soon is a ${steamKind}`);
   assert.equal(h.dialog, true, `${path}: the waitlist dialog exists on every hub page`);
@@ -245,7 +149,8 @@ async function checkHeader(evalJs, path, currentLabel, steamKind) {
   assert.equal(h.hrefs['Desktop Builds'], '/desktop.html');
   assert.equal(h.hrefs.Achievements, '/achievements.html');
   assert.equal(h.hrefs.Comix, '/comix.html');
-  assert.equal(h.hrefs['Chapters & Workshop'], '/chapters.html');
+  assert.equal(h.hrefs['Current Chapter'], '/chapters.html');
+  assert.equal(h.hrefs.Workshop, '/workshop.html');
   assert.match(h.hrefs['Play Free Demo'], /^\/play\/[^/]+$/);
   if (!currentLabel.startsWith('COMIX // TTY')) assert.deepEqual(h.active, [currentLabel], `${path}: the own tab is styled active`);
 }
@@ -437,48 +342,117 @@ async function verifyWishlistDeepLinkAndMobileViewport(cdp, evalJs, base) {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 }
 
-async function verifyChaptersAchievementsBinder(cdp, evalJs, base) {
-  await cdp.send('Page.navigate', { url: `${base}/chapters.html?tab=achievements` });
-  await sleep(600);
-  await installTauriMock(evalJs);
-  const chaptersTab = await evalJs(`(async () => {
-    const buyBtn = document.querySelector('[data-perk-id="perk-linter-goggles"]');
-    buyBtn?.click();
-    await new Promise((r) => setTimeout(r, 50));
-    const expBtn = document.getElementById('chapters-export-save-btn');
-    expBtn?.focus();
-    expBtn?.click();
-    await new Promise((r) => setTimeout(r, 50));
-    const activeAfterExport = document.activeElement?.id || '';
-    document.getElementById('tab-bestiary')?.click();
+async function verifyCurrentChapterAndWorkshop(cdp, evalJs, base, externalUrls) {
+  await openPage(cdp, base, '/chapters.html', `document.querySelector('#level-grid .level-card')`);
+  await checkHeader(evalJs, '/chapters.html', 'Current Chapter', 'button');
+  const chState = await evalJs(`(() => {
+    const second = document.querySelectorAll('#level-grid .level-card')[1];
+    second?.focus();
+    second?.click();
+    const afterCardFocus = document.activeElement?.getAttribute('data-level-id') || '';
+    const searchAfterCard = location.search;
+    const chaos = document.getElementById('dossier-chaos');
+    chaos?.focus();
+    chaos?.click();
     return {
-      cards: document.querySelectorAll('#binder-content .binder-card').length,
-      activeAfterExport,
+      cards: document.querySelectorAll('#level-grid .level-card').length,
+      hasIssueRack: Boolean(document.getElementById('issue-rack')),
+      hasWorkshopRack: Boolean(document.getElementById('workshop-rack')),
+      hasBinder: Boolean(document.getElementById('binder-content')),
+      afterCardFocus,
+      searchAfterCard,
+      searchAfterChaos: location.search,
+      chaosFocus: document.activeElement?.id || '',
+      deployHref: document.getElementById('deploy-fast-btn')?.getAttribute('href') || '',
     };
   })()`);
-  const bossTagContrast = await measureContrast(evalJs, '.mech-tag.boss');
-  const binderAfter = await evalJs(`(() => {
-    document.getElementById('tab-achievements')?.click();
+  assert.equal(chState.cards, 11, '/chapters.html must show all 11 sectors of the playable chapter');
+  assert.deepEqual([chState.hasIssueRack, chState.hasWorkshopRack, chState.hasBinder], [false, false, false], '/chapters.html must not render #issue-rack, #workshop-rack, or #binder-content');
+  assert.equal(chState.afterCardFocus, 'level-02-task-ram-heist', 'Selecting a sector card on /chapters.html must preserve focus');
+  assert.equal(chState.searchAfterCard, '?level=level-02-task-ram-heist');
+  assert.equal(chState.searchAfterChaos, '?level=level-02-task-ram-heist&chaos=1');
+  assert.equal(chState.chaosFocus, 'dossier-chaos', 'Toggling Chaos Contract on /chapters.html must preserve focus');
+  assert.ok(chState.deployHref.includes('chaos=1'));
+
+  await openPage(cdp, base, '/workshop.html', `document.querySelector('#workshop-rack .perk-card')`);
+  await checkHeader(evalJs, '/workshop.html', 'Workshop', 'button');
+  await installTauriMock(evalJs);
+  const wsState = await evalJs(`(async () => {
+    const hasAchTab = Boolean(document.getElementById('tab-achievements'));
+    const hasDupExport = Boolean(document.getElementById('chapters-export-save-btn'));
+    const buyBtn = document.querySelector('[data-perk-id="perk-linter-goggles"]');
+    buyBtn?.focus();
+    buyBtn?.click();
+    await new Promise((r) => setTimeout(r, 50));
+    const focusAfterBuy = document.activeElement?.getAttribute('data-perk-id') || '';
+    const flash = document.querySelector('#workshop-rack .workshop-flash')?.textContent || '';
+    document.getElementById('tab-bestiary')?.click();
+    const bestiaryCards = document.querySelectorAll('#binder-content .binder-card').length;
+    const bestiarySearch = location.search;
     return {
-      cards: document.querySelectorAll('#binder-content .binder-card').length,
-      hasExportBtn: Boolean(document.getElementById('chapters-export-save-btn')),
-      hasImportBtn: Boolean(document.getElementById('chapters-import-save-btn')),
-      hasWishlistLink: document.getElementById('chapters-wishlist-link')?.getAttribute('href') === '/?wishlist=1',
-      flash: document.querySelector('#binder-content .workshop-flash')?.textContent || '',
+      hasAchTab,
+      hasDupExport,
+      focusAfterBuy,
+      flash,
+      bestiaryCards,
+      bestiarySearch,
       ipcCalls: window.__ipcCalls,
     };
   })()`);
-  assert.equal(binderAfter.cards, 15);
-  assert.equal(binderAfter.hasExportBtn, true, '/chapters.html?tab=achievements must render Export Save (.json) button');
-  assert.equal(binderAfter.hasImportBtn, true, '/chapters.html?tab=achievements must render Import Save (.json) button');
-  assert.equal(binderAfter.hasWishlistLink, true, '/chapters.html must expose ★ Wishlist on Steam CTA');
-  assert.equal(chaptersTab.activeAfterExport, 'chapters-export-save-btn', 'Exporting on /chapters.html must preserve keyboard focus');
+  const bossTagContrast = await measureContrast(evalJs, '.mech-tag.boss');
+  const grimoireSearch = await evalJs(`(() => { document.getElementById('tab-grimoire')?.click(); return location.search; })()`);
+  assert.equal(wsState.hasAchTab, false, '/workshop.html must not duplicate the Achievements binder sub-tab');
+  assert.equal(wsState.hasDupExport, false, '/workshop.html must not duplicate save export buttons');
+  assert.equal(wsState.focusAfterBuy, 'perk-linter-goggles', 'Purchasing a Workshop perk must preserve focus');
+  assert.ok(wsState.flash.includes('ACH_BASHRC_ARTISAN'));
+  assert.ok(wsState.bestiaryCards > 0);
+  assert.equal(wsState.bestiarySearch, '?tab=bestiary');
+  assert.equal(grimoireSearch, '');
   assert.ok(bossTagContrast >= 4.5, `.mech-tag.boss must meet WCAG AA >= 4.5:1 contrast, got ${bossTagContrast.toFixed(2)}`);
-  assert.ok(binderAfter.flash.includes('4/15 LOCAL ACHIEVEMENTS UNLOCKED'));
   assert.ok(
-    binderAfter.ipcCalls.some((c) => c.cmd === 'steam_unlock_achievement' && c.args?.apiName === 'ACH_BASHRC_ARTISAN'),
-    'Purchasing a Workshop perk on /chapters.html must forward ACH_BASHRC_ARTISAN to Tauri DesktopBridge',
+    wsState.ipcCalls.some((c) => c.cmd === 'steam_unlock_achievement' && c.args?.apiName === 'ACH_BASHRC_ARTISAN'),
+    'Purchasing a Workshop perk on /workshop.html must forward ACH_BASHRC_ARTISAN to Tauri DesktopBridge',
   );
+
+  await openPage(cdp, base, '/', `document.querySelector('#hub-header a[href="/workshop.html"]')`);
+  const spaDeepLink = await evalJs(`(async () => {
+    window.__alive = 'same document';
+    const deadline = Date.now() + 4000;
+    while (Date.now() < deadline) {
+      const fetched = performance.getEntriesByType('resource').filter((r) => /\\/(chapters|workshop)\\.html$/.test(new URL(r.name).pathname)).length;
+      if (fetched >= 2) break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    document.querySelector('a.door-card[href="/workshop.html"]')?.click();
+    const afterDoor = { path: location.pathname, alive: window.__alive, perks: document.querySelectorAll('#workshop-rack .perk-card').length };
+    const link = document.createElement('a');
+    link.href = '/chapters.html?level=level-02-task-ram-heist';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    return {
+      afterDoor,
+      afterDeep: {
+        path: location.pathname,
+        search: location.search,
+        alive: window.__alive,
+        activeLevel: document.querySelector('#level-grid .level-card.active')?.getAttribute('data-level-id') || '',
+      },
+    };
+  })()`);
+  assert.deepEqual(spaDeepLink.afterDoor.alive, 'same document');
+  assert.equal(spaDeepLink.afterDoor.path, '/workshop.html');
+  assert.ok(spaDeepLink.afterDoor.perks > 0);
+  assert.equal(spaDeepLink.afterDeep.alive, 'same document');
+  assert.equal(spaDeepLink.afterDeep.path, '/chapters.html');
+  assert.equal(spaDeepLink.afterDeep.search, '?level=level-02-task-ram-heist');
+  assert.equal(spaDeepLink.afterDeep.activeLevel, 'level-02-task-ram-heist');
+
+  await openPage(cdp, base, '/chapters.html?tab=achievements', `document.querySelector('#achievements-rack-host .trophy-card')`);
+  assert.equal(await evalJs(`location.pathname`), '/achievements.html', 'Legacy /chapters.html?tab=achievements must route to /achievements.html');
+  await openPage(cdp, base, '/chapters.html?tab=bestiary', `document.querySelector('#workshop-rack .perk-card')`);
+  assert.equal(await evalJs(`location.pathname + location.search`), '/workshop.html?tab=bestiary', 'Legacy /chapters.html?tab=bestiary must route to /workshop.html?tab=bestiary');
+  assert.deepEqual(externalUrls, [], `Expected 0 external runtime requests on /chapters.html and /workshop.html, saw: ${externalUrls.join(', ')}`);
 }
 
 async function verifySteamStoreCutoverAndAutoCloud(cdp, evalJs, base) {
@@ -550,6 +524,25 @@ async function verifyTabSwitchingFlow(cdp, evalJs, base) {
   await verifyManualTargetPage(openPage, cdp, evalJs, base);
 }
 
+async function verifyTauriHidesDesktopTab(cdp, evalJs, base) {
+  const { identifier } = await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: 'window.__TAURI_INTERNALS__ = { invoke: async () => null };',
+  });
+  try {
+    await openPage(cdp, base, '/', `document.querySelector('#hub-header .hub-nav-links')`);
+    const items = await evalJs(`[...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim())`);
+    assert.deepEqual(
+      items,
+      ['Play Free Demo', 'Steam Coming Soon', 'Achievements', 'Comix', 'Current Chapter', 'Workshop'],
+      'Tauri desktop header must omit Desktop Builds',
+    );
+    await openPage(cdp, base, '/desktop.html', `document.getElementById('hero-telemetry-strip')`);
+    assert.equal(await evalJs(`location.pathname`), '/', 'Tauri desktop must redirect /desktop.html to /');
+  } finally {
+    await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+  }
+}
+
 async function verifyLandingFlows(cdp, base, externalUrls) {
   const evalJs = makeEvaluator(cdp);
   await verifyHeroAndWaitlistDialog(cdp, evalJs, base, externalUrls);
@@ -559,8 +552,9 @@ async function verifyLandingFlows(cdp, base, externalUrls) {
   await verifyTabSwitchingFlow(cdp, evalJs, base);
   await verifyHomeAfterImport(cdp, evalJs, base);
   await verifyWishlistDeepLinkAndMobileViewport(cdp, evalJs, base);
-  await verifyChaptersAchievementsBinder(cdp, evalJs, base);
+  await verifyCurrentChapterAndWorkshop(cdp, evalJs, base, externalUrls);
   await verifySteamStoreCutoverAndAutoCloud(cdp, evalJs, base);
+  await verifyTauriHidesDesktopTab(cdp, evalJs, base);
 }
 
 async function main() {
@@ -584,7 +578,7 @@ async function main() {
     await verifyLandingFlows(launched.cdp, base, externalUrls);
     assert.deepEqual(errors, [], `Console/page errors during landing-smoke: ${errors.join(' | ')}`);
     launched.cdp.close();
-    console.log('PASS landing-smoke: Home, the Achievements, Desktop Builds and Comix tab pages, <dialog> validation, offline fonts (0 external URLs), save import & /chapters.html verified');
+    console.log('PASS landing-smoke: Home, Desktop Builds, Achievements, Comix, Current Chapter & Workshop tabs, <dialog> validation, offline fonts (0 external URLs), and save import verified');
   } finally {
     if (chrome && chrome.exitCode === null) chrome.kill();
     if (vite) await vite.close();

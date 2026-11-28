@@ -1,10 +1,6 @@
 import '../styles/manual-book.css';
-import { publishKernel } from '../contracts/app-bus.js';
-import type { KernelEvent } from '../contracts/events.js';
 import { buildPlayUrl, getChapterPack } from '../chapters/catalog.js';
 import { isChapterSession } from '../chapters/chapter-session.js';
-import { findComixByRole, playComix, type ComixRole } from '../cinematic/index.js';
-import { mountDevInspector } from '../sandbox/dev-inspector.js';
 import { mountChapterMap } from '../ui/chapter-map.js';
 import { mountCodeEditor } from '../ui/code-editor.js';
 import { mountDialogOrchestrator } from '../ui/dialog-orchestrator.js';
@@ -12,17 +8,13 @@ import { mountHintDialog } from '../ui/hint-dialog.js';
 import { mountHud } from '../ui/hud.js';
 import { mountManualBook } from '../ui/manual-book.js';
 import { drawPortrait } from '../renderer/portrait.js';
-import { powerOff, powerOn } from '../ui/screen.js';
 import { colourise, mountShell } from '../ui/terminal.js';
-import { mountVisualLab } from '../ui/visual-lab.js';
-import { holdForComix, mountPlayAudio, syncPlayAudio } from './audio-sync.js';
+import { mountPlayAudio, syncPlayAudio } from './audio-sync.js';
 import { routeModalAction } from './events.js';
 import { clearPlayLaptopProgress, closeLaptop, isLaptopOpen, openLaptop, saveRoomFileToPlay } from './laptop.js';
-import { recordExec } from './lab.js';
 import { finishPlayLevelTransition } from './loop.js';
 import { mountPlayMenu } from './menu.js';
-import { runOverlay, statsFrom } from './outro.js';
-import { anyModalOpen, chapterBanner, closeOtherModals, FLOOR_NAMES, STORY, writeSkipPref, type Play } from './state.js';
+import { anyModalOpen, chapterBanner, closeOtherModals, STORY, writeSkipPref, type Play } from './state.js';
 
 /** Enter during the battle intro skips it; the typed line stays on the prompt and does not run (Req 12). */
 function skipBattleIntroOnEnter(play: Play): boolean {
@@ -37,7 +29,7 @@ function runShellLine(play: Play, line: string): { output: string; clear?: boole
   if (play.lifecycle.phase() !== 'play') return { output: '' };
   const session = play.session;
   const res = session.exec(line);
-  recordExec(play, line, res);
+  play.onExec?.(line, res);
   play.execTaunts = [];
   let extra: string[];
   try {
@@ -271,7 +263,7 @@ export function mountPlayHud(play: Play): void {
         const nextUrl = buildPlayUrl(play.session.chapterId, level.id, true, {
           chaos: params.get('chaos') === '1',
           seed: params.get('seed') ?? undefined,
-          dev: params.get('dev') === '1',
+          ...(import.meta.env.DEV ? { dev: params.get('dev') === '1' } : {}),
         });
         window.history.replaceState(null, '', nextUrl);
         if (!play.editorMode) {
@@ -333,28 +325,6 @@ export function bindPlayInput(play: Play): void {
     }
   });
 
-  play.lab = mountVisualLab({
-    setPixel: (on, params) => {
-      play.stage.pixelOn = on;
-      play.stage.setPixelParams(params);
-      play.stage.applyConfigVisuals();
-    },
-    setCrt: (on, params) => {
-      play.stage.crtOn = on;
-      play.stage.setCrtParams(params);
-      play.stage.applyConfigVisuals();
-    },
-    setInk: (params) => play.stage.setInk(params),
-    setStorm: (on, intensity) => play.stage.setStorm(on, intensity),
-    setProjection: (zoom) => play.stage.setZoom(zoom),
-    setLight: (mode) => play.stage.setLightMode(mode),
-  });
-
-  const toggleInspector = () => {
-    play.dom.inspectorEl.classList.toggle('hidden');
-    play.session.bus?.emit({ kind: 'menu', action: 'move' });
-  };
-  play.dom.toggleBtn.onclick = toggleInspector;
   play.dom.manualBtnEl?.addEventListener('click', () => play.events.emit({ kind: 'modal', modal: 'manual', action: 'toggle' }));
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.repeat && play.lifecycle.hasReason('transition')) {
@@ -368,25 +338,14 @@ export function bindPlayInput(play: Play): void {
       }
       return;
     }
-    if (e.key === 'F1' || e.key === 'F2' || e.key === 'F3' || e.key === 'F4' || e.key === 'F8' || e.key === 'F9' || e.key === 'F10') {
+    if (e.key === 'F1' || e.key === 'F3' || e.key === 'F4') {
       e.preventDefault();
       e.stopPropagation();
       if (e.repeat) return;
     }
     if (e.key === 'F1') play.events.emit({ kind: 'modal', modal: 'manual', action: 'toggle' });
-    else if (e.key === 'F2') toggleInspector();
     else if (e.key === 'F3') play.events.emit({ kind: 'modal', modal: 'map', action: 'toggle' });
     else if (e.key === 'F4') play.events.emit({ kind: 'modal', modal: 'laptop', action: 'toggle' });
-    else if (e.key === 'F8') {
-      play.lab.toggle();
-      play.session.bus?.emit({ kind: 'menu', action: 'move' });
-    } else if (e.key === 'F9') {
-      play.lab.toggleCrt();
-      play.session.bus?.emit({ kind: 'menu', action: 'move' });
-    } else if (e.key === 'F10') {
-      play.lab.togglePixel();
-      play.session.bus?.emit({ kind: 'menu', action: 'move' });
-    }
   }, true);
 
   let fitFrame = 0;
@@ -415,77 +374,4 @@ export function bindPlayInput(play: Play): void {
     play.events.emit({ kind: 'sync-pause' });
   });
   mountPlayMenu(play);
-}
-
-async function devCinematic(play: Play, role: ComixRole): Promise<void> {
-  if (play.lifecycle.phase() !== 'play' || play.lifecycle.hasReason('cinematic')) return;
-  const seq = findComixByRole(role);
-  if (!seq) return;
-  play.lifecycle.addReason('cinematic');
-  play.events.emit({ kind: 'sync-pause' });
-  const muted = play.session.snapshot().muted;
-  if (role === 'ending') await powerOff();
-  const stats = role === 'ending' ? statsFrom(play.session.snapshot()) : undefined;
-  await runOverlay(play, () => {
-    holdForComix(play, role);
-    return playComix(seq.id, play.dom.cineEl, { muted, bus: play.session.bus }, stats);
-  });
-  syncPlayAudio(play);
-  await powerOn(true);
-  play.lifecycle.deleteReason('cinematic');
-  play.events.emit({ kind: 'sync-pause' });
-}
-
-function emitKernelEvent(play: Play, ev: KernelEvent): void {
-  play.events.emit({ kind: 'apply-events', events: [ev], snap: play.session.snapshot() });
-  if (play.session.bus) publishKernel(play.session.bus, [ev]);
-}
-
-export function mountPlayDev(play: Play): void {
-  mountDevInspector(play.dom.inspectorEl, play.stage, {
-    onTeleport: (floor) => {
-      if (play.lifecycle.phase() !== 'play') return;
-      const res = play.session.debugTeleport(floor as 1 | 2 | 3 | 4 | 5);
-      play.shell.printAbove(res.output);
-      const entered = res.events.some((e) => e.type === 'FLOOR_ENTERED');
-      const snap = res.snapshot;
-      const events = entered
-        ? res.events
-        : [...res.events, { type: 'FLOOR_ENTERED' as const, floorId: snap.floor, title: FLOOR_NAMES[snap.floor] ?? '', path: snap.cwd }];
-      play.events.emit({ kind: 'apply-events', events, snap });
-    },
-    onHeal: () => {
-      play.events.emit({ kind: 'paint', snap: play.session.debugHeal() });
-      play.shell.printAbove('\x1b[32mHP restored.\x1b[0m');
-    },
-    onDamage: (amount = 10) => {
-      const res = play.session.debugDamage(amount);
-      play.events.emit({ kind: 'apply-events', events: res.events, snap: res.snapshot });
-      play.shell.printAbove(`\x1b[31m-${amount} HP (dev panel).\x1b[0m`);
-    },
-    onGive: (item) => {
-      if (!play.debugGive) return;
-      const r = play.debugGive(item);
-      if ('snapshot' in r) {
-        if (r.output) play.shell.printAbove(r.output);
-        play.events.emit({ kind: 'apply-events', events: r.events, snap: r.snapshot });
-      } else play.events.emit({ kind: 'paint', snap: r });
-    },
-    onGrantItem: play.session.debugGrantItem
-      ? (item) => {
-        const r = play.session.debugGrantItem?.(item);
-        if (!r) return;
-        if (r.output) play.shell.printAbove(r.output);
-        play.events.emit({ kind: 'apply-events', events: r.events, snap: r.snapshot });
-      }
-      : undefined,
-    onDialogue: () => {
-      if (play.lifecycle.phase() === 'play') void play.shell.submit('cat intercom.sock');
-    },
-    onTerminalLog: (msg) => play.shell.printAbove(msg),
-    onPlayIntro: () => void devCinematic(play, 'opening'),
-    onPlayOutro: () => void devCinematic(play, 'ending'),
-    onAssetsReloaded: () => play.events.emit({ kind: 'paint', snap: play.session.snapshot() }),
-    emit: (ev) => emitKernelEvent(play, ev),
-  });
 }

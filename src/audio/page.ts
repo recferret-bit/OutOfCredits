@@ -36,8 +36,10 @@ function semanticControlId(el: Element, target: Element): string {
     return item.includes('item') ? item : `item-${item}`;
   }
   if (el.classList.contains('mb-chip-btn') && el.closest('.mb-cover-body')) return 'mb-cover-chip';
-  if (el instanceof HTMLElement && el.dataset.ev) return `dev-ev:${el.dataset.ev}`;
-  if (el instanceof HTMLElement && el.dataset.give) return `dev-give:${el.dataset.give}`;
+  if (import.meta.env.DEV && el instanceof HTMLElement) {
+    if (el.dataset.ev) return `dev-ev:${el.dataset.ev}`;
+    if (el.dataset.give) return `dev-give:${el.dataset.give}`;
+  }
   if (el.id) return el.id;
   for (const cls of CLASS_IDS) {
     if (el.classList.contains(cls)) return cls;

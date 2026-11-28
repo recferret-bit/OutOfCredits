@@ -222,6 +222,7 @@ class DeclarativeChapterGame implements ChapterSession, Host, ChapterState {
   }
 
   completePendingLaptopTasks(): TickResult | null {
+    if (!import.meta.env.DEV) return null;
     const res = flow.completePendingLaptopTasks(this);
     return res ? heard(this, res) : null;
   }
@@ -302,14 +303,17 @@ class DeclarativeChapterGame implements ChapterSession, Host, ChapterState {
   }
 
   debugHeal(): GameSnapshot {
+    if (!import.meta.env.DEV) return this.snapshot();
     return flow.debugHeal(this);
   }
 
   debugGrantItem(item: ItemId): TickResult {
+    if (!import.meta.env.DEV) return { output: '', events: [], snapshot: this.snapshot() };
     return heard(this, flow.debugGrantItem(this, item));
   }
 
   debugDamage(amount = 10): TickResult {
+    if (!import.meta.env.DEV) return { output: '', events: [], snapshot: this.snapshot() };
     return heard(this, flow.debugDamage(this, amount));
   }
 

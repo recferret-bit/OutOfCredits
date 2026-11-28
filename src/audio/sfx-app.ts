@@ -66,7 +66,7 @@ const STAGE_SFX: Partial<Record<string, SfxId>> = {
 };
 
 const SILENT_POINTER_IDS = new Set([
-  'unknown', 'background', 'tty-manual-btn', 'sandbox-toggle-btn',
+  'unknown', 'background', 'tty-manual-btn',
   'hint-dialog-close', 'hint-dialog-x', 'ce-save', 'ce-close', 'ce-chip',
   'mb-close', 'mb-close-btn', 'mb-nav-btn', 'mb-cover-chip',
   'esc-close', 'esc-mute', 'esc-fullscreen', 'esc-restart', 'esc-restart-no', 'esc-restart-yes',
@@ -75,14 +75,18 @@ const SILENT_POINTER_IDS = new Set([
   'mb-hit-item', 'mb-rel-btn',
   'comix-prev', 'comix-next',
   'lt-key', 'lt-pad', 'lt-btn', 'lt-lid',
-  'btn-lightning', 'btn-intro', 'btn-outro', 'btn-damage', 'perk-action-btn',
+  'perk-action-btn',
   'chapters-export-save-btn', 'waitlist-export-btn', 'waitlist-submit-btn', 'll-sound',
+  ...(import.meta.env.DEV ? ['sandbox-toggle-btn', 'btn-lightning', 'btn-intro', 'btn-outro', 'btn-damage'] : []),
 ]);
 
 function pointerCues(id: string, surface?: string): SfxId[] {
   const low = id.toLowerCase();
-  if (!low || SILENT_POINTER_IDS.has(low) || low.startsWith('dev-ev:') || low.startsWith('dev-give:')) return [];
-  if (low === 'btn-heal') return ['pickup_energy'];
+  if (!low || SILENT_POINTER_IDS.has(low)) return [];
+  if (import.meta.env.DEV) {
+    if (low.startsWith('dev-ev:') || low.startsWith('dev-give:')) return [];
+    if (low === 'btn-heal') return ['pickup_energy'];
+  }
   if (low === 'item' || low === 'item-slot' || low.startsWith('item-')) return ['item_lit'];
   if (low === 'htc-btn-skip') return ['menu_close'];
   if (low === 'mb-insert-btn') return ['tab_complete'];

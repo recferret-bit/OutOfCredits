@@ -37,7 +37,7 @@ export async function playComix(
 ): Promise<ComixPlayResult> {
   suspendComicLight(true);
   try {
-    const pack = (debug.draft ? readDraftComixPack(id) : null) ?? getComixPack(id);
+    const pack = (import.meta.env.DEV && debug.draft ? readDraftComixPack(id) : null) ?? getComixPack(id);
     return await startComix(host, pack, opts, debug, stats);
   } catch (err) {
     console.error(`[cinematic] comix "${id}" failed`, err);

@@ -1,5 +1,5 @@
 import { bootPlay } from './boot.js';
-import { bindPlayInput, mountPlayDev, mountPlayHud, mountPlayShell } from './input.js';
+import { bindPlayInput, mountPlayHud, mountPlayShell } from './input.js';
 import { armPlayClock, wirePlayLoop } from './loop.js';
 import { wirePlayOutro } from './outro.js';
 
@@ -16,7 +16,10 @@ async function runPlay(): Promise<void> {
   wirePlayOutro(play);
   mountPlayHud(play);
   bindPlayInput(play);
-  mountPlayDev(play);
+  if (import.meta.env.DEV) {
+    const { mountPlayDev } = await import('./dev.js');
+    mountPlayDev(play);
+  }
   armPlayClock(play);
   play.events.emit({ kind: 'run-start' });
 }

@@ -17,6 +17,40 @@ const FORBIDDEN_CDN_RX =
 const CSS_EXTERNAL_URL_RX = /url\(\s*['"]?https?:\/\//i;
 const HTML_EXTERNAL_ASSET_RX = /<(?:script|link)\b[^>]*\b(?:src|href)\s*=\s*['"]https?:\/\//i;
 
+const PLAYER_HTML_PAGES = [
+  'index.html',
+  'hub.html',
+  'play.html',
+  'chapters.html',
+  'workshop.html',
+  'comic.html',
+  'desktop.html',
+  'achievements.html',
+  'comix.html',
+  'cinematic.html',
+  'manual.html',
+];
+const EXCLUDED_DEV_HTML = [
+  'dev.html',
+  'storybook.html',
+  'chapter-editor.html',
+  'comix-editor.html',
+  'terminal-lab.html',
+  'laptop-lab.html',
+  'audio-lab.html',
+];
+const EXCLUDED_DEV_DIRS = ['dev', 'storybook', 'editor', 'comix-editor', 'terminal-lab', 'laptop-lab', 'audio-lab'];
+const REDIRECTS_DEV_RX = /\/(?:dev|storybook|editor|chapter-editor|comix-editor|terminal-lab|laptop-lab|audio-lab)\b/i;
+const DEV_CHUNK_RX =
+  /^(?:dev|storybook|editor|chapter-editor|chapterEditor|comix-editor|comixEditor|terminal-lab|terminalLab|laptop-lab|laptopLab|audio-lab|audioLab|dev-inspector|editor-workstation|lab-config|validate-pack|viewport-stage|stage-selfcheck|visual-lab)[-.]/i;
+const HTML_DEV_MARK_RX = /<!--\s*dev-only:/i;
+const HTML_DEV_LINK_RX =
+  /(?:\/(?:dev|storybook|chapter-editor|comix-editor|terminal-lab|laptop-lab|audio-lab)\.html\b|['"`]\/(?:editor|comix-editor|terminal-lab|laptop-lab|audio-lab)(?:\/|['"`?#])|sandbox-toggle-btn|dev-inspector|Declarative Comix Studio)/;
+const WINDOW_HOOK_RX =
+  /\.(?:__game|__term|__editor|__menu|__hint|__manual|__map|__laptopOverlay|__lab|__stageEditor|__stage|__cinematic|__storybook|__chapterEditor|__comixEditor|__terminalLab|__laptop|__audioLab)\b/;
+const FORBIDDEN_DEV_SYMBOL_RX =
+  /(?:credits\.editor\.draft:|credits\.lab\.config:|credits\.lab\.|ht-comix-draft|VISUAL SHADER LAB|haunted-lab-css|#pixel-dlg|dev-inspector|sandbox-toggle-btn|mountDevInspector|mountPlayDev|\(dev panel\)|dev_panel|F2 \/\/ FLOORS|Hot-Reload Assets|htc-editor-sel-style|\/api\/chapters\b|\/api\/comix\b|\/api\/terminal-lab\b)/;
+
 function* walkFiles(dir) {
   if (!existsSync(dir)) return;
   for (const name of readdirSync(dir)) {
@@ -26,9 +60,50 @@ function* walkFiles(dir) {
   }
 }
 
+function* walkTextBundles(distDir) {
+  for (const file of walkFiles(distDir)) {
+    if (!/\.(html|css|js)$/i.test(file)) continue;
+    yield { file, rel: relative(distDir, file), text: readFileSync(file, 'utf8') };
+  }
+}
+
+export function verifyDistProdHygiene(distDir) {
+  const issues = [];
+  for (const devPage of EXCLUDED_DEV_HTML) {
+    if (existsSync(join(distDir, devPage))) issues.push(`dist/${devPage} must be excluded from production builds`);
+  }
+  for (const devDir of EXCLUDED_DEV_DIRS) {
+    if (existsSync(join(distDir, devDir))) issues.push(`dist/${devDir}/ must not be shipped in production builds`);
+  }
+  const redirectsPath = join(distDir, '_redirects');
+  if (existsSync(redirectsPath)) {
+    const hit = REDIRECTS_DEV_RX.exec(readFileSync(redirectsPath, 'utf8'));
+    if (hit) issues.push(`dist/_redirects must not rewrite dev route "${hit[0]}" in production`);
+  }
+  const assetsDir = join(distDir, 'assets');
+  if (existsSync(assetsDir)) {
+    for (const file of walkFiles(assetsDir)) {
+      const name = relative(assetsDir, file).split(/[/\\]/).pop() ?? '';
+      if (DEV_CHUNK_RX.test(name)) issues.push(`dist/assets/${relative(assetsDir, file)} appears to be an excluded dev/studio chunk`);
+    }
+  }
+  for (const { file, rel, text } of walkTextBundles(distDir)) {
+    if (file.endsWith('.html')) {
+      if (HTML_DEV_MARK_RX.test(text)) issues.push(`dist/${rel} still contains unstripped dev-only marker comments`);
+      const linkHit = HTML_DEV_LINK_RX.exec(text);
+      if (linkHit) issues.push(`dist/${rel} contains dev UI/link reference "${linkHit[0]}"`);
+    }
+    const hookHit = WINDOW_HOOK_RX.exec(text);
+    if (hookHit) issues.push(`dist/${rel} exposes debug/automation global "${hookHit[0]}"`);
+    const symHit = FORBIDDEN_DEV_SYMBOL_RX.exec(text);
+    if (symHit) issues.push(`dist/${rel} bundles excluded dev symbol "${symHit[0]}"`);
+  }
+  return issues;
+}
+
 export function verifyDistOffline(distDir) {
   const issues = [];
-  for (const reqPage of ['index.html', 'play.html', 'chapters.html', 'comic.html', 'desktop.html', 'achievements.html', 'comix.html', 'manual.html']) {
+  for (const reqPage of PLAYER_HTML_PAGES) {
     if (!existsSync(join(distDir, reqPage))) {
       issues.push(`dist/${reqPage} is missing (run \`npm run build\` first)`);
     }
@@ -45,10 +120,7 @@ export function verifyDistOffline(distDir) {
     }
   }
 
-  for (const file of walkFiles(distDir)) {
-    if (!/\.(html|css|js)$/i.test(file)) continue;
-    const rel = relative(distDir, file);
-    const text = readFileSync(file, 'utf8');
+  for (const { file, rel, text } of walkTextBundles(distDir)) {
     const cdnHit = FORBIDDEN_CDN_RX.exec(text);
     if (cdnHit) issues.push(`dist/${rel} references external CDN "${cdnHit[0]}" (breaks offline desktop mode)`);
     if (file.endsWith('.css') && CSS_EXTERNAL_URL_RX.test(text)) {
@@ -58,6 +130,7 @@ export function verifyDistOffline(distDir) {
       issues.push(`dist/${rel} loads an external http(s) <script> or <link> asset`);
     }
   }
+  issues.push(...verifyDistProdHygiene(distDir));
   return issues;
 }
 
@@ -81,6 +154,9 @@ export function verifyTauriDir(tauriDir, expectedAchievements = extractAchieveme
   }
   if (!cargo.includes('steam = ["dep:steamworks"]')) {
     issues.push('Cargo.toml must declare `steam = ["dep:steamworks"]` feature');
+  }
+  if (/\bdevtools\b/i.test(cargo)) {
+    issues.push('Cargo.toml must not enable WebView devtools in desktop builds');
   }
   const buildRs = readFileSync(join(tauriDir, 'build.rs'), 'utf8');
   if (
@@ -167,6 +243,7 @@ export function verifyTauriDir(tauriDir, expectedAchievements = extractAchieveme
 }
 
 export function verifyDesktopBundle(cfg) {
+  if (cfg.distOnly) return verifyDistOffline(cfg.distDir);
   return [
     ...verifyDistOffline(cfg.distDir),
     ...verifyTauriDir(cfg.outDir, undefined, { allowAppIdTxt: cfg.writeAppIdTxt }),
@@ -184,5 +261,9 @@ if (isDirectCliRun(import.meta.url)) {
     for (const issue of issues) console.error(`  - ${issue}`);
     process.exit(1);
   }
-  console.log('desktop bundle verification OK (dist/ is 100% offline-ready, fonts/icons/CSP valid, 15 ACH_* keys & 9 IPC commands synced)');
+  console.log(
+    cfg.distOnly
+      ? 'dist production bundle verification OK (10 player pages, offline fonts, 0 dev assets/routes/globals)'
+      : 'desktop bundle verification OK (dist/ is 100% offline-ready & prod-hardened, fonts/icons/CSP/no-devtools valid, 15 ACH_* keys & 9 IPC commands synced)',
+  );
 }

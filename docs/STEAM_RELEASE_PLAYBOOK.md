@@ -10,7 +10,7 @@ This playbook pairs with `.kiro/specs/steamworks-store-release/requirements.md` 
    - Visitors play all **11 zero-death-verified sectors** of Chapter 1 in their browser with zero install or signup friction.
    - Progress (`out-of-credits:progress:v1`), Silicon Scrap / `~/.bashrc` Rig Perks (`out-of-credits:metagame:v1`), and **15 local achievements** (`out-of-credits:achievements:v1`, keyed 1:1 with `ACH_*` Steamworks API names) persist locally.
 2. **Mid Funnel — Dedicated Tagged Desktop Builds (`#desktop-builds` & GitHub Releases)**:
-   - Pushing any `v*` git tag triggers `.github/workflows/desktop-release.yml`, running `npm run quality`, `generate-chapter.mjs --verify`, `npm run build`, `generate-tauri-steam.mjs`, and `verify-desktop-bundle.mjs`, then building native **macOS** (`.dmg`), **Windows** (`.msi` / `-setup.exe`), **Linux / Steam Deck** (`.AppImage` / `.deb`), and **Portable Offline Web** (`tar.gz`) artifacts with `SHA256SUMS.txt`.
+   - Pushing any `v*` git tag triggers `.github/workflows/desktop-release.yml`, running `npm run quality`, `generate-chapter.mjs --verify`, `npm run build` (stripping `/dev.html`, studios, labs, and `window.__*` debug hooks), `generate-tauri-steam.mjs`, and `verify-desktop-bundle.mjs` (which also asserts no `devtools` feature in `Cargo.toml`), then building native **macOS** (`.dmg`), **Windows** (`.msi` / `-setup.exe`), **Linux / Steam Deck** (`.AppImage` / `.deb`), and **Portable Offline Web** (`tar.gz`) artifacts with `SHA256SUMS.txt`.
    - Browser players click **Export Save & Trophies (.json)** on `/` and **Import Save Bundle (.json)** inside the desktop app to carry every sector clear, perk, and `ACH_*` trophy over immediately.
 3. **Bottom of Funnel — Steam Coming Soon, Next Fest & Full Steam Edition**:
    - Visitors click **Wishlist on Steam (Coming Soon)** on `/` to save their Launch Pass (`out-of-credits:waitlist:v1`) and follow GitHub Releases; once your Steam App ID is live, setting `steamStoreUrl` in `src/chapters/steam-bridge.ts` switches every Wishlist CTA on `/` directly to `https://store.steampowered.com/app/<APP_ID>/`.
@@ -93,7 +93,7 @@ npm run desktop:test
 npm run desktop:generate
 node scripts/desktop/generate-tauri-steam.mjs --steam-dev
 
-# 3. Verify dist/ has zero external CDNs, bundled .woff2 fonts & synced ACH_* manifest
+# 3. Verify dist/ has zero external CDNs, dev pages/globals or devtools, bundled .woff2 fonts & synced ACH_* manifest
 npm run build && npm run desktop:verify
 
 # 4. Dry-run or build native installers (requires Rust / Cargo)
