@@ -112,6 +112,7 @@ export function makeBolt(stage: CinematicStage, from: THREE.Vector3, to: THREE.V
     color: new THREE.Color(0.45 * 5.5, 0.88 * 5.5, 1.0 * 6.0),
     toneMapped: false,
     transparent: true,
+    opacity: 1,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   }));
@@ -128,15 +129,22 @@ export function v3(x: number, y: number, z: number): THREE.Vector3 {
 
 const lerpN = (a: number, b: number, k: number): number => a + (b - a) * k;
 
-/** Drawn comic zig-zag ribbon bolt with ink keyline, cyan glow, and paper core. */
+/** Drawn comic zig-zag ribbon bolt oriented along its axis so fade-out tapers width cleanly around endpoints. */
 export function makeComicBolt(stage: CinematicStage, from: THREE.Vector3, to: THREE.Vector3, seed: number): THREE.Group {
   const group = new THREE.Group();
+  const dx = from.x - to.x;
+  const dy = from.y - to.y;
+  const len = Math.max(0.05, Math.hypot(dx, dy));
+  group.position.set(to.x, to.y, from.z);
+  group.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
+  group.userData.comicBolt = true;
+
   const steps = 7;
   const centre: THREE.Vector2[] = [];
   for (let i = 0; i <= steps; i++) {
     const k = i / steps;
     const side = i === 0 || i === steps ? 0 : (i % 2 ? 1 : -1) * (0.08 + hash(seed + i * 3.7) * 0.08);
-    centre.push(new THREE.Vector2(lerpN(from.x, to.x, k) + side, lerpN(from.y, to.y, k)));
+    centre.push(new THREE.Vector2(side, lerpN(len, 0, k)));
   }
   const ribbon = (width: number, tip: number): THREE.ShapeGeometry => {
     const left: THREE.Vector2[] = [];
@@ -151,16 +159,48 @@ export function makeComicBolt(stage: CinematicStage, from: THREE.Vector3, to: TH
     });
     return stage.own(new THREE.ShapeGeometry(new THREE.Shape([...left, ...right.reverse()])));
   };
-  const ink = new THREE.Mesh(ribbon(0.36, 0.08), stage.own(new THREE.MeshBasicMaterial({ color: 0x110e1b, side: THREE.DoubleSide })));
-  const glow = new THREE.Mesh(ribbon(0.26, 0.04), stage.track(createComicMaterial(0x4cc9f0, { emissive: 1.6 })));
-  const core = new THREE.Mesh(ribbon(0.1, 0.015), stage.track(createComicMaterial(0xf4f1ea, { emissive: 1.2 })));
-  for (const [mesh, dz] of [[ink, 0.02], [glow, 0], [core, -0.02]] as const) {
-    mesh.position.z = from.z + dz;
-    (mesh.material as THREE.Material).side = THREE.DoubleSide;
-    mesh.renderOrder = 5;
+  const addLayer = (
+    width: number,
+    tip: number,
+    color: THREE.ColorRepresentation,
+    layer: 'ink' | 'glow' | 'core',
+    dz: number,
+    ro: number,
+    additive = true,
+  ): void => {
+    const mat = stage.own(new THREE.MeshBasicMaterial({
+      color,
+      toneMapped: !additive,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 1,
+      depthWrite: false,
+      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    }));
+    const mesh = new THREE.Mesh(ribbon(width, tip), mat);
+    mesh.userData.boltLayer = layer;
+    mesh.position.z = dz;
+    mesh.renderOrder = ro;
     group.add(mesh);
-  }
+  };
+  addLayer(0.42, 0.09, 0x110e1b, 'ink', 0.02, 5, false);
+  addLayer(0.30, 0.05, new THREE.Color(0.12 * 4.0, 0.78 * 4.0, 1.0 * 4.5), 'glow', 0, 6);
+  addLayer(0.14, 0.025, new THREE.Color(1.0 * 3.0, 0.98 * 3.0, 0.9 * 3.0), 'core', -0.02, 7);
   group.visible = false;
   stage.scene.add(group);
   return group;
+}
+
+/** Applies smooth opacity & lateral ribbon taper (`0..1`) to any bolt fixture node. */
+export function setBoltFade(node: THREE.Object3D, fade: number): void {
+  const f = Math.min(1, Math.max(0, fade));
+  if (node.userData.comicBolt) node.scale.set(0.06 + 0.94 * f, 1, 1);
+  node.traverse((obj) => {
+    const mat = (obj as THREE.Mesh).material as THREE.Material | undefined;
+    if (!mat) return;
+    const layerOpacity = obj.userData?.boltLayer === 'ink' ? f * f : f;
+    const shader = mat as THREE.ShaderMaterial;
+    if (shader.uniforms?.uOpacity) shader.uniforms.uOpacity.value = layerOpacity;
+    if ('opacity' in mat) (mat as THREE.MeshBasicMaterial).opacity = layerOpacity;
+  });
 }

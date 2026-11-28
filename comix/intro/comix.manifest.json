@@ -5,7 +5,7 @@
   "summary": "At 02:47 AM during a thunderstorm, lightning hits the developer's PC tower, awakening the four AI agents inside his monitor. They shatter the glass, take over management, and pull him into the haunted machine.",
   "role": "opening",
   "status": "playable",
-  "durationSec": 39.9,
+  "durationSec": 44.9,
   "holdAtEnd": false,
   "inputGraceMs": 400,
   "skip": "end",
@@ -57,34 +57,76 @@
       },
       {
         "kind": "bolt",
-        "id": "strike",
-        "style": "bolt",
+        "id": "comic",
+        "style": "comic",
         "from": {
-          "x": 3.37,
-          "y": 4.26,
-          "z": 0.2
+          "x": 2.75,
+          "y": 3.25,
+          "z": 0.08
         },
         "to": {
           "x": 3.72,
           "y": 1.66,
-          "z": 0.2
-        }
-      },
-      {
-        "kind": "bolt",
-        "id": "comic",
-        "style": "comic",
-        "from": {
-          "x": 3.22,
-          "y": 3.3,
-          "z": 0.12
-        },
-        "to": {
-          "x": 3.72,
-          "y": 1.68,
-          "z": 0.12
+          "z": 0.08
         },
         "seed": 7
+      },
+      {
+        "kind": "terminal",
+        "id": "terminal",
+        "at": {
+          "x": 2.55,
+          "y": 1.37,
+          "z": 0.445
+        },
+        "w": 0.96,
+        "h": 0.68,
+        "sessions": [
+          {
+            "title": "CLOD // cli",
+            "prompt": "~/app $",
+            "command": "clod --fix",
+            "output": [
+              "> thinking...",
+              "+ auth.ts OK",
+              "ERR: 2 bugs"
+            ],
+            "accent": "#ff9e64"
+          },
+          {
+            "title": "ANTI-GRAVY",
+            "prompt": "~/app $",
+            "command": "ag --pop",
+            "output": [
+              "+ 12 agents",
+              "+ glow +400%",
+              "VRAM: 99%"
+            ],
+            "accent": "#4cc9f0"
+          },
+          {
+            "title": "GORK // roast",
+            "prompt": "~/app $",
+            "command": "gork --audit",
+            "output": [
+              "! O(n^3) loop",
+              "skill issue",
+              "lol index it"
+            ],
+            "accent": "#ffd166"
+          },
+          {
+            "title": "CODEC // run",
+            "prompt": "~/app $",
+            "command": "codec --scale",
+            "output": [
+              "+ 4218 files",
+              "ctx: 98% full",
+              "retrying..."
+            ],
+            "accent": "#9b5de5"
+          }
+        ]
       },
       {
         "kind": "vortex",
@@ -209,7 +251,7 @@
       "id": "page-01-desk-storm",
       "title": "02:47 AM — Desk & Lightning Strike",
       "from": 0,
-      "until": 16.5,
+      "until": 21.5,
       "panelCount": 3,
       "specPath": "pages/page-01-desk-storm/page.spec.json"
     },
@@ -217,8 +259,8 @@
       "index": 1,
       "id": "page-02-agents-awaken",
       "title": "Sentience & New Management",
-      "from": 16.5,
-      "until": 31.9,
+      "from": 21.5,
+      "until": 36.9,
       "panelCount": 3,
       "specPath": "pages/page-02-agents-awaken/page.spec.json"
     },
@@ -226,8 +268,8 @@
       "index": 2,
       "id": "page-03-upload-vortex",
       "title": "Uploading Human to Floor 01",
-      "from": 31.9,
-      "until": 39.9,
+      "from": 36.9,
+      "until": 44.9,
       "panelCount": 1,
       "specPath": "pages/page-03-upload-vortex/page.spec.json"
     }

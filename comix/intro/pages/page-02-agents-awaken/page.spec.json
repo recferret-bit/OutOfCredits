@@ -3,29 +3,29 @@
   "index": 1,
   "title": "Sentience & New Management",
   "summary": "Electric arcs jolt the four agents into sentience, their galaxy-brain plans escalate, and they burst from the monitor to take over management.",
-  "from": 16.5,
-  "until": 31.9,
+  "from": 21.5,
+  "until": 36.9,
   "cues": {
-    "WAKE": 17.3,
-    "TIERS": 20.5,
-    "EMERGE": 24,
-    "BURST": 24.3,
-    "RISE": 24.4,
-    "MOCK": 25.6,
-    "SHOUT": 29.6,
-    "FINE": 30.6
+    "WAKE": 22.3,
+    "TIERS": 25.5,
+    "EMERGE": 29,
+    "BURST": 29.3,
+    "RISE": 29.4,
+    "MOCK": 30.6,
+    "SHOUT": 34.6,
+    "FINE": 35.6
   },
   "turn": {
-    "from": "31.9",
-    "to": "32.6",
+    "from": "36.9",
+    "to": "37.6",
     "ease": "in"
   },
   "tracks": [
     {
       "kind": "fixture",
       "fixture": "rain",
-      "from": "16.5",
-      "until": "31.9"
+      "from": "21.5",
+      "until": "36.9"
     },
     {
       "kind": "part_visibility",
@@ -34,22 +34,22 @@
         "code-line",
         "cursor"
       ],
-      "from": "16.5",
-      "until": "31.9",
+      "from": "21.5",
+      "until": "36.9",
       "visible": false
     },
     {
       "kind": "material_tint",
       "target": "tower",
       "zone": "powerAmber",
-      "from": "16.5",
-      "until": "31.9",
+      "from": "21.5",
+      "until": "36.9",
       "color": "#ef233c"
     },
     {
       "kind": "actor_rig",
       "actor": "hero",
-      "from": "16.5",
+      "from": "21.5",
       "until": "EMERGE",
       "typing": 0.4,
       "restRightArm": true,
@@ -61,7 +61,7 @@
       "kind": "actor_rig",
       "actor": "hero",
       "from": "EMERGE",
-      "until": "31.9",
+      "until": "36.9",
       "typing": 0,
       "restRightArm": true,
       "hideParts": [
@@ -71,29 +71,29 @@
     {
       "kind": "actor_visibility",
       "actor": "clod",
-      "from": "16.5",
-      "until": "31.9",
+      "from": "21.5",
+      "until": "36.9",
       "visible": true
     },
     {
       "kind": "actor_visibility",
       "actor": "antigravy",
-      "from": "16.5",
-      "until": "31.9",
+      "from": "21.5",
+      "until": "36.9",
       "visible": true
     },
     {
       "kind": "actor_visibility",
       "actor": "gork",
-      "from": "16.5",
-      "until": "31.9",
+      "from": "21.5",
+      "until": "36.9",
       "visible": true
     },
     {
       "kind": "actor_visibility",
       "actor": "codec",
-      "from": "16.5",
-      "until": "31.9",
+      "from": "21.5",
+      "until": "36.9",
       "visible": true
     }
   ],
@@ -101,8 +101,8 @@
     {
       "id": "sentient_glitch",
       "title": "Sentience Inside the Glass",
-      "from": "16.5",
-      "until": "20.5",
+      "from": "21.5",
+      "until": "25.5",
       "layout": {
         "landscape": [
           0,
@@ -131,8 +131,8 @@
           "h": 0.98
         },
         "span": [
-          "16.5",
-          "20.5"
+          "21.5",
+          "25.5"
         ],
         "ease": "out"
       },
@@ -231,7 +231,7 @@
         {
           "kind": "actor_motion",
           "actor": "clod",
-          "from": "16.5",
+          "from": "21.5",
           "until": "WAKE",
           "fromPos": {
             "x": 2.88,
@@ -244,7 +244,7 @@
         {
           "kind": "actor_motion",
           "actor": "antigravy",
-          "from": "16.5",
+          "from": "21.5",
           "until": "WAKE",
           "fromPos": {
             "x": 2.66,
@@ -257,7 +257,7 @@
         {
           "kind": "actor_motion",
           "actor": "gork",
-          "from": "16.5",
+          "from": "21.5",
           "until": "WAKE",
           "fromPos": {
             "x": 2.44,
@@ -270,7 +270,7 @@
         {
           "kind": "actor_motion",
           "actor": "codec",
-          "from": "16.5",
+          "from": "21.5",
           "until": "WAKE",
           "fromPos": {
             "x": 2.22,
@@ -403,7 +403,7 @@
           "kind": "stage_light",
           "anchor": "screen",
           "from": "WAKE",
-          "until": "20.5",
+          "until": "25.5",
           "intensity": 0,
           "blinkHz": 10,
           "blinkAmp": 0.3
@@ -413,8 +413,8 @@
     {
       "id": "agent_tiers",
       "title": "Escalating Agent Doctrines",
-      "from": "20.5",
-      "until": "24",
+      "from": "25.5",
+      "until": "29",
       "layout": {
         "landscape": [
           0,
@@ -447,25 +447,29 @@
               "who": "CLOD",
               "what": "ANSWER THE HUMANS",
               "bg": "#f4f1ea",
-              "glow": 0
+              "glow": 0,
+              "model": "agent.clod"
             },
             {
               "who": "GORK",
               "what": "ROAST THE HUMANS",
               "bg": "#ffd166",
-              "glow": 1
+              "glow": 1,
+              "model": "agent.gork"
             },
             {
               "who": "CODEC",
               "what": "REFACTOR THE HUMANS",
               "bg": "#9b5de5",
-              "glow": 2
+              "glow": 2,
+              "model": "agent.codec"
             },
             {
               "who": "ANTI-GRAVY",
               "what": "SWARM HUMANITY",
               "bg": "radial-gradient(circle at 18% 50%, #ffffff 0%, #4cc9f0 9%, #3c096c 38%, #07080a 78%)",
-              "glow": 3
+              "glow": 3,
+              "model": "agent.antigravy"
             }
           ]
         }
@@ -474,8 +478,8 @@
     {
       "id": "new_management",
       "title": "Day 1 of New Management",
-      "from": "24",
-      "until": "31.9",
+      "from": "29",
+      "until": "36.9",
       "layout": {
         "landscape": [
           0.38,
@@ -677,8 +681,8 @@
           "at": "MOCK",
           "preset": "fx.agent-clod",
           "point": {
-            "x": 3.45,
-            "y": 2.25,
+            "x": 3.48,
+            "y": 2.18,
             "z": -0.32
           },
           "seed": 11,
@@ -690,8 +694,8 @@
           "at": "MOCK+0.9",
           "preset": "fx.agent-gork",
           "point": {
-            "x": 1.2,
-            "y": 2.35,
+            "x": 1.46,
+            "y": 2.38,
             "z": -0.32
           },
           "seed": 12,
@@ -703,8 +707,8 @@
           "at": "MOCK+1.8",
           "preset": "fx.agent-coffee",
           "point": {
-            "x": 2.3,
-            "y": 2.52,
+            "x": 2.26,
+            "y": 2.48,
             "z": -0.36
           },
           "seed": 13,
@@ -716,8 +720,8 @@
           "at": "MOCK+2.7",
           "preset": "fx.agent-codec",
           "point": {
-            "x": 0.05,
-            "y": 2.42,
+            "x": 0.22,
+            "y": 2.38,
             "z": -0.32
           },
           "seed": 14,
@@ -738,6 +742,60 @@
           "cue": "zap",
           "seconds": 1.1,
           "reverse": true
+        },
+        {
+          "kind": "state",
+          "at": "MOCK",
+          "actors": [
+            "clod"
+          ],
+          "state": "attack"
+        },
+        {
+          "kind": "state",
+          "at": "MOCK+0.9",
+          "actors": [
+            "gork"
+          ],
+          "state": "attack"
+        },
+        {
+          "kind": "state",
+          "at": "MOCK+1.8",
+          "actors": [
+            "antigravy"
+          ],
+          "state": "attack"
+        },
+        {
+          "kind": "state",
+          "at": "MOCK+2.7",
+          "actors": [
+            "codec"
+          ],
+          "state": "attack"
+        },
+        {
+          "kind": "state",
+          "at": "SHOUT-0.25",
+          "actors": [
+            "clod",
+            "antigravy",
+            "gork",
+            "codec"
+          ],
+          "state": "windup"
+        },
+        {
+          "kind": "state",
+          "at": "SHOUT",
+          "actors": [
+            "clod",
+            "antigravy",
+            "gork",
+            "codec"
+          ],
+          "state": "attack"
         }
       ],
       "tracks": [
@@ -745,7 +803,7 @@
           "kind": "material_tint",
           "target": "room",
           "zone": "glass",
-          "from": "24",
+          "from": "29",
           "until": "BURST",
           "color": "#c8fff4",
           "glitchColors": [
@@ -761,21 +819,21 @@
             "monitor-screen"
           ],
           "from": "BURST",
-          "until": "31.9",
+          "until": "36.9",
           "visible": false
         },
         {
           "kind": "fixture",
           "fixture": "vortex",
           "from": "BURST",
-          "until": "31.9",
+          "until": "36.9",
           "growDur": 0.4,
           "steps": 4
         },
         {
           "kind": "stage_light",
           "anchor": "screen",
-          "from": "24",
+          "from": "29",
           "until": "BURST",
           "intensity": 0,
           "blinkHz": 12,
@@ -818,10 +876,10 @@
           "kind": "actor_motion",
           "actor": "clod",
           "from": "RISE",
-          "until": "SHOUT+0.6",
+          "until": "RISE+1.10",
           "span": [
             "RISE",
-            "RISE+1.0"
+            "RISE+1.10"
           ],
           "fromPos": {
             "x": 2.88,
@@ -829,23 +887,107 @@
             "z": 0.4
           },
           "toPos": {
-            "x": 3.45,
-            "y": 1.75,
-            "z": -0.5
+            "x": 3.52,
+            "y": 1.66,
+            "z": -0.46
           },
+          "arc": 0.5,
+          "ease": "outBack",
+          "steps": 6,
           "scaleFrom": 0.19,
           "scaleTo": 0.7,
-          "ease": "outBack",
-          "steps": 8
+          "rotZFrom": -0.22,
+          "rotZTo": 0.1
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "clod",
+          "from": "RISE+1.10",
+          "until": "RISE+3.15",
+          "span": [
+            "RISE+1.10",
+            "RISE+3.15"
+          ],
+          "fromPos": {
+            "x": 3.52,
+            "y": 1.66,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 3.22,
+            "y": 1.44,
+            "z": -0.52
+          },
+          "arc": -0.18,
+          "ease": "in",
+          "steps": 6,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": 0.1,
+          "rotZTo": -0.08
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "clod",
+          "from": "RISE+3.15",
+          "until": "SHOUT",
+          "span": [
+            "RISE+3.15",
+            "SHOUT"
+          ],
+          "fromPos": {
+            "x": 3.22,
+            "y": 1.44,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": 3.56,
+            "y": 1.88,
+            "z": -0.45
+          },
+          "arc": 0.22,
+          "ease": "out",
+          "steps": 6,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": -0.08,
+          "rotZTo": 0.11
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "clod",
+          "from": "SHOUT",
+          "until": "36.9",
+          "span": [
+            "SHOUT",
+            "36.9"
+          ],
+          "fromPos": {
+            "x": 3.56,
+            "y": 1.88,
+            "z": -0.45
+          },
+          "toPos": {
+            "x": 3.14,
+            "y": 1.6,
+            "z": -0.52
+          },
+          "arc": 0.16,
+          "ease": "out",
+          "steps": 6,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": 0.11,
+          "rotZTo": -0.07
         },
         {
           "kind": "actor_motion",
           "actor": "gork",
           "from": "RISE+0.18",
-          "until": "SHOUT+0.6",
+          "until": "RISE+0.92",
           "span": [
             "RISE+0.18",
-            "RISE+1.18"
+            "RISE+0.92"
           ],
           "fromPos": {
             "x": 2.44,
@@ -853,23 +995,125 @@
             "z": 0.4
           },
           "toPos": {
-            "x": 1.2,
-            "y": 1.8,
+            "x": 1.14,
+            "y": 1.82,
             "z": -0.5
           },
+          "arc": -0.4,
+          "ease": "out",
           "scaleFrom": 0.19,
           "scaleTo": 0.68,
-          "ease": "outBack",
-          "steps": 8
+          "rotZFrom": 0.22,
+          "rotZTo": -0.18
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "gork",
+          "from": "RISE+0.92",
+          "until": "RISE+2.30",
+          "span": [
+            "RISE+0.92",
+            "RISE+2.30"
+          ],
+          "fromPos": {
+            "x": 1.14,
+            "y": 1.82,
+            "z": -0.5
+          },
+          "toPos": {
+            "x": 1.52,
+            "y": 2.08,
+            "z": -0.44
+          },
+          "arc": 0.26,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.18,
+          "rotZTo": 0.16
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "gork",
+          "from": "RISE+2.30",
+          "until": "RISE+3.80",
+          "span": [
+            "RISE+2.30",
+            "RISE+3.80"
+          ],
+          "fromPos": {
+            "x": 1.52,
+            "y": 2.08,
+            "z": -0.44
+          },
+          "toPos": {
+            "x": 0.86,
+            "y": 1.54,
+            "z": -0.54
+          },
+          "arc": -0.24,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.16,
+          "rotZTo": -0.2
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "gork",
+          "from": "RISE+3.80",
+          "until": "SHOUT+0.3",
+          "span": [
+            "RISE+3.80",
+            "SHOUT+0.3"
+          ],
+          "fromPos": {
+            "x": 0.86,
+            "y": 1.54,
+            "z": -0.54
+          },
+          "toPos": {
+            "x": 1.4,
+            "y": 1.98,
+            "z": -0.48
+          },
+          "arc": 0.24,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.2,
+          "rotZTo": 0.15
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "gork",
+          "from": "SHOUT+0.3",
+          "until": "36.9",
+          "span": [
+            "SHOUT+0.3",
+            "36.9"
+          ],
+          "fromPos": {
+            "x": 1.4,
+            "y": 1.98,
+            "z": -0.48
+          },
+          "toPos": {
+            "x": 0.94,
+            "y": 1.66,
+            "z": -0.52
+          },
+          "arc": -0.2,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.15,
+          "rotZTo": -0.12
         },
         {
           "kind": "actor_motion",
           "actor": "antigravy",
           "from": "RISE+0.36",
-          "until": "SHOUT+0.6",
+          "until": "RISE+1.56",
           "span": [
             "RISE+0.36",
-            "RISE+1.36"
+            "RISE+1.56"
           ],
           "fromPos": {
             "x": 2.66,
@@ -877,23 +1121,155 @@
             "z": 0.4
           },
           "toPos": {
-            "x": 2.3,
-            "y": 1.95,
-            "z": -0.5
+            "x": 2.42,
+            "y": 2.14,
+            "z": -0.48
           },
+          "arc": 0.62,
+          "ease": "out",
           "scaleFrom": 0.19,
           "scaleTo": 0.68,
-          "ease": "outBack",
-          "steps": 8
+          "rotZFrom": -0.22,
+          "rotZTo": 0.17
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "RISE+1.56",
+          "until": "RISE+2.56",
+          "span": [
+            "RISE+1.56",
+            "RISE+2.56"
+          ],
+          "fromPos": {
+            "x": 2.42,
+            "y": 2.14,
+            "z": -0.48
+          },
+          "toPos": {
+            "x": 2.06,
+            "y": 1.86,
+            "z": -0.52
+          },
+          "arc": -0.14,
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.17,
+          "rotZTo": -0.16
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "RISE+2.56",
+          "until": "RISE+3.60",
+          "span": [
+            "RISE+2.56",
+            "RISE+3.60"
+          ],
+          "fromPos": {
+            "x": 2.06,
+            "y": 1.86,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": 2.48,
+            "y": 2.2,
+            "z": -0.46
+          },
+          "arc": 0.18,
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.16,
+          "rotZTo": 0.18
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "RISE+3.60",
+          "until": "RISE+4.65",
+          "span": [
+            "RISE+3.60",
+            "RISE+4.65"
+          ],
+          "fromPos": {
+            "x": 2.48,
+            "y": 2.2,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 2.1,
+            "y": 1.88,
+            "z": -0.52
+          },
+          "arc": -0.15,
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.18,
+          "rotZTo": -0.15
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "RISE+4.65",
+          "until": "SHOUT+0.5",
+          "span": [
+            "RISE+4.65",
+            "SHOUT+0.5"
+          ],
+          "fromPos": {
+            "x": 2.1,
+            "y": 1.88,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": 2.34,
+            "y": 2.16,
+            "z": -0.46
+          },
+          "arc": 0.2,
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.15,
+          "rotZTo": 0.12
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "SHOUT+0.5",
+          "until": "36.9",
+          "span": [
+            "SHOUT+0.5",
+            "36.9"
+          ],
+          "fromPos": {
+            "x": 2.34,
+            "y": 2.16,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 1.98,
+            "y": 1.9,
+            "z": -0.5
+          },
+          "arc": -0.16,
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.12,
+          "rotZTo": -0.11
         },
         {
           "kind": "actor_motion",
           "actor": "codec",
           "from": "RISE+0.54",
-          "until": "SHOUT+0.6",
+          "until": "RISE+1.20",
           "span": [
             "RISE+0.54",
-            "RISE+1.54"
+            "RISE+1.20"
           ],
           "fromPos": {
             "x": 2.22,
@@ -901,102 +1277,121 @@
             "z": 0.4
           },
           "toPos": {
-            "x": 0.05,
-            "y": 1.7,
+            "x": 0.08,
+            "y": 1.54,
             "z": -0.5
           },
+          "arc": 0.26,
+          "ease": "outBack",
+          "steps": 7,
           "scaleFrom": 0.19,
           "scaleTo": 0.7,
-          "ease": "outBack",
-          "steps": 8
-        },
-        {
-          "kind": "actor_motion",
-          "actor": "clod",
-          "from": "SHOUT+0.6",
-          "until": "31.9",
-          "span": [
-            "SHOUT+0.6",
-            "31.9"
-          ],
-          "fromPos": {
-            "x": 3.45,
-            "y": 1.75,
-            "z": -0.5
-          },
-          "toPos": {
-            "x": 3.25,
-            "y": 1.75,
-            "z": -0.5
-          },
-          "scaleFrom": 0.7,
-          "scaleTo": 0.7
-        },
-        {
-          "kind": "actor_motion",
-          "actor": "gork",
-          "from": "SHOUT+0.6",
-          "until": "31.9",
-          "span": [
-            "SHOUT+0.6",
-            "31.9"
-          ],
-          "fromPos": {
-            "x": 1.2,
-            "y": 1.8,
-            "z": -0.5
-          },
-          "toPos": {
-            "x": 1,
-            "y": 1.8,
-            "z": -0.5
-          },
-          "scaleFrom": 0.68,
-          "scaleTo": 0.68
-        },
-        {
-          "kind": "actor_motion",
-          "actor": "antigravy",
-          "from": "SHOUT+0.6",
-          "until": "31.9",
-          "span": [
-            "SHOUT+0.6",
-            "31.9"
-          ],
-          "fromPos": {
-            "x": 2.3,
-            "y": 1.95,
-            "z": -0.5
-          },
-          "toPos": {
-            "x": 2.1,
-            "y": 1.95,
-            "z": -0.5
-          },
-          "scaleFrom": 0.68,
-          "scaleTo": 0.68
+          "rotZFrom": 0.22,
+          "rotZTo": -0.06
         },
         {
           "kind": "actor_motion",
           "actor": "codec",
-          "from": "SHOUT+0.6",
-          "until": "31.9",
+          "from": "RISE+1.20",
+          "until": "RISE+2.48",
           "span": [
-            "SHOUT+0.6",
-            "31.9"
+            "RISE+1.20",
+            "RISE+2.48"
           ],
           "fromPos": {
-            "x": 0.05,
-            "y": 1.7,
+            "x": 0.08,
+            "y": 1.54,
             "z": -0.5
           },
           "toPos": {
-            "x": -0.15,
-            "y": 1.7,
+            "x": -0.2,
+            "y": 1.98,
+            "z": -0.46
+          },
+          "ease": "out",
+          "steps": 5,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": -0.06,
+          "rotZTo": 0.08
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "codec",
+          "from": "RISE+2.48",
+          "until": "RISE+3.96",
+          "span": [
+            "RISE+2.48",
+            "RISE+3.96"
+          ],
+          "fromPos": {
+            "x": -0.2,
+            "y": 1.98,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 0.26,
+            "y": 1.92,
+            "z": -0.52
+          },
+          "arc": 0.06,
+          "steps": 5,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": 0.08,
+          "rotZTo": -0.09
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "codec",
+          "from": "RISE+3.96",
+          "until": "SHOUT+0.4",
+          "span": [
+            "RISE+3.96",
+            "SHOUT+0.4"
+          ],
+          "fromPos": {
+            "x": 0.26,
+            "y": 1.92,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": -0.16,
+            "y": 1.5,
+            "z": -0.48
+          },
+          "ease": "in",
+          "steps": 5,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": -0.09,
+          "rotZTo": 0.07
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "codec",
+          "from": "SHOUT+0.4",
+          "until": "36.9",
+          "span": [
+            "SHOUT+0.4",
+            "36.9"
+          ],
+          "fromPos": {
+            "x": -0.16,
+            "y": 1.5,
+            "z": -0.48
+          },
+          "toPos": {
+            "x": 0.12,
+            "y": 1.82,
             "z": -0.5
           },
+          "arc": 0.1,
+          "steps": 6,
           "scaleFrom": 0.7,
-          "scaleTo": 0.7
+          "scaleTo": 0.7,
+          "rotZFrom": 0.07,
+          "rotZTo": -0.05
         }
       ]
     }

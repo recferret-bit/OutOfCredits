@@ -59,6 +59,15 @@ export interface StagePropSpec extends SceneTransform {
   visible?: boolean;
 }
 
+export interface TerminalSessionSpec {
+  title: string;
+  prompt: string;
+  command: string;
+  output: string[];
+  accent?: string;
+  layout?: 'agent-bay' | 'chat';
+}
+
 export type StageFixtureSpec =
   | {
       kind: 'rain';
@@ -85,6 +94,14 @@ export type StageFixtureSpec =
       z: number;
       w: number;
       h: number;
+    }
+  | {
+      kind: 'terminal';
+      id: string;
+      at: PointRef;
+      w: number;
+      h: number;
+      sessions: TerminalSessionSpec[];
     };
 
 export interface ComixStageSpec {
@@ -152,6 +169,7 @@ export interface TierRowSpec {
   what: string;
   bg: string;
   glow: number;
+  model?: string;
 }
 
 export interface StatsLabelsSpec {
@@ -454,6 +472,10 @@ export type SceneTrack =
       flickerEvery?: number;
       flickerSkip?: number;
       settleAfter?: number;
+      fadeOut?: number;
+      session?: number;
+      typeDur?: number;
+      outputStep?: number;
     }
   | {
       kind: 'stage_light';
@@ -481,6 +503,13 @@ export type SceneTrack =
       sizeTo: number;
       steps?: number;
       ease?: EaseName;
+    }
+  | {
+      kind: 'stage_set';
+      room: string;
+      background?: string;
+      from: TimeExpr;
+      until?: TimeExpr;
     };
 
 export interface ComixPanelSpec {

@@ -24,10 +24,15 @@ const BREAKAGES = [
   ['an unknown stage prop model', (p) => { (p.manifest.stage.props ??= []).push({ id: 'bad_prop', model: 'prop.nope', at: 'screen' }); }],
   ['a track targeting an unknown stage prop', (p, i) => { (p.pages[i].tracks ??= []).push({ kind: 'material_tint', target: 'missing_prop', zone: 'accent', from: '0', until: '1', color: '#ff0000' }); }],
   ['an invalid cast scale tuple', (p) => { p.manifest.cast[0].scale = [1, 2]; }],
+  ['an unknown tier_stack row model', (p, i) => {
+    const ts = p.pages[i].panels.flatMap((pn) => pn.letters ?? []).find((l) => l.kind === 'tier_stack');
+    if (!ts) throw new Error('skip');
+    ts.rows[0].model = 'agent.nope';
+  }],
 ];
 
 /** Keys whose number is a duration or a step in seconds; tuning scales them. */
-const DURATIONS = new Set(['typeDur', 'hold', 'step', 'dur', 'duration', 'fade']);
+const DURATIONS = new Set(['typeDur', 'hold', 'step', 'dur', 'duration', 'fade', 'fadeOut', 'outputStep']);
 
 /** A tuned copy of a pack: every duration scaled by `time`, every camera rect moved by `dx, dy` and zoomed by `zoom`. */
 function tune(pack, { time, dx, dy, zoom }) {

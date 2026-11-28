@@ -136,9 +136,12 @@ const CSS = /* css */ `
 .htc-queue .htc-qitem { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 0.35em 0.55em; box-shadow: 3px 3px 0 var(--ink); }
 .htc-queue .htc-qitem::before { content: "> "; color: #9b5de5; }
 .htc-brain { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4, 1fr); background: var(--ink); gap: 4px; }
-.htc-brain > div { position: relative; display: grid; grid-template-columns: 34% 1fr; align-items: center; overflow: hidden; padding: 0 3cqw; }
+.htc-brain > div { position: relative; display: grid; grid-template-columns: 36% 1fr; align-items: center; overflow: hidden; padding: 0 3cqw 0 0; }
+.htc-tier-bg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.htc-tier-icon { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; }
+.htc-tier-sprite { width: auto; height: 84%; aspect-ratio: 1 / 1; image-rendering: pixelated; object-fit: contain; }
 .htc-brain svg { width: 100%; height: 86%; overflow: visible; }
-.htc-brain b { font-family: "Chakra Petch", "Arial Narrow", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1.02;
+.htc-brain b { position: relative; z-index: 1; font-family: "Chakra Petch", "Arial Narrow", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1.02;
   font-size: max(9px, min(5.2cqh, 7.8cqw)); color: #fff; -webkit-text-stroke: 0.08em #000; paint-order: stroke fill; }
 .htc-brain > div.htc-light b { color: var(--ink); -webkit-text-stroke: 0; text-shadow: 2px 2px 0 rgba(255,255,255,0.7); }
 .htc-brain small { display: table; font: 700 max(8px, min(3.2cqh, 5cqw))/1 "Chakra Petch", system-ui, sans-serif; letter-spacing: 0.1em; color: var(--yellow);

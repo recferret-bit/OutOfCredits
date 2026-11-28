@@ -145,6 +145,7 @@ function fixtureObject(world: ComixWorld, fixtureId: string): THREE.Object3D | n
   const fx = world.fixtures.get(fixtureId);
   if (!fx) return null;
   if (fx.kind === 'rain') return fx.rain.group;
+  if (fx.kind === 'terminal') return fx.terminal.mesh;
   return fx.kind === 'vortex' ? fx.mesh : fx.node;
 }
 

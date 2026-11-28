@@ -1,3 +1,4 @@
+import { drawPortrait, quantizePixelCanvas, rasterPortraitFrame } from '../procgen/index.js';
 import { resolveTime } from './expr.js';
 import { Bubble, Caption, Meme, Sfx, el, jaggedPoints, svg } from './page.js';
 import type { ComixStats, ComixWorld } from './reel.js';
@@ -14,7 +15,8 @@ export interface BubbleNode { node: Bubble; item: ResolvedLetter; spec: SpecOf<'
 export interface TagNode { el: HTMLElement; item: ResolvedLetter; spec: SpecOf<'label_tag'>; at: number; until: number; placed: boolean }
 export interface PromptListNode { head: HTMLElement; items: HTMLElement[]; from: number; spec: SpecOf<'prompt_list'> }
 export interface GlitchNode { el: HTMLElement; panelId: string; from: number; spec: SpecOf<'glitch_text'> }
-export interface TierNode { rows: HTMLElement[]; from: number; spec: SpecOf<'tier_stack'> }
+export interface TierRowNode { el: HTMLElement; model?: string; sprite?: HTMLCanvasElement; lastFrame: number }
+export interface TierNode { rows: TierRowNode[]; from: number; spec: SpecOf<'tier_stack'> }
 export interface FlashNode { panelId: string; at: number; spec: SpecOf<'panel_flash'> }
 export interface InvertNode { panelId: string; at: number; spec: SpecOf<'invert'> }
 export interface TitleCardNode { root: HTMLElement; big: HTMLElement; typed: HTMLElement; cursor: HTMLElement; overlay: ResolvedOverlay }
@@ -52,6 +54,147 @@ const DEFAULT_STATS: ComixStats = {
   commands: 87,
   shortcuts: ['ls -la', 'chmod +x', 'kill -9', 'cd -', '!!', 'tab-complete'],
 };
+
+export function blitTierSprite(canvas: HTMLCanvasElement, model: string, frame: number): void {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(drawPortrait(model, canvas.width, frame), 0, 0);
+}
+
+const tierOffsetCache = new Map<string, { x: number; y: number }>();
+
+function tierSpriteOffsetPct(model: string): { x: number; y: number } {
+  const hit = tierOffsetCache.get(model);
+  if (hit) return hit;
+  const buf = rasterPortraitFrame(model, 64, 0);
+  let off = { x: 0, y: 0 };
+  if (buf) {
+    let sumX = 0;
+    let sumY = 0;
+    let count = 0;
+    for (let y = 0; y < buf.height; y++) {
+      for (let x = 0; x < buf.width; x++) {
+        if (buf.data[(y * buf.width + x) * 4 + 3]! > 128) {
+          sumX += x;
+          sumY += y;
+          count++;
+        }
+      }
+    }
+    if (count > 0) {
+      const cx = sumX / count;
+      const cy = sumY / count;
+      if (Math.hypot(cx - 31.5, cy - 31.5) >= 1.5) {
+        const clamp = (v: number, lim: number): number => Math.max(-lim, Math.min(lim, v));
+        off = { x: clamp(((31.5 - cx) / 64) * 140, 9), y: clamp(((31.5 - cy) / 64) * 70, 8) };
+      }
+    }
+  }
+  tierOffsetCache.set(model, off);
+  return off;
+}
+
+function splitCssArgs(s: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      out.push(s.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  out.push(s.slice(start).trim());
+  return out;
+}
+
+function parseGradientStops(parts: string[]): { offset: number; color: string }[] {
+  return parts.map((raw, i) => {
+    const m = raw.match(/^(.*?)\s+(-?\d+(?:\.\d+)?)%\s*$/);
+    const color = m ? m[1]!.trim() : raw.trim();
+    const offset = m ? Math.max(0, Math.min(1, Number(m[2]) / 100)) : parts.length > 1 ? i / (parts.length - 1) : 0;
+    return { offset, color };
+  });
+}
+
+function paintTierBg(bgCanvas: HTMLCanvasElement, bg: string, glow: number, withRays: boolean): boolean {
+  const ctx = bgCanvas.getContext('2d');
+  if (!ctx) return false;
+  const { width: w, height: h } = bgCanvas;
+  const trimmed = bg.trim();
+
+  if (trimmed.startsWith('radial-gradient(') && trimmed.endsWith(')')) {
+    const args = splitCssArgs(trimmed.slice('radial-gradient('.length, -1));
+    let cx = w * 0.5;
+    let cy = h * 0.5;
+    let stopStart = 0;
+    if (args[0] && /\b(circle|ellipse|at|closest|farthest)\b/i.test(args[0])) {
+      const pos = args[0].match(/\bat\s+(-?\d+(?:\.\d+)?)%\s+(-?\d+(?:\.\d+)?)%/i);
+      if (pos) {
+        cx = (Number(pos[1]) / 100) * w;
+        cy = (Number(pos[2]) / 100) * h;
+      }
+      stopStart = 1;
+    }
+    const radius = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    for (const s of parseGradientStops(args.slice(stopStart))) grad.addColorStop(s.offset, s.color);
+    ctx.fillStyle = grad;
+  } else if (trimmed.startsWith('linear-gradient(') && trimmed.endsWith(')')) {
+    const args = splitCssArgs(trimmed.slice('linear-gradient('.length, -1));
+    let deg = 180;
+    let stopStart = 0;
+    const degMatch = args[0]?.match(/^(-?\d+(?:\.\d+)?)deg$/i);
+    if (degMatch) {
+      deg = Number(degMatch[1]);
+      stopStart = 1;
+    } else if (args[0]?.toLowerCase().startsWith('to ')) {
+      const dir = args[0].toLowerCase();
+      deg = dir.includes('right') ? (dir.includes('bottom') ? 135 : dir.includes('top') ? 45 : 90) : dir.includes('top') ? 0 : 180;
+      stopStart = 1;
+    }
+    const rad = ((deg - 90) * Math.PI) / 180;
+    const dx = Math.cos(rad) * w * 0.5;
+    const dy = Math.sin(rad) * h * 0.5;
+    const grad = ctx.createLinearGradient(w * 0.5 - dx, h * 0.5 - dy, w * 0.5 + dx, h * 0.5 + dy);
+    for (const s of parseGradientStops(args.slice(stopStart))) grad.addColorStop(s.offset, s.color);
+    ctx.fillStyle = grad;
+  } else {
+    ctx.fillStyle = trimmed;
+  }
+  ctx.fillRect(0, 0, w, h);
+
+  const ix = w * 0.18;
+  const iy = h * 0.5;
+  if (glow > 0) {
+    const halo = ctx.createRadialGradient(ix, iy, 4, ix, iy, 22 + glow * 8);
+    halo.addColorStop(0, glow === 3 ? 'rgba(76,201,240,0.45)' : 'rgba(255,251,232,0.42)');
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, w, h);
+  }
+  if (withRays && glow >= 2) {
+    ctx.strokeStyle = glow === 3 ? '#fffbe8' : '#ffd166';
+    ctx.lineWidth = glow === 3 ? 2 : 1.5;
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const r1 = 14;
+      const r2 = glow === 3 ? 35 : 27;
+      ctx.beginPath();
+      ctx.moveTo(ix + Math.cos(a) * r1, iy + Math.sin(a) * r1 * 0.72);
+      ctx.lineTo(ix + Math.cos(a) * r2, iy + Math.sin(a) * r2 * 0.72);
+      ctx.stroke();
+    }
+  }
+
+  quantizePixelCanvas(bgCanvas, 2);
+  return true;
+}
 
 function tierBrainSvg(glow: number): SVGSVGElement {
   const s = svg('svg', { viewBox: '-20 -20 140 100' });
@@ -247,12 +390,31 @@ function addPanelLetter(world: ComixWorld, nodes: LetterNodes, item: ResolvedLet
       const rows = spec.rows.map((r) => {
         const div = el('div', r.glow < 2 ? 'htc-light' : '');
         div.style.background = r.bg;
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.className = 'htc-tier-bg';
+        bgCanvas.width = 200;
+        bgCanvas.height = 52;
+        if (paintTierBg(bgCanvas, r.bg, r.glow, Boolean(r.model))) div.append(bgCanvas);
+        const icon = el('div', 'htc-tier-icon');
+        let sprite: HTMLCanvasElement | undefined;
+        if (r.model) {
+          sprite = document.createElement('canvas');
+          sprite.className = 'htc-tier-sprite';
+          sprite.width = 64;
+          sprite.height = 64;
+          blitTierSprite(sprite, r.model, 0);
+          const off = tierSpriteOffsetPct(r.model);
+          if (off.x !== 0 || off.y !== 0) sprite.style.transform = `translate(${off.x.toFixed(1)}%, ${off.y.toFixed(1)}%)`;
+          icon.append(sprite);
+        } else {
+          icon.append(tierBrainSvg(r.glow));
+        }
         const label = el('b');
         label.append(el('small', '', r.who), document.createTextNode(r.what));
-        div.append(tierBrainSvg(r.glow), label);
+        div.append(icon, label);
         div.style.visibility = 'hidden';
         brain.append(div);
-        return div;
+        return { el: div, model: r.model, sprite, lastFrame: r.model ? 0 : -1 };
       });
       panel.overlay.appendChild(brain);
       nodes.tiers.push({ rows, from: time(spec.from), spec });

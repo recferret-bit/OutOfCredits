@@ -1,4 +1,15 @@
-import type { BubbleNode, FlashNode, LetterNodes, SfxNode, SfxSeqNode, StatsCardNode, TagNode, TitleCardNode } from './letters-build.js';
+import { PORTRAIT_FRAMES } from '../procgen/index.js';
+import {
+  blitTierSprite,
+  type BubbleNode,
+  type FlashNode,
+  type LetterNodes,
+  type SfxNode,
+  type SfxSeqNode,
+  type StatsCardNode,
+  type TagNode,
+  type TitleCardNode,
+} from './letters-build.js';
 import { panelAt, worldPoint, type ComixWorld } from './reel.js';
 import { v3 } from './set.js';
 import type { PanelLetter } from './spec-types.js';
@@ -209,7 +220,17 @@ export function drawLetterNodes(world: ComixWorld, nodes: LetterNodes, t: number
   }
   for (const tier of nodes.tiers) {
     const step = Math.max(1e-3, tier.spec.step);
-    tier.rows.forEach((row, i) => { row.style.visibility = t >= tier.from + i * step ? 'visible' : 'hidden'; });
+    tier.rows.forEach((row, i) => {
+      const visible = t >= tier.from + i * step;
+      row.el.style.visibility = visible ? 'visible' : 'hidden';
+      if (visible && row.model && row.sprite) {
+        const frame = Math.floor(Math.max(0, t - tier.from) * 5 + i) % PORTRAIT_FRAMES;
+        if (frame !== row.lastFrame) {
+          blitTierSprite(row.sprite, row.model, frame);
+          row.lastFrame = frame;
+        }
+      }
+    });
   }
   for (const turn of nodes.turns) drawTurn(world, turn, t);
 

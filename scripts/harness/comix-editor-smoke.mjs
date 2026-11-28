@@ -171,7 +171,7 @@ try {
       slider.value = String((i * 1.1).toFixed(2));
       slider.dispatchEvent(new Event('input', { bubbles: true }));
     }
-    slider.value = '27.50';
+    slider.value = '32.50';
     slider.dispatchEvent(new Event('change', { bubbles: true }));
   })()`);
   await browser.waitFor(
@@ -208,7 +208,7 @@ try {
       p2Hidden: pages[1]?.classList.contains('htc-hidden') ?? false,
     };
   })()`);
-  check(p3State.t >= 32.6 && p3State.p2Hidden, `selecting Page 3 jumps past turn (${p3State.t}s) so Page 2 is hidden`);
+  check(p3State.t >= 37.6 && p3State.p2Hidden, `selecting Page 3 jumps past turn (${p3State.t}s) so Page 2 is hidden`);
   await browser.shoot(outShot('05-page3'));
 
   // 3d. Every UI dock hidable/showable + Focus Mode + floating restore pill
@@ -269,7 +269,7 @@ try {
 
   // 3f. 3D Scene Camera Zoom, Pan & Apply Shot
   await $(`window.__comixEditor.select({ slug: 'intro', target: 'page-01-desk-storm', tab: 'panels' })`);
-  await $('window.__comixEditor.jumpTo(12.55)');
+  await $('window.__comixEditor.jumpTo(17.55)');
   await browser.waitFor(
     "Boolean(document.querySelector('.pv-frame').contentWindow?.__cinematic?.currentPanel === 'tower_strike')",
     10000,
@@ -303,7 +303,7 @@ try {
   await clickText('.ed-top .btn', 'Revert');
   await sleep(60);
 
-  await $('window.__comixEditor.jumpTo(12.55)');
+  await $('window.__comixEditor.jumpTo(17.55)');
   await clickText('.pv-bar .btn', 'Portrait');
   await sleep(140);
   await $('window.__comixEditor.setSceneView({ zoom: 1, panX: 0, panY: 30 })');
@@ -479,6 +479,7 @@ try {
   );
   // Test picking a visible 2D letter via real pointer click in viewport while Right Inspector is collapsed
   await $(`(() => { if (window.__comixEditor.state().docks.right) window.__comixEditor.toggleDock('right'); })()`);
+  await sleep(80);
   const letterPt = await $(`(() => {
     const doc = document.querySelector('.pv-frame').contentDocument;
     const nodes = [...doc.querySelectorAll('[data-comix-sel-kind="letter"]')];
@@ -733,27 +734,29 @@ try {
   // 6b. External page addition & deletion on disk while editor is open -> detected & cleanly reloaded
   const manifestDiskFile = resolve(comixDir, 'intro/comix.manifest.json');
   const origManifestBytes = readFileSync(manifestDiskFile, 'utf8');
+  const endSec = intro.manifest.durationSec;
+  const nextEndSec = Number((endSec + 1.1).toFixed(1));
   const tempPageDir = resolve(comixDir, 'intro/pages/page-04-temp-smoke');
   const tempPageSpec = {
     ...lastPage.spec,
     id: 'page-04-temp-smoke',
     index: intro.pages.length,
     title: 'Temp Smoke Page',
-    from: 39.9,
-    until: 41.0,
-    panels: [{ ...lastPage.spec.panels[0], id: 'temp_smoke_panel', from: '39.9', until: '41.0' }],
+    from: endSec,
+    until: nextEndSec,
+    panels: [{ ...lastPage.spec.panels[0], id: 'temp_smoke_panel', from: String(endSec), until: String(nextEndSec) }],
   };
   try {
     mkdirSync(tempPageDir, { recursive: true });
     writeFileSync(resolve(tempPageDir, 'page.spec.json'), `${JSON.stringify(tempPageSpec, null, 2)}\n`);
     const nextManifest = structuredClone(intro.manifest);
-    nextManifest.durationSec = 41.0;
+    nextManifest.durationSec = nextEndSec;
     nextManifest.pages.push({
       index: intro.pages.length,
       id: 'page-04-temp-smoke',
       title: 'Temp Smoke Page',
-      from: 39.9,
-      until: 41.0,
+      from: endSec,
+      until: nextEndSec,
       panelCount: 1,
       specPath: 'pages/page-04-temp-smoke/page.spec.json',
     });

@@ -6,3 +6,4 @@ export * from './build.js';
 export * from './data-texture.js';
 export * from './animator/index.js';
 export * from './fx-emitter/index.js';
+export * from './portrait-raster.js';

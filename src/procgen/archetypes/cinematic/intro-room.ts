@@ -30,9 +30,9 @@ function buildIntroRoom(seed: number): ModelSpec {
   const b = new RoomBuilder('intro' as RoomKind, 'The desk at night');
   const L = INTRO_LAYOUT;
 
-  realRoomShell(b, rng, 'rubber', 'silicon');
-  // Wallpaper stripes: dark on dark, they only catch the lightning flash.
-  for (let i = 0; i < 6; i++) b.plaque('wall-stripe', [0.08, ROOM.height - 0.3, 0.02], 'silicon', [-3.6 + i * 1.45, ROOM.height / 2 + 0.1]);
+  realRoomShell(b, rng, 'denim', 'silicon');
+  // Wallpaper stripes: subtle cool blue contrast against the dark monitor bezel.
+  for (let i = 0; i < 6; i++) b.plaque('wall-stripe', [0.08, ROOM.height - 0.3, 0.02], 'pcbBlue', [-3.6 + i * 1.45, ROOM.height / 2 + 0.1]);
 
   // The storm window: night sky, a cloud bank and a bolt that blinks with the storm.
   const { x: wx, y: wy, w: ww, h: wh } = L.window;
@@ -49,8 +49,8 @@ function buildIntroRoom(seed: number): ModelSpec {
   b.relief('window-bolt', bolt, 0.07, 'dataCyan', [wx + 0.55, wy + wh / 2 - 0.3], { outline: false, anim: { type: 'blink', speed: 0.23, phase: 0.1 } });
   windowFrame(b, wx, wy, ww, wh);
   // Curtains, pulled back.
-  b.relief('curtain', [[0, 0], [0.34, 0], [0.22, -0.9], [0.3, -1.9], [0, -1.9]], 0.06, 'denim', [wx + ww / 2 + 0.06, wy + wh / 2 + 0.1]);
-  b.relief('curtain', [[0, 0], [-0.34, 0], [-0.22, -0.9], [-0.3, -1.9], [0, -1.9]], 0.06, 'denim', [wx - ww / 2 - 0.06, wy + wh / 2 + 0.1]);
+  b.relief('curtain', [[0, 0], [0.34, 0], [0.22, -0.9], [0.3, -1.9], [0, -1.9]], 0.06, 'silicon', [wx + ww / 2 + 0.06, wy + wh / 2 + 0.1]);
+  b.relief('curtain', [[0, 0], [-0.34, 0], [-0.22, -0.9], [-0.3, -1.9], [0, -1.9]], 0.06, 'silicon', [wx - ww / 2 - 0.06, wy + wh / 2 + 0.1]);
 
   // The desk: wood, a little lower than the dawn one so the seated developer can reach the keys.
   const z = 0.56;

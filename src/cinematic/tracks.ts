@@ -5,9 +5,9 @@ import {
 } from '../contracts/room-view.js';
 import type { ComicMaterial } from '../shaders/comic-material.js';
 import { DEFAULT_PIXEL_PARAMS } from '../shaders/pixel-art.js';
-import { resolveTime } from './expr.js';
+import { cssHex, resolveTime } from './expr.js';
 import { panelAt, worldPoint, type ComixActor, type ComixProp, type ComixWorld } from './reel.js';
-import { applyActorRig, partsNamed } from './set.js';
+import { applyActorRig, partsNamed, setBoltFade } from './set.js';
 import type { EaseName, SceneTrack } from './spec-types.js';
 import { easeIn, easeOut, easeOutBack, lerp, span, stepped, type Actor, type Shot } from './stage.js';
 import type { ResolvedCamera, ResolvedTrack } from './timeline.js';
@@ -46,9 +46,10 @@ function setMatColor(mat: ComicMaterial | undefined, color: string | number): vo
   else value.set(color);
 }
 
-function targetActor(world: ComixWorld, target: string): Actor | null {
-  if (target === 'room') return world.room;
-  return world.actors.get(target)?.actor ?? world.props.get(target)?.actor ?? null;
+function targetActors(world: ComixWorld, target: string): Actor[] {
+  if (target === 'room') return [...world.rooms.values()];
+  const found = world.actors.get(target)?.actor ?? world.props.get(target)?.actor;
+  return found ? [found] : [];
 }
 
 function trackedMember(world: ComixWorld, id: string): ComixActor | ComixProp | undefined {
@@ -75,14 +76,24 @@ function resetBaseline(world: ComixWorld): void {
   stage.shake = 0;
   stage.flash = 0;
   stage.setPixelSize(DEFAULT_PIXEL_PARAMS.pixelSize);
+  stage.setBackground(world.timeline.backgroundHex);
+  const defaultRoom = world.pack.manifest.stage.room;
+  for (const [id, r] of world.rooms) r.model.group.visible = id === defaultRoom;
+  world.room = world.rooms.get(defaultRoom) ?? world.room;
   for (const member of world.actors.values()) resetMember(stage, member);
   for (const prop of world.props.values()) resetMember(stage, prop);
   for (const pb of world.partBases) pb.mesh.visible = pb.visible;
   for (const zb of world.zoneBases.values()) setMatColor(zb.material, zb.hex);
   for (const fx of world.fixtures.values()) {
     if (fx.kind === 'rain') fx.rain.group.visible = false;
-    else if (fx.kind === 'bolt') fx.node.visible = false;
-    else fx.mesh.visible = false;
+    else if (fx.kind === 'bolt') {
+      setBoltFade(fx.node, 1);
+      fx.node.visible = false;
+    } else if (fx.kind === 'terminal') {
+      fx.terminal.mesh.visible = false;
+    } else {
+      fx.mesh.visible = false;
+    }
   }
 }
 
@@ -178,6 +189,11 @@ function applyFixture(world: ComixWorld, tr: ResolvedTrack, spec: Extract<SceneT
     fx.rain.update(t);
     return;
   }
+  if (fx.kind === 'terminal') {
+    fx.terminal.mesh.visible = true;
+    fx.terminal.update(t, Math.max(0, t - tr.from), spec.session ?? 0, spec.typeDur ?? 0.65, spec.outputStep ?? 0.42);
+    return;
+  }
   if (fx.kind === 'vortex') {
     fx.mesh.visible = true;
     const grow = spec.growDur ? easeOut(span(t, tr.from, tr.from + spec.growDur)) : 1;
@@ -190,7 +206,11 @@ function applyFixture(world: ComixWorld, tr: ResolvedTrack, spec: Extract<SceneT
   const flicker = spec.flickerHz
     ? Math.floor(k * spec.flickerHz) % (spec.flickerEvery ?? 4) !== (spec.flickerSkip ?? 3)
     : true;
-  fx.node.visible = settled || flicker;
+  const fade = spec.fadeOut && spec.fadeOut > 0 && tr.until !== undefined && tr.until - t < spec.fadeOut
+    ? Math.pow(Math.max(0, tr.until - t) / spec.fadeOut, 1.35)
+    : 1;
+  setBoltFade(fx.node, fade);
+  fx.node.visible = fade > 0.01 && (settled || flicker);
 }
 
 function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
@@ -214,24 +234,24 @@ function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
       return;
     }
     case 'part_visibility': {
-      const actor = targetActor(world, spec.target);
-      if (!actor) return;
-      for (const prefix of spec.parts) {
-        for (const mesh of partsNamed(actor, prefix)) mesh.visible = spec.visible;
+      for (const actor of targetActors(world, spec.target)) {
+        for (const prefix of spec.parts) {
+          for (const mesh of partsNamed(actor, prefix)) mesh.visible = spec.visible;
+        }
       }
       return;
     }
     case 'material_tint': {
-      const actor = targetActor(world, spec.target);
-      const mat = actor?.model.materials.get(spec.zone as ZoneId);
-      if (!mat) return;
       let color = spec.color;
       if (spec.glitchColors && spec.glitchColors.length > 0) {
         const frame = Math.floor(t * (spec.glitchHz ?? 12)) % 4;
         if (frame === 0 && spec.glitchColors[0]) color = spec.glitchColors[0];
         else if (frame === 2 && spec.glitchColors[1]) color = spec.glitchColors[1];
       }
-      setMatColor(mat, color);
+      for (const actor of targetActors(world, spec.target)) {
+        const mat = actor.model.materials.get(spec.zone as ZoneId);
+        if (mat) setMatColor(mat, color);
+      }
       return;
     }
     case 'fixture':
@@ -259,6 +279,13 @@ function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
       const eased = EASE[spec.ease ?? 'linear'](span(t, tr.from, until));
       const k = spec.steps ? stepped(eased, spec.steps) : eased;
       stage.setPixelSize(lerp(spec.sizeFrom, spec.sizeTo, k));
+      return;
+    }
+    case 'stage_set': {
+      for (const [id, r] of world.rooms) r.model.group.visible = id === spec.room;
+      const nextRoom = world.rooms.get(spec.room);
+      if (nextRoom) world.room = nextRoom;
+      if (spec.background) stage.setBackground(cssHex(spec.background));
     }
   }
 }

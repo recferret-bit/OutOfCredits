@@ -31,6 +31,28 @@ export const FIXTURE_VARIANTS = (): Record<StageFixtureSpec['kind'], Field[]> =>
     n('w', 'Width', { step: 0.02 }),
     n('h', 'Height', { step: 0.02 }),
   ],
+  terminal: [
+    t('id', 'Fixture id', { mono: true }),
+    ptRef('at', 'Centre point'),
+    n('w', 'Width', { step: 0.02 }),
+    n('h', 'Height', { step: 0.02 }),
+    {
+      type: 'array',
+      key: 'sessions',
+      label: 'Terminal sessions',
+      item: {
+        title: (s, i) => `${i + 1}. ${String(s.title ?? '')} — ${String(s.command ?? '')}`,
+        fields: [
+          t('title', 'Window title', { mono: true }),
+          t('prompt', 'Prompt prefix', { mono: true }),
+          t('command', 'Typed command', { mono: true }),
+          { type: 'strings', key: 'output', label: 'Output lines (one per line)', rows: 3 },
+          opt({ type: 'color', key: 'accent', label: 'Accent colour' }),
+          opt(sel('layout', 'Screen layout', ['agent-bay', 'chat'])),
+        ],
+      },
+    },
+  ],
 });
 
 export const BEAT_VARIANTS = (): Record<PanelBeat['kind'], Field[]> => ({
@@ -144,6 +166,10 @@ export const TRACK_VARIANTS = (): Record<SceneTrack['kind'], Field[]> => ({
     opt(n('flickerEvery', 'Flicker period')),
     opt(n('flickerSkip', 'Flicker skip frame')),
     opt(n('settleAfter', 'Solid after (s)', { step: 0.02 })),
+    opt(n('fadeOut', 'Smooth fade-out tail (s, bolt)', { step: 0.05 })),
+    opt(n('session', 'Terminal session index')),
+    opt(n('typeDur', 'Terminal command type duration (s)', { step: 0.05 })),
+    opt(n('outputStep', 'Terminal output step (s)', { step: 0.05 })),
   ],
   stage_light: [
     ptRef('anchor', 'Flash light anchor'),
@@ -169,6 +195,12 @@ export const TRACK_VARIANTS = (): Record<SceneTrack['kind'], Field[]> => ({
     opt(n('steps', 'Stepped levels')),
     opt(sel('ease', 'Ease', EASES)),
   ],
+  stage_set: [
+    t('room', 'Room model', { suggest: 'rooms', mono: true }),
+    opt({ type: 'color', key: 'background', label: 'Stage background' }),
+    time('from', 'From'),
+    opt(time('until', 'Until')),
+  ],
 });
 
 export function beatTitle(bItem: Record<string, unknown>): string {
@@ -178,7 +210,7 @@ export function beatTitle(bItem: Record<string, unknown>): string {
 }
 
 export function trackTitle(tr: Record<string, unknown>): string {
-  const who = tr.actor ?? tr.fixture ?? tr.target ?? '';
+  const who = tr.actor ?? tr.fixture ?? tr.target ?? tr.room ?? '';
   const window = `${String(tr.from ?? '0')}..${String(tr.until ?? 'end')}`;
   return `${String(tr.kind)}${who ? ` [${String(who)}]` : ''} (${window})`;
 }

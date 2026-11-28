@@ -1,5 +1,6 @@
 import type * as THREE from 'three';
 import type { ZoneId } from '../procgen/core/palette.js';
+import { ModelCatalog, type AnimatorOptions } from '../procgen/index.js';
 import { isLoopCue, type AppBus } from '../contracts/app-bus.js';
 import {
   normalizeRotationRad, normalizeScale, zOrderToRenderOrder, zOrderToZOffset,
@@ -16,6 +17,7 @@ import { runCinematic, type CineScript } from './runner.js';
 import { makeBolt, makeComicBolt, makeVortex, partsNamed, Rain, v3 } from './set.js';
 import type { ComixPack } from './spec-types.js';
 import { CinematicStage, fitPanelStage, type Actor } from './stage.js';
+import { TerminalScreen } from './terminal-screen.js';
 import { compileTimeline, resolveSkipTarget, type ResolvedTimeline } from './timeline.js';
 import { poseComix } from './tracks.js';
 
@@ -54,8 +56,17 @@ function applyBaseTransform(
 
 function buildCast(stage: CinematicStage, pack: ComixPack, timeline: ResolvedTimeline): Map<string, ComixActor> {
   const actors = new Map<string, ComixActor>();
-  for (const spec of pack.manifest.cast) {
-    const actor = stage.addModel(spec.model, 1);
+  pack.manifest.cast.forEach((spec, idx) => {
+    const hoverModel = ModelCatalog.has(spec.model) && Boolean(ModelCatalog.build(spec.model, 1).tags?.includes('hover'));
+    const animOpts: AnimatorOptions = hoverModel
+      ? {
+          hoverBob: {
+            speed: Number((0.46 + ((idx * 37) % 9) * 0.065).toFixed(3)),
+            amp: Number((0.034 + ((idx * 19) % 5) * 0.008).toFixed(3)),
+          },
+        }
+      : {};
+    const actor = stage.addModel(spec.model, idx + 1, animOpts);
     const pos = spec.at ? resolvePoint(spec.at, timeline.points) : { x: 0, y: 0, z: 0 };
     const basePos = v3(pos.x, pos.y, pos.z);
     const baseScaleVec = normalizeScale(spec.scale);
@@ -66,8 +77,9 @@ function buildCast(stage: CinematicStage, pack: ComixPack, timeline: ResolvedTim
     const baseVisible = spec.visible !== false;
     applyBaseTransform(stage, actor, basePos, baseScaleVec, baseRot, baseZOrder, baseVisible);
     if (spec.look) actor.animator.setLook(spec.look[0], spec.look[1]);
+    actor.animator.seek(idx * 0.47);
     actors.set(spec.id, { spec, actor, basePos, baseScale, baseScaleVec, baseRot, baseRotZ, baseZOrder, baseVisible });
-  }
+  });
   return actors;
 }
 
@@ -87,6 +99,10 @@ function buildFixtures(stage: CinematicStage, pack: ComixPack, timeline: Resolve
         ? makeComicBolt(stage, v3(from.x, from.y, from.z), v3(to.x, to.y, to.z), spec.seed ?? 1)
         : makeBolt(stage, v3(from.x, from.y, from.z), v3(to.x, to.y, to.z));
       fixtures.set(spec.id, { kind: 'bolt', id: spec.id, node });
+    } else if (spec.kind === 'terminal') {
+      const at = resolvePoint(spec.at, timeline.points);
+      const terminal = new TerminalScreen(stage, v3(at.x, at.y, at.z), spec.w, spec.h, spec.sessions);
+      fixtures.set(spec.id, { kind: 'terminal', id: spec.id, terminal });
     } else {
       const at = resolvePoint(spec.at, timeline.points);
       const mesh = makeVortex(stage, v3(at.x, at.y, spec.z), spec.w, spec.h);
@@ -97,7 +113,7 @@ function buildFixtures(stage: CinematicStage, pack: ComixPack, timeline: Resolve
 }
 
 function collectTrackBases(
-  room: Actor,
+  rooms: Map<string, Actor>,
   actors: Map<string, ComixActor>,
   props: Map<string, ComixProp>,
   timeline: ResolvedTimeline,
@@ -108,31 +124,49 @@ function collectTrackBases(
   const seenParts = new Set<THREE.Mesh>();
   const partBases: TrackedPartBase[] = [];
   const zoneBases = new Map<string, TrackedZoneBase>();
-  const resolveTarget = (target: string): Actor | undefined =>
-    target === 'room' ? room : (actors.get(target)?.actor ?? props.get(target)?.actor);
+  const resolveTargets = (target: string): Array<{ key: string; actor: Actor }> => {
+    if (target === 'room') return [...rooms.entries()].map(([id, actor]) => ({ key: `room:${id}`, actor }));
+    const resolved = actors.get(target)?.actor ?? props.get(target)?.actor;
+    return resolved ? [{ key: target, actor: resolved }] : [];
+  };
 
   for (const tr of timeline.tracks) {
     const spec = tr.spec;
     if (spec.kind === 'part_visibility') {
-      const target = resolveTarget(spec.target);
-      if (!target) continue;
-      for (const prefix of spec.parts) {
-        for (const mesh of partsNamed(target, prefix)) {
-          if (seenParts.has(mesh)) continue;
-          seenParts.add(mesh);
-          partBases.push({ mesh, visible: mesh.visible });
+      for (const { actor } of resolveTargets(spec.target)) {
+        for (const prefix of spec.parts) {
+          for (const mesh of partsNamed(actor, prefix)) {
+            if (seenParts.has(mesh)) continue;
+            seenParts.add(mesh);
+            partBases.push({ mesh, visible: mesh.visible });
+          }
         }
       }
     } else if (spec.kind === 'material_tint') {
-      const key = `${spec.target}:${spec.zone}`;
-      if (zoneBases.has(key)) continue;
-      const target = resolveTarget(spec.target);
-      const material = target?.model.materials.get(spec.zone as ZoneId);
-      const color = material?.uniforms.uColor?.value as THREE.Color | undefined;
-      if (material && color) zoneBases.set(key, { material, hex: color.getHex() });
+      for (const { key: ownerKey, actor } of resolveTargets(spec.target)) {
+        const key = `${ownerKey}:${spec.zone}`;
+        if (zoneBases.has(key)) continue;
+        const material = actor.model.materials.get(spec.zone as ZoneId);
+        const color = material?.uniforms.uColor?.value as THREE.Color | undefined;
+        if (material && color) zoneBases.set(key, { material, hex: color.getHex() });
+      }
     }
   }
   return { partBases, zoneBases };
+}
+
+function buildRooms(stage: CinematicStage, pack: ComixPack, timeline: ResolvedTimeline): Map<string, Actor> {
+  const rooms = new Map<string, Actor>();
+  const ids = new Set<string>([pack.manifest.stage.room]);
+  for (const tr of timeline.tracks) {
+    if (tr.spec.kind === 'stage_set' && ModelCatalog.has(tr.spec.room)) ids.add(tr.spec.room);
+  }
+  for (const id of ids) {
+    const room = stage.addModel(id, 1);
+    room.model.group.visible = id === pack.manifest.stage.room;
+    rooms.set(id, room);
+  }
+  return rooms;
 }
 
 function buildWorld(pack: ComixPack, timeline: ResolvedTimeline, page: ComicPage, stage: CinematicStage | null, audio: CineAudio): ComixWorld {
@@ -142,6 +176,7 @@ function buildWorld(pack: ComixPack, timeline: ResolvedTimeline, page: ComicPage
     page,
     stage,
     room: null,
+    rooms: new Map(),
     audio,
     sound: safeAudio(audio),
     actors: new Map(),
@@ -157,7 +192,8 @@ function buildWorld(pack: ComixPack, timeline: ResolvedTimeline, page: ComicPage
   if (!stage) return base;
   stage.clampToRoom = timeline.clampToRoom;
   stage.setBackground(timeline.backgroundHex);
-  const room = stage.addModel(pack.manifest.stage.room, 1);
+  const rooms = buildRooms(stage, pack, timeline);
+  const room = rooms.get(pack.manifest.stage.room) ?? null;
   const props = new Map<string, ComixProp>();
   (pack.manifest.stage.props ?? []).forEach((prop, index) => {
     const placed = stage.addModel(prop.model, 1);
@@ -172,8 +208,8 @@ function buildWorld(pack: ComixPack, timeline: ResolvedTimeline, page: ComicPage
   });
   const actors = buildCast(stage, pack, timeline);
   const fixtures = buildFixtures(stage, pack, timeline);
-  const { partBases, zoneBases } = collectTrackBases(room, actors, props, timeline);
-  return { ...base, room, actors, props, fixtures, partBases, zoneBases };
+  const { partBases, zoneBases } = collectTrackBases(rooms, actors, props, timeline);
+  return { ...base, room, rooms, actors, props, fixtures, partBases, zoneBases };
 }
 
 function cutTo(world: ComixWorld, letters: LetterNodes, to: string, at: number): void {
@@ -234,11 +270,11 @@ function resetWorld(world: ComixWorld, letters: LetterNodes): void {
   world.page.reset();
   world.stage?.clearEffects();
   resetLetterNodes(letters);
-  for (const member of world.actors.values()) {
+  [...world.actors.values()].forEach((member, idx) => {
     member.actor.animator.setState('idle');
     member.actor.animator.setLook(member.spec.look?.[0] ?? 0, member.spec.look?.[1] ?? 0);
-    member.actor.animator.update(0);
-  }
+    member.actor.animator.seek(idx * 0.47);
+  });
   const first = world.timeline.panels[0]!;
   cutTo(world, letters, first.id, first.from);
 }

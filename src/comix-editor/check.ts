@@ -132,6 +132,7 @@ function checkCatalogRefs(out: ComixIssue[], pack: ComixPack): void {
     pushPointErr(out, 'comix', 'cast', `cast.${actor.id}`, actor.at, points);
   }
   const targetIds = new Set([...actorIds, ...propIds]);
+  const fixtureMap = new Map((stage?.fixtures ?? []).map((f) => [f.id, f]));
   const fixtureIds = new Set<string>();
   for (const fx of stage?.fixtures ?? []) {
     if (fixtureIds.has(fx.id)) {
@@ -143,10 +144,25 @@ function checkCatalogRefs(out: ComixIssue[], pack: ComixPack): void {
       pushPointErr(out, 'comix', 'stage', `stage.fixtures.${fx.id}`, fx.to, points);
     } else if (fx.kind === 'vortex') {
       pushPointErr(out, 'comix', 'stage', `stage.fixtures.${fx.id}`, fx.at, points);
+    } else if (fx.kind === 'terminal') {
+      pushPointErr(out, 'comix', 'stage', `stage.fixtures.${fx.id}`, fx.at, points);
+      if (!(fx.w > 0 && fx.h > 0)) {
+        out.push({ severity: 'error', where: 'comix', tab: 'stage', message: `stage.fixtures.${fx.id}: w and h must be > 0` });
+      }
+      if (!Array.isArray(fx.sessions) || fx.sessions.length === 0) {
+        out.push({ severity: 'error', where: 'comix', tab: 'stage', message: `stage.fixtures.${fx.id}: sessions must be non-empty` });
+      } else {
+        fx.sessions.forEach((s, si) => {
+          pushHexErr(out, 'comix', 'stage', `stage.fixtures.${fx.id}.sessions[${si}].accent`, s.accent);
+          if (s.layout !== undefined && s.layout !== 'agent-bay' && s.layout !== 'chat') {
+            out.push({ severity: 'error', where: 'comix', tab: 'stage', message: `stage.fixtures.${fx.id}.sessions[${si}]: unknown layout "${String(s.layout)}"` });
+          }
+        });
+      }
     }
   }
   for (const page of pack.pages) {
-    checkPageRefs(out, page, targetIds, fixtureIds, points);
+    checkPageRefs(out, page, targetIds, fixtureIds, fixtureMap, points);
   }
 }
 
@@ -155,6 +171,7 @@ function checkPageRefs(
   page: ComixPageSpec,
   actorIds: Set<string>,
   fixtureIds: Set<string>,
+  fixtureMap: Map<string, NonNullable<ComixPack['manifest']['stage']['fixtures']>[number]>,
   points: Record<string, Vec3>,
 ): void {
   const checkTrackList = (owner: string, tracks: ComixPageSpec['tracks']): void => {
@@ -162,8 +179,18 @@ function checkPageRefs(
       if ('actor' in tr && !actorIds.has(tr.actor)) {
         out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: track "${tr.kind}" references unknown actor "${tr.actor}"` });
       }
-      if (tr.kind === 'fixture' && !fixtureIds.has(tr.fixture)) {
-        out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: fixture track references unknown fixture "${tr.fixture}"` });
+      if (tr.kind === 'fixture') {
+        if (!fixtureIds.has(tr.fixture)) {
+          out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: fixture track references unknown fixture "${tr.fixture}"` });
+        } else {
+          const fxSpec = fixtureMap.get(tr.fixture);
+          if (tr.fadeOut !== undefined && !(tr.fadeOut >= 0)) {
+            out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: fixture fadeOut must be >= 0` });
+          }
+          if (tr.session !== undefined && fxSpec?.kind === 'terminal' && (!Number.isInteger(tr.session) || tr.session < 0 || tr.session >= fxSpec.sessions.length)) {
+            out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: terminal session ${tr.session} is out of range (0..${fxSpec.sessions.length - 1})` });
+          }
+        }
       }
       if ((tr.kind === 'part_visibility' || tr.kind === 'material_tint') && tr.target !== 'room' && !actorIds.has(tr.target)) {
         out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: track "${tr.kind}" references unknown target "${tr.target}"` });
@@ -180,6 +207,11 @@ function checkPageRefs(
         pushPointErr(out, page.id, 'beats', owner, tr.toPos, points);
       } else if (tr.kind === 'stage_light') {
         pushPointErr(out, page.id, 'beats', owner, tr.anchor, points);
+      } else if (tr.kind === 'stage_set') {
+        if (!ModelCatalog.has(tr.room)) {
+          out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: stage_set references unknown room "${tr.room}"` });
+        }
+        pushHexErr(out, page.id, 'beats', `${owner}.stage_set.background`, tr.background);
       }
     }
   };
@@ -243,6 +275,12 @@ function checkPanelLetters(
       pushPointErr(out, pageId, 'letters', panelId, letter.point, points);
     } else if (letter.kind === 'label_tag') {
       pushPointErr(out, pageId, 'letters', panelId, letter.point, points);
+    } else if (letter.kind === 'tier_stack') {
+      letter.rows.forEach((row, ri) => {
+        if (row.model !== undefined && !ModelCatalog.has(row.model)) {
+          out.push({ severity: 'error', where: pageId, tab: 'letters', message: `${panelId}: tier_stack row ${ri + 1} uses unknown model "${row.model}"` });
+        }
+      });
     } else if (letter.kind === 'stats_card') {
       pushHexErr(out, pageId, 'letters', `${panelId}.stats_card.fallbackBackground`, letter.fallbackBackground);
     }

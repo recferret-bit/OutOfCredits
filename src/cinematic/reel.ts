@@ -7,6 +7,7 @@ import type { Runner } from './runner.js';
 import { v3, type Rain } from './set.js';
 import type { ComixActorSpec, ComixPack, PointRef, StagePropSpec, Vec3 } from './spec-types.js';
 import type { Actor, CinematicStage } from './stage.js';
+import type { TerminalScreen } from './terminal-screen.js';
 import { activePanelAt, type ResolvedTimeline } from './timeline.js';
 
 export interface ComixActor {
@@ -35,7 +36,8 @@ export interface ComixProp {
 export type ComixFixture =
   | { kind: 'rain'; id: string; rain: Rain }
   | { kind: 'bolt'; id: string; node: THREE.Object3D }
-  | { kind: 'vortex'; id: string; mesh: THREE.Mesh; w: number; h: number };
+  | { kind: 'vortex'; id: string; mesh: THREE.Mesh; w: number; h: number }
+  | { kind: 'terminal'; id: string; terminal: TerminalScreen };
 
 export interface TrackedPartBase {
   mesh: THREE.Mesh;
@@ -54,6 +56,7 @@ export interface ComixWorld {
   page: ComicPage;
   stage: CinematicStage | null;
   room: Actor | null;
+  rooms: Map<string, Actor>;
   audio: CineAudio;
   sound: CineAudio;
   actors: Map<string, ComixActor>;

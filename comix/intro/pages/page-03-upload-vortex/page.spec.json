@@ -3,15 +3,15 @@
   "index": 2,
   "title": "Uploading Human to Floor 01",
   "summary": "The broken monitor's vortex stretches the developer into the screen, dissolves the room into coarse pixels, and flashes to the Floor 01 title card.",
-  "from": 31.9,
-  "until": 39.9,
+  "from": 36.9,
+  "until": 44.9,
   "cues": {
-    "PULL": 32.3,
-    "DISSOLVE": 33.9,
-    "PULL_END": 34.7,
-    "WHITE": 35.1,
-    "CARD": 36.1,
-    "END": 39.9
+    "PULL": 37.3,
+    "DISSOLVE": 38.9,
+    "PULL_END": 39.7,
+    "WHITE": 40.1,
+    "CARD": 41.1,
+    "END": 44.9
   },
   "overlays": [
     {
@@ -29,13 +29,13 @@
     {
       "kind": "fixture",
       "fixture": "rain",
-      "from": "31.9",
+      "from": "36.9",
       "until": "CARD"
     },
     {
       "kind": "fixture",
       "fixture": "vortex",
-      "from": "31.9",
+      "from": "36.9",
       "until": "WHITE+0.4"
     },
     {
@@ -46,7 +46,7 @@
         "cursor",
         "monitor-screen"
       ],
-      "from": "31.9",
+      "from": "36.9",
       "until": "END",
       "visible": false
     },
@@ -54,14 +54,14 @@
       "kind": "material_tint",
       "target": "tower",
       "zone": "powerAmber",
-      "from": "31.9",
+      "from": "36.9",
       "until": "END",
       "color": "#ef233c"
     },
     {
       "kind": "actor_rig",
       "actor": "hero",
-      "from": "31.9",
+      "from": "36.9",
       "until": "WHITE",
       "typing": 0,
       "restRightArm": true,
@@ -72,86 +72,265 @@
     {
       "kind": "actor_visibility",
       "actor": "clod",
-      "from": "31.9",
+      "from": "36.9",
       "until": "CARD",
       "visible": true
     },
     {
       "kind": "actor_visibility",
       "actor": "antigravy",
-      "from": "31.9",
+      "from": "36.9",
       "until": "CARD",
       "visible": true
     },
     {
       "kind": "actor_visibility",
       "actor": "gork",
-      "from": "31.9",
+      "from": "36.9",
       "until": "CARD",
       "visible": true
     },
     {
       "kind": "actor_visibility",
       "actor": "codec",
-      "from": "31.9",
+      "from": "36.9",
       "until": "CARD",
       "visible": true
     },
     {
       "kind": "actor_motion",
       "actor": "clod",
-      "from": "31.9",
-      "until": "CARD",
+      "from": "36.9",
+      "until": "PULL_END",
+      "span": [
+        "36.9",
+        "PULL_END"
+      ],
       "fromPos": {
-        "x": 3.25,
-        "y": 1.75,
+        "x": 3.14,
+        "y": 1.6,
+        "z": -0.52
+      },
+      "toPos": {
+        "x": 3.4,
+        "y": 1.92,
+        "z": -0.46
+      },
+      "arc": 0.16,
+      "steps": 6,
+      "scaleFrom": 0.7,
+      "scaleTo": 0.7,
+      "rotZFrom": -0.07,
+      "rotZTo": 0.08
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "clod",
+      "from": "PULL_END",
+      "until": "CARD",
+      "span": [
+        "PULL_END",
+        "CARD"
+      ],
+      "fromPos": {
+        "x": 3.4,
+        "y": 1.92,
+        "z": -0.46
+      },
+      "toPos": {
+        "x": 3.08,
+        "y": 1.68,
         "z": -0.5
       },
-      "scaleFrom": 0.7
+      "arc": -0.12,
+      "steps": 6,
+      "scaleFrom": 0.7,
+      "scaleTo": 0.7,
+      "rotZFrom": 0.08,
+      "rotZTo": -0.05
     },
     {
       "kind": "actor_motion",
       "actor": "gork",
-      "from": "31.9",
-      "until": "CARD",
+      "from": "36.9",
+      "until": "DISSOLVE",
+      "span": [
+        "36.9",
+        "DISSOLVE"
+      ],
       "fromPos": {
-        "x": 1,
-        "y": 1.8,
+        "x": 0.94,
+        "y": 1.66,
+        "z": -0.52
+      },
+      "toPos": {
+        "x": 1.38,
+        "y": 2.04,
+        "z": -0.46
+      },
+      "arc": 0.22,
+      "scaleFrom": 0.68,
+      "scaleTo": 0.68,
+      "rotZFrom": -0.12,
+      "rotZTo": 0.16
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "gork",
+      "from": "DISSOLVE",
+      "until": "CARD",
+      "span": [
+        "DISSOLVE",
+        "CARD"
+      ],
+      "fromPos": {
+        "x": 1.38,
+        "y": 2.04,
+        "z": -0.46
+      },
+      "toPos": {
+        "x": 1.06,
+        "y": 1.74,
         "z": -0.5
       },
-      "scaleFrom": 0.68
+      "arc": -0.18,
+      "scaleFrom": 0.68,
+      "scaleTo": 0.68,
+      "rotZFrom": 0.16,
+      "rotZTo": -0.1
     },
     {
       "kind": "actor_motion",
       "actor": "antigravy",
-      "from": "31.9",
-      "until": "CARD",
+      "from": "36.9",
+      "until": "38.4",
+      "span": [
+        "36.9",
+        "38.4"
+      ],
       "fromPos": {
-        "x": 2.1,
-        "y": 1.95,
+        "x": 1.98,
+        "y": 1.9,
         "z": -0.5
       },
-      "scaleFrom": 0.68
+      "toPos": {
+        "x": 2.28,
+        "y": 2.14,
+        "z": -0.46
+      },
+      "steps": 10,
+      "scaleFrom": 0.68,
+      "scaleTo": 0.68,
+      "rotZFrom": -0.11,
+      "rotZTo": 0.14
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "antigravy",
+      "from": "38.4",
+      "until": "39.8",
+      "span": [
+        "38.4",
+        "39.8"
+      ],
+      "fromPos": {
+        "x": 2.28,
+        "y": 2.14,
+        "z": -0.46
+      },
+      "toPos": {
+        "x": 1.9,
+        "y": 1.84,
+        "z": -0.52
+      },
+      "steps": 10,
+      "scaleFrom": 0.68,
+      "scaleTo": 0.68,
+      "rotZFrom": 0.14,
+      "rotZTo": -0.13
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "antigravy",
+      "from": "39.8",
+      "until": "CARD",
+      "span": [
+        "39.8",
+        "CARD"
+      ],
+      "fromPos": {
+        "x": 1.9,
+        "y": 1.84,
+        "z": -0.52
+      },
+      "toPos": {
+        "x": 2.18,
+        "y": 2.08,
+        "z": -0.48
+      },
+      "steps": 10,
+      "scaleFrom": 0.68,
+      "scaleTo": 0.68,
+      "rotZFrom": -0.13,
+      "rotZTo": 0.09
     },
     {
       "kind": "actor_motion",
       "actor": "codec",
-      "from": "31.9",
-      "until": "CARD",
+      "from": "36.9",
+      "until": "PULL_END",
+      "span": [
+        "36.9",
+        "PULL_END"
+      ],
       "fromPos": {
-        "x": -0.15,
-        "y": 1.7,
+        "x": 0.12,
+        "y": 1.82,
         "z": -0.5
       },
-      "scaleFrom": 0.7
+      "toPos": {
+        "x": -0.18,
+        "y": 1.56,
+        "z": -0.48
+      },
+      "steps": 5,
+      "scaleFrom": 0.7,
+      "scaleTo": 0.7,
+      "rotZFrom": -0.05,
+      "rotZTo": 0.07
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "codec",
+      "from": "PULL_END",
+      "until": "CARD",
+      "span": [
+        "PULL_END",
+        "CARD"
+      ],
+      "fromPos": {
+        "x": -0.18,
+        "y": 1.56,
+        "z": -0.48
+      },
+      "toPos": {
+        "x": 0.16,
+        "y": 1.88,
+        "z": -0.52
+      },
+      "steps": 5,
+      "scaleFrom": 0.7,
+      "scaleTo": 0.7,
+      "rotZFrom": 0.07,
+      "rotZTo": -0.06
     }
   ],
   "panels": [
     {
       "id": "human_upload",
       "title": "Vortex Pull & Pixel Dissolve",
-      "from": "31.9",
-      "until": "39.9",
+      "from": "36.9",
+      "until": "44.9",
       "layout": {
         "landscape": [
           0,
@@ -223,7 +402,7 @@
       "beats": [
         {
           "kind": "look",
-          "at": "31.9",
+          "at": "36.9",
           "actors": [
             "clod",
             "antigravy",
@@ -235,7 +414,7 @@
         },
         {
           "kind": "audio",
-          "at": "31.9",
+          "at": "36.9",
           "cue": "rain_off"
         },
         {

@@ -70,6 +70,7 @@ export class ComixPreview {
   private selectedRef: ComixElementRef | null = null;
   private loadedSlug = '';
   private loadedDraftJson = '';
+  private boundCine: PreviewCineApi | null = null;
 
   constructor(private readonly opts: ComixPreviewOpts) {
     this.stage = new ViewportStageController({
@@ -240,7 +241,12 @@ export class ComixPreview {
   }
 
   private cine(): PreviewCineApi | undefined {
-    return (this.stage.frame.contentWindow as PreviewWindow | null)?.__cinematic;
+    const raw = (this.stage.frame.contentWindow as PreviewWindow | null)?.__cinematic;
+    if (raw && raw !== this.boundCine) {
+      this.boundCine = raw;
+      this.attachCine(raw);
+    }
+    return raw;
   }
 
   private isSceneDirty(): boolean {
@@ -277,8 +283,8 @@ export class ComixPreview {
   }
 
   private tickLive(): void {
-    if (this.frozen) return;
     const cine = this.cine();
+    if (this.frozen) return;
     if (!cine || typeof cine.time !== 'number') return;
     const pack = this.opts.getPack();
     this.setSecInputs(cine.time);
@@ -295,8 +301,11 @@ export class ComixPreview {
   }
 
   private bindIframe(): void {
-    const cine = this.cine();
-    if (!cine) return;
+    this.boundCine = null;
+    this.cine();
+  }
+
+  private attachCine(cine: PreviewCineApi): void {
     cine.onEditorCallbacks?.({
       onSceneView: (v) => {
         this.sceneView = v;

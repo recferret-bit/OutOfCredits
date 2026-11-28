@@ -12,8 +12,8 @@ Every animated 3D comic sequence (cinematic cutscenes, openings, endings, interl
 
 | Folder | Status | Duration | Pages / Panels | Room & Cast | Sequence Summary |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| [intro](./intro/README.md) | **PLAYABLE** (`opening`) | **39.9s** | **3 pages / 7 panels** | `room.intro` (`vibecoder.dev` + `agent.clod`, `agent.antigravy`, `agent.gork`, `agent.codec`) | Late-night prompt queue, lightning strikes the PC tower, the four AI agents awaken inside the monitor, shatter out, and upload the developer into Floor 01 |
-| [outro](./outro/README.md) | **PLAYABLE** (`ending`) | **9.8s** (+ held splash) | **2 pages / 3 panels** | `room.outro` (`vibecoder.dev`, `prop.office_chair` + `agent.*`) | Reverse lightning hurls the developer back into his office chair at dawn (glowing Tube Transistor still in hand), shatters the pursuing agents, and opens the final run rank & stats splash |
+| [intro](./intro/README.md) | **PLAYABLE** (`opening`) | **44.9s** | **3 pages / 7 panels** | `room.intro` (`vibecoder.dev` + `agent.clod`, `agent.antigravy`, `agent.gork`, `agent.codec`) | Late-night prompt queue, sequential 3D terminal showcase of the four AI agents, single comic lightning strike onto the PC tower, pixel-art tier stack, glass shatter, and upload into Floor 01 |
+| [outro](./outro/README.md) | **PLAYABLE** (`ending`) | **45.3s** (+ held splash) | **4 pages / 9 panels** | `room.outro` + `room.datacenter` (`vibecoder.dev`, `npc.greybeard_rig`, `npc.kiro_cat`, `agent.*`) | Reverse lightning hurls both Vibecoder and Old Coder back at dawn; they debate AGI, feed white cat Kiro, and vow a $1B hand-coded work-life-balance unicorn before cutting to CODEC, GORK, ANTI-GRAVY, and CLOD plotting world conquest over MCP in their cloud data centers |
 
 ## Standard Comix Folder Layout
 

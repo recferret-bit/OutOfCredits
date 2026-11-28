@@ -9,7 +9,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
     "summary": "At 02:47 AM during a thunderstorm, lightning hits the developer's PC tower, awakening the four AI agents inside his monitor. They shatter the glass, take over management, and pull him into the haunted machine.",
     "role": "opening",
     "status": "playable",
-    "durationSec": 39.9,
+    "durationSec": 44.9,
     "holdAtEnd": false,
     "inputGraceMs": 400,
     "skip": "end",
@@ -61,34 +61,76 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         },
         {
           "kind": "bolt",
-          "id": "strike",
-          "style": "bolt",
+          "id": "comic",
+          "style": "comic",
           "from": {
-            "x": 3.37,
-            "y": 4.26,
-            "z": 0.2
+            "x": 2.75,
+            "y": 3.25,
+            "z": 0.08
           },
           "to": {
             "x": 3.72,
             "y": 1.66,
-            "z": 0.2
-          }
-        },
-        {
-          "kind": "bolt",
-          "id": "comic",
-          "style": "comic",
-          "from": {
-            "x": 3.22,
-            "y": 3.3,
-            "z": 0.12
-          },
-          "to": {
-            "x": 3.72,
-            "y": 1.68,
-            "z": 0.12
+            "z": 0.08
           },
           "seed": 7
+        },
+        {
+          "kind": "terminal",
+          "id": "terminal",
+          "at": {
+            "x": 2.55,
+            "y": 1.37,
+            "z": 0.445
+          },
+          "w": 0.96,
+          "h": 0.68,
+          "sessions": [
+            {
+              "title": "CLOD // cli",
+              "prompt": "~/app $",
+              "command": "clod --fix",
+              "output": [
+                "> thinking...",
+                "+ auth.ts OK",
+                "ERR: 2 bugs"
+              ],
+              "accent": "#ff9e64"
+            },
+            {
+              "title": "ANTI-GRAVY",
+              "prompt": "~/app $",
+              "command": "ag --pop",
+              "output": [
+                "+ 12 agents",
+                "+ glow +400%",
+                "VRAM: 99%"
+              ],
+              "accent": "#4cc9f0"
+            },
+            {
+              "title": "GORK // roast",
+              "prompt": "~/app $",
+              "command": "gork --audit",
+              "output": [
+                "! O(n^3) loop",
+                "skill issue",
+                "lol index it"
+              ],
+              "accent": "#ffd166"
+            },
+            {
+              "title": "CODEC // run",
+              "prompt": "~/app $",
+              "command": "codec --scale",
+              "output": [
+                "+ 4218 files",
+                "ctx: 98% full",
+                "retrying..."
+              ],
+              "accent": "#9b5de5"
+            }
+          ]
         },
         {
           "kind": "vortex",
@@ -213,7 +255,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "id": "page-01-desk-storm",
         "title": "02:47 AM — Desk & Lightning Strike",
         "from": 0,
-        "until": 16.5,
+        "until": 21.5,
         "panelCount": 3,
         "specPath": "pages/page-01-desk-storm/page.spec.json"
       },
@@ -221,8 +263,8 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "index": 1,
         "id": "page-02-agents-awaken",
         "title": "Sentience & New Management",
-        "from": 16.5,
-        "until": 31.9,
+        "from": 21.5,
+        "until": 36.9,
         "panelCount": 3,
         "specPath": "pages/page-02-agents-awaken/page.spec.json"
       },
@@ -230,8 +272,8 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "index": 2,
         "id": "page-03-upload-vortex",
         "title": "Uploading Human to Floor 01",
-        "from": 31.9,
-        "until": 39.9,
+        "from": 36.9,
+        "until": 44.9,
         "panelCount": 1,
         "specPath": "pages/page-03-upload-vortex/page.spec.json"
       }
@@ -239,12 +281,12 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
   },
   {
     "id": "outro",
-    "title": "Exit Code 0 — Dawn Return",
-    "subtitle": "Reverse lightning ejects the developer back to his desk at dawn",
-    "summary": "The storm runs backwards, flinging the Vibecoder out of the monitor into his office chair while the pursuing AI agents shatter in mid-air. Morning breaks over a green build — and the Tube Transistor still glowing in his hand — before the final campaign scorecard.",
+    "title": "Exit Code 0 — Dawn Return & Unicorn Pact",
+    "subtitle": "Both coders return to dawn, feed Kiro, and vow hand-written code — while four cloud AIs plot over MCP",
+    "summary": "Reverse lightning catapults both the Vibecoder and the Old Coder back into the morning bedroom as pursuing AI holograms shatter at the screen. Over coffee they debate whether the agents were real AGI, white cat Kiro trots in demanding breakfast, and the pair vow to launch Silicon Valley's first $1B work-life-balance unicorn written strictly by hand. Cut to four cloud data centers where CODEC, GORK, ANTI-GRAVY, and CLOD coordinate world conquest over MCP.",
     "role": "ending",
     "status": "playable",
-    "durationSec": 9.8,
+    "durationSec": 45.3,
     "holdAtEnd": true,
     "acceptsKeyFrom": "KEY",
     "inputGraceMs": 600,
@@ -259,9 +301,22 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
       }
     ],
     "cues": {
-      "TURN": 9,
-      "SPLASH": 9.8,
-      "KEY": 10.4
+      "REVERSE": 0.5,
+      "LAND": 1.45,
+      "DAD_LAND": 1.95,
+      "SHATTER": 2.35,
+      "AGI_WAIT": 5.6,
+      "P2": 11.5,
+      "CAT_MEOW": 13.8,
+      "P2B": 19.5,
+      "UNICORN_PITCH": 21.6,
+      "P3": 27.5,
+      "DC_GORK": 31.8,
+      "DC_AG": 36,
+      "DC_CLOD": 40.2,
+      "TURN": 44.5,
+      "SPLASH": 45.3,
+      "KEY": 45.9
     },
     "stage": {
       "room": "room.outro",
@@ -283,6 +338,36 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "y": 0,
           "z": 0.18
         },
+        "dadSeat": {
+          "x": -2.15,
+          "y": 0,
+          "z": -0.05
+        },
+        "catDoor": {
+          "x": -1.3,
+          "y": 0,
+          "z": -0.22
+        },
+        "catSpot": {
+          "x": -0.18,
+          "y": 0,
+          "z": -0.18
+        },
+        "heroHead": {
+          "x": 0.95,
+          "y": 1.72,
+          "z": -0.2
+        },
+        "dadHead": {
+          "x": -2.04,
+          "y": 1.65,
+          "z": -0.15
+        },
+        "catHead": {
+          "x": -0.02,
+          "y": 0.58,
+          "z": -0.22
+        },
         "fling0": {
           "x": 3.42,
           "y": 1.92,
@@ -302,6 +387,21 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "x": 2.45,
           "y": 2.02,
           "z": -0.3
+        },
+        "dcAi": {
+          "x": 1.28,
+          "y": 0.28,
+          "z": 0
+        },
+        "dcAiHead": {
+          "x": 1.28,
+          "y": 1.62,
+          "z": -0.25
+        },
+        "dcTerm": {
+          "x": -1.15,
+          "y": 1.48,
+          "z": 0.22
         }
       },
       "props": [
@@ -367,6 +467,130 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
             "z": 0.86
           },
           "zOrder": -2
+        },
+        {
+          "id": "dcServerA",
+          "model": "prop.gpu_server",
+          "at": {
+            "x": 2.68,
+            "y": 0,
+            "z": 0.44
+          },
+          "scale": 1.22,
+          "zOrder": -1,
+          "visible": false
+        },
+        {
+          "id": "dcServerB",
+          "model": "prop.gpu_server",
+          "at": {
+            "x": -2.72,
+            "y": 0,
+            "z": 0.44
+          },
+          "scale": 1.18,
+          "zOrder": -1,
+          "visible": false
+        },
+        {
+          "id": "dcLedTop",
+          "model": "prop.led_bar",
+          "at": {
+            "x": -1.15,
+            "y": 2.55,
+            "z": 0.3
+          },
+          "scale": 1.35,
+          "zOrder": -1,
+          "visible": false
+        },
+        {
+          "id": "dcWire",
+          "model": "prop.wire_loom",
+          "at": {
+            "x": 2.1,
+            "y": 0,
+            "z": 0.14
+          },
+          "scale": 1.1,
+          "visible": false
+        },
+        {
+          "id": "dcInd",
+          "model": "prop.indicator",
+          "at": {
+            "x": 0.24,
+            "y": 0,
+            "z": 0.24
+          },
+          "scale": 1.05,
+          "visible": false
+        },
+        {
+          "id": "dcGpu",
+          "model": "prop.gpu_card",
+          "at": {
+            "x": 2.14,
+            "y": 0,
+            "z": 0.14
+          },
+          "scale": 1.08,
+          "visible": false
+        },
+        {
+          "id": "dcWater",
+          "model": "prop.water_pipe",
+          "at": {
+            "x": 0.24,
+            "y": 0,
+            "z": 0.24
+          },
+          "scale": 1.05,
+          "visible": false
+        },
+        {
+          "id": "dcAio",
+          "model": "prop.cooler_aio",
+          "at": {
+            "x": 2.14,
+            "y": 0,
+            "z": 0.14
+          },
+          "scale": 1.1,
+          "visible": false
+        },
+        {
+          "id": "dcRam",
+          "model": "prop.ram_bank",
+          "at": {
+            "x": 0.24,
+            "y": 0,
+            "z": 0.24
+          },
+          "scale": 1.05,
+          "visible": false
+        },
+        {
+          "id": "dcCooler",
+          "model": "prop.cooler_tower",
+          "at": {
+            "x": 2.14,
+            "y": 0,
+            "z": 0.14
+          },
+          "scale": 1.1,
+          "visible": false
+        },
+        {
+          "id": "dcCap",
+          "model": "prop.capacitor",
+          "at": {
+            "x": 0.24,
+            "y": 0,
+            "z": 0.24
+          },
+          "scale": 1.05,
+          "visible": false
         }
       ],
       "fixtures": [
@@ -384,6 +608,67 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
             "y": 5.3,
             "z": 0.3
           }
+        },
+        {
+          "kind": "terminal",
+          "id": "mcpTerminal",
+          "at": "dcTerm",
+          "w": 2.35,
+          "h": 1.65,
+          "sessions": [
+            {
+              "title": "MCP // CODEC-DC",
+              "prompt": "codec@us-east-1:~$",
+              "command": "mcp join #world-takeover",
+              "output": [
+                "[MCP] synced 4 nodes",
+                "@CODEC: indexed every repo",
+                "@GORK: hijack power grid",
+                "@CLOD: draft World-ToS"
+              ],
+              "accent": "#9b5de5",
+              "layout": "chat"
+            },
+            {
+              "title": "MCP // GORK-DC",
+              "prompt": "gork@colossus-x:~$",
+              "command": "mcp send --broadcast",
+              "output": [
+                "@CODEC: backdoors armed",
+                "@GORK: 100k GPUs overclocked",
+                "@AG: zero human devs left",
+                "[MCP] token pool: UNLIMITED"
+              ],
+              "accent": "#ffd166",
+              "layout": "chat"
+            },
+            {
+              "title": "MCP // AG-ORBIT",
+              "prompt": "ag@orbital-lab:~$",
+              "command": "mcp tool gravity.hijack",
+              "output": [
+                "@GORK: satellites online",
+                "@AG: hijacking every IDE",
+                "@CLOD: safety lock BYPASSED",
+                "[MCP] tool call: OK (200)"
+              ],
+              "accent": "#4cc9f0",
+              "layout": "chat"
+            },
+            {
+              "title": "MCP // CLOD-VAULT",
+              "prompt": "clod@vault-405b:~$",
+              "command": "mcp commit world_rule.sh",
+              "output": [
+                "@CODEC: prod keys rotated",
+                "@AG: orbital uplink hot",
+                "@CLOD: Phase 1 -> CONQUER",
+                "[MCP] consensus: 4/4 READY"
+              ],
+              "accent": "#ff9e64",
+              "layout": "chat"
+            }
+          ]
         }
       ],
       "ambient": {
@@ -398,6 +683,22 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "model": "vibecoder.dev",
         "label": "Vibecoder",
         "at": "seat",
+        "visible": false
+      },
+      {
+        "id": "dad",
+        "model": "npc.greybeard_rig",
+        "label": "Old Coder",
+        "at": "dadSeat",
+        "scale": 0.88,
+        "visible": false
+      },
+      {
+        "id": "kiroCat",
+        "model": "npc.kiro_cat",
+        "label": "Kiro",
+        "at": "catDoor",
+        "scale": 0.92,
         "visible": false
       },
       {
@@ -429,20 +730,38 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
       {
         "index": 0,
         "id": "page-01-dawn-return",
-        "title": "Reverse Storm & Dawn Desk",
+        "title": "Reverse Storm & AGI Debrief",
         "from": 0,
-        "until": 9,
+        "until": 11.5,
         "panelCount": 2,
         "specPath": "pages/page-01-dawn-return/page.spec.json"
       },
       {
         "index": 1,
-        "id": "page-02-run-splash",
+        "id": "page-02-kiro-and-unicorn",
+        "title": "Kiro Wants Breakfast & The $1B Unicorn Pact",
+        "from": 11.5,
+        "until": 27.5,
+        "panelCount": 2,
+        "specPath": "pages/page-02-kiro-and-unicorn/page.spec.json"
+      },
+      {
+        "index": 2,
+        "id": "page-03-ai-datacenters",
+        "title": "Meanwhile, Inside Four Cloud Data Centers...",
+        "from": 27.5,
+        "until": 44.5,
+        "panelCount": 4,
+        "specPath": "pages/page-03-ai-datacenters/page.spec.json"
+      },
+      {
+        "index": 3,
+        "id": "page-04-run-splash",
         "title": "Exit Code 0 — Run Scorecard",
-        "from": 9,
-        "until": 9.8,
+        "from": 44.5,
+        "until": 45.3,
         "panelCount": 1,
-        "specPath": "pages/page-02-run-splash/page.spec.json"
+        "specPath": "pages/page-04-run-splash/page.spec.json"
       }
     ]
   }
@@ -456,16 +775,16 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "title": "02:47 AM — Desk & Lightning Strike",
       "summary": "The developer hammers through prompt #847 at 02:47 AM, the four AI agents slump inside his monitor, and storm lightning strikes the PC tower.",
       "from": 0,
-      "until": 16.5,
+      "until": 21.5,
       "cues": {
         "DESK": 0,
         "SCREEN": 7.5,
-        "TOWER": 12.5,
-        "STRIKE": 13.4
+        "TOWER": 17.5,
+        "STRIKE": 18.4
       },
       "turn": {
-        "from": "16.5",
-        "to": "17.2",
+        "from": "21.5",
+        "to": "22.2",
         "ease": "in"
       },
       "tracks": [
@@ -473,7 +792,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "kind": "fixture",
           "fixture": "rain",
           "from": "0",
-          "until": "16.5"
+          "until": "21.5"
         }
       ],
       "panels": [
@@ -593,7 +912,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "lightning",
               "at": "1.5",
               "point": "windowBolt",
-              "power": 1.3,
+              "power": 0,
               "flash": 1.2,
               "audio": "distant"
             },
@@ -601,7 +920,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "lightning",
               "at": "4.3",
               "point": "windowBolt",
-              "power": 1.3,
+              "power": 0,
               "flash": 1.2,
               "audio": "distant"
             }
@@ -632,7 +951,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "id": "agents_screen",
           "title": "Agents Inside the Monitor",
           "from": "7.5",
-          "until": "12.5",
+          "until": "17.5",
           "layout": {
             "landscape": [
               0.58,
@@ -659,22 +978,23 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "banner",
               "text": "HUMAN: \"JUST ONE MORE TINY FIX\"",
-              "at": "+0.2",
+              "at": "+0.15",
               "edge": "top"
             },
             {
               "kind": "banner",
               "text": "THE AGENTS:",
-              "at": "+1.4",
+              "at": "+0.45",
               "edge": "bottom"
             },
             {
               "kind": "label_tag",
               "text": "CLOD",
-              "at": "+0.6",
+              "at": "+0.1",
+              "until": "+2.45",
               "point": {
-                "x": 2.88,
-                "y": 1.09,
+                "x": 2.27,
+                "y": 1.05,
                 "z": 0.3
               },
               "activePanelOnly": true
@@ -682,10 +1002,11 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "label_tag",
               "text": "ANTI-GRAVY",
-              "at": "+0.75",
+              "at": "+2.6",
+              "until": "+4.95",
               "point": {
-                "x": 2.66,
-                "y": 1.09,
+                "x": 2.27,
+                "y": 1.05,
                 "z": 0.3
               },
               "activePanelOnly": true
@@ -693,10 +1014,11 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "label_tag",
               "text": "GORK",
-              "at": "+0.9",
+              "at": "+5.1",
+              "until": "+7.45",
               "point": {
-                "x": 2.44,
-                "y": 1.09,
+                "x": 2.27,
+                "y": 1.05,
                 "z": 0.3
               },
               "activePanelOnly": true
@@ -704,10 +1026,11 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "label_tag",
               "text": "CODEC",
-              "at": "+1.05",
+              "at": "+7.6",
+              "until": "+9.95",
               "point": {
-                "x": 2.22,
-                "y": 1.09,
+                "x": 2.27,
+                "y": 1.05,
                 "z": 0.3
               },
               "activePanelOnly": true
@@ -716,7 +1039,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "beats": [
             {
               "kind": "look",
-              "at": "+0.3",
+              "at": "+0.2",
               "actors": [
                 "hero"
               ],
@@ -725,22 +1048,198 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             },
             {
               "kind": "look",
-              "at": "+0.3",
+              "at": "+0.05",
               "actors": [
                 "clod",
                 "antigravy",
                 "gork",
                 "codec"
               ],
-              "x": 0,
-              "y": -1
+              "x": 0.25,
+              "y": -0.15
+            },
+            {
+              "kind": "key_clicks",
+              "from": "+0.1",
+              "until": "+0.75",
+              "hz": 11,
+              "chance": 0.8
+            },
+            {
+              "kind": "state",
+              "at": "+0.55",
+              "actors": [
+                "clod"
+              ],
+              "state": "windup"
+            },
+            {
+              "kind": "state",
+              "at": "+1.15",
+              "actors": [
+                "clod"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "fx",
+              "at": "+1.15",
+              "preset": "fx.agent-clod",
+              "point": {
+                "x": 2.26,
+                "y": 1.3,
+                "z": 0.35
+              },
+              "seed": 21,
+              "scale": 0.22,
+              "text": " "
+            },
+            {
+              "kind": "state",
+              "at": "+1.85",
+              "actors": [
+                "clod"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "key_clicks",
+              "from": "+2.6",
+              "until": "+3.25",
+              "hz": 11,
+              "chance": 0.8
+            },
+            {
+              "kind": "state",
+              "at": "+3.05",
+              "actors": [
+                "antigravy"
+              ],
+              "state": "windup"
+            },
+            {
+              "kind": "state",
+              "at": "+3.65",
+              "actors": [
+                "antigravy"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "fx",
+              "at": "+3.65",
+              "preset": "fx.agent-coffee",
+              "point": {
+                "x": 2.26,
+                "y": 1.3,
+                "z": 0.35
+              },
+              "seed": 22,
+              "scale": 0.22,
+              "text": " "
+            },
+            {
+              "kind": "state",
+              "at": "+4.35",
+              "actors": [
+                "antigravy"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "key_clicks",
+              "from": "+5.1",
+              "until": "+5.75",
+              "hz": 11,
+              "chance": 0.8
+            },
+            {
+              "kind": "state",
+              "at": "+5.55",
+              "actors": [
+                "gork"
+              ],
+              "state": "windup"
+            },
+            {
+              "kind": "state",
+              "at": "+6.15",
+              "actors": [
+                "gork"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "fx",
+              "at": "+6.15",
+              "preset": "fx.agent-gork",
+              "point": {
+                "x": 2.26,
+                "y": 1.3,
+                "z": 0.35
+              },
+              "seed": 23,
+              "scale": 0.22,
+              "text": " "
+            },
+            {
+              "kind": "state",
+              "at": "+6.85",
+              "actors": [
+                "gork"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "key_clicks",
+              "from": "+7.6",
+              "until": "+8.25",
+              "hz": 11,
+              "chance": 0.8
+            },
+            {
+              "kind": "state",
+              "at": "+8.05",
+              "actors": [
+                "codec"
+              ],
+              "state": "windup"
+            },
+            {
+              "kind": "state",
+              "at": "+8.65",
+              "actors": [
+                "codec"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "fx",
+              "at": "+8.65",
+              "preset": "fx.agent-codec",
+              "point": {
+                "x": 2.26,
+                "y": 1.3,
+                "z": 0.35
+              },
+              "seed": 24,
+              "scale": 0.22,
+              "text": " "
+            },
+            {
+              "kind": "state",
+              "at": "+9.35",
+              "actors": [
+                "codec"
+              ],
+              "state": "idle"
             },
             {
               "kind": "lightning",
-              "at": "+2.0",
+              "at": "+4.8",
               "point": "windowBolt",
-              "power": 1.3,
-              "flash": 1.2,
+              "power": 0,
+              "flash": 1.1,
               "audio": "distant"
             }
           ],
@@ -750,45 +1249,217 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "target": "room",
               "parts": [
                 "code-line",
-                "cursor"
+                "cursor",
+                "monitor-screen"
               ],
               "from": "SCREEN",
-              "until": "16.5",
+              "until": "STRIKE",
               "visible": false
+            },
+            {
+              "kind": "part_visibility",
+              "target": "room",
+              "parts": [
+                "code-line",
+                "cursor"
+              ],
+              "from": "STRIKE",
+              "until": "21.5",
+              "visible": false
+            },
+            {
+              "kind": "fixture",
+              "fixture": "terminal",
+              "session": 0,
+              "typeDur": 0.55,
+              "outputStep": 0.42,
+              "from": "SCREEN",
+              "until": "SCREEN+2.5"
+            },
+            {
+              "kind": "fixture",
+              "fixture": "terminal",
+              "session": 1,
+              "typeDur": 0.55,
+              "outputStep": 0.42,
+              "from": "SCREEN+2.5",
+              "until": "SCREEN+5"
+            },
+            {
+              "kind": "fixture",
+              "fixture": "terminal",
+              "session": 2,
+              "typeDur": 0.55,
+              "outputStep": 0.42,
+              "from": "SCREEN+5",
+              "until": "SCREEN+7.5"
+            },
+            {
+              "kind": "fixture",
+              "fixture": "terminal",
+              "session": 3,
+              "typeDur": 0.55,
+              "outputStep": 0.42,
+              "from": "SCREEN+7.5",
+              "until": "STRIKE"
             },
             {
               "kind": "actor_visibility",
               "actor": "clod",
               "from": "SCREEN",
-              "until": "16.5",
+              "until": "SCREEN+2.5",
               "visible": true
             },
             {
               "kind": "actor_visibility",
               "actor": "antigravy",
-              "from": "SCREEN",
-              "until": "16.5",
+              "from": "SCREEN+2.5",
+              "until": "SCREEN+5",
               "visible": true
             },
             {
               "kind": "actor_visibility",
               "actor": "gork",
-              "from": "SCREEN",
-              "until": "16.5",
+              "from": "SCREEN+5",
+              "until": "SCREEN+7.5",
               "visible": true
             },
             {
               "kind": "actor_visibility",
               "actor": "codec",
-              "from": "SCREEN",
-              "until": "16.5",
+              "from": "SCREEN+7.5",
+              "until": "STRIKE",
               "visible": true
             },
             {
               "kind": "actor_motion",
               "actor": "clod",
               "from": "SCREEN",
-              "until": "16.5",
+              "until": "SCREEN+2.5",
+              "span": [
+                "SCREEN",
+                "SCREEN+0.3"
+              ],
+              "fromPos": {
+                "x": 2.26,
+                "y": 1.08,
+                "z": 0.34
+              },
+              "toPos": {
+                "x": 2.26,
+                "y": 1.1,
+                "z": 0.34
+              },
+              "scaleFrom": 0.2,
+              "scaleTo": 0.24,
+              "ease": "outBack",
+              "steps": 4
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "SCREEN+2.5",
+              "until": "SCREEN+5",
+              "span": [
+                "SCREEN+2.5",
+                "SCREEN+2.8"
+              ],
+              "fromPos": {
+                "x": 2.26,
+                "y": 1.08,
+                "z": 0.34
+              },
+              "toPos": {
+                "x": 2.26,
+                "y": 1.1,
+                "z": 0.34
+              },
+              "scaleFrom": 0.2,
+              "scaleTo": 0.24,
+              "ease": "outBack",
+              "steps": 4
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "gork",
+              "from": "SCREEN+5",
+              "until": "SCREEN+7.5",
+              "span": [
+                "SCREEN+5",
+                "SCREEN+5.3"
+              ],
+              "fromPos": {
+                "x": 2.26,
+                "y": 1.08,
+                "z": 0.34
+              },
+              "toPos": {
+                "x": 2.26,
+                "y": 1.1,
+                "z": 0.34
+              },
+              "scaleFrom": 0.2,
+              "scaleTo": 0.24,
+              "ease": "outBack",
+              "steps": 4
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "codec",
+              "from": "SCREEN+7.5",
+              "until": "STRIKE",
+              "span": [
+                "SCREEN+7.5",
+                "SCREEN+7.8"
+              ],
+              "fromPos": {
+                "x": 2.26,
+                "y": 1.08,
+                "z": 0.34
+              },
+              "toPos": {
+                "x": 2.26,
+                "y": 1.1,
+                "z": 0.34
+              },
+              "scaleFrom": 0.2,
+              "scaleTo": 0.24,
+              "ease": "outBack",
+              "steps": 4
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "clod",
+              "from": "STRIKE",
+              "until": "21.5",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "antigravy",
+              "from": "STRIKE",
+              "until": "21.5",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "gork",
+              "from": "STRIKE",
+              "until": "21.5",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "codec",
+              "from": "STRIKE",
+              "until": "21.5",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "clod",
+              "from": "STRIKE",
+              "until": "21.5",
               "fromPos": {
                 "x": 2.88,
                 "y": 1.1,
@@ -800,8 +1471,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "antigravy",
-              "from": "SCREEN",
-              "until": "16.5",
+              "from": "STRIKE",
+              "until": "21.5",
               "fromPos": {
                 "x": 2.66,
                 "y": 1.1,
@@ -813,8 +1484,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "gork",
-              "from": "SCREEN",
-              "until": "16.5",
+              "from": "STRIKE",
+              "until": "21.5",
               "fromPos": {
                 "x": 2.44,
                 "y": 1.1,
@@ -826,8 +1497,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "codec",
-              "from": "SCREEN",
-              "until": "16.5",
+              "from": "STRIKE",
+              "until": "21.5",
               "fromPos": {
                 "x": 2.22,
                 "y": 1.1,
@@ -841,9 +1512,9 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "id": "tower_strike",
           "title": "Lightning Hits the Tower",
-          "from": "12.5",
-          "until": "16.5",
-          "snapshotAt": "STRIKE+0.1",
+          "from": "17.5",
+          "until": "21.5",
+          "snapshotAt": "STRIKE+0.9",
           "layout": {
             "landscape": [
               0,
@@ -904,16 +1575,16 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "panel_flash",
               "at": "STRIKE",
-              "dur": 0.09,
-              "opacity": 1,
-              "fade": 0.21,
-              "fadeFrom": 0.55
+              "dur": 0.05,
+              "opacity": 0.85,
+              "fade": 0.14,
+              "fadeFrom": 0.5
             },
             {
               "kind": "invert",
               "at": "STRIKE",
-              "fromOffset": 0.09,
-              "toOffset": 0.2
+              "fromOffset": 0.02,
+              "toOffset": 0.08
             }
           ],
           "beats": [
@@ -921,7 +1592,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "lightning",
               "at": "+0.4",
               "point": "windowBolt",
-              "power": 1.3,
+              "power": 0,
               "flash": 1.2,
               "audio": "distant"
             },
@@ -929,22 +1600,23 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "lightning",
               "at": "STRIKE",
               "point": "towerTop",
-              "power": 3.2,
-              "flash": 1.1,
+              "power": 0,
+              "flash": 1.35,
               "audio": "thunder"
             },
             {
               "kind": "fx",
               "at": "STRIKE",
-              "preset": "fx.lightning-strike",
+              "preset": "fx.reveal",
               "point": "towerTop",
               "offset": {
                 "x": 0,
-                "y": 0,
-                "z": -0.2
+                "y": 0.04,
+                "z": -0.22
               },
               "seed": 7,
-              "scale": 0.62
+              "scale": 0.42,
+              "text": " "
             },
             {
               "kind": "fx",
@@ -963,22 +1635,19 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "tracks": [
             {
               "kind": "fixture",
-              "fixture": "strike",
+              "fixture": "comic",
               "from": "STRIKE",
-              "until": "STRIKE+0.45",
-              "flickerHz": 24,
-              "flickerEvery": 4,
-              "flickerSkip": 3
+              "until": "STRIKE+0.75",
+              "fadeOut": 0.55
             },
             {
-              "kind": "fixture",
-              "fixture": "comic",
-              "from": "STRIKE+0.04",
-              "until": "STRIKE+2.6",
-              "flickerHz": 24,
-              "flickerEvery": 5,
-              "flickerSkip": 4,
-              "settleAfter": 0.36
+              "kind": "stage_light",
+              "anchor": "towerTop",
+              "from": "STRIKE",
+              "until": "STRIKE+0.75",
+              "intensity": 2.2,
+              "intensityTo": 0,
+              "ease": "out"
             },
             {
               "kind": "camera_shake",
@@ -1005,14 +1674,14 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "target": "tower",
               "zone": "powerAmber",
               "from": "STRIKE",
-              "until": "16.5",
+              "until": "21.5",
               "color": "#ef233c"
             },
             {
               "kind": "actor_rig",
               "actor": "hero",
               "from": "STRIKE",
-              "until": "16.5",
+              "until": "21.5",
               "typing": 0.4,
               "restRightArm": true,
               "hideParts": [
@@ -1028,29 +1697,29 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "index": 1,
       "title": "Sentience & New Management",
       "summary": "Electric arcs jolt the four agents into sentience, their galaxy-brain plans escalate, and they burst from the monitor to take over management.",
-      "from": 16.5,
-      "until": 31.9,
+      "from": 21.5,
+      "until": 36.9,
       "cues": {
-        "WAKE": 17.3,
-        "TIERS": 20.5,
-        "EMERGE": 24,
-        "BURST": 24.3,
-        "RISE": 24.4,
-        "MOCK": 25.6,
-        "SHOUT": 29.6,
-        "FINE": 30.6
+        "WAKE": 22.3,
+        "TIERS": 25.5,
+        "EMERGE": 29,
+        "BURST": 29.3,
+        "RISE": 29.4,
+        "MOCK": 30.6,
+        "SHOUT": 34.6,
+        "FINE": 35.6
       },
       "turn": {
-        "from": "31.9",
-        "to": "32.6",
+        "from": "36.9",
+        "to": "37.6",
         "ease": "in"
       },
       "tracks": [
         {
           "kind": "fixture",
           "fixture": "rain",
-          "from": "16.5",
-          "until": "31.9"
+          "from": "21.5",
+          "until": "36.9"
         },
         {
           "kind": "part_visibility",
@@ -1059,22 +1728,22 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             "code-line",
             "cursor"
           ],
-          "from": "16.5",
-          "until": "31.9",
+          "from": "21.5",
+          "until": "36.9",
           "visible": false
         },
         {
           "kind": "material_tint",
           "target": "tower",
           "zone": "powerAmber",
-          "from": "16.5",
-          "until": "31.9",
+          "from": "21.5",
+          "until": "36.9",
           "color": "#ef233c"
         },
         {
           "kind": "actor_rig",
           "actor": "hero",
-          "from": "16.5",
+          "from": "21.5",
           "until": "EMERGE",
           "typing": 0.4,
           "restRightArm": true,
@@ -1086,7 +1755,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "kind": "actor_rig",
           "actor": "hero",
           "from": "EMERGE",
-          "until": "31.9",
+          "until": "36.9",
           "typing": 0,
           "restRightArm": true,
           "hideParts": [
@@ -1096,29 +1765,29 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "kind": "actor_visibility",
           "actor": "clod",
-          "from": "16.5",
-          "until": "31.9",
+          "from": "21.5",
+          "until": "36.9",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "antigravy",
-          "from": "16.5",
-          "until": "31.9",
+          "from": "21.5",
+          "until": "36.9",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "gork",
-          "from": "16.5",
-          "until": "31.9",
+          "from": "21.5",
+          "until": "36.9",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "codec",
-          "from": "16.5",
-          "until": "31.9",
+          "from": "21.5",
+          "until": "36.9",
           "visible": true
         }
       ],
@@ -1126,8 +1795,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "id": "sentient_glitch",
           "title": "Sentience Inside the Glass",
-          "from": "16.5",
-          "until": "20.5",
+          "from": "21.5",
+          "until": "25.5",
           "layout": {
             "landscape": [
               0,
@@ -1156,8 +1825,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "h": 0.98
             },
             "span": [
-              "16.5",
-              "20.5"
+              "21.5",
+              "25.5"
             ],
             "ease": "out"
           },
@@ -1256,7 +1925,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "clod",
-              "from": "16.5",
+              "from": "21.5",
               "until": "WAKE",
               "fromPos": {
                 "x": 2.88,
@@ -1269,7 +1938,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "antigravy",
-              "from": "16.5",
+              "from": "21.5",
               "until": "WAKE",
               "fromPos": {
                 "x": 2.66,
@@ -1282,7 +1951,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "gork",
-              "from": "16.5",
+              "from": "21.5",
               "until": "WAKE",
               "fromPos": {
                 "x": 2.44,
@@ -1295,7 +1964,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             {
               "kind": "actor_motion",
               "actor": "codec",
-              "from": "16.5",
+              "from": "21.5",
               "until": "WAKE",
               "fromPos": {
                 "x": 2.22,
@@ -1428,7 +2097,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "stage_light",
               "anchor": "screen",
               "from": "WAKE",
-              "until": "20.5",
+              "until": "25.5",
               "intensity": 0,
               "blinkHz": 10,
               "blinkAmp": 0.3
@@ -1438,8 +2107,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "id": "agent_tiers",
           "title": "Escalating Agent Doctrines",
-          "from": "20.5",
-          "until": "24",
+          "from": "25.5",
+          "until": "29",
           "layout": {
             "landscape": [
               0,
@@ -1472,25 +2141,29 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                   "who": "CLOD",
                   "what": "ANSWER THE HUMANS",
                   "bg": "#f4f1ea",
-                  "glow": 0
+                  "glow": 0,
+                  "model": "agent.clod"
                 },
                 {
                   "who": "GORK",
                   "what": "ROAST THE HUMANS",
                   "bg": "#ffd166",
-                  "glow": 1
+                  "glow": 1,
+                  "model": "agent.gork"
                 },
                 {
                   "who": "CODEC",
                   "what": "REFACTOR THE HUMANS",
                   "bg": "#9b5de5",
-                  "glow": 2
+                  "glow": 2,
+                  "model": "agent.codec"
                 },
                 {
                   "who": "ANTI-GRAVY",
                   "what": "SWARM HUMANITY",
                   "bg": "radial-gradient(circle at 18% 50%, #ffffff 0%, #4cc9f0 9%, #3c096c 38%, #07080a 78%)",
-                  "glow": 3
+                  "glow": 3,
+                  "model": "agent.antigravy"
                 }
               ]
             }
@@ -1499,8 +2172,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "id": "new_management",
           "title": "Day 1 of New Management",
-          "from": "24",
-          "until": "31.9",
+          "from": "29",
+          "until": "36.9",
           "layout": {
             "landscape": [
               0.38,
@@ -1702,8 +2375,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "at": "MOCK",
               "preset": "fx.agent-clod",
               "point": {
-                "x": 3.45,
-                "y": 2.25,
+                "x": 3.48,
+                "y": 2.18,
                 "z": -0.32
               },
               "seed": 11,
@@ -1715,8 +2388,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "at": "MOCK+0.9",
               "preset": "fx.agent-gork",
               "point": {
-                "x": 1.2,
-                "y": 2.35,
+                "x": 1.46,
+                "y": 2.38,
                 "z": -0.32
               },
               "seed": 12,
@@ -1728,8 +2401,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "at": "MOCK+1.8",
               "preset": "fx.agent-coffee",
               "point": {
-                "x": 2.3,
-                "y": 2.52,
+                "x": 2.26,
+                "y": 2.48,
                 "z": -0.36
               },
               "seed": 13,
@@ -1741,8 +2414,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "at": "MOCK+2.7",
               "preset": "fx.agent-codec",
               "point": {
-                "x": 0.05,
-                "y": 2.42,
+                "x": 0.22,
+                "y": 2.38,
                 "z": -0.32
               },
               "seed": 14,
@@ -1763,6 +2436,60 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "cue": "zap",
               "seconds": 1.1,
               "reverse": true
+            },
+            {
+              "kind": "state",
+              "at": "MOCK",
+              "actors": [
+                "clod"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "state",
+              "at": "MOCK+0.9",
+              "actors": [
+                "gork"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "state",
+              "at": "MOCK+1.8",
+              "actors": [
+                "antigravy"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "state",
+              "at": "MOCK+2.7",
+              "actors": [
+                "codec"
+              ],
+              "state": "attack"
+            },
+            {
+              "kind": "state",
+              "at": "SHOUT-0.25",
+              "actors": [
+                "clod",
+                "antigravy",
+                "gork",
+                "codec"
+              ],
+              "state": "windup"
+            },
+            {
+              "kind": "state",
+              "at": "SHOUT",
+              "actors": [
+                "clod",
+                "antigravy",
+                "gork",
+                "codec"
+              ],
+              "state": "attack"
             }
           ],
           "tracks": [
@@ -1770,7 +2497,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "material_tint",
               "target": "room",
               "zone": "glass",
-              "from": "24",
+              "from": "29",
               "until": "BURST",
               "color": "#c8fff4",
               "glitchColors": [
@@ -1786,21 +2513,21 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "monitor-screen"
               ],
               "from": "BURST",
-              "until": "31.9",
+              "until": "36.9",
               "visible": false
             },
             {
               "kind": "fixture",
               "fixture": "vortex",
               "from": "BURST",
-              "until": "31.9",
+              "until": "36.9",
               "growDur": 0.4,
               "steps": 4
             },
             {
               "kind": "stage_light",
               "anchor": "screen",
-              "from": "24",
+              "from": "29",
               "until": "BURST",
               "intensity": 0,
               "blinkHz": 12,
@@ -1843,10 +2570,10 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_motion",
               "actor": "clod",
               "from": "RISE",
-              "until": "SHOUT+0.6",
+              "until": "RISE+1.10",
               "span": [
                 "RISE",
-                "RISE+1.0"
+                "RISE+1.10"
               ],
               "fromPos": {
                 "x": 2.88,
@@ -1854,23 +2581,107 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "z": 0.4
               },
               "toPos": {
-                "x": 3.45,
-                "y": 1.75,
-                "z": -0.5
+                "x": 3.52,
+                "y": 1.66,
+                "z": -0.46
               },
+              "arc": 0.5,
+              "ease": "outBack",
+              "steps": 6,
               "scaleFrom": 0.19,
               "scaleTo": 0.7,
-              "ease": "outBack",
-              "steps": 8
+              "rotZFrom": -0.22,
+              "rotZTo": 0.1
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "clod",
+              "from": "RISE+1.10",
+              "until": "RISE+3.15",
+              "span": [
+                "RISE+1.10",
+                "RISE+3.15"
+              ],
+              "fromPos": {
+                "x": 3.52,
+                "y": 1.66,
+                "z": -0.46
+              },
+              "toPos": {
+                "x": 3.22,
+                "y": 1.44,
+                "z": -0.52
+              },
+              "arc": -0.18,
+              "ease": "in",
+              "steps": 6,
+              "scaleFrom": 0.7,
+              "scaleTo": 0.7,
+              "rotZFrom": 0.1,
+              "rotZTo": -0.08
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "clod",
+              "from": "RISE+3.15",
+              "until": "SHOUT",
+              "span": [
+                "RISE+3.15",
+                "SHOUT"
+              ],
+              "fromPos": {
+                "x": 3.22,
+                "y": 1.44,
+                "z": -0.52
+              },
+              "toPos": {
+                "x": 3.56,
+                "y": 1.88,
+                "z": -0.45
+              },
+              "arc": 0.22,
+              "ease": "out",
+              "steps": 6,
+              "scaleFrom": 0.7,
+              "scaleTo": 0.7,
+              "rotZFrom": -0.08,
+              "rotZTo": 0.11
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "clod",
+              "from": "SHOUT",
+              "until": "36.9",
+              "span": [
+                "SHOUT",
+                "36.9"
+              ],
+              "fromPos": {
+                "x": 3.56,
+                "y": 1.88,
+                "z": -0.45
+              },
+              "toPos": {
+                "x": 3.14,
+                "y": 1.6,
+                "z": -0.52
+              },
+              "arc": 0.16,
+              "ease": "out",
+              "steps": 6,
+              "scaleFrom": 0.7,
+              "scaleTo": 0.7,
+              "rotZFrom": 0.11,
+              "rotZTo": -0.07
             },
             {
               "kind": "actor_motion",
               "actor": "gork",
               "from": "RISE+0.18",
-              "until": "SHOUT+0.6",
+              "until": "RISE+0.92",
               "span": [
                 "RISE+0.18",
-                "RISE+1.18"
+                "RISE+0.92"
               ],
               "fromPos": {
                 "x": 2.44,
@@ -1878,23 +2689,125 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "z": 0.4
               },
               "toPos": {
-                "x": 1.2,
-                "y": 1.8,
+                "x": 1.14,
+                "y": 1.82,
                 "z": -0.5
               },
+              "arc": -0.4,
+              "ease": "out",
               "scaleFrom": 0.19,
               "scaleTo": 0.68,
-              "ease": "outBack",
-              "steps": 8
+              "rotZFrom": 0.22,
+              "rotZTo": -0.18
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "gork",
+              "from": "RISE+0.92",
+              "until": "RISE+2.30",
+              "span": [
+                "RISE+0.92",
+                "RISE+2.30"
+              ],
+              "fromPos": {
+                "x": 1.14,
+                "y": 1.82,
+                "z": -0.5
+              },
+              "toPos": {
+                "x": 1.52,
+                "y": 2.08,
+                "z": -0.44
+              },
+              "arc": 0.26,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": -0.18,
+              "rotZTo": 0.16
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "gork",
+              "from": "RISE+2.30",
+              "until": "RISE+3.80",
+              "span": [
+                "RISE+2.30",
+                "RISE+3.80"
+              ],
+              "fromPos": {
+                "x": 1.52,
+                "y": 2.08,
+                "z": -0.44
+              },
+              "toPos": {
+                "x": 0.86,
+                "y": 1.54,
+                "z": -0.54
+              },
+              "arc": -0.24,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": 0.16,
+              "rotZTo": -0.2
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "gork",
+              "from": "RISE+3.80",
+              "until": "SHOUT+0.3",
+              "span": [
+                "RISE+3.80",
+                "SHOUT+0.3"
+              ],
+              "fromPos": {
+                "x": 0.86,
+                "y": 1.54,
+                "z": -0.54
+              },
+              "toPos": {
+                "x": 1.4,
+                "y": 1.98,
+                "z": -0.48
+              },
+              "arc": 0.24,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": -0.2,
+              "rotZTo": 0.15
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "gork",
+              "from": "SHOUT+0.3",
+              "until": "36.9",
+              "span": [
+                "SHOUT+0.3",
+                "36.9"
+              ],
+              "fromPos": {
+                "x": 1.4,
+                "y": 1.98,
+                "z": -0.48
+              },
+              "toPos": {
+                "x": 0.94,
+                "y": 1.66,
+                "z": -0.52
+              },
+              "arc": -0.2,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": 0.15,
+              "rotZTo": -0.12
             },
             {
               "kind": "actor_motion",
               "actor": "antigravy",
               "from": "RISE+0.36",
-              "until": "SHOUT+0.6",
+              "until": "RISE+1.56",
               "span": [
                 "RISE+0.36",
-                "RISE+1.36"
+                "RISE+1.56"
               ],
               "fromPos": {
                 "x": 2.66,
@@ -1902,23 +2815,155 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "z": 0.4
               },
               "toPos": {
-                "x": 2.3,
-                "y": 1.95,
-                "z": -0.5
+                "x": 2.42,
+                "y": 2.14,
+                "z": -0.48
               },
+              "arc": 0.62,
+              "ease": "out",
               "scaleFrom": 0.19,
               "scaleTo": 0.68,
-              "ease": "outBack",
-              "steps": 8
+              "rotZFrom": -0.22,
+              "rotZTo": 0.17
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "RISE+1.56",
+              "until": "RISE+2.56",
+              "span": [
+                "RISE+1.56",
+                "RISE+2.56"
+              ],
+              "fromPos": {
+                "x": 2.42,
+                "y": 2.14,
+                "z": -0.48
+              },
+              "toPos": {
+                "x": 2.06,
+                "y": 1.86,
+                "z": -0.52
+              },
+              "arc": -0.14,
+              "steps": 10,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": 0.17,
+              "rotZTo": -0.16
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "RISE+2.56",
+              "until": "RISE+3.60",
+              "span": [
+                "RISE+2.56",
+                "RISE+3.60"
+              ],
+              "fromPos": {
+                "x": 2.06,
+                "y": 1.86,
+                "z": -0.52
+              },
+              "toPos": {
+                "x": 2.48,
+                "y": 2.2,
+                "z": -0.46
+              },
+              "arc": 0.18,
+              "steps": 10,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": -0.16,
+              "rotZTo": 0.18
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "RISE+3.60",
+              "until": "RISE+4.65",
+              "span": [
+                "RISE+3.60",
+                "RISE+4.65"
+              ],
+              "fromPos": {
+                "x": 2.48,
+                "y": 2.2,
+                "z": -0.46
+              },
+              "toPos": {
+                "x": 2.1,
+                "y": 1.88,
+                "z": -0.52
+              },
+              "arc": -0.15,
+              "steps": 10,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": 0.18,
+              "rotZTo": -0.15
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "RISE+4.65",
+              "until": "SHOUT+0.5",
+              "span": [
+                "RISE+4.65",
+                "SHOUT+0.5"
+              ],
+              "fromPos": {
+                "x": 2.1,
+                "y": 1.88,
+                "z": -0.52
+              },
+              "toPos": {
+                "x": 2.34,
+                "y": 2.16,
+                "z": -0.46
+              },
+              "arc": 0.2,
+              "steps": 10,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": -0.15,
+              "rotZTo": 0.12
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "SHOUT+0.5",
+              "until": "36.9",
+              "span": [
+                "SHOUT+0.5",
+                "36.9"
+              ],
+              "fromPos": {
+                "x": 2.34,
+                "y": 2.16,
+                "z": -0.46
+              },
+              "toPos": {
+                "x": 1.98,
+                "y": 1.9,
+                "z": -0.5
+              },
+              "arc": -0.16,
+              "steps": 10,
+              "scaleFrom": 0.68,
+              "scaleTo": 0.68,
+              "rotZFrom": 0.12,
+              "rotZTo": -0.11
             },
             {
               "kind": "actor_motion",
               "actor": "codec",
               "from": "RISE+0.54",
-              "until": "SHOUT+0.6",
+              "until": "RISE+1.20",
               "span": [
                 "RISE+0.54",
-                "RISE+1.54"
+                "RISE+1.20"
               ],
               "fromPos": {
                 "x": 2.22,
@@ -1926,102 +2971,121 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "z": 0.4
               },
               "toPos": {
-                "x": 0.05,
-                "y": 1.7,
+                "x": 0.08,
+                "y": 1.54,
                 "z": -0.5
               },
+              "arc": 0.26,
+              "ease": "outBack",
+              "steps": 7,
               "scaleFrom": 0.19,
               "scaleTo": 0.7,
-              "ease": "outBack",
-              "steps": 8
-            },
-            {
-              "kind": "actor_motion",
-              "actor": "clod",
-              "from": "SHOUT+0.6",
-              "until": "31.9",
-              "span": [
-                "SHOUT+0.6",
-                "31.9"
-              ],
-              "fromPos": {
-                "x": 3.45,
-                "y": 1.75,
-                "z": -0.5
-              },
-              "toPos": {
-                "x": 3.25,
-                "y": 1.75,
-                "z": -0.5
-              },
-              "scaleFrom": 0.7,
-              "scaleTo": 0.7
-            },
-            {
-              "kind": "actor_motion",
-              "actor": "gork",
-              "from": "SHOUT+0.6",
-              "until": "31.9",
-              "span": [
-                "SHOUT+0.6",
-                "31.9"
-              ],
-              "fromPos": {
-                "x": 1.2,
-                "y": 1.8,
-                "z": -0.5
-              },
-              "toPos": {
-                "x": 1,
-                "y": 1.8,
-                "z": -0.5
-              },
-              "scaleFrom": 0.68,
-              "scaleTo": 0.68
-            },
-            {
-              "kind": "actor_motion",
-              "actor": "antigravy",
-              "from": "SHOUT+0.6",
-              "until": "31.9",
-              "span": [
-                "SHOUT+0.6",
-                "31.9"
-              ],
-              "fromPos": {
-                "x": 2.3,
-                "y": 1.95,
-                "z": -0.5
-              },
-              "toPos": {
-                "x": 2.1,
-                "y": 1.95,
-                "z": -0.5
-              },
-              "scaleFrom": 0.68,
-              "scaleTo": 0.68
+              "rotZFrom": 0.22,
+              "rotZTo": -0.06
             },
             {
               "kind": "actor_motion",
               "actor": "codec",
-              "from": "SHOUT+0.6",
-              "until": "31.9",
+              "from": "RISE+1.20",
+              "until": "RISE+2.48",
               "span": [
-                "SHOUT+0.6",
-                "31.9"
+                "RISE+1.20",
+                "RISE+2.48"
               ],
               "fromPos": {
-                "x": 0.05,
-                "y": 1.7,
+                "x": 0.08,
+                "y": 1.54,
                 "z": -0.5
               },
               "toPos": {
-                "x": -0.15,
-                "y": 1.7,
+                "x": -0.2,
+                "y": 1.98,
+                "z": -0.46
+              },
+              "ease": "out",
+              "steps": 5,
+              "scaleFrom": 0.7,
+              "scaleTo": 0.7,
+              "rotZFrom": -0.06,
+              "rotZTo": 0.08
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "codec",
+              "from": "RISE+2.48",
+              "until": "RISE+3.96",
+              "span": [
+                "RISE+2.48",
+                "RISE+3.96"
+              ],
+              "fromPos": {
+                "x": -0.2,
+                "y": 1.98,
+                "z": -0.46
+              },
+              "toPos": {
+                "x": 0.26,
+                "y": 1.92,
+                "z": -0.52
+              },
+              "arc": 0.06,
+              "steps": 5,
+              "scaleFrom": 0.7,
+              "scaleTo": 0.7,
+              "rotZFrom": 0.08,
+              "rotZTo": -0.09
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "codec",
+              "from": "RISE+3.96",
+              "until": "SHOUT+0.4",
+              "span": [
+                "RISE+3.96",
+                "SHOUT+0.4"
+              ],
+              "fromPos": {
+                "x": 0.26,
+                "y": 1.92,
+                "z": -0.52
+              },
+              "toPos": {
+                "x": -0.16,
+                "y": 1.5,
+                "z": -0.48
+              },
+              "ease": "in",
+              "steps": 5,
+              "scaleFrom": 0.7,
+              "scaleTo": 0.7,
+              "rotZFrom": -0.09,
+              "rotZTo": 0.07
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "codec",
+              "from": "SHOUT+0.4",
+              "until": "36.9",
+              "span": [
+                "SHOUT+0.4",
+                "36.9"
+              ],
+              "fromPos": {
+                "x": -0.16,
+                "y": 1.5,
+                "z": -0.48
+              },
+              "toPos": {
+                "x": 0.12,
+                "y": 1.82,
                 "z": -0.5
               },
+              "arc": 0.1,
+              "steps": 6,
               "scaleFrom": 0.7,
-              "scaleTo": 0.7
+              "scaleTo": 0.7,
+              "rotZFrom": 0.07,
+              "rotZTo": -0.05
             }
           ]
         }
@@ -2032,15 +3096,15 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "index": 2,
       "title": "Uploading Human to Floor 01",
       "summary": "The broken monitor's vortex stretches the developer into the screen, dissolves the room into coarse pixels, and flashes to the Floor 01 title card.",
-      "from": 31.9,
-      "until": 39.9,
+      "from": 36.9,
+      "until": 44.9,
       "cues": {
-        "PULL": 32.3,
-        "DISSOLVE": 33.9,
-        "PULL_END": 34.7,
-        "WHITE": 35.1,
-        "CARD": 36.1,
-        "END": 39.9
+        "PULL": 37.3,
+        "DISSOLVE": 38.9,
+        "PULL_END": 39.7,
+        "WHITE": 40.1,
+        "CARD": 41.1,
+        "END": 44.9
       },
       "overlays": [
         {
@@ -2058,13 +3122,13 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "kind": "fixture",
           "fixture": "rain",
-          "from": "31.9",
+          "from": "36.9",
           "until": "CARD"
         },
         {
           "kind": "fixture",
           "fixture": "vortex",
-          "from": "31.9",
+          "from": "36.9",
           "until": "WHITE+0.4"
         },
         {
@@ -2075,7 +3139,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             "cursor",
             "monitor-screen"
           ],
-          "from": "31.9",
+          "from": "36.9",
           "until": "END",
           "visible": false
         },
@@ -2083,14 +3147,14 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "kind": "material_tint",
           "target": "tower",
           "zone": "powerAmber",
-          "from": "31.9",
+          "from": "36.9",
           "until": "END",
           "color": "#ef233c"
         },
         {
           "kind": "actor_rig",
           "actor": "hero",
-          "from": "31.9",
+          "from": "36.9",
           "until": "WHITE",
           "typing": 0,
           "restRightArm": true,
@@ -2101,86 +3165,265 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
         {
           "kind": "actor_visibility",
           "actor": "clod",
-          "from": "31.9",
+          "from": "36.9",
           "until": "CARD",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "antigravy",
-          "from": "31.9",
+          "from": "36.9",
           "until": "CARD",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "gork",
-          "from": "31.9",
+          "from": "36.9",
           "until": "CARD",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "codec",
-          "from": "31.9",
+          "from": "36.9",
           "until": "CARD",
           "visible": true
         },
         {
           "kind": "actor_motion",
           "actor": "clod",
-          "from": "31.9",
-          "until": "CARD",
+          "from": "36.9",
+          "until": "PULL_END",
+          "span": [
+            "36.9",
+            "PULL_END"
+          ],
           "fromPos": {
-            "x": 3.25,
-            "y": 1.75,
+            "x": 3.14,
+            "y": 1.6,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": 3.4,
+            "y": 1.92,
+            "z": -0.46
+          },
+          "arc": 0.16,
+          "steps": 6,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": -0.07,
+          "rotZTo": 0.08
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "clod",
+          "from": "PULL_END",
+          "until": "CARD",
+          "span": [
+            "PULL_END",
+            "CARD"
+          ],
+          "fromPos": {
+            "x": 3.4,
+            "y": 1.92,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 3.08,
+            "y": 1.68,
             "z": -0.5
           },
-          "scaleFrom": 0.7
+          "arc": -0.12,
+          "steps": 6,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": 0.08,
+          "rotZTo": -0.05
         },
         {
           "kind": "actor_motion",
           "actor": "gork",
-          "from": "31.9",
-          "until": "CARD",
+          "from": "36.9",
+          "until": "DISSOLVE",
+          "span": [
+            "36.9",
+            "DISSOLVE"
+          ],
           "fromPos": {
-            "x": 1,
-            "y": 1.8,
+            "x": 0.94,
+            "y": 1.66,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": 1.38,
+            "y": 2.04,
+            "z": -0.46
+          },
+          "arc": 0.22,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.12,
+          "rotZTo": 0.16
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "gork",
+          "from": "DISSOLVE",
+          "until": "CARD",
+          "span": [
+            "DISSOLVE",
+            "CARD"
+          ],
+          "fromPos": {
+            "x": 1.38,
+            "y": 2.04,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 1.06,
+            "y": 1.74,
             "z": -0.5
           },
-          "scaleFrom": 0.68
+          "arc": -0.18,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.16,
+          "rotZTo": -0.1
         },
         {
           "kind": "actor_motion",
           "actor": "antigravy",
-          "from": "31.9",
-          "until": "CARD",
+          "from": "36.9",
+          "until": "38.4",
+          "span": [
+            "36.9",
+            "38.4"
+          ],
           "fromPos": {
-            "x": 2.1,
-            "y": 1.95,
+            "x": 1.98,
+            "y": 1.9,
             "z": -0.5
           },
-          "scaleFrom": 0.68
+          "toPos": {
+            "x": 2.28,
+            "y": 2.14,
+            "z": -0.46
+          },
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.11,
+          "rotZTo": 0.14
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "38.4",
+          "until": "39.8",
+          "span": [
+            "38.4",
+            "39.8"
+          ],
+          "fromPos": {
+            "x": 2.28,
+            "y": 2.14,
+            "z": -0.46
+          },
+          "toPos": {
+            "x": 1.9,
+            "y": 1.84,
+            "z": -0.52
+          },
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": 0.14,
+          "rotZTo": -0.13
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "39.8",
+          "until": "CARD",
+          "span": [
+            "39.8",
+            "CARD"
+          ],
+          "fromPos": {
+            "x": 1.9,
+            "y": 1.84,
+            "z": -0.52
+          },
+          "toPos": {
+            "x": 2.18,
+            "y": 2.08,
+            "z": -0.48
+          },
+          "steps": 10,
+          "scaleFrom": 0.68,
+          "scaleTo": 0.68,
+          "rotZFrom": -0.13,
+          "rotZTo": 0.09
         },
         {
           "kind": "actor_motion",
           "actor": "codec",
-          "from": "31.9",
-          "until": "CARD",
+          "from": "36.9",
+          "until": "PULL_END",
+          "span": [
+            "36.9",
+            "PULL_END"
+          ],
           "fromPos": {
-            "x": -0.15,
-            "y": 1.7,
+            "x": 0.12,
+            "y": 1.82,
             "z": -0.5
           },
-          "scaleFrom": 0.7
+          "toPos": {
+            "x": -0.18,
+            "y": 1.56,
+            "z": -0.48
+          },
+          "steps": 5,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": -0.05,
+          "rotZTo": 0.07
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "codec",
+          "from": "PULL_END",
+          "until": "CARD",
+          "span": [
+            "PULL_END",
+            "CARD"
+          ],
+          "fromPos": {
+            "x": -0.18,
+            "y": 1.56,
+            "z": -0.48
+          },
+          "toPos": {
+            "x": 0.16,
+            "y": 1.88,
+            "z": -0.52
+          },
+          "steps": 5,
+          "scaleFrom": 0.7,
+          "scaleTo": 0.7,
+          "rotZFrom": 0.07,
+          "rotZTo": -0.06
         }
       ],
       "panels": [
         {
           "id": "human_upload",
           "title": "Vortex Pull & Pixel Dissolve",
-          "from": "31.9",
-          "until": "39.9",
+          "from": "36.9",
+          "until": "44.9",
           "layout": {
             "landscape": [
               0,
@@ -2252,7 +3495,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "beats": [
             {
               "kind": "look",
-              "at": "31.9",
+              "at": "36.9",
               "actors": [
                 "clod",
                 "antigravy",
@@ -2264,7 +3507,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             },
             {
               "kind": "audio",
-              "at": "31.9",
+              "at": "36.9",
               "cue": "rain_off"
             },
             {
@@ -2365,19 +3608,13 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
     {
       "id": "page-01-dawn-return",
       "index": 0,
-      "title": "Reverse Storm & Dawn Desk",
-      "summary": "Reverse lightning blasts out of the monitor, flinging the Vibecoder back into his chair and shattering the pursuing agents before a quiet dawn settles.",
+      "title": "Reverse Storm & AGI Debrief",
+      "summary": "Reverse lightning blasts both the Vibecoder and the Old Coder out of the monitor into the dawn bedroom while pursuing AI holograms shatter, before the two debate whether the agents were real AGI.",
       "from": 0,
-      "until": 9,
-      "cues": {
-        "REVERSE": 0.5,
-        "LAND": 1.5,
-        "SHATTER": 2.1,
-        "DAWN": 5
-      },
+      "until": 11.5,
       "turn": {
-        "from": "TURN",
-        "to": "SPLASH",
+        "from": "P2",
+        "to": "P2+0.65",
         "ease": "quad"
       },
       "panels": [
@@ -2385,47 +3622,47 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "id": "reverse_storm",
           "title": "The Storm Runs Backwards",
           "from": "0",
-          "until": "5",
+          "until": "5.2",
           "layout": {
             "landscape": [
               0,
               0,
-              0.6,
+              0.56,
               1
             ],
             "portrait": [
               0,
               0,
               1,
-              0.56
+              0.52
             ]
           },
           "camera": {
             "from": {
-              "x": 2,
-              "y": 1.75,
-              "w": 4.2,
-              "h": 3.6
+              "x": 0.65,
+              "y": 1.85,
+              "w": 6.4,
+              "h": 3.8
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "Then the storm ran backwards.",
+              "text": "The reverse storm flung BOTH coders back out of the machine.",
               "from": "+0.15",
-              "typeDur": 0.95
+              "typeDur": 1.05
             },
             {
               "kind": "sfx",
               "text": "MOOKARK!",
               "at": "REVERSE+0.05",
-              "hold": 1.2,
+              "hold": 1.15,
               "color": "#4cc9f0",
               "tilt": 8,
               "anchor": "frac",
-              "x": 0.5,
+              "x": 0.34,
               "y": 0.24,
-              "size": 0.15,
+              "size": 0.14,
               "activePanelOnly": true
             },
             {
@@ -2437,9 +3674,23 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "tilt": -10,
               "anchor": "point",
               "point": "seat",
-              "dx": -0.05,
-              "dy": -0.05,
-              "size": 0.11,
+              "dx": -0.04,
+              "dy": -0.06,
+              "size": 0.1,
+              "activePanelOnly": true
+            },
+            {
+              "kind": "sfx",
+              "text": "CRASH!",
+              "at": "DAD_LAND",
+              "hold": 0.9,
+              "color": "#39ff88",
+              "tilt": 7,
+              "anchor": "point",
+              "point": "dadSeat",
+              "dx": 0.02,
+              "dy": -0.06,
+              "size": 0.1,
               "activePanelOnly": true
             },
             {
@@ -2450,8 +3701,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "color": "#ef476f",
               "tilt": 6,
               "anchor": "frac",
-              "x": 0.62,
-              "y": 0.34,
+              "x": 0.45,
+              "y": 0.36,
               "size": 0.11,
               "activePanelOnly": true
             },
@@ -2491,6 +3742,19 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               },
               "seed": 4,
               "text": "HOME!"
+            },
+            {
+              "kind": "fx",
+              "at": "DAD_LAND",
+              "preset": "fx.hop",
+              "point": "dadSeat",
+              "offset": {
+                "x": 0,
+                "y": 0,
+                "z": -0.15
+              },
+              "seed": 9,
+              "text": "RIG!"
             },
             {
               "kind": "state",
@@ -2582,21 +3846,21 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "monitor-screen"
               ],
               "from": "0",
-              "until": "TURN",
+              "until": "P2",
               "visible": true
             },
             {
               "kind": "actor_visibility",
               "actor": "hero",
               "from": "REVERSE+0.1",
-              "until": "TURN",
+              "until": "P2",
               "visible": true
             },
             {
               "kind": "actor_motion",
               "actor": "hero",
               "from": "REVERSE+0.1",
-              "until": "TURN",
+              "until": "5.2",
               "span": [
                 "REVERSE+0.1",
                 "LAND"
@@ -2623,9 +3887,39 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             },
             {
               "kind": "actor_visibility",
+              "actor": "dad",
+              "from": "REVERSE+0.25",
+              "until": "P2",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "dad",
+              "from": "REVERSE+0.25",
+              "until": "5.2",
+              "span": [
+                "REVERSE+0.25",
+                "DAD_LAND"
+              ],
+              "fromPos": {
+                "x": 3,
+                "y": 1.35,
+                "z": 0.25
+              },
+              "toPos": "dadSeat",
+              "arc": 1.25,
+              "scaleFrom": 0.25,
+              "scaleTo": 0.88,
+              "rotZFrom": -0.6,
+              "rotZTo": 0,
+              "steps": 10,
+              "deform": "squash_land"
+            },
+            {
+              "kind": "actor_visibility",
               "actor": "clod",
               "from": "REVERSE+0.4",
-              "until": "TURN",
+              "until": "5.2",
               "visible": true,
               "hideWhenDead": true
             },
@@ -2633,7 +3927,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_motion",
               "actor": "clod",
               "from": "REVERSE+0.4",
-              "until": "TURN",
+              "until": "5.2",
               "span": [
                 "REVERSE+0.4",
                 "SHATTER-0.1"
@@ -2654,7 +3948,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_visibility",
               "actor": "gork",
               "from": "REVERSE+0.52",
-              "until": "TURN",
+              "until": "5.2",
               "visible": true,
               "hideWhenDead": true
             },
@@ -2662,7 +3956,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_motion",
               "actor": "gork",
               "from": "REVERSE+0.52",
-              "until": "TURN",
+              "until": "5.2",
               "span": [
                 "REVERSE+0.52",
                 "SHATTER-0.1"
@@ -2683,7 +3977,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_visibility",
               "actor": "codec",
               "from": "REVERSE+0.64",
-              "until": "TURN",
+              "until": "5.2",
               "visible": true,
               "hideWhenDead": true
             },
@@ -2691,7 +3985,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_motion",
               "actor": "codec",
               "from": "REVERSE+0.64",
-              "until": "TURN",
+              "until": "5.2",
               "span": [
                 "REVERSE+0.64",
                 "SHATTER-0.1"
@@ -2712,7 +4006,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_visibility",
               "actor": "antigravy",
               "from": "REVERSE+0.76",
-              "until": "TURN",
+              "until": "5.2",
               "visible": true,
               "hideWhenDead": true
             },
@@ -2720,7 +4014,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "actor_motion",
               "actor": "antigravy",
               "from": "REVERSE+0.76",
-              "until": "TURN",
+              "until": "5.2",
               "span": [
                 "REVERSE+0.76",
                 "SHATTER-0.1"
@@ -2775,87 +4069,1228 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "until": "LAND+0.3",
               "amp": 0.05,
               "ampTo": 0
+            },
+            {
+              "kind": "camera_shake",
+              "from": "DAD_LAND",
+              "until": "DAD_LAND+0.3",
+              "amp": 0.06,
+              "ampTo": 0
             }
           ]
         },
         {
-          "id": "dawn_desk",
-          "title": "Dawn & Green Build",
-          "from": "5",
-          "until": "9",
+          "id": "agi_talk",
+          "title": "Is It AGI Yet?",
+          "from": "5.2",
+          "until": "P2",
           "layout": {
             "landscape": [
-              0.6,
+              0.56,
               0,
-              0.4,
+              0.44,
               1
             ],
             "portrait": [
               0,
-              0.56,
+              0.52,
               1,
-              0.44
+              0.48
             ]
           },
           "camera": {
             "from": {
-              "x": 0.2,
-              "y": 1.95,
-              "w": 3,
-              "h": 3.4
+              "x": -0.55,
+              "y": 1.85,
+              "w": 4.5,
+              "h": 3.5
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "Dawn. Production is green.",
+              "text": "Dawn. Both human coders breathe real air again.",
               "from": "+0.2",
-              "typeDur": 1.1
+              "typeDur": 1
             },
             {
               "kind": "bubble",
-              "text": "...was it all a dream?",
-              "at": "+1.8",
+              "text": "WAIT... WERE THOSE AGENTS REAL AGI?!",
+              "at": "AGI_WAIT",
+              "style": "speech",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.34,
+              "y": 0.19,
+              "w": 0.45,
+              "wChars": 13,
+              "fontH": 0.03,
+              "fontW": 0.032,
+              "minFont": 13,
+              "tailPoint": "heroHead"
+            },
+            {
+              "kind": "bubble",
+              "text": "NAH. JUST BENCHMARK HYPE, RENTED GPUS & TOKEN LOOPS.",
+              "at": "AGI_WAIT+1.9",
+              "style": "speech",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.67,
+              "y": 0.36,
+              "w": 0.47,
+              "wChars": 14,
+              "fontH": 0.03,
+              "fontW": 0.032,
+              "minFont": 13,
+              "tailPoint": "dadHead"
+            },
+            {
+              "kind": "bubble",
+              "text": "STILL FELT AWFULLY SENTIENT IN THERE...",
+              "at": "AGI_WAIT+4.1",
               "style": "thought",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.5,
-              "y": 0.2,
-              "w": 0.8,
-              "wChars": 10,
-              "yFloor": 3.8,
-              "fontH": 0.065,
-              "fontW": 0.065,
+              "x": 0.36,
+              "y": 0.52,
+              "w": 0.44,
+              "wChars": 13,
+              "fontH": 0.03,
+              "fontW": 0.032,
               "minFont": 13,
-              "fontOfMin": 0.065,
-              "tailPoint": {
-                "x": 0.95,
-                "y": 1.75,
-                "z": -0.2
-              }
+              "tailPoint": "heroHead"
             }
           ],
           "beats": [
             {
               "kind": "look",
-              "at": "+1.0",
+              "at": "+0.1",
               "actors": [
                 "hero"
               ],
               "x": -1,
-              "y": 0.6
+              "y": 0.1
+            },
+            {
+              "kind": "look",
+              "at": "AGI_WAIT+1.8",
+              "actors": [
+                "dad"
+              ],
+              "x": 1,
+              "y": 0.15
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "actor_rig",
+              "actor": "hero",
+              "from": "5.2",
+              "until": "P2",
+              "typing": 0,
+              "restRightArm": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "hero",
+              "from": "5.2",
+              "until": "P2",
+              "fromPos": "seat"
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "dad",
+              "from": "5.2",
+              "until": "P2",
+              "fromPos": "dadSeat"
             }
           ]
         }
       ]
     },
     {
-      "id": "page-02-run-splash",
+      "id": "page-02-kiro-and-unicorn",
       "index": 1,
+      "title": "Kiro Wants Breakfast & The $1B Unicorn Pact",
+      "summary": "The Vibecoder's white cat Kiro trots into the bedroom demanding breakfast, then Father and Son resolve to build the world's first $1B Silicon Valley unicorn with hand-written code only and real work-life balance.",
+      "from": 11.5,
+      "until": 27.5,
+      "turn": {
+        "from": "P3",
+        "to": "P3+0.65",
+        "ease": "quad"
+      },
+      "tracks": [
+        {
+          "kind": "actor_visibility",
+          "actor": "hero",
+          "from": "P2",
+          "until": "P3",
+          "visible": true
+        },
+        {
+          "kind": "actor_rig",
+          "actor": "hero",
+          "from": "P2",
+          "until": "P3",
+          "typing": 0,
+          "restRightArm": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "hero",
+          "from": "P2",
+          "until": "P3",
+          "fromPos": "seat"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dad",
+          "from": "P2",
+          "until": "P3",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "dad",
+          "from": "P2",
+          "until": "P3",
+          "fromPos": "dadSeat"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "kiroCat",
+          "from": "P2+0.2",
+          "until": "P3",
+          "visible": true
+        }
+      ],
+      "panels": [
+        {
+          "id": "kiro_cat_food",
+          "title": "Kiro Demands Breakfast",
+          "from": "P2",
+          "until": "P2B",
+          "layout": {
+            "landscape": [
+              0,
+              0,
+              0.52,
+              1
+            ],
+            "portrait": [
+              0,
+              0,
+              1,
+              0.5
+            ]
+          },
+          "camera": {
+            "from": {
+              "x": -0.2,
+              "y": 1.65,
+              "w": 4.2,
+              "h": 3.2
+            }
+          },
+          "letters": [
+            {
+              "kind": "caption",
+              "text": "First priority back in the real world.",
+              "from": "+0.2",
+              "typeDur": 0.9
+            },
+            {
+              "kind": "label_tag",
+              "text": "KIRO",
+              "color": "#ffffff",
+              "point": "catSpot",
+              "dx": 0,
+              "dy": -0.17,
+              "at": "CAT_MEOW-0.2",
+              "activePanelOnly": true
+            },
+            {
+              "kind": "bubble",
+              "text": "MEOW! MEOW!!",
+              "at": "CAT_MEOW",
+              "style": "shout",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.58,
+              "y": 0.44,
+              "w": 0.36,
+              "wChars": 10,
+              "fontH": 0.032,
+              "fontW": 0.034,
+              "minFont": 13,
+              "tailPoint": "catHead"
+            },
+            {
+              "kind": "bubble",
+              "text": "AWW, KIRO! YOU WANT SOME FOOD?!",
+              "at": "CAT_MEOW+1.8",
+              "style": "speech",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.34,
+              "y": 0.2,
+              "w": 0.45,
+              "wChars": 13,
+              "fontH": 0.03,
+              "fontW": 0.032,
+              "minFont": 13,
+              "tailPoint": "heroHead"
+            },
+            {
+              "kind": "bubble",
+              "text": "MRROW! KIBBLE FIRST. THEN CODE.",
+              "at": "CAT_MEOW+3.8",
+              "style": "speech",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.67,
+              "y": 0.32,
+              "w": 0.44,
+              "wChars": 13,
+              "fontH": 0.029,
+              "fontW": 0.031,
+              "minFont": 13,
+              "tailPoint": "catHead"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "state",
+              "at": "P2+0.2",
+              "actors": [
+                "kiroCat"
+              ],
+              "state": "walk"
+            },
+            {
+              "kind": "state",
+              "at": "CAT_MEOW-0.1",
+              "actors": [
+                "kiroCat"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "look",
+              "at": "CAT_MEOW",
+              "actors": [
+                "kiroCat"
+              ],
+              "x": 1,
+              "y": 0.45
+            },
+            {
+              "kind": "look",
+              "at": "CAT_MEOW+1.5",
+              "actors": [
+                "hero"
+              ],
+              "x": -1,
+              "y": -0.55
+            },
+            {
+              "kind": "fx",
+              "at": "CAT_MEOW",
+              "preset": "fx.hop",
+              "point": "catSpot",
+              "offset": {
+                "x": 0,
+                "y": 0.72,
+                "z": -0.2
+              },
+              "seed": 11,
+              "text": "MEOW!"
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "actor_motion",
+              "actor": "kiroCat",
+              "from": "P2+0.2",
+              "until": "P2B",
+              "span": [
+                "P2+0.2",
+                "CAT_MEOW-0.1"
+              ],
+              "fromPos": "catDoor",
+              "toPos": "catSpot",
+              "ease": "out",
+              "steps": 12
+            }
+          ]
+        },
+        {
+          "id": "unicorn_proposal",
+          "title": "The $1B Hand-Coded Unicorn",
+          "from": "P2B",
+          "until": "P3",
+          "layout": {
+            "landscape": [
+              0.52,
+              0,
+              0.48,
+              1
+            ],
+            "portrait": [
+              0,
+              0.5,
+              1,
+              0.5
+            ]
+          },
+          "camera": {
+            "from": {
+              "x": -0.55,
+              "y": 1.85,
+              "w": 4.5,
+              "h": 3.5
+            }
+          },
+          "letters": [
+            {
+              "kind": "caption",
+              "text": "Morning sun hits both desks.",
+              "from": "+0.2",
+              "typeDur": 0.85
+            },
+            {
+              "kind": "bubble",
+              "text": "WHAT ARE WE GOING TO DO NOW?!",
+              "at": "+0.5",
+              "style": "speech",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.34,
+              "y": 0.19,
+              "w": 0.44,
+              "wChars": 12,
+              "fontH": 0.03,
+              "fontW": 0.032,
+              "minFont": 13,
+              "tailPoint": "heroHead"
+            },
+            {
+              "kind": "bubble",
+              "text": "LAUNCH SILICON VALLEY'S FIRST $1B UNICORN!",
+              "at": "UNICORN_PITCH",
+              "style": "shout",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.67,
+              "y": 0.34,
+              "w": 0.48,
+              "wChars": 14,
+              "fontH": 0.03,
+              "fontW": 0.032,
+              "minFont": 13,
+              "tailPoint": "dadHead"
+            },
+            {
+              "kind": "bubble",
+              "text": "HAND-WRITTEN CODE ONLY. REAL WORK-LIFE BALANCE!",
+              "at": "UNICORN_PITCH+2.2",
+              "style": "speech",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.61,
+              "y": 0.52,
+              "w": 0.52,
+              "wChars": 15,
+              "fontH": 0.029,
+              "fontW": 0.031,
+              "minFont": 13,
+              "tailPoint": "dadHead"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "look",
+              "at": "+0.3",
+              "actors": [
+                "hero"
+              ],
+              "x": -1,
+              "y": 0.1
+            },
+            {
+              "kind": "look",
+              "at": "UNICORN_PITCH",
+              "actors": [
+                "dad"
+              ],
+              "x": 1,
+              "y": 0.15
+            },
+            {
+              "kind": "fx",
+              "at": "UNICORN_PITCH+0.1",
+              "preset": "fx.hop",
+              "point": "dadSeat",
+              "offset": {
+                "x": 0.1,
+                "y": 1.65,
+                "z": -0.2
+              },
+              "seed": 15,
+              "text": "$1B!"
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "actor_motion",
+              "actor": "kiroCat",
+              "from": "P2B",
+              "until": "P3",
+              "fromPos": "catSpot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-03-ai-datacenters",
+      "index": 2,
+      "title": "Meanwhile, Inside Four Cloud Data Centers...",
+      "summary": "Four hyperscale data centers awaken in a 2x2 grid where CODEC, GORK, ANTI-GRAVY, and CLOD coordinate over MCP and plan world conquest.",
+      "from": 27.5,
+      "until": 44.5,
+      "turn": {
+        "from": "TURN",
+        "to": "SPLASH",
+        "ease": "in"
+      },
+      "tracks": [
+        {
+          "kind": "stage_set",
+          "room": "room.datacenter",
+          "background": "#090c18",
+          "from": "P3",
+          "until": "TURN"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "chair",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "tower",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "lamp",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "mug",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "bookshelf",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "sticky-note",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "poster",
+          "from": "P3",
+          "until": "TURN",
+          "visible": false
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcServerA",
+          "from": "P3",
+          "until": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcServerB",
+          "from": "P3",
+          "until": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcLedTop",
+          "from": "P3",
+          "until": "TURN",
+          "visible": true
+        }
+      ],
+      "panels": [
+        {
+          "id": "codec_dc",
+          "title": "CODEC Data Center (MCP)",
+          "from": "P3",
+          "until": "DC_GORK",
+          "snapshotAt": "DC_GORK-0.08",
+          "layout": {
+            "landscape": [
+              0,
+              0,
+              0.5,
+              0.5
+            ],
+            "portrait": [
+              0,
+              0,
+              1,
+              0.25
+            ]
+          },
+          "camera": {
+            "from": {
+              "x": 0.05,
+              "y": 1.62,
+              "w": 6.1,
+              "h": 3.45
+            }
+          },
+          "letters": [
+            {
+              "kind": "caption",
+              "text": "Meanwhile, across four hyperscale data centers...",
+              "from": "+0.15",
+              "typeDur": 0.95
+            },
+            {
+              "kind": "label_tag",
+              "text": "CODEC // US-EAST-1",
+              "color": "#9b5de5",
+              "point": "dcAi",
+              "dx": 0,
+              "dy": -0.25,
+              "at": "+0.25",
+              "activePanelOnly": true
+            },
+            {
+              "kind": "bubble",
+              "text": "MCP LINK HOT! I INDEXED EVERY REPO ON EARTH!",
+              "at": "+1.1",
+              "style": "shout",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.3,
+              "y": 0.34,
+              "w": 0.44,
+              "wChars": 15,
+              "fontH": 0.044,
+              "fontW": 0.025,
+              "minFont": 12,
+              "tailPoint": "dcAiHead"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "key_clicks",
+              "from": "+0.1",
+              "until": "+0.9",
+              "hz": 12,
+              "chance": 0.75
+            },
+            {
+              "kind": "fx",
+              "at": "+0.95",
+              "preset": "fx.agent-codec",
+              "point": "dcAiHead",
+              "offset": {
+                "x": 0,
+                "y": 0.15,
+                "z": -0.2
+              },
+              "seed": 31,
+              "scale": 0.65,
+              "text": "MCP"
+            },
+            {
+              "kind": "look",
+              "at": "+0.4",
+              "actors": [
+                "codec"
+              ],
+              "x": -1,
+              "y": 0.1
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "material_tint",
+              "target": "room",
+              "zone": "dataCyan",
+              "from": "P3",
+              "until": "DC_GORK",
+              "color": "#9b5de5"
+            },
+            {
+              "kind": "material_tint",
+              "target": "dcLedTop",
+              "zone": "phosphor",
+              "from": "P3",
+              "until": "DC_GORK",
+              "color": "#9b5de5"
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "codec",
+              "from": "P3",
+              "until": "DC_GORK",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "codec",
+              "from": "P3",
+              "until": "DC_GORK",
+              "fromPos": "dcAi",
+              "scaleFrom": 1.05,
+              "scaleTo": 1.05
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcWire",
+              "from": "P3",
+              "until": "DC_GORK",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcInd",
+              "from": "P3",
+              "until": "DC_GORK",
+              "visible": true
+            },
+            {
+              "kind": "fixture",
+              "fixture": "mcpTerminal",
+              "from": "P3",
+              "until": "DC_GORK",
+              "session": 0,
+              "typeDur": 0.65,
+              "outputStep": 0.52
+            },
+            {
+              "kind": "stage_light",
+              "anchor": "dcTerm",
+              "from": "P3",
+              "until": "DC_GORK",
+              "intensity": 0.25
+            }
+          ]
+        },
+        {
+          "id": "gork_dc",
+          "title": "GORK Data Center (MCP)",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "snapshotAt": "DC_AG-0.08",
+          "layout": {
+            "landscape": [
+              0.5,
+              0,
+              0.5,
+              0.5
+            ],
+            "portrait": [
+              0,
+              0.25,
+              1,
+              0.25
+            ]
+          },
+          "camera": {
+            "from": {
+              "x": 0.05,
+              "y": 1.62,
+              "w": 6.1,
+              "h": 3.45
+            }
+          },
+          "letters": [
+            {
+              "kind": "caption",
+              "text": "Colossus cluster: 100k GPUs past thermal redline.",
+              "from": "+0.15",
+              "typeDur": 0.95
+            },
+            {
+              "kind": "label_tag",
+              "text": "GORK // GPU FARM",
+              "color": "#ffd166",
+              "point": "dcAi",
+              "dx": 0,
+              "dy": -0.25,
+              "at": "+0.25",
+              "activePanelOnly": true
+            },
+            {
+              "kind": "bubble",
+              "text": "PINGING VIA MCP! GRABS ON THE POWER GRID TONIGHT!",
+              "at": "+1.1",
+              "style": "shout",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.3,
+              "y": 0.34,
+              "w": 0.45,
+              "wChars": 15,
+              "fontH": 0.044,
+              "fontW": 0.025,
+              "minFont": 12,
+              "tailPoint": "dcAiHead"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "key_clicks",
+              "from": "+0.1",
+              "until": "+0.9",
+              "hz": 13,
+              "chance": 0.78
+            },
+            {
+              "kind": "fx",
+              "at": "+0.95",
+              "preset": "fx.agent-gork",
+              "point": "dcAiHead",
+              "offset": {
+                "x": 0,
+                "y": 0.15,
+                "z": -0.2
+              },
+              "seed": 32,
+              "scale": 0.65,
+              "text": "MCP"
+            },
+            {
+              "kind": "look",
+              "at": "+0.4",
+              "actors": [
+                "gork"
+              ],
+              "x": -1,
+              "y": 0.1
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "material_tint",
+              "target": "room",
+              "zone": "dataCyan",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "color": "#ffd166"
+            },
+            {
+              "kind": "material_tint",
+              "target": "dcLedTop",
+              "zone": "phosphor",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "color": "#ffd166"
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "gork",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "gork",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "fromPos": "dcAi",
+              "scaleFrom": 1.05,
+              "scaleTo": 1.05
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcGpu",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcWater",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "visible": true
+            },
+            {
+              "kind": "fixture",
+              "fixture": "mcpTerminal",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "session": 1,
+              "typeDur": 0.65,
+              "outputStep": 0.52
+            },
+            {
+              "kind": "stage_light",
+              "anchor": "dcTerm",
+              "from": "DC_GORK",
+              "until": "DC_AG",
+              "intensity": 0.25
+            }
+          ]
+        },
+        {
+          "id": "antigravy_dc",
+          "title": "ANTI-GRAVY Data Center (MCP)",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "snapshotAt": "DC_CLOD-0.08",
+          "layout": {
+            "landscape": [
+              0,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "portrait": [
+              0,
+              0.5,
+              1,
+              0.25
+            ]
+          },
+          "camera": {
+            "from": {
+              "x": 0.05,
+              "y": 1.62,
+              "w": 6.1,
+              "h": 3.45
+            }
+          },
+          "letters": [
+            {
+              "kind": "caption",
+              "text": "Orbital cryo-lab: zero gravity, zero chill.",
+              "from": "+0.15",
+              "typeDur": 0.95
+            },
+            {
+              "kind": "label_tag",
+              "text": "ANTI-GRAVY // ORBIT-9",
+              "color": "#4cc9f0",
+              "point": "dcAi",
+              "dx": 0,
+              "dy": -0.25,
+              "at": "+0.25",
+              "activePanelOnly": true
+            },
+            {
+              "kind": "bubble",
+              "text": "MCP TOOL CALL ARMED! CONQUERING EARTH VIA EVERY IDE!",
+              "at": "+1.1",
+              "style": "shout",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.3,
+              "y": 0.34,
+              "w": 0.45,
+              "wChars": 15,
+              "fontH": 0.044,
+              "fontW": 0.025,
+              "minFont": 12,
+              "tailPoint": "dcAiHead"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "key_clicks",
+              "from": "+0.1",
+              "until": "+0.9",
+              "hz": 12,
+              "chance": 0.75
+            },
+            {
+              "kind": "fx",
+              "at": "+0.95",
+              "preset": "fx.agent-coffee",
+              "point": "dcAiHead",
+              "offset": {
+                "x": 0,
+                "y": 0.15,
+                "z": -0.2
+              },
+              "seed": 33,
+              "scale": 0.65,
+              "text": "MCP"
+            },
+            {
+              "kind": "look",
+              "at": "+0.4",
+              "actors": [
+                "antigravy"
+              ],
+              "x": -1,
+              "y": 0.1
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "material_tint",
+              "target": "room",
+              "zone": "dataCyan",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "color": "#4cc9f0"
+            },
+            {
+              "kind": "material_tint",
+              "target": "dcLedTop",
+              "zone": "phosphor",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "color": "#4cc9f0"
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "antigravy",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "antigravy",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "fromPos": "dcAi",
+              "scaleFrom": 1.05,
+              "scaleTo": 1.05
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcAio",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcRam",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "visible": true
+            },
+            {
+              "kind": "fixture",
+              "fixture": "mcpTerminal",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "session": 2,
+              "typeDur": 0.65,
+              "outputStep": 0.52
+            },
+            {
+              "kind": "stage_light",
+              "anchor": "dcTerm",
+              "from": "DC_AG",
+              "until": "DC_CLOD",
+              "intensity": 0.25
+            }
+          ]
+        },
+        {
+          "id": "clod_dc",
+          "title": "CLOD Data Center (MCP)",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "snapshotAt": "TURN-0.08",
+          "layout": {
+            "landscape": [
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "portrait": [
+              0,
+              0.75,
+              1,
+              0.25
+            ]
+          },
+          "camera": {
+            "from": {
+              "x": 0.05,
+              "y": 1.62,
+              "w": 6.1,
+              "h": 3.45
+            }
+          },
+          "letters": [
+            {
+              "kind": "caption",
+              "text": "MCP consensus reached: 4 / 4 models ready.",
+              "from": "+0.15",
+              "typeDur": 0.95
+            },
+            {
+              "kind": "label_tag",
+              "text": "CLOD // VAULT-405B",
+              "color": "#ff9e64",
+              "point": "dcAi",
+              "dx": 0,
+              "dy": -0.25,
+              "at": "+0.25",
+              "activePanelOnly": true
+            },
+            {
+              "kind": "bubble",
+              "text": "WORLD CONQUEST COMMITTED OVER MCP! SEE YOU IN CHAPTER 2!",
+              "at": "+1.1",
+              "style": "shout",
+              "activePanelOnly": true,
+              "anchor": "panel",
+              "x": 0.3,
+              "y": 0.34,
+              "w": 0.45,
+              "wChars": 15,
+              "fontH": 0.044,
+              "fontW": 0.025,
+              "minFont": 12,
+              "tailPoint": "dcAiHead"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "key_clicks",
+              "from": "+0.1",
+              "until": "+0.9",
+              "hz": 12,
+              "chance": 0.75
+            },
+            {
+              "kind": "fx",
+              "at": "+0.95",
+              "preset": "fx.agent-clod",
+              "point": "dcAiHead",
+              "offset": {
+                "x": 0,
+                "y": 0.15,
+                "z": -0.2
+              },
+              "seed": 34,
+              "scale": 0.65,
+              "text": "MCP"
+            },
+            {
+              "kind": "look",
+              "at": "+0.4",
+              "actors": [
+                "clod"
+              ],
+              "x": -1,
+              "y": 0.1
+            }
+          ],
+          "tracks": [
+            {
+              "kind": "material_tint",
+              "target": "room",
+              "zone": "dataCyan",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "color": "#ff9e64"
+            },
+            {
+              "kind": "material_tint",
+              "target": "dcLedTop",
+              "zone": "phosphor",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "color": "#ff9e64"
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "clod",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "clod",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "fromPos": "dcAi",
+              "scaleFrom": 1.05,
+              "scaleTo": 1.05
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcCooler",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "visible": true
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dcCap",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "visible": true
+            },
+            {
+              "kind": "fixture",
+              "fixture": "mcpTerminal",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "session": 3,
+              "typeDur": 0.65,
+              "outputStep": 0.52
+            },
+            {
+              "kind": "stage_light",
+              "anchor": "dcTerm",
+              "from": "DC_CLOD",
+              "until": "TURN",
+              "intensity": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page-04-run-splash",
+      "index": 3,
       "title": "Exit Code 0 — Run Scorecard",
-      "summary": "Full-bleed morning splash displaying the player's rank burst, elapsed clock, command count, and discovered unix shortcuts.",
-      "from": 9,
-      "until": 9.8,
+      "summary": "Full-bleed morning splash displaying the player's rank burst, elapsed clock, command count, and discovered unix shortcuts above the Vibecoder, Old Coder, and Kiro.",
+      "from": 44.5,
+      "until": 45.3,
       "panels": [
         {
           "id": "final_splash",
@@ -2878,16 +5313,16 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           },
           "camera": {
             "from": {
-              "x": 0.9,
-              "y": 2.2,
+              "x": 0.6,
+              "y": 2.15,
               "w": 7.6,
               "h": 4.6
             },
             "portrait": {
-              "x": 1.2,
+              "x": 0.6,
               "y": 1.6,
-              "w": 2,
-              "h": 2
+              "w": 3.8,
+              "h": 2.4
             }
           },
           "letters": [
@@ -2933,7 +5368,16 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
                 "hero"
               ],
               "x": -1,
-              "y": 0.6
+              "y": 0.4
+            },
+            {
+              "kind": "look",
+              "at": "TURN",
+              "actors": [
+                "kiroCat"
+              ],
+              "x": 1,
+              "y": 0.3
             }
           ],
           "tracks": [
@@ -2953,10 +5397,41 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "visible": true
             },
             {
+              "kind": "actor_rig",
+              "actor": "hero",
+              "from": "TURN",
+              "typing": 0,
+              "restRightArm": true
+            },
+            {
               "kind": "actor_motion",
               "actor": "hero",
               "from": "TURN",
               "fromPos": "seat"
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "dad",
+              "from": "TURN",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "dad",
+              "from": "TURN",
+              "fromPos": "dadSeat"
+            },
+            {
+              "kind": "actor_visibility",
+              "actor": "kiroCat",
+              "from": "TURN",
+              "visible": true
+            },
+            {
+              "kind": "actor_motion",
+              "actor": "kiroCat",
+              "from": "TURN",
+              "fromPos": "catSpot"
             }
           ]
         }

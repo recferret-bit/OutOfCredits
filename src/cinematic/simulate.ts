@@ -1,5 +1,6 @@
 import { ANIM_STATE_IDS } from '../procgen/anim/states.js';
 import { ZONE_IDS } from '../procgen/core/palette.js';
+import { ModelCatalog } from '../procgen/index.js';
 import { cssHex, resolvePoint, resolveTime } from './expr.js';
 import type { ComixPack, PanelBeat, PanelLetter, SceneTrack } from './spec-types.js';
 import { activePanelAt, compileTimeline, resolveSkipTarget, type ResolvedTimeline } from './timeline.js';
@@ -111,6 +112,11 @@ function validateLetter(letter: PanelLetter, cues: Record<string, number>, base:
     case 'tier_stack':
       resolveTime(letter.from, cues, base);
       if (letter.rows.length === 0 || !(letter.step > 0)) throw new Error('tier_stack requires rows and step > 0');
+      for (const row of letter.rows) {
+        if (row.model !== undefined && !ModelCatalog.has(row.model)) {
+          throw new Error(`tier_stack references unknown model "${row.model}"`);
+        }
+      }
       break;
     case 'panel_flash':
       resolveTime(letter.at, cues, base);
@@ -130,7 +136,14 @@ function validateLetter(letter: PanelLetter, cues: Record<string, number>, base:
   }
 }
 
-function validateTrack(track: SceneTrack, cues: Record<string, number>, base: number, points: ResolvedTimeline['points'], actors: Set<string>, fixtures: Set<string>): void {
+function validateTrack(
+  track: SceneTrack,
+  cues: Record<string, number>,
+  base: number,
+  points: ResolvedTimeline['points'],
+  actors: Set<string>,
+  fixtures: ReadonlyMap<string, NonNullable<ComixPack['manifest']['stage']['fixtures']>[number]>,
+): void {
   switch (track.kind) {
     case 'actor_visibility':
     case 'actor_rig':
@@ -161,14 +174,37 @@ function validateTrack(track: SceneTrack, cues: Record<string, number>, base: nu
       cssHex(track.color);
       for (const c of track.glitchColors ?? []) cssHex(c);
       break;
-    case 'fixture':
-      if (!fixtures.has(track.fixture)) throw new Error(`fixture track references unknown fixture "${track.fixture}"`);
+    case 'fixture': {
+      const fx = fixtures.get(track.fixture);
+      if (!fx) throw new Error(`fixture track references unknown fixture "${track.fixture}"`);
+      if (track.fadeOut !== undefined && !(track.fadeOut >= 0)) {
+        throw new Error(`fixture "${track.fixture}" fadeOut must be >= 0`);
+      }
+      if (track.typeDur !== undefined && !(track.typeDur >= 0)) {
+        throw new Error(`fixture "${track.fixture}" typeDur must be >= 0`);
+      }
+      if (track.outputStep !== undefined && !(track.outputStep >= 0)) {
+        throw new Error(`fixture "${track.fixture}" outputStep must be >= 0`);
+      }
+      if (track.session !== undefined) {
+        if (fx.kind !== 'terminal') {
+          throw new Error(`fixture "${track.fixture}" session requires a terminal fixture`);
+        }
+        if (!Number.isInteger(track.session) || track.session < 0 || track.session >= fx.sessions.length) {
+          throw new Error(`fixture "${track.fixture}" session ${track.session} out of range (0..${fx.sessions.length - 1})`);
+        }
+      }
       break;
+    }
     case 'stage_light':
       resolvePoint(track.anchor, points);
       break;
     case 'camera_shake':
     case 'pixelate':
+      break;
+    case 'stage_set':
+      if (!ModelCatalog.has(track.room)) throw new Error(`stage_set references unknown room "${track.room}"`);
+      if (track.background !== undefined) cssHex(track.background);
       break;
   }
 }
@@ -190,6 +226,18 @@ function validateManifestRefs(pack: ComixPack, points: ResolvedTimeline['points'
         resolvePoint(fix.to, points);
       } else if (fix.kind === 'vortex') {
         resolvePoint(fix.at, points);
+      } else if (fix.kind === 'terminal') {
+        resolvePoint(fix.at, points);
+        if (!(fix.w > 0) || !(fix.h > 0)) errors.push(`stage.fixtures.${fix.id}: w and h must be > 0`);
+        if (fix.sessions.length === 0) errors.push(`stage.fixtures.${fix.id}: sessions must be non-empty`);
+        for (const [si, s] of fix.sessions.entries()) {
+          if (s.accent !== undefined && !/^#[0-9a-f]{6}$/i.test(s.accent)) {
+            errors.push(`stage.fixtures.${fix.id}.sessions[${si}]: invalid accent hex "${s.accent}"`);
+          }
+          if (s.layout !== undefined && s.layout !== 'agent-bay' && s.layout !== 'chat') {
+            errors.push(`stage.fixtures.${fix.id}.sessions[${si}]: invalid layout "${String(s.layout)}"`);
+          }
+        }
       }
     } catch (err) {
       errors.push(`stage.fixtures.${fix.id}: ${err instanceof Error ? err.message : String(err)}`);
@@ -230,7 +278,7 @@ function collectTimelineItems(
     ...pack.manifest.cast.map((a) => a.id),
     ...(pack.manifest.stage.props ?? []).map((p) => p.id),
   ]);
-  const fixtures = new Set((pack.manifest.stage.fixtures ?? []).map((f) => f.id));
+  const fixtures = new Map((pack.manifest.stage.fixtures ?? []).map((f) => [f.id, f]));
   const resolvedBeats: Array<{ at: number; count: number; step: number }> = [];
 
   for (const b of timeline.beats) {
