@@ -10,6 +10,7 @@ import { panelAt, worldPoint, type ComixActor, type ComixProp, type ComixWorld }
 import { applyActorRig, partsNamed, setBoltFade } from './set.js';
 import type { EaseName, SceneTrack } from './spec-types.js';
 import { easeIn, easeOut, easeOutBack, lerp, span, stepped, type Actor, type Shot } from './stage.js';
+import type { SettledActorState } from './panel-lifecycle.js';
 import type { ResolvedCamera, ResolvedTrack } from './timeline.js';
 
 const EASE: Record<EaseName, (k: number) => number> = {
@@ -47,7 +48,10 @@ function setMatColor(mat: ComicMaterial | undefined, color: string | number): vo
 }
 
 function targetActors(world: ComixWorld, target: string): Actor[] {
-  if (target === 'room') return [...world.rooms.values()];
+  if (target === 'room') {
+    const rooms = (world as Partial<ComixWorld>).rooms;
+    return rooms ? [...rooms.values()] : world.room ? [world.room] : [];
+  }
   const found = world.actors.get(target)?.actor ?? world.props.get(target)?.actor;
   return found ? [found] : [];
 }
@@ -76,10 +80,14 @@ function resetBaseline(world: ComixWorld): void {
   stage.shake = 0;
   stage.flash = 0;
   stage.setPixelSize(DEFAULT_PIXEL_PARAMS.pixelSize);
-  stage.setBackground(world.timeline.backgroundHex);
-  const defaultRoom = world.pack.manifest.stage.room;
-  for (const [id, r] of world.rooms) r.model.group.visible = id === defaultRoom;
-  world.room = world.rooms.get(defaultRoom) ?? world.room;
+  const setBg = (stage as { setBackground?: (hex: number) => void }).setBackground;
+  if (typeof setBg === 'function') setBg.call(stage, world.timeline.backgroundHex);
+  const rooms = (world as Partial<ComixWorld>).rooms;
+  if (rooms) {
+    const defaultRoom = world.pack.manifest.stage.room;
+    for (const [id, r] of rooms) r.model.group.visible = id === defaultRoom;
+    world.room = rooms.get(defaultRoom) ?? world.room;
+  }
   for (const member of world.actors.values()) resetMember(stage, member);
   for (const prop of world.props.values()) resetMember(stage, prop);
   for (const pb of world.partBases) pb.mesh.visible = pb.visible;
@@ -97,11 +105,25 @@ function resetBaseline(world: ComixWorld): void {
   }
 }
 
-function applyMotion(world: ComixWorld, tr: ResolvedTrack, spec: Extract<SceneTrack, { kind: 'actor_motion' }>, t: number): void {
+function deathProgressOf(
+  member: ComixActor | ComixProp,
+  actorId: string,
+  settledActors: ReadonlyMap<string, SettledActorState> | null,
+): number {
+  return settledActors ? (settledActors.get(actorId)?.deathProgress ?? 0) : member.actor.animator.deathProgress;
+}
+
+function applyMotion(
+  world: ComixWorld,
+  tr: ResolvedTrack,
+  spec: Extract<SceneTrack, { kind: 'actor_motion' }>,
+  t: number,
+  settledActors: ReadonlyMap<string, SettledActorState> | null,
+): void {
   const member = trackedMember(world, spec.actor);
   if (!member) return;
   const g = member.actor.model.group;
-  if (spec.hideWhenDead && member.actor.animator.deathProgress >= 0.999) {
+  if (spec.hideWhenDead && deathProgressOf(member, spec.actor, settledActors) >= 0.999) {
     g.visible = false;
     return;
   }
@@ -181,39 +203,45 @@ function applyMotion(world: ComixWorld, tr: ResolvedTrack, spec: Extract<SceneTr
   world.stage?.compensateInk(g);
 }
 
-function applyFixture(world: ComixWorld, tr: ResolvedTrack, spec: Extract<SceneTrack, { kind: 'fixture' }>, t: number): void {
+function applyFixture(world: ComixWorld, tr: ResolvedTrack, spec: Extract<SceneTrack, { kind: 'fixture' }>, poseT: number, ambientT: number): void {
   const fx = world.fixtures.get(spec.fixture);
   if (!fx) return;
   if (fx.kind === 'rain') {
     fx.rain.group.visible = true;
-    fx.rain.update(t);
+    fx.rain.update(ambientT);
     return;
   }
   if (fx.kind === 'terminal') {
     fx.terminal.mesh.visible = true;
-    fx.terminal.update(t, Math.max(0, t - tr.from), spec.session ?? 0, spec.typeDur ?? 0.65, spec.outputStep ?? 0.42);
+    fx.terminal.update(ambientT, Math.max(0, poseT - tr.from), spec.session ?? 0, spec.typeDur ?? 0.65, spec.outputStep ?? 0.42);
     return;
   }
   if (fx.kind === 'vortex') {
     fx.mesh.visible = true;
-    const grow = spec.growDur ? easeOut(span(t, tr.from, tr.from + spec.growDur)) : 1;
+    const grow = spec.growDur ? easeOut(span(poseT, tr.from, tr.from + spec.growDur)) : 1;
     const snapped = spec.steps ? stepped(grow, spec.steps) : grow;
     fx.mesh.scale.set(fx.w * snapped, fx.h * snapped, 0.08);
     return;
   }
-  const k = t - tr.from;
+  const k = poseT - tr.from;
   const settled = spec.settleAfter !== undefined && k > spec.settleAfter;
   const flicker = spec.flickerHz
     ? Math.floor(k * spec.flickerHz) % (spec.flickerEvery ?? 4) !== (spec.flickerSkip ?? 3)
     : true;
-  const fade = spec.fadeOut && spec.fadeOut > 0 && tr.until !== undefined && tr.until - t < spec.fadeOut
-    ? Math.pow(Math.max(0, tr.until - t) / spec.fadeOut, 1.35)
+  const fade = spec.fadeOut && spec.fadeOut > 0 && tr.until !== undefined && tr.until - poseT < spec.fadeOut
+    ? Math.pow(Math.max(0, tr.until - poseT) / spec.fadeOut, 1.35)
     : 1;
   setBoltFade(fx.node, fade);
   fx.node.visible = fade > 0.01 && (settled || flicker);
 }
 
-function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
+function applyTrack(
+  world: ComixWorld,
+  tr: ResolvedTrack,
+  poseT: number,
+  ambientT: number,
+  settledActors: ReadonlyMap<string, SettledActorState> | null,
+): void {
   const spec = tr.spec;
   const stage = world.stage;
   if (!stage) return;
@@ -221,16 +249,16 @@ function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
     case 'actor_visibility': {
       const member = trackedMember(world, spec.actor);
       if (!member) return;
-      const alive = !spec.hideWhenDead || member.actor.animator.deathProgress < 0.999;
+      const alive = !spec.hideWhenDead || deathProgressOf(member, spec.actor, settledActors) < 0.999;
       member.actor.model.group.visible = spec.visible && alive;
       return;
     }
     case 'actor_motion':
-      applyMotion(world, tr, spec, t);
+      applyMotion(world, tr, spec, poseT, settledActors);
       return;
     case 'actor_rig': {
       const member = trackedMember(world, spec.actor);
-      if (member) applyActorRig(member.actor, t, spec.typing ?? 0, !!spec.restRightArm, spec.hideParts ?? []);
+      if (member) applyActorRig(member.actor, ambientT, spec.typing ?? 0, !!spec.restRightArm, spec.hideParts ?? []);
       return;
     }
     case 'part_visibility': {
@@ -244,7 +272,7 @@ function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
     case 'material_tint': {
       let color = spec.color;
       if (spec.glitchColors && spec.glitchColors.length > 0) {
-        const frame = Math.floor(t * (spec.glitchHz ?? 12)) % 4;
+        const frame = Math.floor(poseT * (spec.glitchHz ?? 12)) % 4;
         if (frame === 0 && spec.glitchColors[0]) color = spec.glitchColors[0];
         else if (frame === 2 && spec.glitchColors[1]) color = spec.glitchColors[1];
       }
@@ -255,50 +283,78 @@ function applyTrack(world: ComixWorld, tr: ResolvedTrack, t: number): void {
       return;
     }
     case 'fixture':
-      applyFixture(world, tr, spec, t);
+      applyFixture(world, tr, spec, poseT, ambientT);
       return;
     case 'stage_light': {
+      if (settledActors !== null) return;
       const until = tr.until ?? world.timeline.durationSec;
-      const raw = span(t, tr.from, until);
+      const raw = span(poseT, tr.from, until);
       const eased = spec.ease === 'quad' ? raw * raw : spec.ease === 'in' ? easeIn(raw) : spec.ease === 'out' ? easeOut(raw) : raw;
       const base = lerp(spec.intensity, spec.intensityTo ?? spec.intensity, eased);
-      const blink = spec.blinkHz !== undefined ? (spec.blinkAmp ?? 0) * (Math.floor(t * spec.blinkHz) % 2) : 0;
+      const blink = spec.blinkHz !== undefined ? (spec.blinkAmp ?? 0) * (Math.floor(poseT * spec.blinkHz) % 2) : 0;
       const val = base + blink;
       if (val > 0) stage.flashPos.copy(worldPoint(world, spec.anchor));
       stage.flash += val;
       return;
     }
     case 'camera_shake': {
+      if (settledActors !== null) return;
       const until = tr.until ?? world.timeline.durationSec;
-      const k = span(t, tr.from, until);
+      const k = span(poseT, tr.from, until);
       stage.shake = Math.max(stage.shake, lerp(spec.amp, spec.ampTo ?? 0, k));
       return;
     }
     case 'pixelate': {
       const until = tr.until ?? world.timeline.durationSec;
-      const eased = EASE[spec.ease ?? 'linear'](span(t, tr.from, until));
+      const eased = EASE[spec.ease ?? 'linear'](span(poseT, tr.from, until));
       const k = spec.steps ? stepped(eased, spec.steps) : eased;
       stage.setPixelSize(lerp(spec.sizeFrom, spec.sizeTo, k));
       return;
     }
     case 'stage_set': {
-      for (const [id, r] of world.rooms) r.model.group.visible = id === spec.room;
-      const nextRoom = world.rooms.get(spec.room);
-      if (nextRoom) world.room = nextRoom;
-      if (spec.background) stage.setBackground(cssHex(spec.background));
+      const rooms = (world as Partial<ComixWorld>).rooms;
+      if (rooms) {
+        for (const [id, r] of rooms) r.model.group.visible = id === spec.room;
+        const nextRoom = rooms.get(spec.room);
+        if (nextRoom) world.room = nextRoom;
+      }
+      const setBg = (stage as { setBackground?: (hex: number) => void }).setBackground;
+      if (spec.background && typeof setBg === 'function') setBg.call(stage, cssHex(spec.background));
+    }
+  }
+}
+
+function evaluatePose(
+  world: ComixWorld,
+  panelId: string,
+  poseT: number,
+  ambientT: number,
+  settledActors: ReadonlyMap<string, SettledActorState> | null,
+): void {
+  const stage = world.stage;
+  if (!stage) return;
+  resetBaseline(world);
+  const targetPanel = world.timeline.panels.find((p) => p.id === panelId);
+  if (targetPanel) stage.shot = evalCamera(world, panelId, targetPanel.camera, poseT);
+  for (const tr of world.timeline.tracks) {
+    if (poseT >= tr.from && (tr.until === undefined || poseT < tr.until)) {
+      applyTrack(world, tr, poseT, ambientT, settledActors);
     }
   }
 }
 
 /** Pure deterministic evaluation of the active panel shot and all active `SceneTrack`s at time `t`. */
 export function poseComix(world: ComixWorld, t: number): void {
-  const stage = world.stage;
-  if (!stage) return;
-  resetBaseline(world);
-  const id = panelAt(world, t);
-  const activePanel = world.timeline.panels.find((p) => p.id === id);
-  if (activePanel) stage.shot = evalCamera(world, id, activePanel.camera, t);
-  for (const tr of world.timeline.tracks) {
-    if (t >= tr.from && (tr.until === undefined || t < tr.until)) applyTrack(world, tr, t);
-  }
+  evaluatePose(world, panelAt(world, t), t, t, null);
+}
+
+/** Evaluate a settled panel with geometry/camera held at `holdAt` while ambient fixture and typing clocks run at `ambientT`. */
+export function poseSettledPanel(
+  world: ComixWorld,
+  holdAt: number,
+  panelId: string,
+  ambientT: number,
+  settledActors: ReadonlyMap<string, SettledActorState>,
+): void {
+  evaluatePose(world, panelId, holdAt, ambientT, settledActors);
 }

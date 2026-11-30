@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { createComicComposer, frameOrtho, type ComicPost } from '../shaders/comic-composer.js';
 import {
   clearComicFxLights,
@@ -41,6 +42,13 @@ export interface LiveFx {
   at: number;
 }
 
+export interface StageRenderOptions {
+  /** Hide active transient emitters and lightning bolts (used for settled panel redraw passes). */
+  hideLiveFx?: boolean;
+  /** Render using the unzoomed, unpanned panel shot regardless of interactive editor view state. */
+  ignoreEditorView?: boolean;
+}
+
 /** Room-frame limits the camera should not look past (the set's shell bleeds 0.2 past ±4). */
 const BOUNDS = { minX: -4.15, maxX: 4.15, minY: -0.55, maxY: 4.95 };
 
@@ -56,12 +64,16 @@ export function fitPanelStage<P extends string>(
 export class CinematicStage {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
+  readonly crispScene = new THREE.Scene();
   readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.05, 40);
   readonly lightning: LightningStrikeSystem;
   readonly canvas: HTMLCanvasElement;
   private readonly composer: ComicPost['composer'];
   private readonly pixelPass: ComicPost['pixelPass'];
   private readonly crtPass: ComicPost['crtPass'];
+  private readonly crispPass: RenderPass;
+  private readonly crispMirrors: Array<{ source: THREE.Object3D; overlay: THREE.Object3D }> = [];
+  private readonly crispHooks: Array<(t: number, view: Shot, width: number, height: number) => boolean> = [];
   private readonly actors: Actor[] = [];
   private readonly fxs: LiveFx[] = [];
   private readonly extraMaterials: THREE.ShaderMaterial[] = [];
@@ -94,9 +106,26 @@ export class CinematicStage {
       camera: this.camera,
     });
     ({ renderer: this.renderer, composer: this.composer, pixelPass: this.pixelPass, crtPass: this.crtPass } = post);
+    this.crispPass = new RenderPass(this.crispScene, this.camera);
+    this.crispPass.clear = false;
+    this.crispPass.clearDepth = false;
+    this.crispPass.enabled = false;
+    this.composer.insertPass(this.crispPass, this.composer.passes.indexOf(this.crtPass));
     this.canvas = this.renderer.domElement;
     this.canvas.className = 'htc-gl';
     this.lightning = new LightningStrikeSystem(this.scene);
+  }
+
+  /** Register an overlay mesh in `crispScene` that mirrors a `scene` object after the pixel-art pass. */
+  addCrispMirror(source: THREE.Object3D, overlay: THREE.Object3D): void {
+    overlay.visible = source.visible;
+    this.crispScene.add(overlay);
+    this.crispMirrors.push({ source, overlay });
+  }
+
+  /** Register a per-frame `crispScene` updater (runs after camera update, before composer render). Return true when visible. */
+  addCrispHook(hook: (t: number, view: Shot, width: number, height: number) => boolean): void {
+    this.crispHooks.push(hook);
   }
 
   /** CSS-pixel size of the panel the canvas fills. */
@@ -256,8 +285,14 @@ export class CinematicStage {
     return { panX: this.scenePanX, panY: this.scenePanY };
   }
 
-  private updateCamera(t: number): void {
-    const view = this.effectiveView();
+  private updateCamera(t: number, ignoreEditorView = false): Shot {
+    let view: Shot;
+    if (ignoreEditorView) {
+      const base = this.baseCenter();
+      view = { x: base.x, y: base.y, w: base.halfW * 2, h: base.halfH * 2 };
+    } else {
+      view = this.effectiveView();
+    }
     // World +x is screen-left: the camera looks down +z from -z, so left/right are mirrored for us.
     frameOrtho(this.camera, view.w / 2, view.h / 2);
     const sx = this.shake > 0 ? (hash(t * 61.7) - 0.5) * 2 * this.shake : 0;
@@ -265,28 +300,63 @@ export class CinematicStage {
     this.camera.position.set(view.x + sx, view.y + sy, -8);
     this.camera.lookAt(view.x + sx, view.y + sy, 0);
     this.camera.updateMatrixWorld(true);
+    return { x: view.x + sx, y: view.y + sy, w: view.w, h: view.h };
   }
 
-  render(t: number): void {
-    this.updateCamera(t);
+  render(t: number, opts?: StageRenderOptions): void {
+    const hideLiveFx = Boolean(opts?.hideLiveFx);
+    const frustum = this.updateCamera(t, Boolean(opts?.ignoreEditorView));
     setCrtTime(this.crtPass, t);
-    const flash = this.lightning.flashStrength + this.flash;
-    const pos = this.flash > this.lightning.flashStrength ? this.flashPos : this.lightning.flashPos;
-    const feed = (mat: THREE.ShaderMaterial): void => {
-      const u = mat.uniforms;
-      if (u.uTime) u.uTime.value = t;
-      if (u.uFlash) u.uFlash.value = flash;
-      if (u.uFlashPos) (u.uFlashPos.value as THREE.Vector3).copy(pos);
-    };
-    // allMaterials is read live: the animator appends split-emissive clones after createAnimator.
-    for (const a of this.actors) a.model.allMaterials.forEach(feed);
-    for (const live of this.fxs) live.fx.materials.forEach(feed);
-    setComicFxLights(mergeComicFxLights([
-      this.lightning.activeLights(),
-      collectTopFxLights(this.fxs.map((live) => live.fx), MAX_COMIC_FX_LIGHTS),
-    ], MAX_COMIC_FX_LIGHTS));
-    this.extraMaterials.forEach(feed);
-    this.composer.render();
+    const prevLightningVis = this.lightning.group.visible;
+    const prevFxVis = hideLiveFx ? this.fxs.map((live) => live.fx.group.visible) : [];
+    if (hideLiveFx) {
+      this.lightning.group.visible = false;
+      for (const live of this.fxs) live.fx.group.visible = false;
+    }
+    try {
+      const flash = hideLiveFx ? this.flash : this.lightning.flashStrength + this.flash;
+      const pos = (hideLiveFx || this.flash > this.lightning.flashStrength) ? this.flashPos : this.lightning.flashPos;
+      const feed = (mat: THREE.ShaderMaterial): void => {
+        const u = mat.uniforms;
+        if (u.uTime) u.uTime.value = t;
+        if (u.uFlash) u.uFlash.value = flash;
+        if (u.uFlashPos) (u.uFlashPos.value as THREE.Vector3).copy(pos);
+      };
+      // allMaterials is read live: the animator appends split-emissive clones after createAnimator.
+      for (const a of this.actors) a.model.allMaterials.forEach(feed);
+      if (!hideLiveFx) {
+        for (const live of this.fxs) live.fx.materials.forEach(feed);
+        setComicFxLights(mergeComicFxLights([
+          this.lightning.activeLights(),
+          collectTopFxLights(this.fxs.map((live) => live.fx), MAX_COMIC_FX_LIGHTS),
+        ], MAX_COMIC_FX_LIGHTS));
+      } else {
+        clearComicFxLights();
+      }
+      this.extraMaterials.forEach(feed);
+      let hasCrisp = false;
+      for (const m of this.crispMirrors) {
+        m.overlay.visible = m.source.visible;
+        if (m.source.visible) {
+          m.overlay.position.copy(m.source.position);
+          m.overlay.quaternion.copy(m.source.quaternion);
+          m.overlay.scale.copy(m.source.scale);
+          hasCrisp = true;
+        }
+      }
+      for (const hook of this.crispHooks) {
+        if (hook(t, frustum, this.width, this.height)) hasCrisp = true;
+      }
+      this.crispPass.enabled = hasCrisp;
+      this.composer.render();
+    } finally {
+      if (hideLiveFx) {
+        this.lightning.group.visible = prevLightningVis;
+        this.fxs.forEach((live, i) => {
+          live.fx.group.visible = prevFxVis[i]!;
+        });
+      }
+    }
   }
 
   dispose(): void {
@@ -301,6 +371,10 @@ export class CinematicStage {
     this.actors.length = 0;
     this.extraMaterials.forEach((m) => m.dispose());
     this.disposables.forEach((d) => d.dispose());
+    this.crispMirrors.length = 0;
+    this.crispHooks.length = 0;
+    this.crispScene.clear();
+    this.crispPass.dispose();
     this.scene.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (mesh.isMesh) {

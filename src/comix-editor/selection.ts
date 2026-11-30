@@ -332,6 +332,13 @@ function letterWindow(
     }
     case 'stats_card':
       return [safeResolveTime(letter.at, pFrom, cues, pFrom), page.until];
+    case 'matrix_banner': {
+      const from = safeResolveTime(letter.at, pFrom, cues, pFrom);
+      const until = letter.until !== undefined
+        ? safeResolveTime(letter.until, pFrom, cues, pUntil)
+        : Math.max(pUntil, from + (letter.decodeDur ?? 0.8) + 0.4);
+      return [from, until];
+    }
   }
 }
 
@@ -358,22 +365,36 @@ function firstVisibleStageSec(pack: ComixPack): number {
   }
 }
 
-function actorVisibilityJump(pack: ComixPack, actorId: string, currentSec: number): number | null | undefined {
+function collectTrackWindows(
+  pack: ComixPack,
+  matches: (tr: SceneTrack) => boolean,
+): Array<[number, number]> {
+  const windows: Array<[number, number]> = [];
+  const scan = (tracks: SceneTrack[] | undefined, baseTime: number, defaultUntil: number, cues: Record<string, number>): void => {
+    for (const tr of tracks ?? []) {
+      if (!matches(tr)) continue;
+      const from = 'from' in tr ? safeResolveTime(tr.from, baseTime, cues, baseTime) : baseTime;
+      const until = 'until' in tr && tr.until !== undefined ? safeResolveTime(tr.until, baseTime, cues, defaultUntil) : defaultUntil;
+      windows.push([from, Math.max(from + 0.06, until)]);
+    }
+  };
   for (const page of pack.pages) {
     const cues = mergedCues(pack, page);
+    scan(page.tracks, page.from, page.until, cues);
     for (const panel of page.panels) {
       const pFrom = safeResolveTime(panel.from, page.from, cues, page.from);
       const pUntil = Math.min(page.until, safeResolveTime(panel.until, page.from, cues, page.until));
-      for (const tr of panel.tracks ?? []) {
-        if (tr.kind === 'actor_visibility' && tr.actor === actorId && tr.visible) {
-          const from = safeResolveTime(tr.from, pFrom, cues, pFrom);
-          const until = tr.until ? safeResolveTime(tr.until, pFrom, cues, pUntil) : page.until;
-          return jumpIfOutside(from, until, currentSec);
-        }
-      }
+      scan(panel.tracks, pFrom, pUntil, cues);
     }
   }
-  return undefined;
+  return windows;
+}
+
+function jumpForTrackWindows(windows: Array<[number, number]>, currentSec: number): number | null | undefined {
+  if (windows.length === 0) return undefined;
+  if (windows.some(([from, until]) => currentSec >= from - 0.001 && currentSec <= until + 0.001)) return null;
+  const [from, until] = windows[0]!;
+  return windowMid(from, Math.max(from + 0.08, until));
 }
 
 /**
@@ -385,9 +406,27 @@ export function visibilityJumpForElement(pack: ComixPack, ref: ComixElementRef, 
     if (ref.kind === 'actor' && ref.actorId) {
       const actor = pack.manifest.cast.find((a) => a.id === ref.actorId);
       if (actor && actor.visible === false) {
-        const jump = actorVisibilityJump(pack, actor.id, currentSec);
+        const jump = jumpForTrackWindows(
+          collectTrackWindows(pack, (tr) => tr.kind === 'actor_visibility' && tr.actor === actor.id && tr.visible),
+          currentSec,
+        );
         if (jump !== undefined) return jump;
       }
+    } else if (ref.kind === 'prop' && ref.propId) {
+      const prop = (pack.manifest.stage.props ?? []).find((p) => p.id === ref.propId);
+      if (prop && prop.visible === false) {
+        const jump = jumpForTrackWindows(
+          collectTrackWindows(pack, (tr) => tr.kind === 'actor_visibility' && tr.actor === prop.id && tr.visible),
+          currentSec,
+        );
+        if (jump !== undefined) return jump;
+      }
+    } else if (ref.kind === 'fixture' && ref.fixtureId) {
+      const jump = jumpForTrackWindows(
+        collectTrackWindows(pack, (tr) => tr.kind === 'fixture' && tr.fixture === ref.fixtureId),
+        currentSec,
+      );
+      if (jump !== undefined) return jump;
     }
     const onAnyPage = pack.pages.some((p) => currentSec >= p.from && currentSec < p.until - 0.01);
     return onAnyPage ? null : firstVisibleStageSec(pack);

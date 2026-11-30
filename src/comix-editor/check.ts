@@ -2,7 +2,7 @@ import { isRec } from '../editor-core/dom.js';
 import { isSfxId } from '../contracts/audio-cues.js';
 import { objectShape } from '../editor-core/schema-check.js';
 import { cssHex, resolvePoint, resolveTime } from '../cinematic/expr.js';
-import { simulateComixPack, type ComixSimResult } from '../cinematic/simulate.js';
+import { matrixBannerErrors, simulateComixPack, type ComixSimResult } from '../cinematic/simulate.js';
 import type { ComixPack, ComixPageSpec, PointRef, Rect4, Vec3 } from '../cinematic/spec-types.js';
 import { ANIM_STATE_IDS } from '../procgen/anim/states.js';
 import { ZONE_IDS } from '../procgen/core/palette.js';
@@ -208,7 +208,7 @@ function checkPageRefs(
       } else if (tr.kind === 'stage_light') {
         pushPointErr(out, page.id, 'beats', owner, tr.anchor, points);
       } else if (tr.kind === 'stage_set') {
-        if (!ModelCatalog.has(tr.room)) {
+        if (!ModelCatalog.has(tr.room) || ModelCatalog.get(tr.room).category !== 'room') {
           out.push({ severity: 'error', where: page.id, tab: 'beats', message: `${owner}: stage_set references unknown room "${tr.room}"` });
         }
         pushHexErr(out, page.id, 'beats', `${owner}.stage_set.background`, tr.background);
@@ -283,6 +283,10 @@ function checkPanelLetters(
       });
     } else if (letter.kind === 'stats_card') {
       pushHexErr(out, pageId, 'letters', `${panelId}.stats_card.fallbackBackground`, letter.fallbackBackground);
+    } else if (letter.kind === 'matrix_banner') {
+      for (const msg of matrixBannerErrors(letter)) {
+        out.push({ severity: 'error', where: pageId, tab: 'letters', message: `${panelId}: ${msg}` });
+      }
     }
   }
 }
@@ -439,7 +443,7 @@ function routeSimError(pack: ComixPack, err: string): ComixIssue {
   for (const page of pack.pages) {
     if (page.id === prefix) return { severity: 'error', where: page.id, tab: 'beats', message: err };
     if (page.panels.some((p) => p.id === prefix)) {
-      const tab = /(sfx|bubble|label_tag|prompt_list|glitch_text|tier_stack|caption|banner|stats_card|panel_flash|invert)/.test(err)
+      const tab = /(sfx|bubble|label_tag|prompt_list|glitch_text|tier_stack|caption|matrix_banner|banner|stats_card|panel_flash|invert)/.test(err)
         ? 'letters'
         : /camera|panel until/.test(err)
           ? 'panels'

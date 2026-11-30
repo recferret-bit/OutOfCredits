@@ -162,6 +162,16 @@ const CSS = /* css */ `
   -webkit-text-stroke: 0.08em #000; paint-order: stroke fill; text-shadow: 0.08em 0.08em 0 #ef476f; pointer-events: none;
 }
 .htc-press { font-weight: 700; font-size: max(12px, min(2.6cqh, 3.4cqw)); letter-spacing: 0.1em; text-transform: uppercase; }
+.htc-matrix-banner {
+  position: absolute; pointer-events: none; z-index: 2;
+  display: grid; place-items: center; text-align: center;
+}
+.htc-matrix-banner.htc-matrix-fallback {
+  font-family: "Chakra Petch", "Arial Narrow", system-ui, sans-serif; font-weight: 700;
+  text-transform: uppercase; white-space: nowrap; line-height: 1; color: var(--green);
+  -webkit-text-stroke: 0.08em var(--ink); paint-order: stroke fill;
+  text-shadow: 0.06em 0.07em 0 var(--ink);
+}
 `;
 
 function injectStyle(): HTMLStyleElement {
@@ -312,8 +322,10 @@ export class ComicPage {
       still = el('canvas', 'htc-still');
       p.insertBefore(still, p.firstChild);
     }
-    still.width = Math.max(1, from.width);
-    still.height = Math.max(1, from.height);
+    const w = Math.max(1, from.width);
+    const h = Math.max(1, from.height);
+    if (still.width !== w) still.width = w;
+    if (still.height !== h) still.height = h;
     const ctx = still.getContext('2d');
     try {
       ctx?.drawImage(from, 0, 0);

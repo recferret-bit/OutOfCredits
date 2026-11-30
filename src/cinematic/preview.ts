@@ -13,6 +13,7 @@ import { COMIX_MANIFESTS, playComix, type ComixStats, type DebugOptions } from '
 import { cineScene } from './audio.js';
 import { EditorSelectionOverlay, pickComixElementAt, type ComixElementRef } from './editor-select.js';
 import { el } from './page.js';
+import { panelStatesSnapshot, type PanelState } from './panel-lifecycle.js';
 import type { ComixWorld } from './reel.js';
 import type { Runner } from './runner.js';
 
@@ -197,6 +198,7 @@ function attachWindowCinematic(rt: PreviewRuntime): void {
     get currentPanel() {
       return rt.host.querySelector<HTMLElement>('[data-active-panel]')?.dataset.activePanel ?? '';
     },
+    panelStates: (): Record<string, PanelState> => (rt.activeWorld ? panelStatesSnapshot(rt.activeWorld.panels) : {}),
     seek(targetSec: number): boolean {
       if (!rt.activeRunner || rt.state.state !== 'playing') return false;
       rt.activeRunner.seek(targetSec);

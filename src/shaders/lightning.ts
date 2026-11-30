@@ -154,6 +154,7 @@ export class LightningStrikeSystem {
   /** Drives the comic-shader flash. Decays in update(). */
   flashStrength = 0;
   readonly flashPos = new THREE.Vector3();
+  readonly group = new THREE.Group();
 
   private flashDecay = 5.5 / LIGHTNING_SOUND_SEC;
   private readonly activeBolts: ActiveBolt[] = [];
@@ -169,6 +170,7 @@ export class LightningStrikeSystem {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
+    this.scene.add(this.group);
   }
 
   /**
@@ -399,7 +401,7 @@ export class LightningStrikeSystem {
     mesh.renderOrder = 3;
     const immediate = delay <= 0;
     mesh.visible = immediate;
-    this.scene.add(mesh);
+    this.group.add(mesh);
     this.activeBolts.push({
       mesh,
       age: 0,
@@ -437,12 +439,12 @@ export class LightningStrikeSystem {
     mesh.rotation.x = -0.52;
     mesh.scale.setScalar(0.42 * scale);
     mesh.renderOrder = 2;
-    this.scene.add(mesh);
+    this.group.add(mesh);
     this.webs.push({ mesh, age: 0, duration, center: center.clone(), scale, intensity: 1 });
   }
 
   private disposeMesh(mesh: THREE.Mesh): void {
-    this.scene.remove(mesh);
+    this.group.remove(mesh);
     mesh.geometry.dispose();
     (mesh.material as THREE.Material).dispose();
   }

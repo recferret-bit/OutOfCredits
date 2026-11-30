@@ -1,5 +1,6 @@
 import { drawPortrait, quantizePixelCanvas, rasterPortraitFrame } from '../procgen/index.js';
 import { resolveTime } from './expr.js';
+import { MatrixBanner } from './matrix-banner.js';
 import { Bubble, Caption, Meme, Sfx, el, jaggedPoints, svg } from './page.js';
 import type { ComixStats, ComixWorld } from './reel.js';
 import type { PanelLetter } from './spec-types.js';
@@ -30,6 +31,13 @@ export interface StatsCardNode {
   keyAt: number;
   spec: SpecOf<'stats_card'>;
 }
+export interface MatrixBannerNode {
+  el: HTMLDivElement;
+  item: ResolvedLetter;
+  spec: SpecOf<'matrix_banner'>;
+  at: number;
+  until: number;
+}
 
 export interface LetterNodes {
   captions: CaptionNode[];
@@ -46,6 +54,7 @@ export interface LetterNodes {
   turns: ResolvedPageTurn[];
   cards: TitleCardNode[];
   statsCards: StatsCardNode[];
+  matrixBanners: MatrixBannerNode[];
 }
 
 const DEFAULT_STATS: ComixStats = {
@@ -304,6 +313,70 @@ function buildTitleCard(world: ComixWorld, overlay: ResolvedOverlay): TitleCardN
   return { root, big, typed, cursor, overlay };
 }
 
+function buildTierStack(
+  panelOverlay: HTMLElement,
+  item: ResolvedLetter,
+  from: number,
+  spec: SpecOf<'tier_stack'>,
+): TierNode {
+  const brain = el('div', 'htc-brain');
+  tagLetterEl(brain, item);
+  const rows = spec.rows.map((r) => {
+    const div = el('div', r.glow < 2 ? 'htc-light' : '');
+    div.style.background = r.bg;
+    const bgCanvas = document.createElement('canvas');
+    bgCanvas.className = 'htc-tier-bg';
+    bgCanvas.width = 200;
+    bgCanvas.height = 52;
+    if (paintTierBg(bgCanvas, r.bg, r.glow, Boolean(r.model))) div.append(bgCanvas);
+    const icon = el('div', 'htc-tier-icon');
+    let sprite: HTMLCanvasElement | undefined;
+    if (r.model) {
+      sprite = document.createElement('canvas');
+      sprite.className = 'htc-tier-sprite';
+      sprite.width = 64;
+      sprite.height = 64;
+      blitTierSprite(sprite, r.model, 0);
+      const off = tierSpriteOffsetPct(r.model);
+      if (off.x !== 0 || off.y !== 0) sprite.style.transform = `translate(${off.x.toFixed(1)}%, ${off.y.toFixed(1)}%)`;
+      icon.append(sprite);
+    } else {
+      icon.append(tierBrainSvg(r.glow));
+    }
+    const label = el('b');
+    label.append(el('small', '', r.who), document.createTextNode(r.what));
+    div.append(icon, label);
+    div.style.visibility = 'hidden';
+    brain.append(div);
+    return { el: div, model: r.model, sprite, lastFrame: r.model ? 0 : -1 };
+  });
+  panelOverlay.appendChild(brain);
+  return { rows, from, spec };
+}
+
+function buildMatrixBannerNode(
+  world: ComixWorld,
+  panelOverlay: HTMLElement,
+  item: ResolvedLetter,
+  at: number,
+  until: number,
+  spec: SpecOf<'matrix_banner'>,
+): MatrixBannerNode {
+  const node = el('div', world.stage ? 'htc-matrix-banner' : 'htc-matrix-banner htc-matrix-fallback');
+  node.style.left = `${(spec.x - spec.w * 0.5) * 100}%`;
+  node.style.top = `${(spec.y - spec.h * 0.5) * 100}%`;
+  node.style.width = `${spec.w * 100}%`;
+  node.style.height = `${spec.h * 100}%`;
+  node.style.display = 'none';
+  tagLetterEl(node, item);
+  panelOverlay.appendChild(node);
+  if (world.stage) {
+    const banner = new MatrixBanner(world.stage, spec, at, until);
+    world.stage.addCrispHook((t, frustum, panelW, panelH) => banner.update(t, frustum, panelW, panelH, world.current === item.panelId));
+  }
+  return { el: node, item, spec, at, until };
+}
+
 function addPanelLetter(world: ComixWorld, nodes: LetterNodes, item: ResolvedLetter, stats: ComixStats): void {
   const { panelId, cues, panelFrom, spec } = item;
   const panel = world.page.panel(panelId);
@@ -384,42 +457,9 @@ function addPanelLetter(world: ComixWorld, nodes: LetterNodes, item: ResolvedLet
       nodes.glitches.push({ el: node, panelId, from: time(spec.from), spec });
       return;
     }
-    case 'tier_stack': {
-      const brain = el('div', 'htc-brain');
-      tagLetterEl(brain, item);
-      const rows = spec.rows.map((r) => {
-        const div = el('div', r.glow < 2 ? 'htc-light' : '');
-        div.style.background = r.bg;
-        const bgCanvas = document.createElement('canvas');
-        bgCanvas.className = 'htc-tier-bg';
-        bgCanvas.width = 200;
-        bgCanvas.height = 52;
-        if (paintTierBg(bgCanvas, r.bg, r.glow, Boolean(r.model))) div.append(bgCanvas);
-        const icon = el('div', 'htc-tier-icon');
-        let sprite: HTMLCanvasElement | undefined;
-        if (r.model) {
-          sprite = document.createElement('canvas');
-          sprite.className = 'htc-tier-sprite';
-          sprite.width = 64;
-          sprite.height = 64;
-          blitTierSprite(sprite, r.model, 0);
-          const off = tierSpriteOffsetPct(r.model);
-          if (off.x !== 0 || off.y !== 0) sprite.style.transform = `translate(${off.x.toFixed(1)}%, ${off.y.toFixed(1)}%)`;
-          icon.append(sprite);
-        } else {
-          icon.append(tierBrainSvg(r.glow));
-        }
-        const label = el('b');
-        label.append(el('small', '', r.who), document.createTextNode(r.what));
-        div.append(icon, label);
-        div.style.visibility = 'hidden';
-        brain.append(div);
-        return { el: div, model: r.model, sprite, lastFrame: r.model ? 0 : -1 };
-      });
-      panel.overlay.appendChild(brain);
-      nodes.tiers.push({ rows, from: time(spec.from), spec });
+    case 'tier_stack':
+      nodes.tiers.push(buildTierStack(panel.overlay, item, time(spec.from), spec));
       return;
-    }
     case 'panel_flash':
       nodes.flashes.push({ panelId, at: time(spec.at), spec });
       return;
@@ -430,6 +470,12 @@ function addPanelLetter(world: ComixWorld, nodes: LetterNodes, item: ResolvedLet
       const card = buildStatsCard(world, item, spec, stats);
       tagLetterEl(card.root, item);
       nodes.statsCards.push(card);
+      return;
+    }
+    case 'matrix_banner': {
+      const at = time(spec.at);
+      const until = spec.until !== undefined ? time(spec.until) : Infinity;
+      nodes.matrixBanners.push(buildMatrixBannerNode(world, panel.overlay, item, at, until, spec));
     }
   }
 }
@@ -450,6 +496,7 @@ export function buildLetters(world: ComixWorld, stats?: ComixStats): LetterNodes
     turns: [...world.timeline.turns],
     cards: [],
     statsCards: [],
+    matrixBanners: [],
   };
   const resolvedStats = stats ?? DEFAULT_STATS;
   for (const letter of world.timeline.letters) addPanelLetter(world, nodes, letter, resolvedStats);

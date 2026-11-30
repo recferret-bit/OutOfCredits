@@ -4,12 +4,14 @@ import {
   type BubbleNode,
   type FlashNode,
   type LetterNodes,
+  type MatrixBannerNode,
   type SfxNode,
   type SfxSeqNode,
   type StatsCardNode,
   type TagNode,
   type TitleCardNode,
 } from './letters-build.js';
+import { decodeMatrixText, matrixRevealProgress } from './matrix-banner.js';
 import { panelAt, worldPoint, type ComixWorld } from './reel.js';
 import { v3 } from './set.js';
 import type { PanelLetter } from './spec-types.js';
@@ -190,6 +192,25 @@ function drawStatsCard(world: ComixWorld, card: StatsCardNode, t: number, w: num
   if (!world.stage) world.page.panel(card.panelId).el.style.background = card.spec.fallbackBackground;
 }
 
+function drawMatrixBanner(
+  world: ComixWorld,
+  entry: MatrixBannerNode,
+  t: number,
+  cur: string,
+  w: number,
+  h: number,
+): void {
+  const on = t >= entry.at && t < entry.until && (!entry.spec.activePanelOnly || cur === entry.item.panelId);
+  entry.el.style.display = on ? '' : 'none';
+  if (!on || world.stage) return;
+  const progress = matrixRevealProgress(t - entry.at, entry.spec.decodeDur);
+  entry.el.textContent = decodeMatrixText(entry.spec.text, progress, Math.floor(t * 12));
+  const bw = w * entry.spec.w;
+  const bh = h * entry.spec.h;
+  const byWidth = (bw * 0.92) / Math.max(2, entry.spec.text.length * 0.62);
+  entry.el.style.fontSize = `${Math.max(14, Math.round(Math.min(bh * 0.78, byWidth)))}px`;
+}
+
 export function drawLetterNodes(world: ComixWorld, nodes: LetterNodes, t: number): void {
   const cur = panelAt(world, t);
   const sized = world.current || cur;
@@ -251,4 +272,5 @@ export function drawLetterNodes(world: ComixWorld, nodes: LetterNodes, t: number
   }
   for (const card of nodes.cards) drawTitleCard(card, t);
   for (const sc of nodes.statsCards) drawStatsCard(world, sc, t, w, h);
+  for (const mb of nodes.matrixBanners) drawMatrixBanner(world, mb, t, cur, w, h);
 }

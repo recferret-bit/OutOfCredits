@@ -319,6 +319,18 @@ export type PanelLetter =
       labels: StatsLabelsSpec;
       emptyShortcuts: string;
       fallbackBackground: string;
+    }
+  | {
+      kind: 'matrix_banner';
+      text: string;
+      at: TimeExpr;
+      until?: TimeExpr;
+      decodeDur?: number;
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      activePanelOnly?: boolean;
     };
 
 export type PageOverlay = {

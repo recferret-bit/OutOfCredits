@@ -12,9 +12,11 @@ import { resolvePoint } from './expr.js';
 import { buildLetters, resetLetterNodes, type LetterNodes } from './letters-build.js';
 import { drawLetterNodes } from './letters-draw.js';
 import { ComicPage, type PanelDef } from './page.js';
+import { createPanelLifecycle, resetPanelRuntime } from './panel-lifecycle.js';
 import type { ComixActor, ComixFixture, ComixProp, ComixStats, ComixWorld, DebugOptions, TrackedPartBase, TrackedZoneBase } from './reel.js';
 import { runCinematic, type CineScript } from './runner.js';
 import { makeBolt, makeComicBolt, makeVortex, partsNamed, Rain, v3 } from './set.js';
+import { archiveTurnedPages, captureSettledPose, markSettledDirty, renderSettledPanels } from './settled-render.js';
 import type { ComixPack } from './spec-types.js';
 import { CinematicStage, fitPanelStage, type Actor } from './stage.js';
 import { TerminalScreen } from './terminal-screen.js';
@@ -76,9 +78,10 @@ function buildCast(stage: CinematicStage, pack: ComixPack, timeline: ResolvedTim
     const baseZOrder = spec.zOrder ?? 0;
     const baseVisible = spec.visible !== false;
     applyBaseTransform(stage, actor, basePos, baseScaleVec, baseRot, baseZOrder, baseVisible);
-    if (spec.look) actor.animator.setLook(spec.look[0], spec.look[1]);
+    const currentLook: [number, number] = [spec.look?.[0] ?? 0, spec.look?.[1] ?? 0];
+    if (spec.look) actor.animator.setLook(currentLook[0], currentLook[1]);
     actor.animator.seek(idx * 0.47);
-    actors.set(spec.id, { spec, actor, basePos, baseScale, baseScaleVec, baseRot, baseRotZ, baseZOrder, baseVisible });
+    actors.set(spec.id, { spec, actor, basePos, baseScale, baseScaleVec, baseRot, baseRotZ, baseZOrder, baseVisible, currentLook });
   });
   return actors;
 }
@@ -186,7 +189,7 @@ function buildWorld(pack: ComixPack, timeline: ResolvedTimeline, page: ComicPage
     zoneBases: new Map(),
     current: '',
     prev: 0,
-    kept: new Set(),
+    panels: createPanelLifecycle(timeline.panels),
     ambientLoopsStarted: false,
   };
   if (!stage) return base;
@@ -214,13 +217,18 @@ function buildWorld(pack: ComixPack, timeline: ResolvedTimeline, page: ComicPage
 
 function cutTo(world: ComixWorld, letters: LetterNodes, to: string, at: number): void {
   const stage = world.stage;
-  if (stage && world.current && !world.kept.has(world.current)) {
-    const before = Math.max(0, at - 1e-3);
-    poseComix(world, before);
-    stage.render(before);
-    drawLetterNodes(world, letters, before);
-    world.page.snapshot(world.current, stage.canvas);
+  if (world.current) {
+    const outRt = world.panels.get(world.current);
+    if (outRt && outRt.holdAt === null) {
+      const before = Math.max(0, at - 1e-3);
+      if (stage) poseComix(world, before);
+      drawLetterNodes(world, letters, before);
+      captureSettledPose(world, world.current, before);
+    }
+    if (outRt && outRt.machine.can('settle')) outRt.machine.send('settle');
   }
+  const inRt = world.panels.get(to);
+  if (inRt && inRt.machine.can('enter')) inRt.machine.send('enter');
   world.page.show(to);
   if (stage) world.page.mount(to, stage.canvas);
   world.current = to;
@@ -228,14 +236,11 @@ function cutTo(world: ComixWorld, letters: LetterNodes, to: string, at: number):
   if (stage && world.current) fitPanelStage(stage, world.page, world.current);
 }
 
-function snapKept(world: ComixWorld, letters: LetterNodes, id: string, t: number): void {
-  const stage = world.stage;
-  if (!stage || world.current !== id) return;
-  poseComix(world, t);
-  stage.render(t);
+function captureSnapshot(world: ComixWorld, letters: LetterNodes, id: string, at: number, t: number): void {
+  if (world.current !== id) return;
+  if (world.stage) poseComix(world, t);
   drawLetterNodes(world, letters, t);
-  world.page.snapshot(id, stage.canvas);
-  world.kept.add(id);
+  captureSettledPose(world, id, at);
 }
 
 function stepWorld(world: ComixWorld, letters: LetterNodes, t: number, dt: number, live: boolean): void {
@@ -252,17 +257,18 @@ function stepWorld(world: ComixWorld, letters: LetterNodes, t: number, dt: numbe
   }
   for (const panel of panels) {
     if (panel.snapshotAt !== undefined && world.prev < panel.snapshotAt && t >= panel.snapshotAt && world.current === panel.id) {
-      snapKept(world, letters, panel.id, t);
+      captureSnapshot(world, letters, panel.id, panel.snapshotAt, t);
     }
   }
   if (world.stage) stepBeats(world, t, live);
   if (live) cueComixAudio(world, letters, t);
   world.stage?.step(dt);
   world.prev = t;
+  archiveTurnedPages(world, t);
 }
 
 function resetWorld(world: ComixWorld, letters: LetterNodes): void {
-  world.kept.clear();
+  for (const rt of world.panels.values()) resetPanelRuntime(rt);
   world.ambientLoopsStarted = false;
   world.audio.stopLoops();
   world.prev = 0;
@@ -270,9 +276,14 @@ function resetWorld(world: ComixWorld, letters: LetterNodes): void {
   world.page.reset();
   world.stage?.clearEffects();
   resetLetterNodes(letters);
+  for (const r of world.rooms.values()) r.animator.seek(0);
+  for (const p of world.props.values()) p.actor.animator.seek(0);
   [...world.actors.values()].forEach((member, idx) => {
     member.actor.animator.setState('idle');
-    member.actor.animator.setLook(member.spec.look?.[0] ?? 0, member.spec.look?.[1] ?? 0);
+    const lookX = member.spec.look?.[0] ?? 0;
+    const lookY = member.spec.look?.[1] ?? 0;
+    member.currentLook = [lookX, lookY];
+    member.actor.animator.setLook(lookX, lookY);
     member.actor.animator.seek(idx * 0.47);
   });
   const first = world.timeline.panels[0]!;
@@ -291,6 +302,7 @@ function makeScript(
     holdAtEnd: timeline.holdAtEnd,
     step: (t, dt, live) => stepWorld(world, letters, t, dt, live),
     draw: (t) => {
+      renderSettledPanels(world, t);
       poseComix(world, t);
       world.stage?.render(t);
       drawLetterNodes(world, letters, t);
@@ -298,6 +310,7 @@ function makeScript(
     },
     layout: () => {
       world.page.layout();
+      markSettledDirty(world);
       if (world.stage && world.current) fitPanelStage(world.stage, world.page, world.current);
     },
     skipTo: (t) => resolveSkipTarget(timeline, t),

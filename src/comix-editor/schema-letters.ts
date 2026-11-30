@@ -163,6 +163,17 @@ export const LETTER_VARIANTS = (): Record<PanelLetter['kind'], Field[]> => ({
     n('toOffset', 'Invert end offset (s)', { step: 0.01 }),
   ],
   stats_card: STATS_CARD_FIELDS,
+  matrix_banner: [
+    t('text', 'Banner text'),
+    time('at', 'Appear at'),
+    opt(time('until', 'Hide at')),
+    opt(n('decodeDur', 'Matrix decode duration (s)', { step: 0.05 })),
+    n('x', 'Center X (0..1)', { step: 0.02 }),
+    n('y', 'Center Y (0..1)', { step: 0.02 }),
+    n('w', 'Width (0..1)', { step: 0.02 }),
+    n('h', 'Height (0..1)', { step: 0.02 }),
+    opt(b('activePanelOnly', 'Only while panel is active')),
+  ],
 });
 
 export const OVERLAY_VARIANTS = (): Record<PageOverlay['kind'], Field[]> => ({

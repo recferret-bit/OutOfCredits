@@ -4,19 +4,27 @@ import type { CinematicStage } from './stage.js';
 
 const CANVAS_W = 320;
 const CANVAS_H = 224;
-const FONT = '900 15px "IBM Plex Mono", ui-monospace, monospace';
+const CRISP_SCALE = 2;
+const AGENT_FONT = '900 16px "IBM Plex Mono", ui-monospace, monospace';
+const CHAT_CMD_FONT = '900 17px "IBM Plex Mono", ui-monospace, monospace';
+const CHAT_OUT_FONT = '900 18px "IBM Plex Mono", ui-monospace, monospace';
 const TITLE_FONT = '900 14px "IBM Plex Mono", ui-monospace, monospace';
 const SPINNERS = ['[=  ] RUN', '[== ] RUN', '[===] RUN', '[ ==] RUN'] as const;
 
 /**
- * 3D monitor terminal canvas inside `CinematicStage.scene`, so its prompt, typed command,
- * output lines, and agent bay pass directly through the pixel-art and CRT post-shaders.
+ * 3D monitor terminal inside `CinematicStage`: `mesh` paints the opaque backdrop & agent bay in
+ * `stage.scene` (receiving pixel-art + depth behind 3D bay agents), while `crispMesh` mirrors it in
+ * `stage.crispScene` at 2x resolution after `pixelPass` so terminal text stays sharp under `crtPass`.
  */
 export class TerminalScreen {
   readonly mesh: THREE.Mesh;
   private readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D | null;
   private readonly texture: THREE.CanvasTexture;
+  private readonly crispCanvas: HTMLCanvasElement;
+  private readonly crispCtx: CanvasRenderingContext2D | null;
+  private readonly crispTexture: THREE.CanvasTexture;
+  private readonly crispMesh: THREE.Mesh;
   private lastKey = '';
 
   constructor(
@@ -43,11 +51,32 @@ export class TerminalScreen {
     this.mesh.renderOrder = 1;
     this.mesh.visible = false;
     stage.scene.add(this.mesh);
+
+    this.crispCanvas = document.createElement('canvas');
+    this.crispCanvas.width = CANVAS_W * CRISP_SCALE;
+    this.crispCanvas.height = CANVAS_H * CRISP_SCALE;
+    this.crispCtx = this.crispCanvas.getContext('2d');
+    this.crispTexture = stage.own(new THREE.CanvasTexture(this.crispCanvas));
+    this.crispTexture.magFilter = THREE.LinearFilter;
+    this.crispTexture.minFilter = THREE.LinearFilter;
+    this.crispTexture.generateMipmaps = false;
+    this.crispTexture.colorSpace = THREE.NoColorSpace;
+    const crispMat = stage.own(new THREE.MeshBasicMaterial({
+      map: this.crispTexture,
+      transparent: true,
+      toneMapped: false,
+      depthTest: false,
+      depthWrite: false,
+    }));
+    this.crispMesh = new THREE.Mesh(geo, crispMat);
+    this.crispMesh.renderOrder = 1;
+    stage.addCrispMirror(this.mesh, this.crispMesh);
   }
 
   update(t: number, relT: number, sessionIdx = 0, typeDur = 0.65, outputStep = 0.42): void {
     const ctx = this.ctx;
-    if (!ctx || this.sessions.length === 0) return;
+    const crispCtx = this.crispCtx;
+    if (!ctx || !crispCtx || this.sessions.length === 0) return;
     const idx = Math.max(0, Math.min(this.sessions.length - 1, Math.floor(sessionIdx)));
     const ses = this.sessions[idx]!;
     const layout = ses.layout ?? 'agent-bay';
@@ -62,19 +91,38 @@ export class TerminalScreen {
     this.lastKey = key;
 
     const accent = ses.accent ?? '#4cc9f0';
-    drawWindowChrome(ctx, ses.title, accent, layout === 'chat');
-    if (layout === 'chat') {
-      drawChatBody(ctx, ses, accent, typedN, outLines, cursorOn, relT < typeSpan + 0.2, SPINNERS[spinIdx]!);
-    } else {
-      drawAgentBayBody(ctx, ses, accent, typedN, outLines, cursorOn, relT < typeSpan + 0.2, SPINNERS[spinIdx]!);
-    }
+    const isChat = layout === 'chat';
+    drawBaseBackdrop(ctx, isChat, accent);
     this.texture.needsUpdate = true;
+
+    crispCtx.clearRect(0, 0, this.crispCanvas.width, this.crispCanvas.height);
+    crispCtx.save();
+    crispCtx.scale(CRISP_SCALE, CRISP_SCALE);
+    drawWindowChrome(crispCtx, ses.title, accent, isChat);
+    drawScreenBody(crispCtx, ses, accent, typedN, outLines, cursorOn, relT < typeSpan + 0.2, SPINNERS[spinIdx]!, isChat);
+    crispCtx.restore();
+    this.crispTexture.needsUpdate = true;
   }
 }
 
-function drawWindowChrome(ctx: CanvasRenderingContext2D, title: string, accent: string, chatBadge: boolean): void {
+function drawBaseBackdrop(ctx: CanvasRenderingContext2D, isChat: boolean, accent: string): void {
   ctx.fillStyle = '#0b0e17';
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  ctx.fillStyle = '#1b2133';
+  ctx.fillRect(0, 0, CANVAS_W, 28);
+  if (!isChat) {
+    ctx.fillStyle = '#12182b';
+    ctx.fillRect(200, 34, 112, 180);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(200, 34, 112, 180);
+  }
+}
+
+function drawWindowChrome(ctx: CanvasRenderingContext2D, title: string, accent: string, isChat: boolean): void {
+  ctx.fillStyle = '#0b0e17';
+  if (isChat) ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  else ctx.fillRect(0, 29, 196, CANVAS_H - 29);
   ctx.fillStyle = '#1b2133';
   ctx.fillRect(0, 0, CANVAS_W, 28);
   ctx.fillStyle = '#3a4675';
@@ -87,8 +135,8 @@ function drawWindowChrome(ctx: CanvasRenderingContext2D, title: string, accent: 
   }
   ctx.font = TITLE_FONT;
   ctx.fillStyle = '#f4f1ea';
-  ctx.fillText(title, 46, 19);
-  if (chatBadge) {
+  ctx.fillText(title, 46, 19, isChat ? 212 : 264);
+  if (isChat) {
     ctx.fillStyle = accent;
     ctx.fillRect(266, 5, 46, 18);
     ctx.font = '900 12px "IBM Plex Mono", ui-monospace, monospace';
@@ -97,90 +145,64 @@ function drawWindowChrome(ctx: CanvasRenderingContext2D, title: string, accent: 
   }
 }
 
-function drawPromptAndCursor(
+function drawScreenBody(
   ctx: CanvasRenderingContext2D,
   ses: TerminalSessionSpec,
+  accent: string,
   typedN: number,
+  outLines: number,
   cursorOn: number,
   showCursor: boolean,
-  maxCursorX: number,
+  spinner: string,
+  isChat: boolean,
 ): void {
-  ctx.font = FONT;
-  ctx.fillStyle = '#39ff88';
-  ctx.fillText(ses.prompt, 10, 52);
-  const typed = ses.command.slice(0, typedN);
-  ctx.fillStyle = '#fffbe8';
-  ctx.fillText(typed, 10, 74);
-  if (cursorOn && showCursor) {
-    const cx = 12 + ctx.measureText(typed).width;
+  const maxTextW = isChat ? CANVAS_W - 20 : 182;
+  if (!isChat) {
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(200, 34, 112, 180);
+    ctx.font = '900 12px "IBM Plex Mono", ui-monospace, monospace';
     ctx.fillStyle = '#ffd166';
-    ctx.fillRect(Math.min(maxCursorX, Math.round(cx)), 60, 9, 15);
+    ctx.fillText('LIVE', 240, 48);
   }
-}
 
-function drawAgentBayBody(
-  ctx: CanvasRenderingContext2D,
-  ses: TerminalSessionSpec,
-  accent: string,
-  typedN: number,
-  outLines: number,
-  cursorOn: number,
-  showCursor: boolean,
-  spinner: string,
-): void {
-  // Right agent bay framed cleanly behind the 3D agent actor
-  ctx.fillStyle = '#12182b';
-  ctx.fillRect(200, 34, 112, 180);
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(200, 34, 112, 180);
-  ctx.font = '900 12px "IBM Plex Mono", ui-monospace, monospace';
-  ctx.fillStyle = '#ffd166';
-  ctx.fillText('LIVE', 240, 50);
+  ctx.font = AGENT_FONT;
+  ctx.fillStyle = '#39ff88';
+  ctx.fillText(ses.prompt, 10, isChat ? 48 : 52, maxTextW);
 
-  drawPromptAndCursor(ctx, ses, typedN, cursorOn, showCursor, 182);
-  for (let i = 0; i < Math.min(3, outLines); i++) {
-    ctx.fillStyle = i === Math.min(3, outLines) - 1 ? '#fffbe8' : accent;
-    ctx.fillText(ses.output[i] ?? '', 10, 108 + i * 26);
+  const typed = ses.command.slice(0, typedN);
+  ctx.font = isChat ? CHAT_CMD_FONT : AGENT_FONT;
+  ctx.fillStyle = '#fffbe8';
+  ctx.fillText(typed, 10, isChat ? 70 : 74, maxTextW);
+  if (cursorOn && showCursor) {
+    const cx = 12 + Math.min(maxTextW, ctx.measureText(typed).width);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(Math.min(isChat ? 300 : 182, Math.round(cx)), isChat ? 55 : 60, isChat ? 10 : 9, isChat ? 17 : 15);
   }
-  ctx.font = TITLE_FONT;
-  ctx.fillStyle = outLines > 0 ? '#ffd166' : '#8696c2';
-  ctx.fillText(outLines > 0 ? spinner : '[...] TYPE', 10, 204);
-  if (cursorOn && outLines > 0) {
-    ctx.fillStyle = '#39ff88';
-    ctx.fillRect(118, 191, 9, 15);
+
+  if (isChat) {
+    ctx.fillStyle = '#1f2842';
+    ctx.fillRect(10, 80, CANVAS_W - 20, 2);
   }
-}
 
-function drawChatBody(
-  ctx: CanvasRenderingContext2D,
-  ses: TerminalSessionSpec,
-  accent: string,
-  typedN: number,
-  outLines: number,
-  cursorOn: number,
-  showCursor: boolean,
-  spinner: string,
-): void {
-  drawPromptAndCursor(ctx, ses, typedN, cursorOn, showCursor, 300);
-  ctx.fillStyle = '#1f2842';
-  ctx.fillRect(10, 84, CANVAS_W - 20, 2);
-
-  const visible = Math.min(4, outLines);
+  const cap = isChat ? 4 : 3;
+  const visible = Math.min(cap, outLines);
+  ctx.font = isChat ? CHAT_OUT_FONT : AGENT_FONT;
   for (let i = 0; i < visible; i++) {
     const line = ses.output[i] ?? '';
     const isLatest = i === visible - 1;
-    const isTag = line.startsWith('[') || line.startsWith('@');
-    ctx.font = TITLE_FONT;
-    ctx.fillStyle = isLatest ? '#fffbe8' : isTag ? accent : '#b9c6ea';
-    ctx.fillText(line, 10, 106 + i * 22);
+    const isTag = isChat && (line.startsWith('[') || line.startsWith('@'));
+    ctx.fillStyle = isLatest ? '#fffbe8' : isTag ? accent : isChat ? '#c8d6f7' : accent;
+    ctx.fillText(line, 10, (isChat ? 106 : 108) + i * 26, maxTextW);
   }
 
-  ctx.font = '900 13px "IBM Plex Mono", ui-monospace, monospace';
-  ctx.fillStyle = outLines > 0 ? '#39ff88' : '#8696c2';
-  ctx.fillText(outLines > 0 ? `${spinner}  PEER MESH` : '[...] DIAL MCP', 10, 206);
+  ctx.font = TITLE_FONT;
+  ctx.fillStyle = outLines > 0 ? (isChat ? '#39ff88' : '#ffd166') : '#8696c2';
+  const status = outLines > 0 ? (isChat ? `${spinner}  MCP MESH` : spinner) : isChat ? '[...] DIAL MCP' : '[...] TYPE';
+  ctx.fillText(status, 10, isChat ? 212 : 204, maxTextW);
   if (cursorOn && outLines > 0) {
-    ctx.fillStyle = '#ffd166';
-    ctx.fillRect(210, 194, 9, 14);
+    const statusCursorX = Math.min(CANVAS_W - 20, Math.round(16 + ctx.measureText(status).width));
+    ctx.fillStyle = isChat ? '#ffd166' : '#39ff88';
+    ctx.fillRect(statusCursorX, isChat ? 199 : 191, isChat ? 10 : 9, 15);
   }
 }

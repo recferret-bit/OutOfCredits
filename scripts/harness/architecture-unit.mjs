@@ -55,6 +55,13 @@ await withProcgen(async (_procgen, vite) => {
   const { FxCatalog } = await load('/src/procgen/index.ts');
   const { BATTLE_TRANSITIONS } = await load('/src/game/battle.ts');
   const { executeRestartCommand } = await load('/src/game/commands-proc.ts');
+  const {
+    SETTLED_FPS,
+    PANEL_TRANSITIONS,
+    createPanelLifecycle,
+    resetPanelRuntime,
+    panelStatesSnapshot,
+  } = await load('/src/cinematic/panel-lifecycle.ts');
 
   await test('state-machine: transitions, listeners, unsubscribe, reset, and reachableStates', () => {
     const table = {
@@ -163,6 +170,49 @@ await withProcgen(async (_procgen, vite) => {
     bus.emit({ kind: 'floor-restart' });
     assert.deepEqual(a, ['run-start']);
     assert.deepEqual(b, ['run-start', 'floor-restart']);
+  });
+
+  await test('comix panel lifecycle FSM reachability and valid/invalid transitions', () => {
+    assert.equal(SETTLED_FPS, 12);
+    assert.deepEqual(
+      [...reachableStates(PANEL_TRANSITIONS, 'hidden')].sort(),
+      ['active', 'archived', 'hidden', 'settled'],
+    );
+    const map = createPanelLifecycle([
+      { id: 'p0', pageIndex: 0 },
+      { id: 'p1', pageIndex: 1 },
+    ]);
+    assert.deepEqual(panelStatesSnapshot(map), { p0: 'hidden', p1: 'hidden' });
+
+    const p0 = map.get('p0');
+    assert.equal(p0.machine.send('settle'), false);
+    assert.equal(p0.machine.send('reset'), false);
+    assert.equal(p0.machine.state, 'hidden');
+
+    assert.equal(p0.machine.send('enter'), true);
+    assert.equal(p0.machine.state, 'active');
+    assert.equal(p0.machine.send('enter'), false);
+
+    assert.equal(p0.machine.send('settle'), true);
+    assert.equal(p0.machine.state, 'settled');
+    assert.equal(p0.machine.send('enter'), false);
+    assert.equal(p0.machine.send('settle'), false);
+
+    p0.holdAt = 3.25;
+    p0.lastStepFrame = 42;
+    p0.actorStates.set('hero', { state: 'idle', stateTime: 0.4, deathProgress: 0, look: [1, 0] });
+
+    assert.equal(p0.machine.send('archive'), true);
+    assert.equal(p0.machine.state, 'archived');
+    assert.equal(p0.machine.send('enter'), false);
+    assert.equal(p0.machine.send('settle'), false);
+    assert.equal(p0.machine.send('archive'), false);
+
+    resetPanelRuntime(p0);
+    assert.equal(p0.machine.state, 'hidden');
+    assert.equal(p0.holdAt, null);
+    assert.equal(p0.lastStepFrame, -1);
+    assert.equal(p0.actorStates.size, 0);
   });
 
   await test('KiroCompanion crack FSM & AUDIT_RULES inspect heuristics', () => {

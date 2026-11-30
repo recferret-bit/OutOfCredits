@@ -73,7 +73,12 @@ function fireOneBeat(world: ComixWorld, item: ResolvedBeat, t: number, live: boo
       if (live) world.sound.cue('lightning');
       break;
     case 'look':
-      for (const id of beat.actors) world.actors.get(id)?.actor.animator.setLook(beat.x, beat.y);
+      for (const id of beat.actors) {
+        const member = world.actors.get(id);
+        if (!member) continue;
+        member.currentLook = [beat.x, beat.y];
+        member.actor.animator.setLook(beat.x, beat.y);
+      }
       break;
     case 'state':
       for (const id of beat.actors) world.actors.get(id)?.actor.animator.setState(beat.state as AnimState);

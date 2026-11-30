@@ -27,7 +27,7 @@ MCP `credits-forge`: `list_comix`, `get_comix`, `validate_comix` (runs `checkCom
 | `holdAtEnd?`, `acceptsKeyFrom?: TimeExpr`, `inputGraceMs?` | playback/key gating | Hold final frame and unlock key prompt |
 | `skip` | `'end' \| Array<{ before: TimeExpr, to: TimeExpr }>` | Single or stepped skip targets |
 | `cues?` | `Record<string, number>` | Sequence-wide cue timestamps |
-| `stage` | `{ room, background, clampToRoom?, ambient?: StageAmbientConfig, points: Record<string, Vec3>, props?: Array<{ id, model, at, visible?, zOrder?, scale?, rotation? }>, fixtures?: StageFixtureSpec[] }` | `fixtures`: `rain` (`x,y,w,h,z,drops?`), `bolt` (`style: 'bolt'|'comic', from, to, seed?`), `terminal` (`at,w,h,sessions: Array<{ title, prompt, command, output[], accent? }>`), `vortex` (`at,z,w,h`); `scale`: `number \| [sx,sy,sz]`; `rotation`: `number \| [rx,ry,rz]` deg |
+| `stage` | `{ room, background, clampToRoom?, ambient?: StageAmbientConfig, points: Record<string, Vec3>, props?: Array<{ id, model, at, visible?, zOrder?, scale?, rotation? }>, fixtures?: StageFixtureSpec[] }` | `fixtures`: `rain` (`x,y,w,h,z,drops?`), `bolt` (`style: 'bolt'|'comic', from, to, seed?`), `terminal` (`at,w,h,sessions: Array<{ title, prompt, command, output[], accent?, layout?: 'agent-bay' \| 'chat' }>`), `vortex` (`at,z,w,h`); `scale`: `number \| [sx,sy,sz]`; `rotation`: `number \| [rx,ry,rz]` deg |
 | `cast` | `Array<{ id, model, label?, at?: PointRef, zOrder?, scale?, rotation?, rotationZ?, visible?, look?: [number, number] }>` | Models from `ModelCatalog` |
 | `pages` | `Array<{ index, id, title, from, until, panelCount, specPath }>` | Must match `pages/page-XX-<slug>/page.spec.json` |
 
@@ -66,7 +66,7 @@ MCP `credits-forge`: `list_comix`, `get_comix`, `validate_comix` (runs `checkCom
 | `audio` | `at`, `cue: 'rain_on'|'rain_off'|'thunder'|'distant_thunder'|'burst'|'shatter'|'zap'`, `seconds?`, `reverse?` |
 | `key_clicks` | `from`, `until`, `hz`, `chance` |
 
-## 6. `SceneTrack` (All 9 Variants)
+## 6. `SceneTrack` (All 10 Variants)
 
 | `kind` | Key fields |
 |---|---|
@@ -76,6 +76,7 @@ MCP `credits-forge`: `list_comix`, `get_comix`, `validate_comix` (runs `checkCom
 | `part_visibility` | `target` (`"room"`, cast, or `stage.props` id), `parts[]`, `from`, `until?`, `visible` |
 | `material_tint` | `target` (`"room"`, cast, or `stage.props` id), `zone`, `from`, `until?`, `color`, `glitchColors?`, `glitchHz?` |
 | `fixture` | `fixture`, `from`, `until?`, `growDur?`, `steps?`, `flickerHz?`, `flickerEvery?`, `flickerSkip?`, `settleAfter?`, `fadeOut?`, `session?`, `typeDur?`, `outputStep?` |
+| `stage_set` | `room` (`ModelCatalog` `category: 'room'` id), `background?` (`#rrggbb`), `from`, `until?` |
 | `stage_light` | `anchor`, `from`, `until`, `intensity`, `intensityTo?`, `ease?: 'linear'|'quad'|'in'|'out'`, `blinkHz?`, `blinkAmp?` |
 | `camera_shake` | `from`, `until`, `amp`, `ampTo?` |
 | `pixelate` | `from`, `until`, `sizeFrom`, `sizeTo`, `steps?`, `ease?` |

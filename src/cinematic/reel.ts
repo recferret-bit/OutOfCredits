@@ -3,6 +3,7 @@ import type { ComicMaterial } from '../shaders/comic-material.js';
 import type { CineAudio } from './audio.js';
 import { resolvePoint } from './expr.js';
 import type { ComicPage } from './page.js';
+import type { PanelRuntime } from './panel-lifecycle.js';
 import type { Runner } from './runner.js';
 import { v3, type Rain } from './set.js';
 import type { ComixActorSpec, ComixPack, PointRef, StagePropSpec, Vec3 } from './spec-types.js';
@@ -20,6 +21,7 @@ export interface ComixActor {
   baseRotZ: number;
   baseZOrder: number;
   baseVisible: boolean;
+  currentLook: [number, number];
 }
 
 export interface ComixProp {
@@ -66,7 +68,7 @@ export interface ComixWorld {
   zoneBases: Map<string, TrackedZoneBase>;
   current: string;
   prev: number;
-  kept: Set<string>;
+  panels: Map<string, PanelRuntime>;
   ambientLoopsStarted: boolean;
 }
 

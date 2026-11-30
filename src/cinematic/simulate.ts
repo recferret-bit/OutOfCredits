@@ -46,6 +46,24 @@ function validateBeat(beat: PanelBeat, cues: Record<string, number>, base: numbe
   }
 }
 
+/** Static field validation messages for a `matrix_banner` letter (shared by simulator & comix-editor). */
+export function matrixBannerErrors(letter: Extract<PanelLetter, { kind: 'matrix_banner' }>): string[] {
+  const issues: string[] = [];
+  if (typeof letter.text !== 'string' || letter.text.trim().length === 0) {
+    issues.push('matrix_banner text must be non-empty');
+  }
+  if (letter.decodeDur !== undefined && (!Number.isFinite(letter.decodeDur) || letter.decodeDur < 0)) {
+    issues.push('matrix_banner decodeDur must be >= 0');
+  }
+  if (
+    !(letter.x >= 0 && letter.x <= 1 && letter.y >= 0 && letter.y <= 1
+      && letter.w > 0 && letter.w <= 1 && letter.h > 0 && letter.h <= 1)
+  ) {
+    issues.push('matrix_banner requires x,y in 0..1 and w,h in (0..1]');
+  }
+  return issues;
+}
+
 function validateLetter(letter: PanelLetter, cues: Record<string, number>, base: number, points: ResolvedTimeline['points'], actors: Set<string>): void {
   switch (letter.kind) {
     case 'caption': {
@@ -133,6 +151,15 @@ function validateLetter(letter: PanelLetter, cues: Record<string, number>, base:
       resolveTime(letter.keyAt, cues, base);
       cssHex(letter.fallbackBackground);
       break;
+    case 'matrix_banner': {
+      const a = resolveTime(letter.at, cues, base);
+      if (letter.until !== undefined && !(resolveTime(letter.until, cues, base) > a)) {
+        throw new Error('matrix_banner until must be > at');
+      }
+      const fieldErrs = matrixBannerErrors(letter);
+      if (fieldErrs.length > 0) throw new Error(fieldErrs[0]!);
+      break;
+    }
   }
 }
 
@@ -203,7 +230,9 @@ function validateTrack(
     case 'pixelate':
       break;
     case 'stage_set':
-      if (!ModelCatalog.has(track.room)) throw new Error(`stage_set references unknown room "${track.room}"`);
+      if (!ModelCatalog.has(track.room) || ModelCatalog.get(track.room).category !== 'room') {
+        throw new Error(`stage_set references unknown room "${track.room}"`);
+      }
       if (track.background !== undefined) cssHex(track.background);
       break;
   }
