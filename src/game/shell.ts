@@ -172,7 +172,22 @@ export function runLine(line: string, host: Host): LineResult {
         shown += wrote.stderr + wrote.stdout;
         notes += wrote.info ?? '';
         stderr += wrote.stderr;
-        events.push(...wrote.events);
+        const stepActionIdx = step.events.findIndex((e) => e.type === 'VIBECODER_ACTION');
+        const wroteAction = wrote.events[0]?.type === 'VIBECODER_ACTION' ? wrote.events[0] : null;
+        const stepAction = stepActionIdx >= 0 ? step.events[stepActionIdx] : null;
+        if (
+          wroteAction
+          && stepAction?.type === 'VIBECODER_ACTION'
+          && wroteAction.targetEntityId !== undefined
+          && wroteAction.targetEntityId === stepAction.targetEntityId
+        ) {
+          const priorIdx = events.length - step.events.length + stepActionIdx;
+          const prior = events[priorIdx];
+          if (prior?.type === 'VIBECODER_ACTION') events[priorIdx] = { ...prior, action: wroteAction.action };
+          events.push(...wrote.events.slice(1));
+        } else {
+          events.push(...wrote.events);
+        }
         if (wrote.code !== 0) code = wrote.code;
         if (wrote.clear) clear = true;
         pipe = '';

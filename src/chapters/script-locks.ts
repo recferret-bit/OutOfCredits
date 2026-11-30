@@ -1,5 +1,5 @@
 import type { KernelEvent } from '../contracts/events.js';
-import { planWordReveal, wordRevealEnds } from '../contracts/word-reveal.js';
+import { countRevealSteps, planWordReveal } from '../contracts/word-reveal.js';
 import { matchesPattern, patternError } from '../game/lab-checks.js';
 import { hasLsFlags } from '../game/unix-applets.js';
 import { lookup } from '../game/tree.js';
@@ -36,7 +36,7 @@ export function recordDialogHoldTicks(g: ChapterState, events: readonly KernelEv
   let totalSec = 0;
   for (const e of events) {
     if (e.type !== 'DIALOG_BOX') continue;
-    const plan = planWordReveal(wordRevealEnds(e.text).length, e.holdMs);
+    const plan = planWordReveal(countRevealSteps(e.text), e.holdMs);
     totalSec += Math.max(1, Math.ceil(plan.holdMs / 1000));
   }
   if (totalSec > 0) {

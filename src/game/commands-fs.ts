@@ -1,7 +1,7 @@
 import type { KernelEvent } from '../contracts/events.js';
-import { applyChmodMode } from './unix-applets.js';
+import { applyChmodMode, isHomeDest } from './unix-applets.js';
 import {
-  busy, canUnlink, collectStep, cut, denied, find, findNamed, push, target, unlink, vetoSubtree,
+  bump, busy, canUnlink, collectStep, cut, denied, find, findNamed, push, target, targetIdOf, unlink, vetoSubtree,
 } from './runtime.js';
 import { writeSocket } from './puzzle.js';
 import { empty, out, splitPath, splitShortFlags, type Play } from './play.js';
@@ -35,10 +35,12 @@ function dumpNull(g: Play, argv: string[]): Step {
   const events: KernelEvent[] = [];
   if (argv.some((arg) => arg === 'chaos.stream' || arg.endsWith('/chaos.stream'))) {
     g.run.phase1 = true;
+    const stream = findNamed(g, 'chaos.stream');
+    if (stream) target(g, stream);
     const nul = find(g, '/dev/null');
     push(g, events, {
       type: 'OBJECT_MOVED',
-      inodeId: findNamed(g, 'chaos.stream')?.id ?? 0,
+      inodeId: stream?.id ?? 0,
       fromDir: g.run.cwd.id,
       toDir: nul?.id ?? 0,
       formedBridge: false,
@@ -54,7 +56,10 @@ export function cmdTouch(g: Play, args: string[]): Step {
   const events: KernelEvent[] = [];
   for (const arg of paths) {
     const existing = resolve(g.run.cwd, arg, false).node;
-    if (existing) continue;
+    if (existing) {
+      target(g, existing);
+      continue;
+    }
     const { dir, base } = splitPath(arg);
     const parent = resolve(g.run.cwd, dir, true).node;
     if (!parent || parent.kind !== 'dir') return { stdout: '', stderr: `touch: cannot touch '${arg}': No such file or directory\n`, code: 1, events };
@@ -63,6 +68,7 @@ export function cmdTouch(g: Play, args: string[]): Step {
       return { ...step, events: [...events, ...step.events] };
     }
     const node = makeNode(parent, base, 'file', 0o644);
+    bump(g, 'write', targetIdOf(g, node));
     push(g, events, { type: 'FILE_CREATED', inodeId: node.id, name: base });
   }
   return out('', events);
@@ -144,7 +150,7 @@ export function cmdMv(g: Play, args: string[]): Step {
   if (busy(g, src) && !(src.questCritical)) {
     return denied(g, src, `mv: cannot move '${srcPath}': Device or resource busy (the way on depends on it)\n`, `mv ${srcPath}`);
   }
-  if (destPath === '~' || destPath === '~/' || destPath === '$HOME' || destPath === '/home/dev' || destPath === '/home/dev/') {
+  if (isHomeDest(destPath, src.name)) {
     const pickup = g.run.world.pickupByInode(src.id);
     if (pickup) return collectStep(g, pickup, src, srcPath);
     if (!find(g, '/home/dev')) return empty(1, `mv: '${destPath}': your home is outside the machine (only pickups fit in your pockets)\n`);
@@ -212,6 +218,7 @@ export function cmdCp(g: Play, args: string[]): Step {
   if (src.kind === 'socket' || src.device) return empty(1, `cp: '${srcPath}': not a regular file\n`);
   if ((src.mode & 0o444) === 0) return denied(g, src, `cp: cannot open '${srcPath}' for reading: Permission denied\n`, `cp ${srcPath}`);
   if (g.run.world.pickupByInode(src.id)) return empty(1, `cp: '${srcPath}': copy-protected (pickups do not duplicate)\n`);
+  target(g, src);
   const destPath = paths[paths.length - 1] ?? '';
   const dest = resolve(g.run.cwd, destPath, true).node;
   if (dest?.kind === 'dir') {

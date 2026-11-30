@@ -55,12 +55,12 @@
 .st-balloon {
   position: absolute;
   width: max-content;
-  max-width: max(240px, calc(var(--u) * 4.6));
-  padding: calc(var(--u) * 0.1) calc(var(--u) * 0.16);
+  max-width: max(260px, calc(var(--u) * 4.4));
+  padding: calc(var(--u) * 0.12) calc(var(--u) * 0.18);
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-weight: 600;
   font-size: max(12px, calc(var(--u) * 0.2));
-  line-height: 1.25;
+  line-height: 1.38;
   color: var(--ink);
   background: var(--paper);
   border: 3px solid var(--ink);
@@ -69,8 +69,53 @@
   transform: translate(-50%, -100%);
   white-space: normal;
   overflow-wrap: anywhere;
+  text-align: left;
 }
 .st-balloon b { font-family: "Chakra Petch", system-ui, sans-serif; letter-spacing: 0.04em; display: block; font-size: 0.85em; color: #b5179e; }
+.st-balloon-text { display: block; margin-top: 2px; text-align: left; }
+.st-balloon-text .md-p { margin: 0; }
+.st-balloon-text .md-p + .md-p,
+.st-balloon-text .md-p + .md-pre,
+.st-balloon-text .md-p + .md-list,
+.st-balloon-text .md-pre + .md-p,
+.st-balloon-text .md-pre + .md-pre,
+.st-balloon-text .md-pre + .md-list,
+.st-balloon-text .md-list + .md-p,
+.st-balloon-text .md-list + .md-pre,
+.st-balloon-text .md-list + .md-list { margin-top: 0.45em; }
+.st-balloon-text .md-list { margin: 0; padding-left: 1.25em; list-style: square; }
+.st-balloon-text .md-li + .md-li { margin-top: 0.25em; }
+.st-balloon-text .md-strong { font-weight: 700; }
+.st-balloon-text .md-em { font-style: italic; opacity: 0.88; }
+.st-balloon-text .md-code {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  padding: 0.05em 0.35em;
+  background: #07080a;
+  color: #ffd166;
+  border: 1.5px solid var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.st-balloon-text .md-pre {
+  margin: 0;
+  padding: 0.35em 0.55em;
+  background: #07080a;
+  color: #06d6a0;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.9em;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.st-balloon-text .md-code-block { display: block; font-family: inherit; }
+.st-balloon-text .md-code-line { display: block; min-height: 1em; }
 .st-balloon::after {
   content: "";
   position: absolute;
@@ -96,6 +141,9 @@
 .st-balloon.GHOST_WHISPER { background: rgba(251, 246, 233, 0.82); border-style: dashed; color: #4b3a6b; font-style: italic; box-shadow: none; }
 .st-balloon.KERNEL_GLITCH { background: #120d22; color: #06d6a0; border-color: #b5179e; box-shadow: 3px 0 0 #4cc9f0, -3px 0 0 #ef476f, 5px 5px 0 var(--ink); }
 .st-balloon.KERNEL_GLITCH b { color: #ef476f; }
+.st-balloon.KERNEL_GLITCH .md-code,
+.st-balloon.KERNEL_GLITCH .md-pre { background: #1f1738; border-color: #4cc9f0; color: #ffd166; }
+.st-balloon.KERNEL_GLITCH .md-em { color: #a7f3d0; }
 .st-balloon.tail-right::after { left: auto; right: -16px; bottom: auto; top: 14px; width: 16px; height: 18px; border: 3px solid var(--ink); border-left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
 
 /* ---- Actor badges: HP pips, PID plates, padlocks ---- */

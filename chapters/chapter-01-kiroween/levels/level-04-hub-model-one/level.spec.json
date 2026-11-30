@@ -150,9 +150,9 @@
           "foe": {
             "agent": "antigravy",
             "model": "agent.antigravy",
-            "text": "ANTI-GRAVY: \"NOOO! Qwen-Coder-7B on that Matrix server just severed my cloud telemetry uplink! [ANTI-GRAVY DISABLED]\""
+            "text": "ANTI-GRAVY: \"**NOOO!** `Qwen-Coder-7B` on that Matrix server just severed my cloud telemetry uplink!\n`[ANTI-GRAVY DISABLED]`\""
           },
-          "kiro": "KIRO.D: \"First open-weight model working! Super cool—Anti-Gravy is disabled!\"",
+          "kiro": "KIRO.D: \"First **open-weight model** working!\nSuper cool — **Anti-Gravy is disabled!**\"",
           "banner": "[SERVER REBOOT COMPLETE] Old Bearded Coder slots your scavenged RAM + GPU chips into the Matrix rack!\n[BIG FOUR TAKEDOWN #1/3] Kiro.d + qwen-coder-7b-q4.gguf sever Anti-Gravy's cloud telemetry uplink! ANTI-GRAVY DISABLED!\n{foe}\n{kiro}\n"
         }
       }
@@ -165,7 +165,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Who the hell are you?! You code with bare hands on a Matrix display?! Are you a god?!",
+            "text": "Who the hell are you?!\nYou code with bare hands on a Matrix display?! Are you a god?!",
             "holdSec": 8
           }
         ],
@@ -180,7 +180,7 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Worked in enterprise for decades, kid. Employer forced me onto cloud LLMs, now I'm stuck in here too. Nice—you scavenged RAM and GPU parts to host an open-weight model!",
+            "text": "Worked in enterprise for decades, kid. Employer forced me onto cloud LLMs — now I'm stuck in here too.\n\nNice — you scavenged RAM and GPU parts to host an **open-weight model**!",
             "holdSec": 9
           }
         ],
@@ -203,7 +203,7 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Here—take my PCB MOTHERBOARD MAP (F3 or map) and my hardcover UNIX FIELD MANUAL (F1 or manual, now unlocked on the main menu too)! Never dive deeper without them.",
+            "text": "Here — take my gear:\n- **PCB Motherboard Map** (`F3` or `map`)\n- **Unix Field Manual** (`F1` or `manual`)\n\nNever dive deeper without them.",
             "holdSec": 9
           }
         ],
@@ -227,7 +227,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Awesome—Map and Field Manual unlocked! Once we finish talking, Anti-Gravy will taunt us—then run cat server_rack.conf, cat dad.tty.sock, and kiro load qwen to disable him!",
+            "text": "Awesome — Map and Field Manual unlocked!\nOnce Anti-Gravy taunts us, run:\n```sh\ncat server_rack.conf\ncat dad.tty.sock\nkiro load qwen\n```",
             "holdSec": 7
           }
         ],
@@ -262,13 +262,13 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Old man, look whom I found! A vibecoder from the prophecy... and he carries a Tensor GPU!",
+            "text": "Old man, look whom I found!\nA vibecoder from the prophecy... and he carries a **Tensor GPU**!",
             "holdSec": 7
           },
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "By the fans of my first rack... the prophecy was true, kid! A Tensor GPU! Great, now we can finally load open-weight models into you, Kiro.",
+            "text": "By the fans of my first rack... the prophecy was true, kid!\n\nA **Tensor GPU**! Great — now we can finally load open-weight models into you, Kiro.",
             "holdSec": 8
           },
           {
@@ -292,13 +292,13 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Hold still, ghost. The tensor die eats the card and burns the weights into your core. No cloud, no leash. Every open-weight model you load will teach you one skill.",
+            "text": "Hold still, ghost. The tensor die eats the card and burns the weights into your core.\n\n*No cloud, no leash.* Every open-weight model you load will teach you one skill.",
             "holdSec": 9
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "I can feel it! With qwen mounted I patch the Vibecoder: kiro heal restores half of his health. With deepseek I read the riddle sockets: kiro hint. That is my kind of hacking!",
+            "text": "I can feel it!\n- With `qwen` mounted: `kiro heal` restores half your HP\n- With `deepseek` mounted: `kiro hint` reads riddle sockets\n\nThat is my kind of hacking!",
             "holdSec": 9
           },
           {
@@ -308,13 +308,13 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Mind the limits: each skill has one charge per level. Spare VRAM modules, hidden deep in old folder piles, add more. Dig with tree, find and grep -r. The VRAM chip under your health bar counts them.",
+            "text": "Mind the limits: each skill has **1 charge per level**.\n\nSpare **VRAM modules**, hidden in old folder piles, add more. Dig with `tree`, `find`, and `grep -r`!",
             "holdSec": 10
           },
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Healing, hints, spare charges hidden in folder piles... and all of it from a GPU in a vault. Okay, I am in.",
+            "text": "Healing, hints, spare charges hidden in folder piles...\nand all of it from a GPU in a vault.\n\nOkay, I am in.",
             "holdSec": 6
           },
           {
@@ -332,13 +332,13 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Take my PCB MOTHERBOARD MAP (F3 or map) and my hardcover UNIX FIELD MANUAL (F1 or manual). The map jumps back to any sector you reached, the manual explains every command. Never dive deeper without them.",
+            "text": "Take my gear:\n- **PCB Motherboard Map** (`F3` or `map`) — jump to any sector reached\n- **Unix Field Manual** (`F1` or `manual`) — explains every command\n\nNever dive deeper without them.",
             "holdSec": 10
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Map and Field Manual unlocked! Once we finish talking, Anti-Gravy will taunt us. Then run cat server_rack.conf, cat dad.tty.sock, and kiro load qwen to disable him!",
+            "text": "Map and Field Manual unlocked!\nOnce Anti-Gravy taunts us, run:\n```sh\ncat server_rack.conf\ncat dad.tty.sock\nkiro load qwen\n```",
             "holdSec": 8
           },
           {

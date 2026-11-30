@@ -67,8 +67,13 @@ export function fade(actor: StageActor, opacity: number): void {
 }
 
 /** A queued event still names this actor (entity id, target, or its pid). */
+/** A queued event still names this actor (entity id, target, or its pid). */
 export function queuedFor(stage: ComicStage, a: StageActor): boolean {
-  return stage.queue.some((q) => eventEntityIds(q.ev).includes(a.id) || (q.ev.type === 'PROC_SIGNALED' && a.pid !== undefined && q.ev.pid === a.pid));
+  return stage.queue.some((q) => {
+    const ids = eventEntityIds(q.ev);
+    if (ids.includes(a.id) || (a.target !== undefined && ids.includes(a.target))) return true;
+    return q.ev.type === 'PROC_SIGNALED' && a.pid !== undefined && q.ev.pid === a.pid;
+  });
 }
 
 export function pendingQueuedSpawn(stage: ComicStage, id: string): boolean {

@@ -383,6 +383,7 @@ function dialogOrchestratorProps({ mountDialogOrchestrator, DIALOG_SOCKET_TRANSI
                   socketModel = nextMachineState(DIALOG_SOCKET_TRANSITIONS, socketModel, 'CLEAR') ?? socketModel;
                 } else if (op === 'flush') {
                   dom.flush();
+                  socketModel = nextMachineState(DIALOG_SOCKET_TRANSITIONS, socketModel, 'UNLOCK') ?? socketModel;
                 }
 
                 const st = orch.stats();
@@ -392,8 +393,8 @@ function dialogOrchestratorProps({ mountDialogOrchestrator, DIALOG_SOCKET_TRANSI
                 expect(queuedChatter <= 3, `chatter queue exceeded cap 3: ${queuedChatter}`);
                 const active = orch.box.activeLine();
                 if (wasLocked && st.socketOpen && active && active !== prevActive) {
-                  // Only script/prompt lines may newly open while socketOpen is true (existing active chatter gets shortened).
-                  expect((active.priority ?? 'script') !== 'chatter', `chatter line newly opened while socket locked: ${active.text}`);
+                  // While socketOpen is true, no right-side dialog may newly open; only left-side script lines may open.
+                  expect(orch.box.activeSide() === 'left' && (active.priority ?? 'script') !== 'chatter', `right-side or chatter line newly opened while socket locked: ${active.text}`);
                 }
               }
               orch.clear();
@@ -406,6 +407,75 @@ function dialogOrchestratorProps({ mountDialogOrchestrator, DIALOG_SOCKET_TRANSI
   ];
 }
 
+const SAFE_MD_TAGS = new Set(['P', 'UL', 'LI', 'PRE', 'CODE', 'STRONG', 'EM', 'SPAN', 'BR']);
+
+function hasUnclosedFence(text) {
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^\s*```[a-zA-Z0-9_+-]*\s*$/.test(lines[i])) continue;
+    let closed = false;
+    for (let j = i + 1; j < lines.length; j++) {
+      if (/^\s*```\s*$/.test(lines[j])) {
+        closed = true;
+        i = j;
+        break;
+      }
+    }
+    if (!closed) return true;
+  }
+  return false;
+}
+
+function dialogMarkdownProps({ parseDialogMarkdown, clampDialogText, formatDialogAnsi, mountWordReveal, countRevealSteps }) {
+  const mdPart = fc.oneof(
+    fc.constantFrom('ls -la', '`chmod -x a`', '**bold**', '*italic*', '- item', '```sh\necho hi\n```', 'rm *.log *.tmp', '<script>x</script>', '`', '**', '\n', '\n\n'),
+    fc.string({ minLength: 0, maxLength: 24 }),
+  );
+  const mdText = fc.array(mdPart, { minLength: 0, maxLength: 10 }).map((xs) => xs.join(' '));
+  return [
+    {
+      name: 'dialog markdown: safe DOM tags, exact reveal step count, and bounded fence-balanced clamping',
+      examples: [
+        ['! ```sh\necho hi\n```', 19],
+        ['Intro\n```sh\necho one\necho two\n```\nTail', 24],
+      ],
+      build: () =>
+        fc.property(mdText, fc.integer({ min: 8, max: 120 }), (raw, cap) => {
+          const blocks = parseDialogMarkdown(raw);
+          expect(Array.isArray(blocks), 'blocks is array');
+          const ansi = formatDialogAnsi(raw, '38;2;76;201;240');
+          expect(typeof ansi === 'string', 'ansi is string');
+
+          const clamped = clampDialogText(raw, cap);
+          expect(clamped.length <= cap, `clamped len ${clamped.length} > ${cap}`);
+          const trimmed = raw.replace(/\r\n?/g, '\n').trim();
+          if (trimmed.length > cap && !hasUnclosedFence(trimmed)) {
+            expect(!hasUnclosedFence(clamped), `clamping opened an unclosed fence: ${JSON.stringify(clamped)}`);
+          }
+
+          const dom = fakeDom();
+          dom.install();
+          try {
+            const host = dom.make('div');
+            const handle = mountWordReveal(host, raw);
+            expect(handle.wordCount === countRevealSteps(raw), `step mismatch ${handle.wordCount} != ${countRevealSteps(raw)}`);
+            const checkTags = (node) => {
+              for (const child of node.children ?? []) {
+                if (child.tagName) expect(SAFE_MD_TAGS.has(child.tagName), `unexpected tag ${child.tagName}`);
+                checkTags(child);
+              }
+            };
+            checkTags(host);
+            handle.showAll();
+            expect(host.querySelectorAll('.wr-ghost').length === 0, 'showAll clears every ghost token');
+          } finally {
+            dom.uninstall();
+          }
+        }),
+    },
+  ];
+}
+
 /**
  * Loads the UI modules and builds the UI properties. `shared` holds what terminal.mjs owns: `room(kind, files)` and
  * `shellKind`. Returns `playMenu(actions, { onRestart })` (the restart-level property drives the menu too), the Esc menu and
@@ -413,6 +483,8 @@ function dialogOrchestratorProps({ mountDialogOrchestrator, DIALOG_SOCKET_TRANSI
  */
 export async function terminalUiProps({ load }, { room, shellKind }) {
   const { mountEscMenu, ESC_MENU_TRANSITIONS, LEAVE_CONFIRM_TEXT, createEscMenuMachine } = await load('/src/ui/esc-menu.ts');
+  const { parseDialogMarkdown, clampDialogText, formatDialogAnsi } = await load('/src/contracts/dialog-markdown.ts');
+  const { mountWordReveal, countRevealSteps } = await load('/src/contracts/word-reveal.ts');
   const { DIALOG_TRANSITIONS } = await load('/src/ui/dialog-box.ts');
   const { CHAPTER_MAP_TRANSITIONS, createChapterMapMachine } = await load('/src/ui/chapter-map.ts');
   const { MANUAL_BOOK_TRANSITIONS, createManualBookMachine } = await load('/src/ui/manual-book.ts');
@@ -450,6 +522,7 @@ export async function terminalUiProps({ load }, { room, shellKind }) {
     machineProps: [
       ...uiTableProps({ UI_FSM_SPECS, uiFsmExample, createStateMachine, nextMachineState, reachableStates }),
       ...dialogOrchestratorProps({ mountDialogOrchestrator, DIALOG_SOCKET_TRANSITIONS, nextMachineState }),
+      ...dialogMarkdownProps({ parseDialogMarkdown, clampDialogText, formatDialogAnsi, mountWordReveal, countRevealSteps }),
     ],
   };
 }

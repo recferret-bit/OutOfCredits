@@ -16,6 +16,7 @@ export function cmdPs(g: ChapterState, cmd: string): Step {
     const rows = g.rt.world.procs();
     const xrayOn = cmd === 'top' ? g.rt.xray : rows.length > 0 || g.rt.xray;
     events.push(psXrayToggle(xrayOn ? rows : [], xrayOn));
+    events.push({ type: 'VIBECODER_ACTION', action: 'read', command: cmd });
     const kiroGguf = kiroIsWeak(g) ? WEAK_GGUF : g.kiro.activeCore.gguf;
     const header = '  PID  PPID USER     STATE     %CPU COMMAND\n';
     const body = [
@@ -70,14 +71,17 @@ export function cmdKill(g: ChapterState, args: string[]): Step {
           continue;
         }
         const bossName = g.pack.manifest.boss.name;
+        const bossId = g.rt.world.enemies.find((e) => e.pid === 1)?.id;
+        events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `kill ${sig}`, ...(bossId ? { targetEntityId: bossId } : {}) });
         events.push({ type: 'PROC_SIGNALED', pid: 1, signal: sig, outcome: 'KILLED' });
-        events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `kill ${sig}` });
         const onKill = levelScript(g).onBossKill;
         stdout += onKill
           ? runSteps(g, onKill, events, { boss: bossName })
           : `[SIGKILL -> PID 1] ${bossName} kernel grip severed! Type \`exit\` to complete deployment.\n`;
         continue;
       }
+      const mark = events.length;
+      const targetEntityId = g.rt.world.enemies.find((e) => e.pid === pid)?.id;
       const res = g.rt.world.signal(pid, sig, events);
       if (!res) {
         stderr += `kill: (${pid}) - No such process\n`;
@@ -87,7 +91,9 @@ export function cmdKill(g: ChapterState, args: string[]): Step {
       stdout += res.stdout;
       stderr += res.stderr;
       if (res.code !== 0) code = res.code;
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `kill ${sig}` });
+      events.splice(mark, 0, {
+        type: 'VIBECODER_ACTION', action: 'cast', command: `kill ${sig}`, ...(targetEntityId ? { targetEntityId } : {}),
+      });
     }
 
     g.rt.world.sync(events);

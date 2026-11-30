@@ -2,7 +2,7 @@ import type { KernelEvent } from '../contracts/events.js';
 import { pickTransform } from '../contracts/room-view.js';
 import type { PickupType } from '../game/bestiary.js';
 import { dialogueEvent } from '../game/dialogue.js';
-import { consumeItem, giveItem, heroModel, holdItem, ITEMS } from '../game/inventory.js';
+import { consumeItem, equipDefault, giveItem, heroModel, ITEMS } from '../game/inventory.js';
 import { absPath, lookup, type VNode } from '../game/tree.js';
 import type { TutorialState } from '../game/types.js';
 import {
@@ -231,8 +231,8 @@ export function runSteps(g: ChapterState, steps: ScriptStep[], events: KernelEve
     if (s.kind === 'give_item') {
       const wasEmpty = g.inventory.held === null;
       g.inventory = giveItem(g.inventory, s.item);
-      if (wasEmpty) g.inventory = holdItem(g.inventory, s.item);
-      env.itemHeld = wasEmpty;
+      if (s.item === 'tube_transistor' || (wasEmpty && s.item === 'terminal')) g.inventory = equipDefault(g.inventory);
+      env.itemHeld = g.inventory.held === s.item;
       env.heroModel = heroModel(g.inventory.held);
     }
     const r = stepOutput(s, env);
@@ -274,6 +274,20 @@ export function hasOpeningGate(g: ChapterState): boolean {
 /** True while the opening Vibecoder + Kiro conversation is still running and locking the terminal. */
 export function openingActive(g: ChapterState): boolean {
   return !g.rt.openingDone && !g.ended && hasOpeningGate(g);
+}
+
+/** True once the opening conversation has finished all timed/deferred beats and active dialog holds (or reached `openingSec`). */
+export function openingTimedDone(g: ChapterState): boolean {
+  if (!openingActive(g) || g.rt.deferred.length > 0 || g.rt.levelTicks < g.rt.dialogBusyUntilTick) {
+    return false;
+  }
+  if (g.rt.levelTicks >= (levelScript(g).openingSec ?? 0)) return true;
+  const timed = levelScript(g).timed ?? [];
+  return (
+    g.rt.levelTicks >= 1 &&
+    g.rt.dialogBusyUntilTick > 0 &&
+    timed.every((t, i) => g.rt.timedFired.has(i) || Boolean(t.unless && evalCond(g, t.unless)))
+  );
 }
 
 const OPENING_KEEP = new Set<ScriptStep['kind']>(['spawn', 'despawn', 'carry_item', 'give_item', 'take_item', 'fly_to', 'kiro_action', 'tutorial_step', 'set_flag']);
@@ -517,6 +531,12 @@ function revealHidden(g: ChapterState, events: KernelEvent[]): void {
 export function bullyingNote(g: ChapterState, solved: boolean, events: KernelEvent[]): string {
   const b: ScriptBullying | undefined = levelScript(g).bullying;
   if (!b || b.lines.length === 0 || g.ended || solved) return '';
+  if (
+    scriptDialogActive(g, openingActive(g)) ||
+    events.some((e) => e.type === 'DIALOG_BOX' || e.type === 'OBSTACLE_DIALOGUE_RENDERED' || e.type === 'AGENT_TAUNT')
+  ) {
+    return '';
+  }
   const n = g.rt.levelCommands;
   if (n < b.after || n % b.every !== 0) return '';
   const pick = b.lines[(g.commands + g.rt.spec.index) % b.lines.length]!;

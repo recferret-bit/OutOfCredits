@@ -1,7 +1,7 @@
 import type { KernelEvent } from '../contracts/events.js';
 import { BESTIARY, PICKUP_INFO } from './bestiary.js';
 import { readSocket } from './puzzle.js';
-import { bump, denied, push, target } from './runtime.js';
+import { bump, denied, push, target, targetIdOf } from './runtime.js';
 import { empty, out, type Play } from './play.js';
 import type { Step } from './shell.js';
 import { formatTree, parseTreeArgs, recursiveGrepSources, type SearchWalk } from './search-applets.js';
@@ -62,6 +62,7 @@ export function cmdCat(g: Play, args: string[], stdin: string): Step {
       continue;
     }
     text += node.content;
+    bump(g, 'read', targetIdOf(g, node));
     if (text && !text.endsWith('\n')) text += '\n';
   }
   return out(text, events);
@@ -85,6 +86,7 @@ function textFrom(g: Play, args: string[], stdin: string, applet: string): { tex
     if (!node) return { text: '', error: `${applet}: ${arg}: No such file or directory\n` };
     if (node.kind === 'dir') return { text: '', error: `${applet}: ${arg}: Is a directory\n` };
     if ((node.mode & 0o444) === 0) return { text: '', error: `${applet}: ${arg}: Permission denied\n` };
+    bump(g, 'read', targetIdOf(g, node));
     g.run.filesRead.add(absPath(node));
     text += node.content;
   }
@@ -198,6 +200,9 @@ export function cmdTree(g: Play, args: string[]): Step {
   if ('error' in spec) return empty(1, spec.error);
   const found = resolve(g.run.cwd, spec.path, false);
   if (!found.node) return empty(1, `tree: ${spec.path}: No such file or directory\n`);
+  const hits = recursiveGrepSources(found.node, spec.path, CLASSIC_WALK);
+  const firstNode = found.node !== g.run.cwd ? found.node : (hits[0]?.node ?? [...found.node.children.values()][0]);
+  if (firstNode) bump(g, 'read', targetIdOf(g, firstNode));
   return out(formatTree(found.node, spec.path, spec, CLASSIC_WALK));
 }
 
@@ -205,13 +210,19 @@ export function cmdTree(g: Play, args: string[]): Step {
 function grepRecursive(g: Play, spec: GrepSpec): Step {
   const sources: Array<{ name: string; text: string }> = [];
   let stderr = '';
+  let firstNode: ReturnType<typeof resolve>['node'] = null;
   for (const path of spec.files.length > 0 ? spec.files : ['.']) {
     const node = resolve(g.run.cwd, path, false).node;
     if (!node) {
       stderr += `grep: ${path}: No such file or directory\n`;
       continue;
     }
-    for (const hit of recursiveGrepSources(node, path, CLASSIC_WALK)) sources.push({ name: hit.name, text: hit.node.content });
+    if (!firstNode && node !== g.run.cwd) firstNode = node;
+    for (const hit of recursiveGrepSources(node, path, CLASSIC_WALK)) {
+      if (!firstNode) firstNode = hit.node;
+      sources.push({ name: hit.name, text: hit.node.content });
+    }
   }
+  if (firstNode) bump(g, 'read', targetIdOf(g, firstNode));
   return grepStep(sources, spec, stderr);
 }

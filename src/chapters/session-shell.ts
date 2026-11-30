@@ -205,7 +205,7 @@ function dispatchMan(g: ChapterState, args: string[]): Step {
 function dispatchRev(g: ChapterState, args: string[], stdin: string): Step {
   if (args[0] && args[0] !== '-') {
     const c = cmdCat(g, args, '');
-    return c.code !== 0 ? c : okStep(reverseLines(c.stdout));
+    return c.code !== 0 ? c : okStep(reverseLines(c.stdout), c.events);
   }
   return okStep(reverseLines(stdin));
 }

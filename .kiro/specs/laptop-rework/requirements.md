@@ -60,3 +60,4 @@ Capability: reworks the developer's CSS 3D clamshell laptop (`src/laptop/`) and 
 ## Later changes
 
 - `.kiro/specs/level-06-laptop-payment-rework/` adds optional `roomTask`, `roomNotice`, `onTaskProgress`, and `onRoomChange` hooks in Laptop `Quests` & `JS Pad` (binding Level 6 Phase 1 warmups and discovery-gated `code/payment.js` repair) while keeping the `/play` overlay background transparent and keeping the battle turn timer running.
+- **2026-11-30**: `/play` tracks `play.laptopBooted` per level so once the laptop reaches `'desktop'`, reopening it in the same level resumes directly on `'desktop'` until the player powers it off (`POWER` / OS Shutdown -> `'shutting'`) or the level changes/restarts.

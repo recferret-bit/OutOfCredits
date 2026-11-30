@@ -3,7 +3,7 @@ import type { KernelEvent } from '../contracts/events.js';
 import { BESTIARY, PICKUP_INFO, RAM_PER_STEP, SSD_PER_BACKUP, maxHpFor, type PickupType } from './bestiary.js';
 import { World, type KillHow, type Pickup } from './entities.js';
 import { CLASSIC_START_CWD, FLOOR_PATHS, FLOOR_TITLES, buildFloor } from './floors.js';
-import { addVram, giveItem, hasItem, holdItem, takeItem } from './inventory.js';
+import { addVram, equipDefault, giveItem, hasItem, takeItem } from './inventory.js';
 import { ensureLabDirChain, placeLabFile } from './lab-support.js';
 import { freshLabLevelState } from './lab-types.js';
 import { COMMANDS, manualTopics, mapTopics } from './manual.js';
@@ -278,11 +278,11 @@ export function applyPickup(
     ...(sfx ? { sfx } : {}),
   });
   if (type === 'tube_transistor') {
-    g.run.inventory = holdItem(giveItem(g.run.inventory, 'tube_transistor'), 'tube_transistor');
+    g.run.inventory = equipDefault(giveItem(g.run.inventory, 'tube_transistor'));
     return 'You hold the glowing Tube Transistor.\n';
   }
   if (type === 'laptop') {
-    g.run.inventory = holdItem(giveItem(g.run.inventory, 'laptop'), 'laptop');
+    g.run.inventory = equipDefault(takeItem(g.run.inventory, 'laptop'));
     return 'You pack the laptop.\n';
   }
   if (type === 'tensor_gpu') {
@@ -312,10 +312,19 @@ export function bump(g: Play, action: HeroAction, target?: string): void {
   g.act = { action, target: target ?? (action === g.act.action ? g.act.target : undefined) };
 }
 
-/** A command touched this inode: if it is an enemy, the hero casts at it. */
+/** Entity id for `node`, falling back to its direct-child ancestor in `cwd` so subdir files target their door actor. */
+export function targetIdOf(g: Play, node: VNode): string {
+  const direct = g.run.world.enemyTouching(node.id)?.id ?? g.run.world.entityOf(node.id);
+  if (direct) return direct;
+  for (let n: VNode | null = node; n; n = n.parent) {
+    if (n.parent === g.run.cwd) return g.run.world.entityOf(n.id) ?? n.name;
+  }
+  return node.name;
+}
+
+/** A command touched this inode: point the hero's cast animation at the matching actor or file. */
 export function target(g: Play, node: VNode): void {
-  const enemy = g.run.world.enemyTouching(node.id);
-  if (enemy) bump(g, 'cast', enemy.id);
+  bump(g, 'cast', targetIdOf(g, node));
 }
 
 export function noteAction(g: Play, argv: string[]): void {

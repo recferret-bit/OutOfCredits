@@ -163,9 +163,9 @@
           "foe": {
             "agent": "gork",
             "model": "agent.gork",
-            "text": "GORK: \"WAIT—Llama-3-8B grounded my chaos bus! Only Clod survives! [GORK DISABLED]\""
+            "text": "GORK: \"**WAIT** — `Llama-3-8B` grounded my chaos bus! Only Clod survives!\n`[GORK DISABLED]`\""
           },
-          "kiro": "KIRO.D: \"All 3 open-weight models online! Gork is disabled—only Clod survives, and I will advise you in the Final Boss battle!\"",
+          "kiro": "KIRO.D: \"All **3 open-weight models** online!\n**Gork is disabled** — only Clod survives, and I will advise you in the Final Boss battle!\"",
           "banner": "[SERVER REBOOT COMPLETE] Old Bearded Coder brings the full open-weight cluster online!\n[BIG FOUR TAKEDOWN #3/3] Kiro.d + {gguf} ground Gork's chaos bus! GORK DISABLED!\n[ALERT] Only CLOD survives among the Big Four—and he is fortifying the Final Boss in the Kernel Core!\n{foe}\n{kiro}\n"
         }
       }
@@ -178,7 +178,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "We got the final H100 Tensor Core and DDR5 RAM! Ready for the third open-weight reboot!",
+            "text": "We got the final **H100 Tensor Core** and DDR5 RAM!\nReady for the third open-weight reboot!",
             "holdSec": 8
           }
         ]
@@ -189,7 +189,7 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Oh, you've found the final parts for hosting our third open-weight model, nice! Booting Llama-3 will wipe Gork off the bus and leave only Clod!",
+            "text": "You found the final parts for our **third open-weight model**, nice!\n\nBooting `Llama-3` will wipe **Gork** off the bus and leave only **Clod**!",
             "holdSec": 8
           }
         ]
@@ -200,7 +200,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Right after Gork taunts us, run cat open_weights_cluster.conf, cat dad.tty.sock, and kiro load llama—then I'll advise you against Clod and PID 1!",
+            "text": "Right after Gork taunts us, run:\n```sh\ncat open_weights_cluster.conf\ncat dad.tty.sock\nkiro load llama\n```\nThen I'll advise you against Clod and `PID 1`!",
             "holdSec": 7
           }
         ]

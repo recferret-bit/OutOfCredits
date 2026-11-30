@@ -408,3 +408,11 @@ export function finishTabCompletion(
   }
   return { line: `${lead}${prefix.length >= token.length ? prefix : token}`, matches };
 }
+
+const HOME_DESTS = new Set(['~', '~/', '$HOME', '/home/dev', '/home/dev/']);
+
+/** True when a `mv` destination points to the player's home pocket (`~`, `$HOME`, `/home/dev`). */
+export function isHomeDest(destRaw: string, fileName?: string): boolean {
+  if (HOME_DESTS.has(destRaw)) return true;
+  return Boolean(fileName) && (destRaw === `/home/dev/${fileName}` || destRaw === `~/${fileName}`);
+}

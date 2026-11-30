@@ -206,7 +206,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Whoa—port_hijack.bin is pumping shellcode into proxy.buf! How do we stop a root-owned exploit in battle, Kiro.d?",
+            "text": "Whoa — `port_hijack.bin` is pumping shellcode into `proxy.buf`!\n\nHow do we stop a root-owned exploit in battle, Kiro.d?",
             "holdSec": 9
           }
         ]
@@ -217,7 +217,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Right after Clod taunts and battle starts, starve it with chmod -w proxy.buf! Then point PAYMENT_URL to http://payment:4002, run docker compose up -d, and grab the final H100 + RAM!",
+            "text": "Right after Clod taunts and battle starts:\n```sh\nchmod -w proxy.buf\n```\nThen point `PAYMENT_URL` to `http://payment:4002`, run `docker compose up -d`, and grab the final H100 + RAM!",
             "holdSec": 8
           }
         ]

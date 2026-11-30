@@ -185,6 +185,9 @@ function beginExit(v: DialogView): void {
   target.classList.add('exiting');
   v.exitTimer = globalThis.setTimeout(() => {
     v.exitTimer = 0;
+    v.root.classList.remove('open', 'entering', 'exiting');
+    v.root.setAttribute('aria-hidden', 'true');
+    closeHeroDrawer(v.parent);
     advanceQueue(v);
   }, EXIT_MS);
 }
@@ -301,7 +304,7 @@ export function mountDialogBox(
 ): DialogBox {
   const avatar = el('div', 'dialog-avatar');
   const name = el('b', 'dialog-name');
-  const text = el('p', 'dialog-text');
+  const text = el('div', 'dialog-text');
   const root = el('div', 'dialog-box', [avatar, el('div', 'dialog-body', [name, text])]);
   root.setAttribute('role', 'status');
   root.setAttribute('aria-live', 'polite');

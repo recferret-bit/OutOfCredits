@@ -191,7 +191,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Whoa—`docker-compose.yml`, a `Dockerfile`, and no obvious crash log from plain `ls`! Where did the logs go, Kiro.d?",
+            "text": "Whoa — `docker-compose.yml`, a `Dockerfile`, and no obvious crash log from plain `ls`!\n\nWhere did the logs go, Kiro.d?",
             "holdSec": 8
           }
         ]
@@ -202,7 +202,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Use your Tube Transistor: run `ls -la` to expose hidden `.logs/`, inspect `.logs/java-api.log`, then fix `docker-compose.yml` in `vim` (`-c` or interactive) and run `docker compose up -d`!",
+            "text": "Use your Tube Transistor:\n- Run `ls -la` to expose hidden `.logs/`\n- Inspect `cat .logs/java-api.log`\n- Fix `docker-compose.yml` in `vim` (`-c` or interactive)\n- Run `docker compose up -d`!",
             "holdSec": 8
           }
         ]
@@ -218,13 +218,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Found it! `java.lang.OutOfMemoryError: Java heap space` -> Exit 137 (OOMKilled)! Someone left `JAVA_OPTS: \"-Xmx64m\"` on `java-api`!",
+            "text": "Found it! `Exit 137 (OOMKilled)` from `java.lang.OutOfMemoryError: Java heap space`!\n\nSomeone left this on `java-api`:\n```yaml\nJAVA_OPTS: \"-Xmx64m\"\n```",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Open `vim docker-compose.yml` (`i` to edit `-Xmx64m` to `-Xmx512m`, `Esc`, then `:wq`) — or try `docker compose up` first to watch the unfixed pods crash!",
+            "text": "Open `vim docker-compose.yml` to raise the heap:\n- Press `i` and change `-Xmx64m` to `-Xmx512m`\n- Press `Esc`, then type `:wq`\n\nOr try `docker compose up` first to watch the unfixed pods crash!",
             "holdSec": 7
           }
         ]
@@ -238,13 +238,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "WHOA! All four container sheets launched into mid-air, flickered red, and crashed straight to the floor — Exit 137 OOMKilled!",
+            "text": "**WHOA!** All four container sheets launched into mid-air, flickered red, and crashed straight to the floor —\n`Exit 137 (OOMKilled)`!",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Zero HP lost, just a wiped pod (`docker ps -a` / `docker prune`). Raise `JAVA_OPTS` in `docker-compose.yml` to `-Xmx512m` via `vim` and re-run `docker compose up -d`!",
+            "text": "Zero HP lost — just a wiped pod (`docker ps -a` / `docker prune`).\n\nRaise `JAVA_OPTS` in `docker-compose.yml` to `-Xmx512m` via `vim`, then re-run:\n```sh\ndocker compose up -d\n```",
             "holdSec": 7
           }
         ]
@@ -258,13 +258,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "LOOK AT THEM FLY! `[postgres]`, `[java-api]`, `[frontend]`, and `[nginx]` are floating in formation!",
+            "text": "**LOOK AT THEM FLY!**\n`[postgres]`, `[java-api]`, `[frontend]`, and `[nginx]` are floating in formation!",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Stack online with zero OOMs! Pocket `ram_16gb.dimm` + `gpu_tensor_chip_02.img`, then `cd logic_cell`!",
+            "text": "Stack online with **zero OOMs**!\n\nPocket `ram_16gb.dimm` and `gpu_tensor_chip_02.img`, then `cd logic_cell`!",
             "holdSec": 6
           }
         ]

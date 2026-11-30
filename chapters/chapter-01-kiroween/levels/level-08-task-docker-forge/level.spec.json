@@ -214,7 +214,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Two of the Big Four down—only Gork and Clod left! Looks like ransom.exe padlocked the Dockerfile here.",
+            "text": "Two of the Big Four down — only **Gork** and **Clod** left!\n\nLooks like `ransom.exe` padlocked the `Dockerfile` here.",
             "holdSec": 8
           }
         ]
@@ -225,7 +225,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Kill ransom.exe with ps + kill -9, chmod 644 the locked files, fix and run byterig-web:1.0 on port 3000, and grab the RAM + SSD backup!",
+            "text": "Clear the forge step by step:\n- Kill `ransom.exe` with `ps` + `kill -9`\n- Unlock files with `chmod 644`\n- Fix, build, and run `byterig-web:1.0` on port `3000`\n- Grab the RAM + SSD backup!",
             "holdSec": 8
           }
         ]

@@ -18,7 +18,7 @@
         "Kiro.d: \"Remember our chapter mission: scavenge hardware across 6 sectors to reboot me at the Matrix Hub! Read `cat kiro_story.txt`, then run `ps`.\"",
         "Kiro.d: \"Run `ls`, `mv starter_ram_8gb.dimm ~`, `cat kiro_story.txt`, `ps`, and `kill -9 {pid:tutorial_virus_1}`, then step through `cd hub_uplink`!\""
       ],
-      "agentTaunt": "CLOD: \"Hohoho! Look at the Vibecoder clutching a bare terminal in the dark—without a Tube Transistor you only have plain ls, no -la or flags to see what hides in the dark!\"",
+      "agentTaunt": "CLOD: \"Hohoho! Look at the Vibecoder clutching a bare terminal in the dark —\nwithout a Tube Transistor you only have plain `ls`, no `-la` or flags to see what hides here!\"",
       "completion": "Kiro.d: \"Awesome! You mastered ls, mv, cat, ps, and kill! Head into Cache Vault next—watch out, Big Four minions will attack you in turn-based battle!\""
     },
     "level-02-task-ram-heist": {
@@ -28,7 +28,7 @@
         "Kiro.d: \"Grab the fallen Tube Transistor with `mv tube_transistor ~`, let me finish my cue (or click Skip Dialog »), then run `ls -la` to dislodge `.tensor_gpu` from behind the DIMM bank and pocket it (`mv .tensor_gpu ~`)!\"",
         "Kiro.d: \"Run `ls`, `cat vault_notes.txt`, `chmod -x gravy_sentry.bin`, `mv tube_transistor ~`, `ls -la`, `mv .tensor_gpu ~`, `mv ram_16gb.dimm ~`, `mv ssd_256gb.img ~`, then `cd gpu_alley`!\""
       ],
-      "agentTaunt": "ANTI-GRAVY: \"HAHAHA! My gargoyle minion gravy_sentry.bin has your precious Tube Transistor—eat red Matrix fireballs, Vibecoder!\"",
+      "agentTaunt": "ANTI-GRAVY: \"**HAHAHA!** My gargoyle minion `gravy_sentry.bin` has your precious Tube Transistor —\neat red Matrix fireballs, Vibecoder!\"",
       "completion": "Cache Vault cleared! You unlocked `ls -la` with the Tube Transistor, uncovered `.tensor_gpu` from behind the DIMM bank, and pocketed RAM + SSD for GPU Alley!"
     },
     "level-03-task-gpu-salvage": {
@@ -38,7 +38,7 @@
         "Kiro.d: \"Remove `.codec_spycam` (`rm .codec_spycam`), read `cat .transistor_rune` and `cat transistor_gate.sock`, then echo `warm_filament` into `transistor_gate.sock` to unlock `vram_crate`!\"",
         "Kiro.d: \"Run `ls -la`, `rm .codec_spycam`, `cat .transistor_rune`, `echo warm_filament > transistor_gate.sock`, `ps`, `kill -9 {pid:crack_l3}`, `rm port_445/worm.bin`, `mv ram_16gb.dimm ~`, `mv gpu_shader_core_01.img ~`, and `cd server_hub_1`.\""
       ],
-      "agentTaunt": "CODEC: \"LMAO! So you grabbed your Tube Transistor off the floor? Good luck finding my cloaked squad or unlocking transistor_gate.sock without ls -la!\"",
+      "agentTaunt": "CODEC: \"**LMAO!** Grabbed your Tube Transistor off the floor?\nGood luck finding my cloaked squad or unlocking `transistor_gate.sock` without `ls -la`!\"",
       "completion": "Hidden squad exposed with `ls -la`, dotfile riddle solved, GPU Alley cleared, and two full sets of hardware ready for the Matrix Server Hub!"
     },
     "level-04-hub-model-one": {
@@ -48,7 +48,7 @@
         "Old Bearded Coder: \"Talk to me via `cat dad.tty.sock`, then run `kiro load qwen` so we slot your scavenged parts into my server and silence Anti-Gravy!\"",
         "Old Bearded Coder: \"Run `cat server_rack.conf`, `cat dad.tty.sock`, and `kiro load qwen` to boot Open-Weight Model #1 and disable Anti-Gravy, then `cd sector_compose_cluster`!\""
       ],
-      "agentTaunt": "ANTI-GRAVY: \"Wait—that bearded fossil just gave him a Map and a Field Manual, AND he is wiring local GPU chips?!\"",
+      "agentTaunt": "ANTI-GRAVY: \"Wait — that bearded fossil just gave him a **Map** and a **Field Manual**,\nAND he is wiring local GPU chips?!\"",
       "completion": "SUPER COOL! Map & Field Manual unlocked, Kiro.d reboots with Qwen-Coder-7B, and ANTI-GRAVY IS DISABLED!"
     },
     "level-05-task-ui-grid": {
@@ -58,7 +58,7 @@
         "Old Bearded Coder: \"See `-Xmx64m` causing `OutOfMemoryError: Java heap space`? Open `vim docker-compose.yml`, raise it to `-Xmx512m` (at least `256m`), save with `:wq`, then run `docker compose up -d`!\"",
         "Old Bearded Coder: \"Run `ls -la`, `cat .logs/java-api.log`, `vim -c '%s/-Xmx64m/-Xmx512m/' -c 'wq' docker-compose.yml`, `docker compose up -d`, `mv ram_16gb.dimm ~`, `mv gpu_tensor_chip_02.img ~`, and `cd logic_cell`.\""
       ],
-      "agentTaunt": "CODEC: \"You disabled Anti-Gravy, Vibecoder, so watch your 64MB Java backend drown in OOMKilled Exit 137!\"",
+      "agentTaunt": "CODEC: \"You disabled Anti-Gravy, Vibecoder —\nso watch your `64MB` Java backend drown in `OOMKilled` (`Exit 137`)!\"",
       "completion": "All four Compose containers are flying cleanly in formation and RAM + GPU Tensor Chip are scavenged!"
     },
     "level-06-task-logic-purge": {
@@ -68,7 +68,7 @@
         "Old Bearded Coder: \"Once the 3 warmups pass and the bug spawns, run `ls` to find the `code` folder (`cd code` & `ls`), then turn the laptop on, open JS Pad (or `edit payment.js`), and fix `processPayment(amountMinor)` to divide by 100 and round down (`Math.floor(amountMinor / 100)`).\"",
         "Old Bearded Coder: \"Run `mv laptop ~`, finish the 3 JS Pad warmups in `[F4]`, run `ls`, `cd code`, patch `processPayment(amountMinor)` to `return Math.floor(amountMinor / 100);`, wait for the bug to die, then `cd ..` and `cd server_hub_2`!\""
       ],
-      "agentTaunt": "GORK: \"BWAHAHA! Entered 100 minor units, charged 100 major units! Fix `processPayment` in `payment.js` or my logic bug cooks you!\"",
+      "agentTaunt": "GORK: \"**BWAHAHA!** Entered `100` minor units, charged `100` major units!\nFix `processPayment` in `payment.js` or my logic bug cooks you!\"",
       "completion": "Laptop tested, payment minor/major rounding fixed, logic bug squashed, and exit door open!"
     },
     "level-07-hub-model-two": {
@@ -78,7 +78,7 @@
         "Old Bearded Coder: \"Talk to me via `cat dad.tty.sock`, then run `kiro load deepseek` so my server boots `deepseek-r1-distill-q4.gguf` into Kiro.d!\"",
         "Old Bearded Coder: \"Run `cat open_weights_node2.conf`, `cat dad.tty.sock`, and `kiro load deepseek` to disable Codec, then step into `cd sector_docker_forge`!\""
       ],
-      "agentTaunt": "CODEC: \"Stop soldering those DDR5 sticks! You can't run DeepSeek locally without our cloud API!\"",
+      "agentTaunt": "CODEC: \"Stop soldering those DDR5 sticks!\nYou can't run `DeepSeek` locally without our cloud API!\"",
       "completion": "BOOM! Kiro.d + DeepSeek-R1-Distill shatter Codec! Two of the Big Four down—only Gork and Clod left!"
     },
     "level-08-task-docker-forge": {
@@ -88,7 +88,7 @@
         "Old Bearded Coder: \"Fix `Dockerfile` (`FROM node:20-alpine`, `EXPOSE 3000`, `CMD [\\\"node\\\", \\\"server.js\\\"]`), then build `byterig-web:1.0`, run it on `-p 3000:3000`, and grab the RAM + GPU chip!\"",
         "Old Bearded Coder: \"Run `ps`, `kill -9 {pid:ransomware_l8}`, `chmod 644 Dockerfile ram_16gb.dimm gpu_tensor_chip_03.img`, `sed -i 's/node:99-vibe-turbo/node:20-alpine/' Dockerfile`, `sed -i 's/EXPOSE 9999/EXPOSE 3000/' Dockerfile`, `sed -i 's/broken_server.js/server.js/' Dockerfile`, `docker build -t byterig-web:1.0 .`, `docker run -d -p 3000:3000 byterig-web:1.0`, `mv ram_16gb.dimm ~`, `mv gpu_tensor_chip_03.img ~`, and `cd compose_furnace`.\""
       ],
-      "agentTaunt": "GORK: \"HAHAHA! `FROM node:99-vibe-turbo`! Did you hallucinate that Dockerfile yourself, Vibecoder?!\"",
+      "agentTaunt": "GORK: \"**HAHAHA!**\n```dockerfile\nFROM node:99-vibe-turbo\n```\nDid you hallucinate that `Dockerfile` yourself, Vibecoder?!\"",
       "completion": "Container running clean on :3000 and third GPU Tensor Chip secured!"
     },
     "level-09-task-compose-mesh": {
@@ -98,7 +98,7 @@
         "Old Bearded Coder: \"Now fix `docker-compose.yml` so `website` talks to `http://payment:4002` instead of `localhost:9999`, run `docker compose up -d`, and grab the RAM + H100 GPU chip!\"",
         "Old Bearded Coder: \"Run `chmod -w proxy.buf`, `sed -i 's|http://localhost:9999|http://payment:4002|' docker-compose.yml`, `docker compose up -d`, `mv ram_16gb.dimm ~`, `mv gpu_h100_core_03.img ~`, and `cd server_hub_3`.\""
       ],
-      "agentTaunt": "CLOD: \"I must politely inform you that your container networking is an unmitigated disaster, Vibecoder.\"",
+      "agentTaunt": "CLOD: \"I must politely inform you that your container networking\nis an unmitigated disaster, Vibecoder.\"",
       "completion": "Multi-container mesh healthy and the final H100 GPU + RAM parts are in your hands!"
     },
     "level-10-hub-model-three": {
@@ -108,7 +108,7 @@
         "Old Bearded Coder: \"Talk to me (`cat dad.tty.sock`) and run `kiro load llama`! That'll wipe out Gork—leaving only Clod managing the Final Boss!\"",
         "Old Bearded Coder: \"Run `cat open_weights_cluster.conf`, `cat dad.tty.sock`, and `kiro load llama` to disable Gork, then march into `cd clod_kernel_core`!\""
       ],
-      "agentTaunt": "GORK: \"Wait—is that an H100 Tensor Core in that Matrix server?! Don't reboot Kiro.d with Llama-3!\"",
+      "agentTaunt": "GORK: \"Wait — is that an **H100 Tensor Core** in that Matrix server?!\nDon't reboot Kiro.d with `Llama-3`!\"",
       "completion": "GORK DISABLED! Only CLOD survives among the Big Four—and Kiro.d is ready to advise you in the Final Boss battle!"
     },
     "level-11-boss-clod-core": {
@@ -118,7 +118,7 @@
         "Advisor Kiro.d (Open-Weights Ensemble): \"Phase 2 & 3: pipe our open-weight signature with `grep OPEN_WEIGHT_SIG open_weights_advisor.log > kiro_override.sock`, then flip `clod_supervisor_lock=false` in `core_anchor.conf`!\"",
         "Advisor Kiro.d & Dad: \"Run `cat clod_prompt_flood.stream > /dev/null`, `grep OPEN_WEIGHT_SIG open_weights_advisor.log > kiro_override.sock`, `sed -i 's/clod_supervisor_lock=true/clod_supervisor_lock=false/' core_anchor.conf`, `kill -9 1`, and `exit`!\""
       ],
-      "agentTaunt": "CLOD: \"Anti-Gravy, Codec, and Gork were amateurs. I manage the Kernel Boss directly—and I cannot allow you to exit!\"",
+      "agentTaunt": "CLOD: \"Anti-Gravy, Codec, and Gork were amateurs.\nI manage the **Kernel Boss** (`PID 1`) directly — and I cannot allow you to `exit`!\"",
       "completion": "CLOD ESCAPES! You and the Old Bearded Coder teleport to the real world: \"I am your father!\" — \"NOOOO!\" — Together you launch a Work/Life Balance Unicorn!"
     }
   }

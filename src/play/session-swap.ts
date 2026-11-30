@@ -65,6 +65,7 @@ export function swapPlaySession(play: Play, opts: SwapPlaySessionOptions): GameS
   play.activeBanner = chapterBanner(next, manifest);
   play.skipTutorial = (next as Session & { skipTutorial?: SkipTutorial }).skipTutorial?.bind(next);
   play.sessionSeq += 1;
+  play.laptopBooted = false;
   if (play.dom.mastheadSubEl) {
     play.dom.mastheadSubEl.textContent = manifest ? `${manifest.badge} // ${manifest.title}` : 'CLASSIC FLOORS';
   }

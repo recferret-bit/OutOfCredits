@@ -6,7 +6,7 @@ import { runKiroCommand, stepKiroCrackOnRoot } from '../game/kiro-commands.js';
 import type { Step } from '../game/shell.js';
 import { kiroEnemyRow, kiroFileRow, psXrayToggle } from '../game/puzzle.js';
 import { absPath, type VNode } from '../game/tree.js';
-import { emptyStep, okStep, type ChapterState } from './session-state.js';
+import { emptyStep, okStep, targetOf, type ChapterState } from './session-state.js';
 import { coreMatches, coreReaction, fillTemplate, isEnemyHidden, isNodeHidden, kiroIsWeak, levelScript } from './script.js';
 import { riddleHintLine } from './session-riddle.js';
 import { refreshExitGates } from './session-rules.js';
@@ -38,7 +38,7 @@ function kiroLoad(g: ChapterState, args: string[]): Step {
       g.rt.loadedCores.add(g.kiro.activeCore.id);
       g.rt.loadedCores.add(g.kiro.activeCore.gguf);
       const events: KernelEvent[] = [
-        { type: 'VIBECODER_ACTION', action: 'cast', command: `kiro load ${want}` },
+        { type: 'VIBECODER_ACTION', action: 'cast', command: `kiro load ${want}`, targetEntityId: 'kiro' },
         ...res.events,
       ];
       refreshExitGates(g, events);
@@ -103,7 +103,7 @@ function kiroSkill(g: ChapterState, skill: KiroSkillId): Step {
   g.inventory = out.inv;
   g.hp += out.healBy;
   g.freeAction = out.free;
-  return okStep(out.stdout, out.spent ? [{ type: 'VIBECODER_ACTION', action: 'cast', command: `kiro ${skill}` }] : [], out.code, out.stderr);
+  return okStep(out.stdout, out.spent ? [{ type: 'VIBECODER_ACTION', action: 'cast', command: `kiro ${skill}`, targetEntityId: 'kiro' }] : [], out.code, out.stderr);
 }
 
 export function cmdKiro(g: ChapterState, args: string[], stdin: string): Step {
@@ -115,8 +115,8 @@ export function cmdKiro(g: ChapterState, args: string[], stdin: string): Step {
       weakNote: kiroIsWeak(g) ? (levelScript(g).kiro?.weakNote ?? '') : '',
       checkAlreadyDecrypted: true,
       noFileMessage: 'No such file',
-      onAction(action, command, events) {
-        events.push({ type: 'VIBECODER_ACTION', action, command });
+      onAction(action, command, events, targetNode) {
+        events.push({ type: 'VIBECODER_ACTION', action, command, targetEntityId: targetNode ? targetOf(g, targetNode) : 'kiro' });
       },
       onDenied(node, _command, msg) {
         return okStep('', [{ type: 'PERMISSION_DENIED_RATTLE', targetId: node.id, command: 'kiro inspect' }], 1, msg);

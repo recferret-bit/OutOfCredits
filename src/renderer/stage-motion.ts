@@ -11,8 +11,8 @@ import { ACTOR_Z, HERO_STEPS, HERO_WALK_MS } from './stage-const.js';
 import { playCues, playFx, say } from './stage-fx.js';
 import { applyLantern, placeX } from './stage-layout.js';
 import { launchEnemyProjectile } from './stage-projectile.js';
-import { anchorPoint, findByModel, firstOfKind } from './stage-resolve.js';
-import { HERO_HALF_YAW, poseHeroWalk, resetHeroPose, restoreActorBodyPose, setActorBodyScale } from './stage-hero-turn.js';
+import { anchorPoint, findByModel, findByName, firstOfKind } from './stage-resolve.js';
+import { HERO_HALF_YAW, poseHeroWalk, resetHeroPose, restoreActorBodyPose, setActorBodyScale, setHeroFacing } from './stage-hero-turn.js';
 import type { ComicStage } from './comic-stage.js';
 
 export { claim, owns, release };
@@ -83,7 +83,9 @@ export function flashActor(stage: ComicStage, a: StageActor, hex: number, ms: nu
 
 /** The hero acts out the command: walks (stepped) up to the target, strikes / reaches, walks back. */
 export function heroAction(stage: ComicStage, hero: StageActor, action: string, targetId?: string): void {
-  const target = targetId ? stage.actors.get(targetId) : undefined;
+  const target = targetId
+    ? (stage.actors.get(targetId) ?? stage.actors.get(`file:${targetId}`) ?? findByName(stage, targetId, true) ?? undefined)
+    : undefined;
   if (action === 'lantern') {
     stage.tweens.add(stage.config.transitionMs, (t) => applyLantern(stage, Math.max(stage.view?.lantern ? 1 : 0, t)));
   }
@@ -94,11 +96,12 @@ export function heroAction(stage: ComicStage, hero: StageActor, action: string, 
   }
   const g = claim(hero);
   const startX = hero.base.x;
-  const dir = Math.sign(target.base.x - startX) || 1;
-  const reach = action === 'collect' ? 0.35 : 1.25;
+  const dx = target.base.x - startX;
+  const dir: 1 | -1 = dx > 1e-3 ? 1 : -1;
+  const reach = action === 'collect' ? 0.35 : 0.65;
   let standX = target.base.x - dir * reach;
-  if (Math.sign(standX - startX) !== dir) standX = startX;
-  hero.animator.setFacing(dir > 0 ? 1 : -1);
+  if (Math.sign(standX - startX) !== dir) standX = Math.abs(dx) > 0.08 ? startX + dx * 0.55 : startX;
+  setHeroFacing(hero, dir);
   const walk = Math.abs(standX - startX) > 0.08;
   if (walk) hero.animator.setState('walk');
   (hero as StageActor & { moveDir?: number }).moveDir = dir;
@@ -109,7 +112,8 @@ export function heroAction(stage: ComicStage, hero: StageActor, action: string, 
   }, () => {
     if (!owns(hero, g)) return;
     hero.base.x = standX;
-    if (walk) hero.body.rotation.y = hero.baseRot[1] + (dir < 0 ? 1 : -1) * HERO_HALF_YAW;
+    if (walk || Math.abs(dx) > 0.08) hero.body.rotation.y = hero.baseRot[1] + (dir < 0 ? 1 : -1) * HERO_HALF_YAW;
+    setHeroFacing(hero, dir);
     hero.animator.setState(action === 'collect' || action === 'read' ? 'idle' : 'attack');
     if (action === 'collect' || action === 'read') hopInPlace(stage, hero, 0.1, 200);
     stage.tweens.delay(action === 'collect' ? 380 : 620, () => {
@@ -119,7 +123,7 @@ export function heroAction(stage: ComicStage, hero: StageActor, action: string, 
       const backDir: 1 | -1 = hero.home.x > back ? 1 : -1;
       if (goHome) {
         hero.animator.setState('walk');
-        hero.animator.setFacing(backDir);
+        setHeroFacing(hero, backDir);
       }
       stage.tweens.add(goHome ? HERO_WALK_MS : 16, (t) => {
         if (!owns(hero, g)) return;

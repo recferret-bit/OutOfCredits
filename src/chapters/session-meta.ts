@@ -40,6 +40,12 @@ function renderAlly(
   const talkRule = g.rt.spec.winRules.find((r) => r.kind === 'talk_ally');
   const sockNode = g.rt.cwd.children.get(ally.allySock) ?? (talkRule?.kind === 'talk_ally' ? g.rt.cwd.children.get(talkRule.socket) : undefined);
   events.push({
+    type: 'VIBECODER_ACTION',
+    action: 'read',
+    command: ally.allyId,
+    targetEntityId: sockNode?.name ?? ally.allySock,
+  });
+  events.push({
     type: 'OBSTACLE_DIALOGUE_RENDERED',
     payload: {
       obstacleId: `ally:${ally.allyId}`,

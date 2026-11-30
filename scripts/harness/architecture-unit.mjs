@@ -19,11 +19,19 @@ await withProcgen(async (_procgen, vite) => {
   const {
     WORD_REVEAL_STEP_MS,
     MIN_POST_REVEAL_HOLD_MS,
-    wordRevealEnds,
+    countRevealSteps,
     planWordReveal,
     mountWordReveal,
     isReducedMotionPreferred,
   } = await load('/src/contracts/word-reveal.ts');
+  const {
+    parseDialogMarkdown,
+    dialogPlainText,
+    clampDialogText,
+    formatDialogAnsi,
+  } = await load('/src/contracts/dialog-markdown.ts');
+  const { colourise } = await load('/src/ui/terminal-colour.ts');
+  const { taunt } = await load('/src/ui/tutorial.ts');
   const { PLAY_PHASES, PLAY_PHASE_TRANSITIONS, createPlayLifecycle } = await load('/src/play/lifecycle.ts');
   const { createPlayBus, routeModalAction } = await load('/src/play/events.ts');
   const { anyModalOpen, closeOtherModals } = await load('/src/play/state.ts');
@@ -34,7 +42,7 @@ await withProcgen(async (_procgen, vite) => {
     KiroCompanion,
     inspectTextWithKiro,
   } = await load('/src/game/kiro.ts');
-  const { TUTORIAL_TRANSITIONS, createTutorialMachine, AgentDirector } = await load('/src/game/agents.ts');
+  const { TUTORIAL_TRANSITIONS, createTutorialMachine, AgentDirector, battleBanner } = await load('/src/game/agents.ts');
   const { ESC_MENU_TRANSITIONS, createEscMenuMachine, stripMarker } = await load('/src/ui/esc-menu.ts');
   const { CHAPTER_MAP_TRANSITIONS, createChapterMapMachine } = await load('/src/ui/chapter-map.ts');
   const { MANUAL_BOOK_TRANSITIONS, createManualBookMachine } = await load('/src/ui/manual-book.ts');
@@ -660,40 +668,92 @@ await withProcgen(async (_procgen, vite) => {
     }
   });
 
-  await test('word-reveal: preserves whitespace/newlines, pre-sizes via ghost span, and plans hold/instant/battle budgets', () => {
-    const sample = 'One  two\nthree!';
-    assert.deepEqual(wordRevealEnds(sample), [3, 8, 15]);
-    assert.deepEqual(wordRevealEnds('   '), []);
+  await test('dialog-markdown & word-reveal: parses Markdown safely, pre-sizes DOM steps, clamps fences, and formats xterm ANSI', () => {
+    const rich = 'Run `ls -la` **now**!\nSecond *line*.\n\n- Check `.logs/api.log`\n- Fix **heap**\n\n```yaml\nJAVA_OPTS: "-Xmx512m"\nPORT: 3000\n```';
+    const blocks = parseDialogMarkdown(rich);
+    assert.deepEqual(blocks.map((b) => b.kind), ['paragraph', 'list', 'code_block']);
+    assert.equal(blocks[0].lines.length, 2);
+    assert.equal(blocks[1].items.length, 2);
+    assert.equal(blocks[2].lang, 'yaml');
+    assert.deepEqual(blocks[2].lines, ['JAVA_OPTS: "-Xmx512m"', 'PORT: 3000']);
+    assert.equal(countRevealSteps('   '), 0);
+
+    // Malformed delimiters, globs, and raw HTML degrade safely to plain text
+    const tricky = 'Run rm *.log and *.tmp with `unclosed and **bold <script>alert(1)</script>\n```sh\nno close fence';
+    const trickyBlocks = parseDialogMarkdown(tricky);
+    assert.equal(trickyBlocks.some((b) => b.kind === 'code_block'), false);
+    assert.ok(dialogPlainText(trickyBlocks).includes('rm *.log and *.tmp'));
+    assert.ok(dialogPlainText(trickyBlocks).includes('<script>alert(1)</script>'));
 
     const dom = fakeDom();
     dom.install();
     try {
-      const host = dom.make('p');
-      const handle = mountWordReveal(host, sample);
-      assert.equal(handle.wordCount, 3);
-      assert.equal(host.textContent, sample);
-      const shown = host.querySelector('.word-reveal-shown');
-      const ghost = host.querySelector('.word-reveal-ghost');
-      assert.ok(shown && ghost);
-      assert.equal(ghost.getAttribute('aria-hidden'), 'true');
-      assert.equal(ghost.style.visibility, 'hidden');
+      const host = dom.make('div');
+      const handle = mountWordReveal(host, rich);
+      assert.equal(handle.wordCount, countRevealSteps(rich));
+      assert.equal(host.querySelectorAll('.md-p').length, 1);
+      assert.equal(host.querySelectorAll('br').length, 1);
+      assert.equal(host.querySelectorAll('.md-code').length, 2);
+      assert.equal(host.querySelectorAll('.md-strong').length, 2);
+      assert.equal(host.querySelectorAll('.md-em').length, 1);
+      assert.equal(host.querySelectorAll('.md-li').length, 2);
+      const pre = host.querySelector('.md-pre');
+      assert.ok(pre && pre.dataset.lang === 'yaml');
 
+      // Step 1 shows first word only; inline code chip, list items, and <pre> stay hidden while reserving size
       handle.showWords(1);
-      assert.equal(shown.textContent, 'One');
-      assert.equal(ghost.textContent, '  two\nthree!');
-      assert.equal(host.textContent, sample);
+      assert.deepEqual(host.querySelectorAll('.wr-shown').map((n) => n.textContent), ['Run']);
+      assert.equal(host.querySelector('.md-code').style.visibility, 'hidden');
+      assert.equal(host.querySelector('.md-li').style.visibility, 'hidden');
+      assert.equal(pre.style.visibility, 'hidden');
 
-      handle.atMs(120, 120);
-      assert.equal(shown.textContent, 'One  two');
-      assert.equal(ghost.textContent, '\nthree!');
+      // Step 2 reveals the entire `ls -la` chip atomically
+      handle.showWords(2);
+      assert.equal(host.querySelector('.md-code').style.visibility, '');
+      assert.equal(host.querySelector('.md-code').textContent, 'ls -la');
+
+      // Step right before code block keeps <pre> hidden; next step reveals <pre> and line 1 only
+      const beforeCode = handle.wordCount - 2;
+      handle.showWords(beforeCode);
+      assert.equal(pre.style.visibility, 'hidden');
+      handle.showWords(beforeCode + 1);
+      assert.equal(pre.style.visibility, '');
+      const codeLines = host.querySelectorAll('.md-code-line');
+      assert.equal(codeLines[0].style.visibility, '');
+      assert.equal(codeLines[1].style.visibility, 'hidden');
 
       handle.showAll();
-      assert.equal(shown.textContent, sample);
-      assert.equal(ghost.textContent, '');
+      assert.equal(host.querySelectorAll('.wr-ghost').length, 0);
+      assert.equal(codeLines[1].style.visibility, '');
       assert.equal(isReducedMotionPreferred(), false);
     } finally {
       dom.uninstall();
     }
+
+    // Clamp keeps fences and inline backticks balanced within budget
+    const fenced = 'Intro\n```sh\necho one\necho two\necho three\n```\nTail';
+    const clampedFence = clampDialogText(fenced, 28);
+    assert.ok(clampedFence.length <= 28);
+    assert.equal(clampedFence.split('\n').filter((l) => /^\s*```/.test(l)).length % 2, 0);
+    const clampedTick = clampDialogText('Run `very_long_command_here` now', 16);
+    assert.ok(clampedTick.length <= 16);
+    assert.equal([...clampedTick].filter((c) => c === '`').length % 2, 0);
+
+    // ANSI mirror strips raw backticks/fences and colours multi-line speaker blocks (including Dad)
+    const ansi = formatDialogAnsi('Use `ls -la`\n```sh\npwd\n```', '38;2;76;201;240');
+    assert.ok(ansi.includes('ls -la') && !ansi.includes('`'));
+    assert.ok(ansi.includes('pwd') && !ansi.includes('```'));
+    const coloured = colourise('[OLD CODER (DAD.TTY)] First line\n- Check `map`\n[ITEM RECEIVED] Map\n');
+    const cLines = coloured.split('\n');
+    assert.ok(cLines[0].includes('\x1b[1;38;2;6;214;160m[OLD CODER (DAD.TTY)]'));
+    assert.ok(cLines[1].includes('38;2;6;214;160m') && cLines[1].includes('map') && !cLines[1].includes('`'));
+    assert.equal(cLines[2], '[ITEM RECEIVED] Map');
+    const tauntAnsi = taunt({ type: 'AGENT_TAUNT', agent: 'gork', model: 'agent.gork', text: 'Fix `payment.js`\nnow!', mood: 'laugh' });
+    assert.ok(tauntAnsi.includes('[GORK]') && tauntAnsi.includes('payment.js') && !tauntAnsi.includes('`'));
+    const battleAnsi = battleBanner({ type: 'BATTLE_STARTED', battle: 1, agent: 'antigravy', model: 'agent.antigravy', taunt: '**HAHA!** `gravy_sentry.bin`\nfireballs!', advice: 'Run `chmod -x`', enemyIds: ['e1'] });
+    assert.ok(battleAnsi.includes('gravy_sentry.bin') && !battleAnsi.includes('`') && !battleAnsi.includes('**'));
+    const sockAnsi = colourise('\x1b[35m[ TRANSISTOR GATE // COMIX_CLASSIC ]\x1b[0m\nRun `ls -la`!\n');
+    assert.ok(sockAnsi.includes('ls -la') && !sockAnsi.includes('`'));
 
     assert.equal(WORD_REVEAL_STEP_MS, 120);
     assert.deepEqual(planWordReveal(5, 2400), { stepMs: WORD_REVEAL_STEP_MS, holdMs: 2400, revealMs: 4 * WORD_REVEAL_STEP_MS });
@@ -922,11 +982,15 @@ await withProcgen(async (_procgen, vite) => {
 
     turn.poseHeroWalk(actor, -1, 0.5);
     assert.ok(Math.abs(actor.body.rotation.y - (ry0 + turn.HERO_TURN_YAW)) < 1e-5, 'poseHeroWalk offsets relative to baseRot[1]');
+    assert.ok(Math.abs(actor.body.scale.x - sx0) < 1e-5, 'poseHeroWalk screen-right keeps positive scale.x');
+    turn.poseHeroWalk(actor, 1, 0.5);
+    assert.ok(Math.abs(actor.body.rotation.y - (ry0 - turn.HERO_TURN_YAW)) < 1e-5, 'poseHeroWalk screen-left offsets relative to baseRot[1]');
+    assert.ok(Math.abs(actor.body.scale.x + sx0) < 1e-5, 'poseHeroWalk screen-left mirrors body.scale.x');
     turn.applyDoorTuck(actor, 1);
-    assert.ok(Math.abs(actor.body.scale.x - sx0 * 0.82) < 1e-5 && Math.abs(actor.body.scale.y - sy0 * 0.82) < 1e-5 && Math.abs(actor.body.scale.z - sz0 * 0.82) < 1e-5, 'applyDoorTuck scales all three axes from scaleVec');
+    assert.ok(Math.abs(actor.body.scale.x + sx0 * 0.82) < 1e-5 && Math.abs(actor.body.scale.y - sy0 * 0.82) < 1e-5 && Math.abs(actor.body.scale.z - sz0 * 0.82) < 1e-5, 'applyDoorTuck scales all three axes from scaleVec preserving facing');
     turn.resetHeroPose(actor);
     assert.ok(Math.abs(actor.body.rotation.x - rx0) < 1e-6 && Math.abs(actor.body.rotation.y - ry0) < 1e-6 && Math.abs(actor.body.rotation.z - rz0) < 1e-6, 'resetHeroPose restores 3D baseRot');
-    assert.ok(Math.abs(actor.body.scale.x - sx0) < 1e-6 && Math.abs(actor.body.scale.y - sy0) < 1e-6 && Math.abs(actor.body.scale.z - sz0) < 1e-6, 'resetHeroPose restores anisotropic scaleVec');
+    assert.ok(Math.abs(actor.body.scale.x - sx0) < 1e-6 && Math.abs(actor.body.scale.y - sy0) < 1e-6 && Math.abs(actor.body.scale.z - sz0) < 1e-6, 'resetHeroPose restores anisotropic scaleVec and facing');
     cast.disposeStageActor(actor);
 
     // 3D Comix tracks: squash_land + scalar scaleTo on anisotropic baseScaleVec preserve ratios & rotTo.
@@ -1538,6 +1602,141 @@ await withProcgen(async (_procgen, vite) => {
     assert.equal(runDockerCli(dst, ['compose', 'start'], dio).code, 0);
     assert.match(runDockerCli(dst, ['compose', 'top'], dio).stdout, /start-java-api/);
     assert.equal(runDockerCli(dst, ['down'], dio).code, 0);
+  });
+
+  await test('command animations emit VIBECODER_ACTION before collection, hot-swap hero model, and walk left/right & return', async () => {
+    const { createChapterSession } = await load('/src/chapters/chapter-session.ts');
+    const ch = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-02-task-ram-heist' });
+    assert.equal(ch.exec('ls').code, 0);
+    const catStep = ch.exec('cat vault_notes.txt');
+    assert.equal(catStep.code, 0);
+    assert.ok(catStep.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === 'vault_notes.txt'), 'chapter cat targets plain file');
+    assert.equal(ch.exec('chmod -x gravy_sentry.bin').code, 0);
+    const mvStep = ch.exec('mv tube_transistor ~');
+    assert.equal(mvStep.code, 0);
+    const actIdx = mvStep.events.findIndex((e) => e.type === 'VIBECODER_ACTION' && e.action === 'collect' && e.targetEntityId === 'pickup_l2_transistor');
+    const pickIdx = mvStep.events.findIndex((e) => e.type === 'PICKUP_COLLECTED' && e.entityId === 'pickup_l2_transistor');
+    const rmIdx = mvStep.events.findIndex((e) => e.type === 'FILE_REMOVED' && e.entityId === 'pickup_l2_transistor');
+    assert.ok(actIdx >= 0 && pickIdx > actIdx && rmIdx > actIdx, 'chapter mv pickup ~ emits VIBECODER_ACTION before collection & removal');
+
+    const { createSession } = await load('/src/game/session.ts');
+    const classic = createSession({ seed: 1 });
+    classic.skipIntro();
+    classic.skipTutorial();
+    const cMv = classic.exec('mv ram_16gb.dimm ~');
+    assert.equal(cMv.code, 0);
+    const cActIdx = cMv.events.findIndex((e) => e.type === 'VIBECODER_ACTION' && e.action === 'collect' && e.targetEntityId === 'f1-ram');
+    const cPickIdx = cMv.events.findIndex((e) => e.type === 'PICKUP_COLLECTED' && e.entityId === 'f1-ram');
+    const cRmIdx = cMv.events.findIndex((e) => e.type === 'FILE_REMOVED' && e.entityId === 'f1-ram');
+    assert.ok(cActIdx >= 0 && cPickIdx > cActIdx && cRmIdx > cActIdx, 'classic mv pickup ~ emits VIBECODER_ACTION before collection & removal');
+    const cCat = classic.exec('cat todo.note');
+    assert.ok(cCat.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === 'todo.note'), 'classic cat targets plain file');
+
+    // Dialog commands across levels: riddles, ally sockets, kiro, subdir reads/grep -r, docker/compose, and redirects.
+    const ch3 = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-03-task-gpu-salvage' });
+    assert.equal(ch3.exec('ls -la').code, 0);
+    const sockRead = ch3.exec('cat transistor_gate.sock');
+    assert.ok(sockRead.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === 'transistor_gate.sock'), 'cat riddle socket targets socket');
+    const sockWrite = ch3.exec('echo warm_filament > transistor_gate.sock');
+    const swAct = sockWrite.events.findIndex((e) => e.type === 'VIBECODER_ACTION' && e.action === 'write' && e.targetEntityId === 'transistor_gate.sock');
+    const swDoor = sockWrite.events.findIndex((e) => e.type === 'PUZZLE_DOOR_RESOLVED');
+    assert.ok(swAct >= 0 && swDoor > swAct, 'echo > riddle socket emits VIBECODER_ACTION before unlock');
+
+    const ch4 = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-04-hub-model-one' });
+    const dadRead = ch4.exec('cat dad.tty.sock');
+    const dadAct = dadRead.events.findIndex((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === 'dad.tty.sock');
+    const dadDlg = dadRead.events.findIndex((e) => e.type === 'OBSTACLE_DIALOGUE_RENDERED');
+    assert.ok(dadAct >= 0 && dadDlg > dadAct, 'cat dad.tty.sock emits VIBECODER_ACTION before dialogue');
+    const kLoad = ch4.exec('kiro load qwen');
+    assert.ok(kLoad.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'cast' && e.targetEntityId === 'kiro'), 'kiro load targets kiro');
+
+    const ch5 = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-05-task-ui-grid' });
+    ch5.exec('ls -la');
+    const logCat = ch5.exec('cat .logs/java-api.log');
+    assert.ok(logCat.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === '.logs'), 'subdir cat targets .logs door actor');
+    const dcUp = ch5.exec('docker compose up -d');
+    assert.ok(dcUp.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'cast' && e.targetEntityId === 'docker-compose.yml'), 'docker compose up targets docker-compose.yml');
+    const dcPs = ch5.exec('docker ps -a');
+    assert.ok(dcPs.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === 'docker-compose.yml'), 'docker ps -a targets docker-compose.yml');
+
+    const ch6 = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-06-task-logic-purge' });
+    ch6.exec('ls -a');
+    const grepR = ch6.exec('grep -r STASH .spare_parts');
+    assert.ok(grepR.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'read' && e.targetEntityId === '.spare_parts'), 'grep -r .spare_parts targets .spare_parts');
+
+    const ch8 = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-08-task-docker-forge', pidSeed: 1 });
+    const pid8 = ch8.snapshot().room.actors.find((a) => a.id === 'ransomware_l8')?.pid;
+    assert.equal(ch8.exec(`kill -9 ${pid8}`).code, 0);
+    assert.equal(ch8.exec('chmod 644 Dockerfile ram_16gb.dimm gpu_tensor_chip_03.img').code, 0);
+    assert.equal(ch8.exec("sed -i 's/node:99-vibe-turbo/node:20-alpine/' Dockerfile").code, 0);
+    assert.equal(ch8.exec("sed -i 's/EXPOSE 9999/EXPOSE 3000/' Dockerfile").code, 0);
+    assert.equal(ch8.exec("sed -i 's/broken_server.js/server.js/' Dockerfile").code, 0);
+    const dBuild = ch8.exec('docker build -t byterig-web:1.0 .');
+    assert.equal(dBuild.code, 0);
+    assert.ok(dBuild.events.some((e) => e.type === 'VIBECODER_ACTION' && e.action === 'cast' && e.targetEntityId === 'Dockerfile'), 'docker build targets Dockerfile');
+
+    const ch11 = createChapterSession({ chapterId: 'chapter-01-kiroween', startLevelId: 'level-11-boss-clod-core' });
+    const streamStep = ch11.exec('cat clod_prompt_flood.stream > /dev/null');
+    const streamActs = streamStep.events.filter((e) => e.type === 'VIBECODER_ACTION');
+    assert.equal(streamActs.length, 1, 'cat stream > /dev/null merges into one walk/cast action');
+    assert.equal(streamActs[0]?.action, 'cast');
+    assert.equal(streamActs[0]?.targetEntityId, 'clod_prompt_flood.stream');
+    const grepRedir = ch11.exec('grep OPEN_WEIGHT_SIG open_weights_advisor.log > kiro_override.sock');
+    const grActs = grepRedir.events.filter((e) => e.type === 'VIBECODER_ACTION');
+    assert.deepEqual(grActs.map((e) => [e.action, e.targetEntityId]), [['read', 'open_weights_advisor.log'], ['write', 'kiro_override.sock']]);
+
+    const cast = await load('/src/renderer/stage-cast.ts');
+    const turn = await load('/src/renderer/stage-hero-turn.ts');
+    const motion = await load('/src/renderer/stage-motion.ts');
+    const { TweenManager } = await load('/src/renderer/tween.ts');
+    const hero = cast.buildStageActor({ key: 'vibecoder', id: 'vibecoder', model: 'vibecoder.dev_bare', kind: 'vibecoder', x: 0 }, 1);
+    const left = cast.buildStageActor({ key: 'entity', id: 'left-item', model: 'item.tube_transistor', kind: 'pickup', x: 1.5 }, 2);
+    const right = cast.buildStageActor({ key: 'entity', id: 'right-item', model: 'item.laptop', kind: 'pickup', x: -1.5 }, 3);
+    hero.base.x = 0; hero.home.x = 0;
+    left.base.x = 1.5; right.base.x = -1.5;
+
+    turn.setHeroFacing(hero, 1);
+    const gen0 = hero.gen;
+    cast.setHeroFaceTier(hero, 0, undefined, 'vibecoder.dev');
+    assert.equal(hero.disposed, false);
+    assert.equal(hero.gen, gen0, 'setHeroFaceTier preserves walk tween gen on held-item swap');
+    assert.equal(hero.modelId, 'vibecoder.dev');
+    assert.ok(hero.body.scale.x < 0, 'held-item hot-swap preserves left-facing mirror');
+    turn.resetHeroPose(hero);
+
+    const stage = {
+      actors: new Map([[hero.id, hero], [left.id, left], [right.id, right]]),
+      tweens: new TweenManager(),
+      config: { transitionMs: 260 },
+      view: { lantern: false },
+      isLevelTransitioning: () => false,
+    };
+
+    // Walk screen-left (+X) to left-item and return home.
+    motion.heroAction(stage, hero, 'collect', 'left-item');
+    stage.tweens.update(250);
+    assert.ok(hero.base.x > 0 && hero.body.scale.x < 0 && hero.body.rotation.y < hero.baseRot[1], 'outbound left walk mirrors scale.x < 0 and negative yaw');
+    stage.tweens.update(250);
+    stage.tweens.update(400);
+    stage.tweens.update(250);
+    assert.ok(hero.body.scale.x > 0 && hero.body.rotation.y > hero.baseRot[1], 'return walk right restores scale.x > 0 and positive yaw');
+    stage.tweens.update(300);
+    assert.ok(Math.abs(hero.base.x - hero.home.x) < 1e-6 && hero.body.scale.x > 0 && Math.abs(hero.body.rotation.y - hero.baseRot[1]) < 1e-6, 'return from left restores home & rest pose');
+
+    // Walk screen-right (-X) to right-item and return home.
+    motion.heroAction(stage, hero, 'collect', 'right-item');
+    stage.tweens.update(250);
+    assert.ok(hero.base.x < 0 && hero.body.scale.x > 0 && hero.body.rotation.y > hero.baseRot[1], 'outbound right walk uses positive scale.x and positive yaw');
+    stage.tweens.update(250);
+    stage.tweens.update(400);
+    stage.tweens.update(250);
+    assert.ok(hero.body.scale.x < 0 && hero.body.rotation.y < hero.baseRot[1], 'return walk left mirrors scale.x < 0 and negative yaw');
+    stage.tweens.update(300);
+    assert.ok(Math.abs(hero.base.x - hero.home.x) < 1e-6 && hero.body.scale.x > 0 && Math.abs(hero.body.rotation.y - hero.baseRot[1]) < 1e-6, 'return from right restores home & rest pose');
+
+    cast.disposeStageActor(hero);
+    cast.disposeStageActor(left);
+    cast.disposeStageActor(right);
   });
 
   console.log(`\narchitecture-unit OK (${count()} tests)`);

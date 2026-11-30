@@ -157,6 +157,7 @@ export function eventEntityIds(ev: KernelEvent): string[] {
   const rec = ev as unknown as Record<string, unknown>;
   if (typeof rec.entityId === 'string') out.push(rec.entityId);
   if (typeof rec.targetEntityId === 'string') out.push(rec.targetEntityId);
+  if (typeof rec.name === 'string') out.push(rec.name, `file:${rec.name}`);
   return out;
 }
 

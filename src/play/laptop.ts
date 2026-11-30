@@ -239,8 +239,9 @@ export function openLaptop(play: Play, onClose: () => void): void {
   const root = dom('div', { class: 'laptop-overlay', id: 'laptop-overlay', role: 'dialog', 'aria-label': 'Laptop' }, [panel, closeBtn]);
   document.body.appendChild(root);
   const bus = play.session.bus;
+  const resumeDesktop = play.laptopBooted;
   const lt = mountLaptop(panel, {
-    start: 'closed',
+    start: resumeDesktop ? 'desktop' : 'closed',
     speed: 1,
     muted: snap.muted,
     storageKey,
@@ -260,10 +261,16 @@ export function openLaptop(play: Play, onClose: () => void): void {
     }
   });
   let currentState: string = lt.machine.state;
-  lt.onState((next) => { currentState = next; });
-  // Snap the closed rig transform and flush layout before opening so the 1.5s lid spring transition plays smoothly.
+  lt.onState((next) => {
+    currentState = next;
+    if (next === 'desktop') play.laptopBooted = true;
+    else if (next === 'shutting' || next === 'surfacing' || next === 'open' || next === 'closed') {
+      play.laptopBooted = false;
+    }
+  });
+  // Snap the rig transform and flush layout before opening; cold boot swings open the lid, while resumed sessions open right on desktop.
   lt.view.frame(false);
-  lt.machine.send('OPEN');
+  if (!resumeDesktop) lt.machine.send('OPEN');
   play.shell.blur();
   const close = createCloser(play, root, lt, (next) => { currentState = next; }, onClose);
   play.laptopOverlay = {

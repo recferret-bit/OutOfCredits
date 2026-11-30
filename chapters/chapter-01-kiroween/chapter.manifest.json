@@ -321,13 +321,13 @@
         {
           "kind": "dialog_box",
           "speaker": "kiro",
-          "text": "Nice—your first RAM stick! Every 16GB RAM module you pocket boosts your MAXIMUM HEALTH (+10 Max HP) and restores +10 HP right away!",
+          "text": "Nice — your first **RAM** stick!\n\nEvery `16GB` module boosts your **Max HP** (`+10 Max HP`) and restores `+10 HP` right away.",
           "holdSec": 8
         },
         {
           "kind": "dialog_box",
           "speaker": "vibecoder",
-          "text": "Whoa, more RAM literally upgrades my HP bar! I am pocketing every .dimm stick I find!",
+          "text": "Whoa, more RAM literally upgrades my HP bar!\nI am pocketing every `.dimm` stick I find!",
           "holdSec": 6
         }
       ]
@@ -338,13 +338,13 @@
         {
           "kind": "dialog_box",
           "speaker": "kiro",
-          "text": "Your first SSD disk! Every 256GB SSD image gives you an automatic REVIVE BACKUP if your HP hits 0—plus storage capacity to reboot me at the Matrix Hub!",
+          "text": "Your first **SSD** disk!\n\nEvery `256GB` image grants an automatic **Revive Backup** if HP hits `0` — plus storage to reboot me at the Matrix Hub.",
           "holdSec": 8
         },
         {
           "kind": "dialog_box",
           "speaker": "vibecoder",
-          "text": "An automatic revive snapshot on flash storage?! Okay, SSD disks are basically extra lives—never skipping one!",
+          "text": "An automatic revive snapshot on flash storage?!\nOkay, `.img` SSD disks are basically extra lives — never skipping one!",
           "holdSec": 6
         }
       ]
@@ -355,13 +355,13 @@
         {
           "kind": "dialog_box",
           "speaker": "kiro",
-          "text": "A VRAM module! Each one is a spare charge for my skills: kiro heal with a qwen core, kiro hint with a deepseek core. The chip under your health bar counts them!",
+          "text": "A **VRAM module**! Each one adds a spare charge for my skills:\n- `kiro heal` *(with `qwen`)*\n- `kiro hint` *(with `deepseek`)*\n\nThe chip under your health bar counts them!",
           "holdSec": 8
         },
         {
           "kind": "dialog_box",
           "speaker": "vibecoder",
-          "text": "Spare charges, hidden in piles of folders. Got it: I am searching every archive from now on!",
+          "text": "Spare charges hidden in piles of folders.\nGot it — I am searching every archive from now on!",
           "holdSec": 6
         }
       ]

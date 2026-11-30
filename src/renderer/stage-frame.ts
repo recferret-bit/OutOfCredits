@@ -10,7 +10,7 @@ import { runStageEvent } from './stage-events.js';
 import { playFx } from './stage-fx.js';
 import type { FxId } from './fx-player.js';
 import { popOut } from './stage-motion.js';
-import { stepHeroYaw, yawForDx } from './stage-hero-turn.js';
+import { setHeroFacing, stepHeroYaw, yawForDx } from './stage-hero-turn.js';
 import { isLevelTransitionPhase, stepLevelTransition } from './stage-level-transition.js';
 import { stepBats } from './stage-bats.js';
 import { stepComposeEffects } from './stage-compose.js';
@@ -28,9 +28,10 @@ export function stepStage(stage: ComicStage, dt: number): void {
     if (due.length) {
       stage.queue = stage.queue.filter((q) => q.at > stage.clockMs);
       for (const q of due) runStageEvent(stage, q.ev);
+      const waitHeroPickup = stage.queue.some((q) => q.ev.type === 'PICKUP_COLLECTED' || q.ev.type === 'ITEM_GIVEN');
       for (const a of [...stage.actors.values()]) {
         const ra = (a as StageActor & { deferredRa?: RoomActor }).deferredRa;
-        if (ra && !a.disposed && !queuedFor(stage, a)) applyActor(stage, a, ra, 0, false);
+        if (ra && !a.disposed && !queuedFor(stage, a) && !(a.kind === 'vibecoder' && waitHeroPickup)) applyActor(stage, a, ra, 0, false);
       }
     }
   }
@@ -206,11 +207,9 @@ function walkActor(stage: ComicStage, a: StageActor, dtMs: number): void {
     if (a.kind === 'vibecoder') {
       // Stepped walk: one 0.24 jump every 83 ms (12 poses per second), turned 3/4 toward travel.
       a.stepClock += dtMs;
-      if (a.animator.state !== 'walk') {
-        a.animator.setState('walk');
-        a.animator.setFacing(dx > 0 ? 1 : -1);
-      }
-      stepHeroYaw(a, a.baseRot[1] + yawForDx(dx), dtMs);
+      setHeroFacing(a, dx);
+      if (a.animator.state !== 'walk') a.animator.setState('walk');
+      stepHeroYaw(a, yawForDx(dx), dtMs);
       while (a.stepClock >= 83) {
         a.stepClock -= 83;
         a.base.x += Math.sign(dx) * Math.min(Math.abs(a.home.x - a.base.x), 0.24);
@@ -227,9 +226,9 @@ function walkActor(stage: ComicStage, a: StageActor, dtMs: number): void {
   } else {
     a.base.x = a.home.x;
     if (a.kind === 'vibecoder') {
-      if (Math.abs(a.body.rotation.y - a.baseRot[1]) > 1e-3) stepHeroYaw(a, a.baseRot[1], dtMs);
+      if (Math.abs(a.body.rotation.y - a.baseRot[1]) > 1e-3) stepHeroYaw(a, 0, dtMs);
       if (a.animator.state === 'walk') {
-        a.animator.setFacing(-1);
+        setHeroFacing(a, -1);
         setRest(a);
       }
     }

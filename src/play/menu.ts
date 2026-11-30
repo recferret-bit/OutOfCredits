@@ -27,6 +27,7 @@ function applySavedSound(play: Play): void {
 
 function restartLevel(play: Play): void {
   if (!play.lifecycle.canRestartFloor()) return;
+  play.laptopBooted = false;
   const res = play.session.restartFloor();
   play.shell.printAbove(colourise(res.output));
   play.events.emit({ kind: 'apply-events', events: res.events, snap: res.snapshot });

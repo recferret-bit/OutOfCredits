@@ -101,7 +101,7 @@ export function syncRoomInner(stage: ComicStage, view: RoomView): void {
     listed.add(id);
     let a = stage.actors.get(id);
     const wantModel = ra.model;
-    if (a && !a.exiting && wantModel && a.modelId !== wantModel && ModelCatalog.has(wantModel)) {
+    if (a && !a.exiting && a.kind !== 'vibecoder' && wantModel && a.modelId !== wantModel && ModelCatalog.has(wantModel)) {
       removeActor(stage, a);
       a = undefined;
     }
@@ -155,7 +155,7 @@ function onActorCreated(stage: ComicStage, a: StageActor): void {
 }
 
 /** Keeps the 3D `vibecoder` actor model synced to the active Doom/Quake HP or `'ouch'` face tier. */
-export function syncHeroFace(stage: ComicStage, a: StageActor): void {
+export function syncHeroFace(stage: ComicStage, a: StageActor, wantModel = a.modelId): void {
   if (a.kind !== 'vibecoder' || a.disposed || a.exiting) return;
   const tier: HeroFaceTier = stage.heroOuchUntil > stage.clockMs
     ? 'ouch'
@@ -163,7 +163,7 @@ export function syncHeroFace(stage: ComicStage, a: StageActor): void {
   setHeroFaceTier(a, tier, (g) => {
     stage.applyInk(g);
     if (stage.view?.lantern) applyLantern(stage, 1);
-  });
+  }, wantModel);
 }
 
 /** Place, state, hp: idempotent, so main.ts may call it every frame. */
@@ -185,7 +185,11 @@ export function applyActor(stage: ComicStage, a: StageActor, ra: RoomActor, inde
     a.hp = ra.hp;
     if (!stage.queue.some((q) => eventEntityIds(q.ev).includes(a.id))) a.displayHp = ra.hp;
   }
-  if (a.kind === 'vibecoder') syncHeroFace(stage, a);
+  const wantModel = a.kind === 'vibecoder' && ra.model && ModelCatalog.has(ra.model) ? ra.model : a.modelId;
+  const deferModelSwap = a.kind === 'vibecoder'
+    && wantModel !== a.modelId
+    && stage.queue.some((q) => q.ev.type === 'PICKUP_COLLECTED' || q.ev.type === 'ITEM_GIVEN');
+  if (a.kind === 'vibecoder') syncHeroFace(stage, a, deferModelSwap ? a.modelId : wantModel);
   applyActorTransform(a, ra);
   const y = Number.isFinite(ra.y) ? (ra.y as number) : 0;
   const zOrder = ra.zOrder ?? 0;
@@ -215,7 +219,7 @@ export function applyActor(stage: ComicStage, a: StageActor, ra: RoomActor, inde
   const rest = ra.state === 'death' ? 'death' : restStateFor(ra);
   // The event that explains this change is still queued (behind a hero walk): let it play first.
   // The deferred view is re-applied when the queue no longer names the actor.
-  if ((rest !== a.rest || ra.state !== a.viewState) && queuedFor(stage, a)) {
+  if (deferModelSwap || ((rest !== a.rest || ra.state !== a.viewState) && queuedFor(stage, a))) {
     (a as StageActor & { deferredRa?: RoomActor }).deferredRa = ra;
     return;
   }

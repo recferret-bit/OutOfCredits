@@ -20,19 +20,19 @@ import { createVfsDockerIo, runDockerCli } from '../game/docker.js';
 import { createVfsVimIo, runVimCli } from '../game/vim.js';
 import { isNodeHidden, runSteps, syncScriptTriggers } from './script.js';
 import { validateDockerfile } from './validators.js';
-import { computeLevelRank, computeRunRank, emptyStep, okStep, splitParentAndName, type ChapterState, type EditorOpenPayload } from './session-state.js';
+import { computeLevelRank, computeRunRank, emptyStep, okStep, splitParentAndName, targetOf, type ChapterState, type EditorOpenPayload } from './session-state.js';
 import { syncClearedBattle } from './session-battle.js';
 import { cmdCat, collectPickupNode } from './session-fs.js';
 import { hurt } from './session-level.js';
 import { allWinRulesMet, liveLintFeedback, refreshExitGates, syncValidatedCodeBugs, unfinishedObjectives } from './session-rules.js';
 import { snapshot } from './session-snapshot.js';
 
-function commitEdited(g: ChapterState, events: KernelEvent[], inodeId: number, command: string): void {
+function commitEdited(g: ChapterState, events: KernelEvent[], node: VNode, command: string): void {
   events.push({
     type: 'VIBECODER_ACTION',
     action: 'write',
     command,
-    targetEntityId: g.rt.world.entityOf(inodeId),
+    targetEntityId: targetOf(g, node),
   });
   syncValidatedCodeBugs(g);
   g.rt.world.cause = 'other';
@@ -99,7 +99,7 @@ export function saveEditableFile(g: ChapterState, nameOrPath: string, content: s
     g.commands += 1;
     g.rt.levelCommands += 1;
     if (!g.preview) recordTelemetry({ commands: ['edit'] });
-    commitEdited(g, events, savedNode.id, `edit ${savedNode.name}`);
+    commitEdited(g, events, savedNode, `edit ${savedNode.name}`);
 
     const diag = liveLintFeedback(g, savedNode);
     const notes = g.rt.world.drain() + g.rt.completionNote + syncScriptTriggers(g, events);
@@ -144,7 +144,7 @@ export function cmdSed(g: ChapterState, args: string[], stdin: string): Step {
 
     const events: KernelEvent[] = [];
     res.node.content = applyLineByLine(res.node.content);
-    commitEdited(g, events, res.node.id, 'sed');
+    commitEdited(g, events, res.node, 'sed');
 
     const lint = liveLintFeedback(g, res.node);
     return okStep(lint, events);
@@ -174,6 +174,7 @@ export function cmdSource(g: ChapterState, args: string[]): Step {
       return collectPickupNode(g, pickup, res.node, 'source', events);
     }
 
+    events.push({ type: 'VIBECODER_ACTION', action: 'read', command: 'source', targetEntityId: targetOf(g, res.node) });
     return okStep(`sourced ${res.node.name}\n`, events);
   }
 
@@ -181,6 +182,7 @@ export function cmdEdit(g: ChapterState, args: string[]): Step {
     if (!args[0]) return emptyStep(1, 'usage: edit <filename>\n');
     const info = readEditableFile(g, args[0]);
     if (!info.ok) return emptyStep(1, `edit: ${info.error}\n`);
+    const node = resolve(g.rt.cwd, args[0], true).node;
     g.pendingEditor = {
       path: info.path,
       name: info.name,
@@ -190,7 +192,7 @@ export function cmdEdit(g: ChapterState, args: string[]): Step {
     return okStep(
       `[EDITOR] Opened ${info.name} in Split Code Mini-Editor (Ctrl+S to save, Esc to close).\n` +
         `         (CLI tip: you can also patch directly with sed -i 's/old/new/' ${info.name})\n`,
-      [{ type: 'VIBECODER_ACTION', action: 'read', command: `edit ${info.name}` }],
+      [{ type: 'VIBECODER_ACTION', action: 'read', command: `edit ${info.name}`, targetEntityId: node ? targetOf(g, node) : info.name }],
     );
   }
 
@@ -210,23 +212,29 @@ export function cmdVim(g: ChapterState, args: string[]): Step {
     const res = runVimCli(args, io);
     if (res.kind === 'error') return emptyStep(res.code, res.stderr);
     const events: KernelEvent[] = [];
+    const readTarget = (raw: string | undefined): string | undefined => {
+      const n = raw ? resolve(g.rt.cwd, raw, true).node : null;
+      return n ? targetOf(g, n) : undefined;
+    };
     if (res.kind === 'headless') {
       if (savedNodes.length > 0) {
         if (!g.preview) recordTelemetry({ commands: ['vim'] });
         let lint = '';
         for (const node of savedNodes) {
-          commitEdited(g, events, node.id, `vim ${node.name}`);
+          commitEdited(g, events, node, `vim ${node.name}`);
           lint += liveLintFeedback(g, node);
         }
         return { stdout: `${res.stdout}${lint}`, stderr: res.stderr, code: res.code, events };
       }
       refreshExitGates(g, events);
-      events.push({ type: 'VIBECODER_ACTION', action: 'read', command: `vim ${args.join(' ')}`.trim() });
+      const targetEntityId = readTarget(args.find((a) => !a.startsWith('-') && !a.startsWith('+')));
+      events.push({ type: 'VIBECODER_ACTION', action: 'read', command: `vim ${args.join(' ')}`.trim(), ...(targetEntityId ? { targetEntityId } : {}) });
       return { stdout: res.stdout, stderr: res.stderr, code: res.code, events };
     }
     refreshExitGates(g, events);
     g.pendingVim = res.payload;
-    events.push({ type: 'VIBECODER_ACTION', action: 'read', command: `vim ${res.payload.path || ''}`.trim() });
+    const targetEntityId = readTarget(res.payload.path || undefined);
+    events.push({ type: 'VIBECODER_ACTION', action: 'read', command: `vim ${res.payload.path || ''}`.trim(), ...(targetEntityId ? { targetEntityId } : {}) });
     return okStep(`[VIM] Opening ${res.payload.path || '[No Name]'}\n`, events);
   }
 
@@ -247,17 +255,21 @@ export function cmdDocker(g: ChapterState, args: string[]): Step {
       .map((c) => ({ id: c.id, name: c.name, image: c.image, ports: c.ports, status: 'Up (healthy)' as const }));
     g.rt.composeHealthyServices = new Set(g.rt.docker.composeHealthyServices);
 
+    const isCompose = args[0] === 'compose';
+    const buildOrRun = args[0] === 'build' || args[0] === 'run';
+    const order = buildOrRun ? ['Dockerfile', 'docker-compose.yml'] : ['docker-compose.yml', 'compose.yml', 'Dockerfile'];
+    const dockerTarget = order.find((n) => g.rt.cwd.children.has(n));
     const events: KernelEvent[] = [];
     if (outcome.builtImage) {
       if (!g.preview) recordTelemetry({ commands: ['docker build'] });
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `docker build -t ${outcome.builtImage.tag}` });
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `docker build -t ${outcome.builtImage.tag}`, ...(dockerTarget ? { targetEntityId: dockerTarget } : {}) });
     } else if (args[0] === 'run' && outcome.code === 0) {
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `docker run ${args.slice(1).join(' ')}` });
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: `docker run ${args.slice(1).join(' ')}`, ...(dockerTarget ? { targetEntityId: dockerTarget } : {}) });
       events.push({ type: 'ENTITY_SPAWNED', entityId: 'docker:crate:0', model: 'prop.tar', reason: 'script' });
     } else if (outcome.composeResult?.kind === 'up-healthy') {
       if (!g.preview) recordTelemetry({ commands: ['docker compose'] });
       g.rt.flags.add('compose_healthy');
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'docker compose up -d' });
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'docker compose up -d', ...(dockerTarget ? { targetEntityId: dockerTarget } : {}) });
       const composeRule = g.rt.spec.winRules.find((r) => r.kind === 'docker_compose_healthy');
       const isFloating = Boolean(composeRule && composeRule.kind === 'docker_compose_healthy' && composeRule.floating);
       if (isFloating) {
@@ -281,7 +293,7 @@ export function cmdDocker(g: ChapterState, args: string[]): Step {
     } else if (outcome.composeResult?.kind === 'up-oom') {
       g.rt.flags.add('compose_oom_crashed');
       const xs = [-0.35, 0.85, 2.05, 3.25];
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'docker compose up -d' });
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'docker compose up -d', ...(dockerTarget ? { targetEntityId: dockerTarget } : {}) });
       events.push({
         type: 'COMPOSE_OOM_CRASH',
         actors: outcome.composeResult.services.map((svc, i) => ({
@@ -291,6 +303,15 @@ export function cmdDocker(g: ChapterState, args: string[]): Step {
           x: xs[i] ?? (-0.35 + i * 1.15),
           hoverY: 1.9 + (i % 2) * 0.25,
         })),
+      });
+    }
+    if (!events.some((e) => e.type === 'VIBECODER_ACTION')) {
+      const verb = args[isCompose ? 1 : 0] ?? '';
+      events.unshift({
+        type: 'VIBECODER_ACTION',
+        action: /^(ps|images|logs|top|inspect)\b/.test(verb) ? 'read' : 'cast',
+        command: `docker ${args.join(' ')}`.trim(),
+        ...(dockerTarget ? { targetEntityId: dockerTarget } : {}),
       });
     }
 

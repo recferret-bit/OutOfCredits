@@ -197,6 +197,7 @@ function closeChapterMap(play: Play): void {
 function playAgain(play: Play, skip: boolean): void {
   if (play.lifecycle.phase() !== 'stats') return;
   clearPlayLaptopProgress();
+  play.laptopBooted = false;
   play.skipIntroPref = skip;
   writeSkipPref(skip);
   play.hud?.hideStats();
@@ -219,6 +220,7 @@ export function mountPlayHud(play: Play): void {
   play.dialogs = mountDialogOrchestrator(play.dom.stageWrap, drawPortrait, {
     tutorial: play.tutorial,
     reducedMotion: () => play.stage.reducedMotion.on,
+    onRightDialogOpen: () => play.stage.clearDialogueBubble(),
     onDialogOpen: (line) => play.session.bus?.emit({ kind: 'dialog', speaker: line.speaker }),
     onDialogIdle: () => {
       if (!isChapterSession(play.session)) return;

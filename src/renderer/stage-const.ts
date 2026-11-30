@@ -35,7 +35,7 @@ export const HERO_STEPS = 6;
 const HERO_STEP_MS = 70;
 export const HERO_WALK_MS = HERO_STEPS * HERO_STEP_MS;
 /** A batch never queues more than this far ahead; past it, events play at once. */
-export const MAX_LEAD_MS = 2400;
+export const MAX_LEAD_MS = 3200;
 
 /** Door names compare without case, spaces or underscores ('iron gate' = 'iron_gate'). */
 export function normName(name: string): string {

@@ -298,6 +298,18 @@ await withProcgen(async (_p, vite) => {
     assert.equal(inv.heroModel('map'), 'vibecoder.dev_map');
     assert.equal(inv.heroModel('laptop'), 'vibecoder.dev_laptop');
     assert.equal(inv.heroModel(undefined), 'vibecoder.dev');
+    assert.equal(inv.defaultHeld(['terminal', 'laptop']), 'terminal');
+    assert.equal(inv.defaultHeld(['tube_transistor', 'terminal', 'laptop']), 'tube_transistor');
+    assert.equal(inv.defaultHeld(['laptop']), null);
+    assert.equal(inv.equipDefault(inv.giveItem(inv.starterInventory(['terminal']), 'laptop')).held, 'terminal');
+    assert.equal(inv.equipDefault(inv.giveItem(inv.starterInventory(['tube_transistor', 'terminal']), 'laptop')).held, 'tube_transistor');
+    assert.equal(inv.equipDefault(inv.giveItem(inv.starterInventory([]), 'laptop')).held, null);
+    const heldMapConsumed = inv.consumeItem(inv.holdItem(withAll, 'map'), 'map');
+    assert.equal(heldMapConsumed.held, 'tube_transistor');
+    const heldTransConsumed = inv.consumeItem(withAll, 'tube_transistor');
+    assert.equal(heldTransConsumed.held, 'terminal');
+    const heldOnlyLapConsumed = inv.consumeItem(inv.holdItem(inv.giveItem(inv.starterInventory([]), 'laptop'), 'laptop'), 'laptop');
+    assert.equal(heldOnlyLapConsumed.held, null);
   });
   await test('inventory / hold commands and Tab completion', () => {
     const start = inv.giveItem(inv.giveItem(inv.giveItem(inv.starterInventory(), 'manual'), 'map'), 'laptop');

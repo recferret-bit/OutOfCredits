@@ -26,7 +26,7 @@ function sceneOf(play: Play, snap: GameSnapshot): MusicScene {
   let surface: MusicSurface = 'play';
   if (snap.ended && snap.rank) surface = 'rank';
   else if (play.terminalLab) surface = 'lab';
-  else if (!fighting && snap.inventory.held === 'laptop') surface = 'laptop';
+  else if (!fighting && (play.laptopOverlay !== null || snap.inventory.held === 'laptop')) surface = 'laptop';
   const max = snap.maxHp > 0 ? snap.maxHp : 1;
   return sceneFor(surface, {
     menu: play.menu?.isOpen() ?? false,

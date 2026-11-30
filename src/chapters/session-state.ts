@@ -290,6 +290,15 @@ export function creatableParent(root: VNode, cwd: VNode, raw: string): { parent:
   return { parent, name };
 }
 
+/** Entity id for `node`, falling back to its direct-child ancestor in `cwd` so subdir files target their door actor. */
+export function targetOf(g: ChapterState, node: VNode): string {
+  const direct = g.rt.world.enemyTouching(node.id)?.id ?? g.rt.world.entityOf(node.id);
+  if (direct) return direct;
+  let cur = node;
+  while (cur.parent && cur.parent !== g.rt.cwd && cur.parent !== cur) cur = cur.parent;
+  return cur.parent === g.rt.cwd ? (g.rt.world.entityOf(cur.id) ?? cur.name) : node.name;
+}
+
 export function hashSeed(seed: string): number {
   let h = 2166136261;
   for (let i = 0; i < seed.length; i++) {

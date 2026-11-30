@@ -9,7 +9,7 @@ import { labRiddleRead, labRiddleWrite } from './lab-riddle.js';
 import type { EntityView, ProcRow } from './entities.js';
 import { empty, out, type Play } from './play.js';
 import {
-  anchorFree, backups, boss, bump, cut, denied, ensure, find, gargoyleNeutral, gateOpen, maxHp, phase1, plankBridged, portal, push,
+  anchorFree, backups, boss, bump, cut, denied, ensure, find, gargoyleNeutral, gateOpen, maxHp, phase1, plankBridged, portal, push, targetIdOf,
 } from './runtime.js';
 import type { Step } from './shell.js';
 import { absPath, hasExec, makeNode, type VNode } from './tree.js';
@@ -18,18 +18,19 @@ import type { HintGoals, HintTask } from './types.js';
 export function readSocket(g: Play, node: VNode): Step {
   const labStep = labRiddleRead(g.lab, node);
   if (labStep) {
-    bump(g, 'read');
+    bump(g, 'read', node.name);
     return labStep;
   }
   const spec = socketSpec(node.name);
   const ev = dialogueEvent({ obstacleId: node.name, speaker: spec.speaker, style: spec.style, mood: 'cryptic', text: spec.body, tokens: spec.tokens, anchor: node.id });
-  bump(g, 'read');
+  bump(g, 'read', node.name);
   return out(`${ev.payload.ansiTerminalBanner}${spec.body}\n`, [ev]);
 }
 
 export function writeSocket(g: Play, node: VNode, data: string): Step {
   const body = data.trim();
   g.run.socketInputs.set(node.name, body);
+  bump(g, 'write', node.name);
   const labStep = labRiddleWrite(g.lab, g.run.lab, g.run.root, g.run.world, node, data);
   if (labStep) return labStep;
   const events: KernelEvent[] = [];
@@ -433,8 +434,8 @@ export function cmdKiro(g: Play, args: string[], stdin: string): Step {
       readMask: 0o444,
       ramGb: g.run.ram,
       noFileMessage: 'No such file or directory',
-      onAction(action, _command, events) {
-        bump(g, action);
+      onAction(action, _command, events, targetNode) {
+        bump(g, action, targetNode ? targetIdOf(g, targetNode) : 'kiro');
         void events;
       },
       onDenied(node, command, msg) {
@@ -442,7 +443,7 @@ export function cmdKiro(g: Play, args: string[], stdin: string): Step {
       },
       loadCore(loadArgs) {
         if (!loadArgs[1]) return empty(1, `kiro load: specify a local .gguf core (${KIRO_CORE_ORDER.join(', ')})\n`);
-        bump(g, 'cast');
+        bump(g, 'cast', 'kiro');
         const res = g.kiro.loadCore(loadArgs[1]);
         const events: KernelEvent[] = [];
         for (const ev of res.events) push(g, events, ev);
@@ -454,7 +455,7 @@ export function cmdKiro(g: Play, args: string[], stdin: string): Step {
         g.run.inventory = res.inv;
         g.run.hp += res.healBy;
         g.freeAction = res.free;
-        if (res.spent) bump(g, 'cast');
+        if (res.spent) bump(g, 'cast', 'kiro');
         return out(res.stdout, [], res.code, res.stderr);
       },
       scanRoom() {

@@ -219,8 +219,10 @@ export function setHeroFaceTier(
   actor: StageActor,
   tier: HeroFaceTier,
   onSwap?: (group: THREE.Group) => void,
+  modelId = actor.modelId,
 ): void {
-  if (actor.disposed || actor.exiting || actor.kind !== 'vibecoder' || actor.faceTier === tier) return;
+  const nextModel = ModelCatalog.has(modelId) ? modelId : actor.modelId;
+  if (actor.disposed || actor.exiting || actor.kind !== 'vibecoder' || (actor.faceTier === tier && actor.modelId === nextModel)) return;
   const prevState = actor.animator.state;
   const prevTime = actor.animator.time;
   const prevLoco = actor.animator.locomotion;
@@ -233,7 +235,7 @@ export function setHeroFaceTier(
   disposeModel(actor.model);
 
   const built = buildActorModel(
-    actor.modelId,
+    nextModel,
     actor.key,
     actor.seed,
     tier,
@@ -243,6 +245,7 @@ export function setHeroFaceTier(
   built.animator.setLocomotion(prevLoco);
   if (prevState !== 'idle') built.animator.setState(prevState);
   actor.body.add(built.model.group);
+  actor.modelId = nextModel;
   actor.model = built.model;
   actor.animator = built.animator;
   actor.all = [...built.model.allMaterials];

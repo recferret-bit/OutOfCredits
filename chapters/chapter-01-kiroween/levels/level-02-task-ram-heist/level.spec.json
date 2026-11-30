@@ -240,7 +240,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Whoa—that winged gargoyle (gravy_sentry.bin) is staring right at me! Wait... is it clutching my glowing Tube Transistor?!",
+            "text": "Whoa — that winged gargoyle (`gravy_sentry.bin`) is staring right at me!\n\nWait... is it clutching my glowing **Tube Transistor**?!",
             "holdSec": 7
           }
         ]
@@ -251,7 +251,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Careful, Vibecoder! Big Four minions are DANGEROUS—they hurl blazing red Matrix fireballs! And yes, that Tube Transistor lights dark sectors and unlocks ls -la!",
+            "text": "Careful, Vibecoder! Big Four minions are **DANGEROUS** — they hurl blazing red Matrix fireballs!\n\nAnd yes, that Tube Transistor lights dark sectors and unlocks `ls -la`!",
             "holdSec": 8
           }
         ]
@@ -262,7 +262,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "HOW BATTLE BEGINS: the instant our dialog ends, Anti-Gravy will taunt you and TURN-BASED BATTLE starts (FIGHT!). You act FIRST: every Enter is 1 turn answered by 1 enemy turn, and if your 30s turn timer hits 0:00, enemies strike anyway!",
+            "text": "**HOW BATTLE BEGINS:**\nOnce our dialog ends, Anti-Gravy taunts you and **turn-based battle** starts (`FIGHT!`).\n- You act **first**: every `Enter` = `1` turn, answered by `1` enemy turn\n- If your `30s` turn timer hits `0:00`, enemies strike anyway!",
             "holdSec": 10
           }
         ]
@@ -273,7 +273,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "HOLD ON: my scanner detects a Tensor GPU hidden somewhere in this vault! Try plain ls first—though ls flags stay locked until we recover that Tube Transistor!",
+            "text": "**HOLD ON:** my scanner detects a **Tensor GPU** hidden in this vault!\n\nTry plain `ls` first — though `ls` flags stay locked until we recover that Tube Transistor!",
             "holdSec": 5
           }
         ]
@@ -284,7 +284,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Read cat vault_notes.txt, petrify gravy_sentry.bin with chmod -x gravy_sentry.bin, then grab mv tube_transistor ~ and wait for my signal before running ls -la!",
+            "text": "Here is the play:\n```sh\ncat vault_notes.txt\nchmod -x gravy_sentry.bin\nmv tube_transistor ~\n```\nThen wait for my signal before running `ls -la`!",
             "holdSec": 5
           }
         ]
@@ -368,13 +368,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Hmm, plain ls only listed vault_notes.txt, gravy_sentry.bin, ram_16gb.dimm, and ssd_256gb.img... no Tensor GPU in sight!",
+            "text": "Hmm, plain `ls` only listed `vault_notes.txt`, `gravy_sentry.bin`, `ram_16gb.dimm`, and `ssd_256gb.img`...\n\nNo Tensor GPU in sight!",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Plain ls hides dotfiles! The Tensor GPU must be cloaked as a hidden file—petrify gravy_sentry.bin and grab the Tube Transistor so we can run ls -la!",
+            "text": "Plain `ls` hides dotfiles!\n\nThe Tensor GPU must be cloaked as a hidden file — petrify `gravy_sentry.bin` and grab the Tube Transistor so we can run `ls -la`!",
             "holdSec": 7
           }
         ]
@@ -388,13 +388,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "CLANG! gravy_sentry.bin froze into solid stone—and the Tube Transistor just landed right on the ground!",
+            "text": "**CLANG!** `gravy_sentry.bin` froze into solid stone —\nand the **Tube Transistor** just landed right on the ground!",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Grab it off the floor with mv tube_transistor ~! That glowing vacuum tube will light the vault and unlock ls -la!",
+            "text": "Grab it off the floor:\n```sh\nmv tube_transistor ~\n```\nThat glowing vacuum tube will light the vault and unlock `ls -la`!",
             "holdSec": 7
           }
         ]
@@ -408,13 +408,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "WHOA! The Tube Transistor warmed right up in my hand—the whole vault just lit up amber!",
+            "text": "**WHOA!** The Tube Transistor warmed right up in my hand —\nthe whole vault just lit up amber!",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Hold on until I finish talking (or hit Skip Dialog »), then try ls -la right here to sweep the shadows and flush out that hidden Tensor GPU!",
+            "text": "Hold on until I finish talking (or hit **Skip Dialog »**),\nthen run `ls -la` right here to sweep the shadows and flush out that hidden Tensor GPU!",
             "holdSec": 7
           }
         ]
@@ -427,13 +427,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "AHA! ls -la exposed .vault_beacon—and a hidden .tensor_gpu card just tumbled out from behind the cache DIMM bank!",
+            "text": "**AHA!** `ls -la` exposed `.vault_beacon` —\nand a hidden `.tensor_gpu` card just tumbled out from behind the cache DIMM bank!",
             "holdSec": 6
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "There it is! Grab .tensor_gpu (`mv .tensor_gpu ~`) for the Hub—and remember to run ls -la in gpu_alley next!",
+            "text": "There it is!\nGrab `.tensor_gpu` with `mv .tensor_gpu ~` for the Hub —\nand remember to run `ls -la` in `gpu_alley` next!",
             "holdSec": 7
           }
         ]
@@ -447,13 +447,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "A Tensor GPU?! A whole PCIe card with a tensor die under that heatsink. What is a thing like this doing in a cache vault?",
+            "text": "A **Tensor GPU**?! A whole PCIe card with a tensor die under that heatsink.\n\nWhat is a thing like this doing in a cache vault?",
             "holdSec": 7
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "That is the real thing, Vibecoder! Keep it safe: with a Tensor GPU the Old Bearded Coder can load open-weight models into me. Carry it to the Matrix Hub!",
+            "text": "That is the real thing, Vibecoder!\n\nKeep it safe: with a Tensor GPU the Old Bearded Coder can load **open-weight models** into me. Carry it to the Matrix Hub!",
             "holdSec": 8
           }
         ]

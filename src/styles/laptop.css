@@ -269,6 +269,7 @@
   /* A creaky spring: it swings past upright and settles back. */
   transition: transform var(--t-opening) cubic-bezier(0.3, 1.5, 0.5, 1);
 }
+.lt-scene .lt-rig.still .lt-lid { transition: none; }
 .lt-scene[data-state="desktop"] .lt-lid { cursor: default; }
 .lt-lid-face, .lt-lid-back {
   position: absolute;

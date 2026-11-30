@@ -84,13 +84,24 @@ export function stepHeroYaw(hero: StageActor, targetYaw: number, dtMs: number): 
   }
 }
 
+/** Mirrors the hero body onto travel direction (`dir > 0` screen-left, `dir < 0` screen-right) while avoiding double-flipping root poses. */
+export function setHeroFacing(hero: StageActor, dir: number): void {
+  if (hero.disposed || Math.abs(dir) <= 1e-3) return;
+  const sx = Math.abs(hero.scaleVec[0]) * (dir > 0 ? -1 : 1);
+  if (hero.body.scale.x !== sx) {
+    hero.body.scale.x = sx;
+    compensateInkOutlines(hero.body);
+  }
+  hero.animator.setFacing(-1);
+}
+
 /** Poses a 3/4 walk step toward horizontal displacement `dir` (`dx`) at progress `0..1`. */
 export function poseHeroWalk(hero: StageActor, dir: number, progress01: number): void {
   if (hero.disposed) return;
   stateOf(hero);
   const sign = dir < -1e-3 ? 1 : dir > 1e-3 ? -1 : 0;
   hero.body.rotation.y = hero.baseRot[1] + sign * (progress01 < 0.18 ? HERO_HALF_YAW : HERO_TURN_YAW);
-  if (Math.abs(dir) > 1e-3) hero.animator.setFacing(dir > 0 ? 1 : -1);
+  setHeroFacing(hero, dir);
   if (hero.animator.state !== 'walk') hero.animator.setState('walk');
 }
 
@@ -108,6 +119,7 @@ export function applyDoorTuck(hero: StageActor, tuck01: number): void {
 export function resetHeroPose(hero: StageActor): void {
   if (hero.disposed) return;
   const st = stateOf(hero);
+  hero.body.scale.x = hero.scaleVec[0];
   restoreActorBodyPose(hero);
   hero.offset.set(0, 0, 0);
   hero.animator.setFacing(-1);

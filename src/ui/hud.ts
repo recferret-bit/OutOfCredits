@@ -196,7 +196,7 @@ function mountHeroHud(
 
   const dName = el('b', 'dialog-name');
   dName.id = 'hero-dialog-name';
-  const dText = el('p', 'dialog-text');
+  const dText = el('div', 'dialog-text');
   dText.id = 'hero-dialog-text';
   const drawer = el('div', 'hero-dialog-drawer', [el('div', 'hero-dialog-inner', [dName, dText])]);
   drawer.id = 'hero-dialog-drawer';

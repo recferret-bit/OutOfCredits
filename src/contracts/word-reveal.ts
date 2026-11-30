@@ -1,12 +1,18 @@
 /**
- * Shared, layer-safe word-by-word dialog reveal primitive (`src/ui` + `src/renderer`).
- * Reserves the full final box size via a hidden ghost span so containers and balloon tails never jump.
+ * Shared, layer-safe Markdown-aware word-by-word dialog reveal primitive (`src/ui` + `src/renderer`).
+ * Pre-mounts full semantic DOM from frame 0 with hidden tokens/containers so boxes and balloon tails never reflow.
  */
+import {
+  dialogPlainText,
+  parseDialogMarkdown,
+  type DialogBlock,
+  type DialogInline,
+} from './dialog-markdown.js';
 import { el } from './dom.js';
 
-/** Default ms elapsed per revealed word (~8.3 words/s). */
+/** Default ms elapsed per revealed word/code step (~8.3 steps/s). */
 export const WORD_REVEAL_STEP_MS = 120;
-/** Minimum reading hold kept after the final word appears on gameplay-duration lines. */
+/** Minimum reading hold kept after the final step appears on gameplay-duration lines. */
 export const MIN_POST_REVEAL_HOLD_MS = 900;
 
 export interface WordRevealPlan {
@@ -22,16 +28,7 @@ export interface WordRevealHandle {
   showAll(): void;
 }
 
-/** Collects character end offsets for each non-whitespace word token so slices keep spaces and newlines exact. */
-export function wordRevealEnds(text: string): number[] {
-  const ends: number[] = [];
-  for (const m of text.matchAll(/\S+/g)) {
-    ends.push((m.index ?? 0) + m[0].length);
-  }
-  return ends;
-}
-
-/** Computes progressive reveal cadence and total hold duration for a word count and authored hold budget. */
+/** Computes progressive reveal cadence and total hold duration for a step count and authored hold budget. */
 export function planWordReveal(
   wordCount: number,
   holdMs: number,
@@ -68,42 +65,167 @@ export function isReducedMotionPreferred(): boolean {
     : false;
 }
 
+interface RevealGate {
+  el: HTMLElement;
+  atStep: number;
+}
+
+function countInlineSteps(nodes: readonly DialogInline[]): number {
+  let total = 0;
+  for (const node of nodes) {
+    if (node.kind === 'text') {
+      const words = node.text.match(/\S+/g);
+      if (words) total += words.length;
+    } else if (node.kind === 'code') {
+      total += 1;
+    } else {
+      total += countInlineSteps(node.children);
+    }
+  }
+  return total;
+}
+
+/** Counts exact reveal steps (prose words, atomic inline code chips, fenced code lines) for pure headless pacing. */
+export function countRevealSteps(text: string): number {
+  let total = 0;
+  for (const b of parseDialogMarkdown(text)) {
+    if (b.kind === 'paragraph') {
+      for (const line of b.lines) total += countInlineSteps(line);
+    } else if (b.kind === 'list') {
+      for (const item of b.items) total += countInlineSteps(item);
+    } else {
+      total += b.lines.length;
+    }
+  }
+  return total;
+}
+
+function makeTextSpan(cls: string, text: string): HTMLElement {
+  const node = el('span', cls);
+  node.textContent = text;
+  return node;
+}
+
+function appendInlineNodes(parent: HTMLElement, nodes: readonly DialogInline[], steps: HTMLElement[]): void {
+  for (const node of nodes) {
+    if (node.kind === 'text') {
+      for (const m of node.text.matchAll(/\s+|\S+/g)) {
+        const part = m[0];
+        if (/^\s+$/.test(part)) {
+          parent.append(makeTextSpan('wr-sp', part));
+        } else {
+          const tok = makeTextSpan('wr-tok', part);
+          steps.push(tok);
+          parent.append(tok);
+        }
+      }
+    } else if (node.kind === 'code') {
+      const code = el('code', 'md-code wr-tok');
+      code.textContent = node.text;
+      steps.push(code);
+      parent.append(code);
+    } else if (node.kind === 'strong') {
+      const strong = el('strong', 'md-strong');
+      appendInlineNodes(strong, node.children, steps);
+      parent.append(strong);
+    } else {
+      const em = el('em', 'md-em');
+      appendInlineNodes(em, node.children, steps);
+      parent.append(em);
+    }
+  }
+}
+
+function buildBlockNode(block: DialogBlock, steps: HTMLElement[], gates: RevealGate[]): HTMLElement {
+  if (block.kind === 'paragraph') {
+    const p = el('p', 'md-p');
+    block.lines.forEach((line, idx) => {
+      if (idx > 0) p.append(el('br', ''));
+      appendInlineNodes(p, line, steps);
+    });
+    return p;
+  }
+  if (block.kind === 'list') {
+    const ul = el('ul', 'md-list');
+    for (const item of block.items) {
+      const startStep = steps.length + 1;
+      const li = el('li', 'md-li');
+      appendInlineNodes(li, item, steps);
+      if (steps.length >= startStep) gates.push({ el: li, atStep: startStep });
+      ul.append(li);
+    }
+    return ul;
+  }
+  const startStep = steps.length + 1;
+  const pre = el('pre', 'md-pre');
+  if (block.lang) pre.dataset.lang = block.lang;
+  const code = el('code', 'md-code-block');
+  for (const line of block.lines) {
+    const lineEl = makeTextSpan('md-code-line wr-tok', line.length > 0 ? line : '\u00A0');
+    steps.push(lineEl);
+    code.append(lineEl);
+  }
+  pre.append(code);
+  if (steps.length >= startStep) gates.push({ el: pre, atStep: startStep });
+  return pre;
+}
+
+function setTokenVisible(node: HTMLElement, visible: boolean): void {
+  node.style.visibility = visible ? '' : 'hidden';
+  if (visible) {
+    node.classList.add('wr-shown');
+    node.classList.remove('wr-ghost');
+    if (typeof node.removeAttribute === 'function') node.removeAttribute('aria-hidden');
+    else node.setAttribute('aria-hidden', 'false');
+  } else {
+    node.classList.add('wr-ghost');
+    node.classList.remove('wr-shown');
+    node.setAttribute('aria-hidden', 'true');
+  }
+}
+
 /**
- * Mounts `.word-reveal-shown` and hidden `.word-reveal-ghost` inside `host`.
- * Setting `host.textContent = text` before `replaceChildren` keeps plain-property DOM stubs aligned with live DOM.
+ * Mounts pre-sized semantic Markdown DOM inside `host` with per-step visibility toggles so container
+ * geometry never jumps as words, atomic inline code chips, and fenced code lines reveal.
  */
 export function mountWordReveal(host: HTMLElement, text: string): WordRevealHandle {
-  const ends = wordRevealEnds(text);
-  const shown = el('span', 'word-reveal-shown');
-  const ghost = el('span', 'word-reveal-ghost');
-  ghost.setAttribute('aria-hidden', 'true');
-  ghost.style.visibility = 'hidden';
-  host.textContent = text;
-  host.replaceChildren(shown, ghost);
+  const blocks = parseDialogMarkdown(text);
+  const steps: HTMLElement[] = [];
+  const gates: RevealGate[] = [];
+  const blockEls = blocks.map((b) => buildBlockNode(b, steps, gates));
+
+  host.textContent = dialogPlainText(blocks);
+  host.replaceChildren(...blockEls);
 
   let lastCount = -1;
   const showWords = (count: number): void => {
-    const n = Math.max(0, Math.min(ends.length, Math.floor(count)));
+    const n = Math.max(0, Math.min(steps.length, Math.floor(count)));
     if (n === lastCount) return;
     lastCount = n;
-    const cut = ends.length === 0 || n >= ends.length ? text.length : n <= 0 ? 0 : ends[n - 1]!;
-    shown.textContent = text.slice(0, cut);
-    ghost.textContent = text.slice(cut);
+    for (let i = 0; i < steps.length; i++) {
+      setTokenVisible(steps[i]!, i < n);
+    }
+    for (const g of gates) {
+      const visible = n >= g.atStep;
+      g.el.style.visibility = visible ? '' : 'hidden';
+      if (visible) g.el.classList.remove('wr-pending');
+      else g.el.classList.add('wr-pending');
+    }
   };
   showWords(0);
 
   return {
-    wordCount: ends.length,
+    wordCount: steps.length,
     showWords,
     atMs(elapsedMs: number, stepMs: number): void {
       if (!Number.isFinite(elapsedMs) || stepMs <= 0) {
-        showWords(ends.length);
+        showWords(steps.length);
         return;
       }
       showWords(1 + Math.floor(Math.max(0, elapsedMs) / stepMs));
     },
     showAll(): void {
-      showWords(ends.length);
+      showWords(steps.length);
     },
   };
 }

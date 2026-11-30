@@ -14,13 +14,13 @@ import { brace, thisPlaceholder, type HeroAction, type Run } from './play.js';
 import { classicHintGoals, puzzleHint, stepKiroCrack, threatHint } from './puzzle.js';
 import {
   applyPickup, backups, bossDown, completions, elapsedSec, enterFloorEvents, facts, find, glob, hurt,
-  kernelPhase, load, maxHp, portal, push, rank, restoreQuests,
+  kernelPhase, load, maxHp, portal, push, rank, restoreQuests, targetIdOf,
 } from './runtime.js';
 import { dispatchClassicCommand, writeClassicRedirect, type ClassicShellHost } from './session-shell.js';
 import { runLine, type Host, type Step, type Word } from './shell.js';
 import { createAppBus, publishKernel, type AppBus } from '../contracts/app-bus.js';
 import { createSfx, type Sfx } from './sfx.js';
-import { absPath } from './tree.js';
+import { absPath, resolve } from './tree.js';
 import { createOuch } from './ouch.js';
 import { finishTabCompletion } from './unix-applets.js';
 import { createDockerState } from './docker.js';
@@ -236,7 +236,11 @@ class Game implements LabSession, Host, ClassicShellHost {
       return this.heard(msg, [], { stderr: msg, code: 1 });
     }
     this.run.commands += 1;
-    const events: KernelEvent[] = [{ type: 'VIBECODER_ACTION', action: 'write', command: `vim ${nameOrPath}` }];
+    const savedNode = resolve(this.run.cwd, nameOrPath, true).node;
+    const targetEntityId = savedNode ? targetIdOf(this, savedNode) : undefined;
+    const events: KernelEvent[] = [
+      { type: 'VIBECODER_ACTION', action: 'write', command: `vim ${nameOrPath}`, ...(targetEntityId ? { targetEntityId } : {}) },
+    ];
     this.run.world.cause = 'other';
     this.run.world.sync(events);
     const lineCount = Math.max(1, content.split('\n').length - (content.endsWith('\n') ? 1 : 0));

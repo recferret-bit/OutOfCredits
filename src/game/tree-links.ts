@@ -16,10 +16,17 @@ export function runReadlink(
   if (found.loop) return empty(1, `readlink: ${path}: Too many levels of symbolic links\n`);
   if (found.denied) return empty(1, `readlink: ${path}: Permission denied\n`);
   if (!found.node || isHidden?.(found.node)) return empty(1, `readlink: ${path}: No such file or directory\n`);
-  if (full) return out(`${absPath(found.node)}\n`);
+  if (full) {
+    return out(`${absPath(found.node)}\n`, [{ type: 'VIBECODER_ACTION', action: 'read', command: 'readlink', targetEntityId: found.node.name }]);
+  }
   if (found.node.kind !== 'symlink' || !found.node.link) return empty(1, `readlink: ${path}: not a symlink\n`);
   const loops = found.node.link === absPath(found.node.parent ?? root);
-  return out(`${found.node.link}\n`, [], 0, loops ? `readlink: ${path} points back at this room. A trap.\n` : '');
+  return out(
+    `${found.node.link}\n`,
+    [{ type: 'VIBECODER_ACTION', action: 'read', command: 'readlink', targetEntityId: found.node.name }],
+    0,
+    loops ? `readlink: ${path} points back at this room. A trap.\n` : '',
+  );
 }
 
 export function runLn(
@@ -85,6 +92,11 @@ export function runLn(
   }
   const node = makeNode(parent, linkName, 'symlink', 0o777);
   node.link = target;
+  let linkTarget = existing ? existing.name : linkName;
+  for (let n: VNode | null = parent; !existing && n && n !== cwd; n = n.parent) {
+    if (n.parent === cwd) { linkTarget = n.name; break; }
+  }
+  emit({ type: 'VIBECODER_ACTION', action: 'write', command: 'ln', targetEntityId: linkTarget }, events);
   emit({ type: 'FILE_CREATED', inodeId: node.id, name: linkName }, events);
   return out('', events);
 }

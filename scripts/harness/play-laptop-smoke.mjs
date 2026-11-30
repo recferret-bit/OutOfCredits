@@ -98,6 +98,11 @@ async function openDesktop() {
   await browser.waitFor(`${L}.state() === 'desktop'`, 12000, 'laptop boots to desktop');
 }
 
+async function reopenDesktop(msg = 'laptop resumes straight to desktop without re-booting') {
+  await key('F4');
+  await browser.waitFor(`${L}.isOpen() && ${L}.state() === 'desktop'`, 3000, msg);
+}
+
 async function verifyPaymentBugLevel(levelId) {
   if (!levelId) return;
   await $(`localStorage.removeItem(${JSON.stringify(PROGRESS_KEY)})`);
@@ -115,7 +120,8 @@ async function verifyPaymentBugLevel(levelId) {
   await browser.waitFor('!window.__game.snapshot().busy', 15000, 'idle after partial warmup sync');
   const remWarmups = await $('window.__game.snapshot().pendingLaptopTasks ?? []');
   check(remWarmups.length === 2, `${levelId}: 2 JS Pad warmups remain after solving 1st warmup`);
-  await openDesktop();
+  await reopenDesktop(`${levelId}: reopening laptop in same level skips boot and opens straight to desktop`);
+  check(await hasNoScreenBodyGap(), `${levelId}: resumed desktop keeps lid aligned cleanly with deck`);
   for (const id of remWarmups) await $(`${L}.runTask(${JSON.stringify(id)})`, 15000);
   await sleep(120);
   check((await $(`document.querySelector('.laptop-overlay-close')?.textContent`)) === 'DONE — RETURN [Esc]', `${levelId}: Phase 1 warmup completion updates close prompt`);
@@ -128,7 +134,7 @@ async function verifyPaymentBugLevel(levelId) {
   await browser.waitFor('!window.__game.snapshot().busy', 15000, 'idle after Phase 1 sync');
   await $(`(() => { const b = document.getElementById('skip-dialog-btn'); if (b && !b.hidden) b.click(); return true; })()`);
 
-  await openDesktop();
+  await reopenDesktop();
   check((await $(`document.querySelector('#laptop-overlay .lt-window[data-app="quests"] .lt-quest-app')?.textContent`)) === 'LOCK', `${levelId}: Quests shows LOCK before ls discovers code/`);
   check(!(await $(`document.querySelector('#laptop-overlay [data-task^="room:"]')`)), `${levelId}: room bug fix button stays locked before ls`);
   await key('Escape');
@@ -144,7 +150,7 @@ async function verifyPaymentBugLevel(levelId) {
   }
   await browser.waitFor(`window.__game.snapshot().battle?.phase === 'player'`, 8000, 'battle enters player turn');
 
-  await openDesktop();
+  await reopenDesktop();
   const tBefore = await $('window.__game.snapshot().battle?.secondsLeft ?? null');
   check(await $('window.__game.snapshot().battle?.held === false'), `${levelId}: laptop overlay never holds the battle turn timer`);
   await sleep(1500);
@@ -170,18 +176,38 @@ async function verifyPaymentBugLevel(levelId) {
   check((await $(`document.querySelector('.laptop-overlay-close')?.textContent`)) === 'DONE — RETURN [Esc]', `${levelId}: close button updates to DONE — RETURN [Esc] after payment.js fix`);
   await key('Escape');
   await browser.waitFor(`!${L}.isOpen()`, 3000, 'close laptop after payment.js fix');
-  // Reopening after payment.js was already solved still initializes DONE — RETURN [Esc] and OK notice.
-  await openDesktop();
+  // Reopening after payment.js was already solved resumes straight to desktop and preserves DONE — RETURN [Esc] and OK notice.
+  await reopenDesktop();
   check((await $(`document.querySelector('.laptop-overlay-close')?.textContent`)) === 'DONE — RETURN [Esc]', `${levelId}: reopening solved laptop preserves DONE — RETURN [Esc]`);
   check(await $(`(() => {
     const q = document.querySelector('#laptop-overlay .lt-window[data-app="quests"]');
     return q?.querySelector('.lt-quest-app')?.textContent === 'OK' && (q?.textContent?.includes('payment.js fixed!') ?? false);
   })()`), `${levelId}: reopening solved laptop preserves OK notice`);
+
+  // Switching the laptop off during the level resets boot state so next open requires booting again.
+  await realClick('#laptop-overlay .lt-power');
+  await browser.waitFor(`${L}.state() === 'open'`, 6000, 'Power button switches booted laptop off back to open');
   await key('Escape');
-  await browser.waitFor(`!${L}.isOpen()`, 3000, 'close reopened solved laptop');
+  await browser.waitFor(`!${L}.isOpen()`, 3000, 'close powered-off laptop');
+  await key('F4');
+  await browser.waitFor(`${L}.isOpen()`, 3000, 'reopen after switching off');
+  const afterOffState = await $(`${L}.state()`);
+  check(afterOffState === 'opening' || afterOffState === 'open', `${levelId}: switching laptop off clears OS boot state (${afterOffState})`);
+  await browser.waitFor(`${L}.state() === 'open'`, 5000, 'powered-off reopen settles on open');
+  await realClick('#laptop-overlay .lt-power');
+  await browser.waitFor(`${L}.state() === 'desktop'`, 12000, 'laptop re-boots after being switched off');
+  await key('Escape');
+  await browser.waitFor(`!${L}.isOpen()`, 3000, 'close re-booted laptop');
+
   await runTerm('cd ..');
   await runTerm('cd server_hub_2');
   check((await $('window.__game.snapshot().room.floor')) === 7, `${levelId}: exit door advances to floor 7 after bug purge`);
+  await key('F4');
+  await browser.waitFor(`${L}.isOpen()`, 3000, 'open laptop on new floor 7');
+  const nextFloorState = await $(`${L}.state()`);
+  check(nextFloorState === 'opening' || nextFloorState === 'open', `floor 7 starts cold even though floor 6 booted the laptop (${nextFloorState})`);
+  await key('Escape');
+  await browser.waitFor(`!${L}.isOpen()`, 3000, 'close cold laptop on floor 7');
 }
 
 // Levels from the chapter's own grants: one entered before the laptop is granted, one entered after.

@@ -14,7 +14,7 @@ export interface KiroCommandHost {
   weakNote?: string;
   checkAlreadyDecrypted?: boolean;
   noFileMessage: string;
-  onAction(action: 'read' | 'cast', command: string, events: KernelEvent[]): void;
+  onAction(action: 'read' | 'cast', command: string, events: KernelEvent[], targetNode?: VNode): void;
   onDenied(node: VNode, command: string, message: string): Step;
   loadCore(args: string[]): Step;
   scanRoom(): Step;
@@ -87,7 +87,7 @@ export function runKiroCommand(
     const isLocked = (node.kind === 'dir' && !hasExec(node)) || (node.kind === 'file' && (node.mode & host.readMask) === 0);
     if (!isLocked) return ok(`[KIRO.D] ${node.name} is already unlocked (${modeString(node)}).\n`);
     const events: KernelEvent[] = [];
-    host.onAction('cast', `kiro crack ${node.name}`, events);
+    host.onAction('cast', `kiro crack ${node.name}`, events, node);
     const started = kiro.startCrack(absPath(host.cwd), node.name, fullPath);
     events.push(...started.events);
     return ok(started.stdout, events);
@@ -105,7 +105,7 @@ export function runKiroCommand(
       return host.onDenied(found.node, `kiro inspect ${targetArg}`, `kiro inspect: ${targetArg}: Permission denied\n`);
     }
     const events: KernelEvent[] = [];
-    host.onAction('read', `kiro inspect ${found.node.name}`, events);
+    host.onAction('read', `kiro inspect ${found.node.name}`, events, found.node);
     return ok(inspectTextWithKiro(found.node.content, found.node.name, kiro.activeCore), events);
   }
   if (sub === 'disclaimer' || sub === 'legal' || sub === 'brands') {

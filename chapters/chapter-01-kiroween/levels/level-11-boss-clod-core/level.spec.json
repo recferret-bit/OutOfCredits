@@ -170,7 +170,7 @@
         "agent": "clod",
         "model": "agent.clod",
         "mood": "annoyed",
-        "text": "CLOD: \"IMPOSSIBLE! Open-weight models shattered PID 1?! Initiating emergency cloud backdoor escape!\"",
+        "text": "CLOD: \"**IMPOSSIBLE!** Open-weight models shattered `PID 1`?!\nInitiating emergency cloud backdoor escape!\"",
         "print": "{text}\n"
       },
       {
@@ -178,7 +178,7 @@
         "agent": "kiro",
         "model": "npc.kiro_ghost",
         "mood": "order",
-        "text": "ADVISOR KIRO.D: \"Clod is escaping and the core is collapsing! Type exit NOW to teleport back to the real world with the Old Bearded Coder!\"",
+        "text": "ADVISOR KIRO.D: \"Clod is escaping and the core is collapsing!\n\nType `exit` **NOW** to teleport back to the real world with the Old Bearded Coder!\"",
         "print": "{text}\n"
       }
     ],
@@ -190,7 +190,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "This is it—Clod and the Kernel Overlord (PID 1)! All our RAM Max HP, SSD Revives, and 3 open-weight models led to this fight!",
+            "text": "This is it — **Clod** and the **Kernel Overlord** (`PID 1`)!\n\nAll our RAM Max HP, SSD Revives, and 3 open-weight models led to this fight!",
             "holdSec": 9
           }
         ]
@@ -201,7 +201,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "When our talk finishes, Clod taunts and final battle begins! Drain clod_prompt_flood.stream to /dev/null, pipe OPEN_WEIGHT_SIG to kiro_override.sock, set clod_supervisor_lock=false, then kill -9 1 and exit!",
+            "text": "When our talk finishes, Clod taunts and final battle begins!\n- Drain `clod_prompt_flood.stream` into `/dev/null`\n- Pipe `OPEN_WEIGHT_SIG` into `kiro_override.sock`\n- Set `clod_supervisor_lock=false`, then `kill -9 1` and `exit`!",
             "holdSec": 8
           }
         ]

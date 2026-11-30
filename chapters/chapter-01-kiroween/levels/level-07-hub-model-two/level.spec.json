@@ -148,9 +148,9 @@
           "foe": {
             "agent": "codec",
             "model": "agent.codec",
-            "text": "CODEC: \"SYSTEM ERROR! DeepSeek-R1-Distill just shattered my autocomplete cluster! [CODEC DISABLED]\""
+            "text": "CODEC: \"**SYSTEM ERROR!** `DeepSeek-R1-Distill` just shattered my autocomplete cluster!\n`[CODEC DISABLED]`\""
           },
-          "kiro": "KIRO.D: \"Second open-weight model online! Codec is disabled—only Gork and Clod left!\"",
+          "kiro": "KIRO.D: \"Second **open-weight model** online!\n**Codec is disabled** — only Gork and Clod left!\"",
           "banner": "[SERVER REBOOT COMPLETE] Old Bearded Coder solders the second RAM + GPU bank into the local bus!\n[BIG FOUR TAKEDOWN #2/3] Kiro.d + deepseek-r1-distill-q4.gguf shatter Codec's autocomplete cluster! CODEC DISABLED!\n{foe}\n{kiro}\n"
         }
       }
@@ -163,7 +163,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Back at the Matrix Hub with my laptop and our second batch of RAM + GPU chips!",
+            "text": "Back at the **Matrix Hub** with my laptop\nand our second batch of RAM + GPU chips!",
             "holdSec": 8
           }
         ]
@@ -174,7 +174,7 @@
           {
             "kind": "dialog_box",
             "speaker": "dad",
-            "text": "Oh, you've found parts for hosting our second open-weight model, nice! Let's solder them into my Matrix server so we knock Codec offline next!",
+            "text": "Oh, you found parts for hosting our **second open-weight model**, nice!\n\nLet's solder them into my Matrix server so we knock **Codec** offline next!",
             "holdSec": 8
           }
         ]
@@ -185,7 +185,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Once our huddle ends, Codec will taunt us—then run cat open_weights_node2.conf, cat dad.tty.sock, and kiro load deepseek to disable Codec!",
+            "text": "Once our huddle ends, Codec will taunt us — then run:\n```sh\ncat open_weights_node2.conf\ncat dad.tty.sock\nkiro load deepseek\n```",
             "holdSec": 7
           }
         ]

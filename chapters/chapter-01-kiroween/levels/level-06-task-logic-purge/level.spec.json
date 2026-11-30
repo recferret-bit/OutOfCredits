@@ -192,26 +192,11 @@
       {
         "kind": "dialog_box",
         "speaker": "kiro",
-        "text": "Wait... I feel your old clamshell laptop pulsing nearby on the cell floor! Pick it up with `mv laptop ~`.",
+        "text": "Wait... I feel your old clamshell laptop pulsing nearby on the cell floor!\n\nPick it up with `mv laptop ~`.",
         "holdSec": 6
       }
     ],
     "timed": [
-      {
-        "afterSec": 1,
-        "unless": {
-          "kind": "has_item",
-          "item": "laptop"
-        },
-        "steps": [
-          {
-            "kind": "dialog_box",
-            "speaker": "vibecoder",
-            "text": "Look—my old clamshell laptop landed right beside the ALU die!",
-            "holdSec": 5
-          }
-        ]
-      },
       {
         "afterSec": 6,
         "unless": {
@@ -221,8 +206,23 @@
         "steps": [
           {
             "kind": "dialog_box",
+            "speaker": "vibecoder",
+            "text": "Look — my old clamshell **laptop** landed right beside the ALU die!",
+            "holdSec": 5
+          }
+        ]
+      },
+      {
+        "afterSec": 11,
+        "unless": {
+          "kind": "has_item",
+          "item": "laptop"
+        },
+        "steps": [
+          {
+            "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Pick up the laptop (`mv laptop ~`) so we can test whether it still boots and runs JavaScript!",
+            "text": "Pick up the laptop with `mv laptop ~`\nso we can test whether it still boots and runs JavaScript!",
             "holdSec": 6
           }
         ]
@@ -238,7 +238,7 @@
           {
             "kind": "dialog_box",
             "speaker": "gork",
-            "text": "HAHAHA! That dusty 486 clamshell? Let's see if you even pass its 3 basic JS warmups!",
+            "text": "HAHAHA! That dusty `486` clamshell?\nLet's see if you even pass its **3 basic JS warmups**!",
             "holdSec": 4
           },
           {
@@ -250,7 +250,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Open your laptop [F4], click POWER, and pass all 3 JS Pad warmups (Hello World, Add, Countdown).",
+            "text": "Open your laptop (`F4`), click **POWER**, and pass all **3 JS Pad warmups**:\n- Hello World\n- Add two numbers\n- Countdown",
             "holdSec": 4
           }
         ]
@@ -264,19 +264,19 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Whoa—all 3 JS warmups passed, and a live bug just dropped in!",
+            "text": "Whoa — all **3 JS warmups** passed,\nand a live bug just dropped in!",
             "holdSec": 4
           },
           {
             "kind": "dialog_box",
             "speaker": "clod",
-            "text": "AHAHA! Entered 100 cents pays 100 whole credits! Good luck finding where we hid the code folder!",
+            "text": "AHAHA! Entered `100` cents pays `100` whole credits!\n\nGood luck finding where we hid the `code` folder!",
             "holdSec": 5
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Find the code folder with `ls`, open JS Pad on your laptop [F4], and divide minor units by 100 rounded down!",
+            "text": "Find the `code` folder with `ls`, open **JS Pad** on your laptop (`F4`), and fix `payment.js`:\n```js\nreturn Math.floor(amountMinor / 100);\n```",
             "holdSec": 5
           }
         ]

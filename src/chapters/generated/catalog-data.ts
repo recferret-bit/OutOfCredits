@@ -420,13 +420,13 @@ export const GENERATED_MANIFESTS: ChapterManifest[] = [
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Nice—your first RAM stick! Every 16GB RAM module you pocket boosts your MAXIMUM HEALTH (+10 Max HP) and restores +10 HP right away!",
+            "text": "Nice — your first **RAM** stick!\n\nEvery `16GB` module boosts your **Max HP** (`+10 Max HP`) and restores `+10 HP` right away.",
             "holdSec": 8
           },
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Whoa, more RAM literally upgrades my HP bar! I am pocketing every .dimm stick I find!",
+            "text": "Whoa, more RAM literally upgrades my HP bar!\nI am pocketing every `.dimm` stick I find!",
             "holdSec": 6
           }
         ]
@@ -437,13 +437,13 @@ export const GENERATED_MANIFESTS: ChapterManifest[] = [
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Your first SSD disk! Every 256GB SSD image gives you an automatic REVIVE BACKUP if your HP hits 0—plus storage capacity to reboot me at the Matrix Hub!",
+            "text": "Your first **SSD** disk!\n\nEvery `256GB` image grants an automatic **Revive Backup** if HP hits `0` — plus storage to reboot me at the Matrix Hub.",
             "holdSec": 8
           },
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "An automatic revive snapshot on flash storage?! Okay, SSD disks are basically extra lives—never skipping one!",
+            "text": "An automatic revive snapshot on flash storage?!\nOkay, `.img` SSD disks are basically extra lives — never skipping one!",
             "holdSec": 6
           }
         ]
@@ -454,13 +454,13 @@ export const GENERATED_MANIFESTS: ChapterManifest[] = [
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "A VRAM module! Each one is a spare charge for my skills: kiro heal with a qwen core, kiro hint with a deepseek core. The chip under your health bar counts them!",
+            "text": "A **VRAM module**! Each one adds a spare charge for my skills:\n- `kiro heal` *(with `qwen`)*\n- `kiro hint` *(with `deepseek`)*\n\nThe chip under your health bar counts them!",
             "holdSec": 8
           },
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Spare charges, hidden in piles of folders. Got it: I am searching every archive from now on!",
+            "text": "Spare charges hidden in piles of folders.\nGot it — I am searching every archive from now on!",
             "holdSec": 6
           }
         ]
@@ -689,7 +689,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "What is going on?! Where am I? Why does everything hum like a fan?",
+                "text": "What is going on?!\nWhere am I? Why does everything hum like a fan?",
                 "holdSec": 6
               }
             ]
@@ -704,7 +704,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "It is pitch dark and my hands are empty. How am I supposed to find my way out of here?",
+                "text": "It is pitch dark and my hands are empty.\nHow am I supposed to find my way out of here?",
                 "holdSec": 6
               }
             ]
@@ -720,7 +720,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "HELLOOOO?? Is anybody out there?!",
+                "text": "**HELLOOOO??**\nIs anybody out there?!",
                 "holdSec": 6
               }
             ]
@@ -743,7 +743,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Easy, Vibecoder! I'm Kiro.d—your local Unix daemon (PID 777). The Big Four (Anti-Gravy, Codec, Gork, Clod) pulled you inside your PC and drained my VRAM!",
+                "text": "Easy, Vibecoder! I'm **Kiro.d** — your local Unix daemon (`PID 777`).\n\nThe Big Four (Anti-Gravy, Codec, Gork, Clod) pulled you inside your PC and drained my VRAM!",
                 "holdSec": 9
               }
             ]
@@ -754,7 +754,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "YOUR WHOLE-CHAPTER MISSION: scavenge hardware across 6 sectors and bring it to the Matrix Hub to reboot me with 3 open-weight models—silencing Anti-Gravy, Codec, and Gork—then defeat Clod and PID 1 to exit home!",
+                "text": "**YOUR CHAPTER MISSION:**\n- Scavenge hardware across **6 sectors**\n- Reboot me at the Matrix Hub with **3 open-weight models**\n- Defeat **Clod** and `PID 1` to exit home!",
                 "holdSec": 9
               }
             ]
@@ -765,7 +765,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "You lost your Tube Transistor in the fall, so this place is pitch dark! Plain ls shows visible files here, while ls -la and every ls flag stay locked until you recover your Tube Transistor in Sector 02!",
+                "text": "You lost your **Tube Transistor** in the fall, so this place is pitch dark!\n\nPlain `ls` shows visible files here, while `ls -la` and all `ls` flags stay locked until you recover it in Sector 02.",
                 "holdSec": 9
               }
             ]
@@ -781,7 +781,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "I found your terminal slate! Listen until we finish talking (or hit Skip Dialog)—then the Big Four will taunt you and your terminal unlocks!",
+                "text": "I found your **terminal slate**!\n\nListen until we finish talking (or hit **Skip Dialog**) — then the Big Four taunt you and your terminal unlocks!",
                 "holdSec": 8
               }
             ]
@@ -792,7 +792,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "What is that glowing thing? Hand it over, Kiro.d—maybe it can tell me where I am!",
+                "text": "What is that glowing thing?\nHand it over, Kiro.d — maybe it can tell me where I am!",
                 "holdSec": 6
               }
             ]
@@ -820,7 +820,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             {
               "prompt": "KIRO.D TUTORIAL #1: Basic ls shows visible files in this folder (ls -la and flags need your Tube Transistor later). Run ls to look around.",
               "command": "ls",
-              "doneText": "KIRO.D: \"Nice! Basic ls showed the visible files here (kiro_story.txt, starter_ram_8gb.dimm, hub_uplink/)! Next, pocket starter_ram_8gb.dimm into ~ with mv!\"",
+              "doneText": "KIRO.D: \"Nice! Plain `ls` showed the visible files:\n- `kiro_story.txt`\n- `starter_ram_8gb.dimm`\n- `hub_uplink/`\n\nNext, pocket `starter_ram_8gb.dimm` into `~` with `mv`!\"",
               "doneWhen": [
                 {
                   "kind": "ran_command",
@@ -847,7 +847,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             {
               "prompt": "KIRO.D TUTORIAL #2: Pocket starter_ram_8gb.dimm into your home rig (~) using mv.",
               "command": "mv starter_ram_8gb.dimm ~",
-              "doneText": "KIRO.D: \"Awesome! Now use cat to read my full briefing about the Big Four in kiro_story.txt!\"",
+              "doneText": "KIRO.D: \"Awesome!\nNow use `cat kiro_story.txt` to read my full briefing about the Big Four!\"",
               "doneWhen": [
                 {
                   "kind": "file_absent",
@@ -858,7 +858,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             {
               "prompt": "KIRO.D TUTORIAL #3: Read Kiro.d's story about the Big Four (Anti-Gravy, Codec, Gork, Clod) with cat.",
               "command": "cat kiro_story.txt",
-              "doneText": "KIRO.D: \"Watch out! A Big Four probe (glitch_spark.exe) just phased into the wires! Use ps to list running processes and find its PID.\"",
+              "doneText": "KIRO.D: \"Watch out! A Big Four probe (`glitch_spark.exe`) just phased into the wires!\n\nRun `ps` to list running processes and find its PID.\"",
               "doneWhen": [
                 {
                   "kind": "file_read",
@@ -869,7 +869,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             {
               "prompt": "KIRO.D TUTORIAL #4: A rogue bug phased into the wires! List running processes with ps.",
               "command": "ps",
-              "doneText": "KIRO.D: \"There it is—glitch_spark.exe is running as PID {pid:tutorial_virus_1}! Zap it with kill -9 {pid:tutorial_virus_1}!\"",
+              "doneText": "KIRO.D: \"There it is — `glitch_spark.exe` is running as `PID {pid:tutorial_virus_1}`!\n\nZap it with:\n```sh\nkill -9 {pid:tutorial_virus_1}\n```\"",
               "doneWhen": [
                 {
                   "kind": "ran_command",
@@ -884,7 +884,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             {
               "prompt": "KIRO.D TUTORIAL #5: Terminate glitch_spark.exe (PID {pid:tutorial_virus_1}) using kill -9 {pid:tutorial_virus_1}.",
               "command": "kill -9 {pid:tutorial_virus_1}",
-              "doneText": "KIRO.D: \"BOOM! You mastered ls, mv, cat, ps, and kill! Step through cd hub_uplink into Sector 02—watch out for live Big Four minions!\"",
+              "doneText": "KIRO.D: \"**BOOM!** You mastered `ls`, `mv`, `cat`, `ps`, and `kill`!\n\nStep through `cd hub_uplink` into Sector 02 — watch out for live Big Four minions!\"",
               "doneWhen": [
                 {
                   "kind": "enemy_dead",
@@ -895,7 +895,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             {
               "prompt": "KIRO.D TUTORIAL #6: Kiro.d went to the Hub! Step through hub_uplink to start the first 2 task levels.",
               "command": "cd hub_uplink",
-              "doneText": "KIRO.D: \"See you at the Hub, Vibecoder! Watch out—the Big Four will laugh at and bully you in the task sectors!\""
+              "doneText": "KIRO.D: \"See you at the Hub, Vibecoder!\nWatch out — the Big Four will laugh at and bully you in the task sectors!\""
             }
           ],
           "hide": {
@@ -1224,7 +1224,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Whoa—that winged gargoyle (gravy_sentry.bin) is staring right at me! Wait... is it clutching my glowing Tube Transistor?!",
+                "text": "Whoa — that winged gargoyle (`gravy_sentry.bin`) is staring right at me!\n\nWait... is it clutching my glowing **Tube Transistor**?!",
                 "holdSec": 7
               }
             ]
@@ -1235,7 +1235,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Careful, Vibecoder! Big Four minions are DANGEROUS—they hurl blazing red Matrix fireballs! And yes, that Tube Transistor lights dark sectors and unlocks ls -la!",
+                "text": "Careful, Vibecoder! Big Four minions are **DANGEROUS** — they hurl blazing red Matrix fireballs!\n\nAnd yes, that Tube Transistor lights dark sectors and unlocks `ls -la`!",
                 "holdSec": 8
               }
             ]
@@ -1246,7 +1246,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "HOW BATTLE BEGINS: the instant our dialog ends, Anti-Gravy will taunt you and TURN-BASED BATTLE starts (FIGHT!). You act FIRST: every Enter is 1 turn answered by 1 enemy turn, and if your 30s turn timer hits 0:00, enemies strike anyway!",
+                "text": "**HOW BATTLE BEGINS:**\nOnce our dialog ends, Anti-Gravy taunts you and **turn-based battle** starts (`FIGHT!`).\n- You act **first**: every `Enter` = `1` turn, answered by `1` enemy turn\n- If your `30s` turn timer hits `0:00`, enemies strike anyway!",
                 "holdSec": 10
               }
             ]
@@ -1257,7 +1257,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "HOLD ON: my scanner detects a Tensor GPU hidden somewhere in this vault! Try plain ls first—though ls flags stay locked until we recover that Tube Transistor!",
+                "text": "**HOLD ON:** my scanner detects a **Tensor GPU** hidden in this vault!\n\nTry plain `ls` first — though `ls` flags stay locked until we recover that Tube Transistor!",
                 "holdSec": 5
               }
             ]
@@ -1268,7 +1268,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Read cat vault_notes.txt, petrify gravy_sentry.bin with chmod -x gravy_sentry.bin, then grab mv tube_transistor ~ and wait for my signal before running ls -la!",
+                "text": "Here is the play:\n```sh\ncat vault_notes.txt\nchmod -x gravy_sentry.bin\nmv tube_transistor ~\n```\nThen wait for my signal before running `ls -la`!",
                 "holdSec": 5
               }
             ]
@@ -1352,13 +1352,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Hmm, plain ls only listed vault_notes.txt, gravy_sentry.bin, ram_16gb.dimm, and ssd_256gb.img... no Tensor GPU in sight!",
+                "text": "Hmm, plain `ls` only listed `vault_notes.txt`, `gravy_sentry.bin`, `ram_16gb.dimm`, and `ssd_256gb.img`...\n\nNo Tensor GPU in sight!",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Plain ls hides dotfiles! The Tensor GPU must be cloaked as a hidden file—petrify gravy_sentry.bin and grab the Tube Transistor so we can run ls -la!",
+                "text": "Plain `ls` hides dotfiles!\n\nThe Tensor GPU must be cloaked as a hidden file — petrify `gravy_sentry.bin` and grab the Tube Transistor so we can run `ls -la`!",
                 "holdSec": 7
               }
             ]
@@ -1372,13 +1372,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "CLANG! gravy_sentry.bin froze into solid stone—and the Tube Transistor just landed right on the ground!",
+                "text": "**CLANG!** `gravy_sentry.bin` froze into solid stone —\nand the **Tube Transistor** just landed right on the ground!",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Grab it off the floor with mv tube_transistor ~! That glowing vacuum tube will light the vault and unlock ls -la!",
+                "text": "Grab it off the floor:\n```sh\nmv tube_transistor ~\n```\nThat glowing vacuum tube will light the vault and unlock `ls -la`!",
                 "holdSec": 7
               }
             ]
@@ -1392,13 +1392,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "WHOA! The Tube Transistor warmed right up in my hand—the whole vault just lit up amber!",
+                "text": "**WHOA!** The Tube Transistor warmed right up in my hand —\nthe whole vault just lit up amber!",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Hold on until I finish talking (or hit Skip Dialog »), then try ls -la right here to sweep the shadows and flush out that hidden Tensor GPU!",
+                "text": "Hold on until I finish talking (or hit **Skip Dialog »**),\nthen run `ls -la` right here to sweep the shadows and flush out that hidden Tensor GPU!",
                 "holdSec": 7
               }
             ]
@@ -1411,13 +1411,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "AHA! ls -la exposed .vault_beacon—and a hidden .tensor_gpu card just tumbled out from behind the cache DIMM bank!",
+                "text": "**AHA!** `ls -la` exposed `.vault_beacon` —\nand a hidden `.tensor_gpu` card just tumbled out from behind the cache DIMM bank!",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "There it is! Grab .tensor_gpu (`mv .tensor_gpu ~`) for the Hub—and remember to run ls -la in gpu_alley next!",
+                "text": "There it is!\nGrab `.tensor_gpu` with `mv .tensor_gpu ~` for the Hub —\nand remember to run `ls -la` in `gpu_alley` next!",
                 "holdSec": 7
               }
             ]
@@ -1431,13 +1431,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "A Tensor GPU?! A whole PCIe card with a tensor die under that heatsink. What is a thing like this doing in a cache vault?",
+                "text": "A **Tensor GPU**?! A whole PCIe card with a tensor die under that heatsink.\n\nWhat is a thing like this doing in a cache vault?",
                 "holdSec": 7
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "That is the real thing, Vibecoder! Keep it safe: with a Tensor GPU the Old Bearded Coder can load open-weight models into me. Carry it to the Matrix Hub!",
+                "text": "That is the real thing, Vibecoder!\n\nKeep it safe: with a Tensor GPU the Old Bearded Coder can load **open-weight models** into me. Carry it to the Matrix Hub!",
                 "holdSec": 8
               }
             ]
@@ -1731,7 +1731,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Awesome—my Tube Transistor lights up GPU Alley! Wait... where are Codec's enemies? Plain ls does not show a single hostile file!",
+                "text": "Awesome — my Tube Transistor lights up **GPU Alley**!\n\nWait... where are Codec's enemies? Plain `ls` does not show a single hostile file!",
                 "holdSec": 8
               }
             ]
@@ -1742,7 +1742,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "It is an ambush! Codec cloaked his ENTIRE squad in hidden dotfiles and dark ports! The second battle begins, run ls -la with your Tube Transistor to expose every hidden enemy AND reveal .transistor_rune for transistor_gate.sock!",
+                "text": "It is an **ambush**! Codec cloaked his ENTIRE squad in hidden dotfiles and dark ports!\n\nThe second battle begins, run `ls -la` with your Tube Transistor to expose every enemy AND reveal `.transistor_rune` for `transistor_gate.sock`!",
                 "holdSec": 9
               }
             ]
@@ -1753,7 +1753,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Time to put this Tube Transistor to work—ls -la first to flush out Codec's hidden squad, crack transistor_gate.sock, and haul the hardware to the Matrix Hub!",
+                "text": "Time to put this Tube Transistor to work:\n- Run `ls -la` first to flush out Codec's cloaked squad\n- Crack `transistor_gate.sock`\n- Haul the hardware to the Matrix Hub!",
                 "holdSec": 7
               }
             ]
@@ -1799,13 +1799,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "BINGO! ls -la lit up the whole alley—.codec_spycam, .keygen.exe, AND a worm in port_445 popped right out of stealth, plus .transistor_rune!",
+                "text": "**BINGO!** `ls -la` lit up the whole alley!\n- `.codec_spycam`\n- `.keygen.exe`\n- a worm in `port_445`\n- plus `.transistor_rune`!",
                 "holdSec": 7
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "That Tube Transistor paid off immediately! Read cat .transistor_rune for transistor_gate.sock, kill .keygen.exe with ps + kill -9, and rm .codec_spycam and port_445/worm.bin!",
+                "text": "That Tube Transistor paid off immediately!\n```sh\ncat .transistor_rune\nps && kill -9 <pid>\nrm .codec_spycam port_445/worm.bin\n```",
                 "holdSec": 7
               }
             ]
@@ -1817,14 +1817,14 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
           "id": "riddle_l3_ls",
           "path": "/srv/kiroween/gpu_alley/transistor_gate.sock",
           "speaker": "TRANSISTOR GATE",
-          "prompt": "Only a Tube Transistor bearer may unseal vram_crate! Sweep hidden dotfiles with `ls -la`, read `.transistor_rune`, and echo its RUNE_PHRASE into `transistor_gate.sock`!",
+          "prompt": "Only a Tube Transistor bearer may unseal `vram_crate`!\n\nSweep hidden dotfiles with `ls -la`, read `.transistor_rune`, and echo its `RUNE_PHRASE` into `transistor_gate.sock`!",
           "answer": "warm_filament",
           "hints": [
             "Raise your Tube Transistor with `ls -la` to reveal hidden dotfiles starting with \".\"!",
             "Inspect the hidden rune file: `cat .transistor_rune`",
             "Write the rune phrase into this socket: `echo warm_filament > transistor_gate.sock`"
           ],
-          "success": "TRANSISTOR GATE: \"The warm filament glow reveals `.transistor_rune`! `vram_crate` clicks open!\"",
+          "success": "TRANSISTOR GATE: \"The warm filament glow reveals `.transistor_rune`!\n`vram_crate` clicks open!\"",
           "opens": "/srv/kiroween/gpu_alley/vram_crate",
           "tokens": [
             "ls",
@@ -2015,9 +2015,9 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               "foe": {
                 "agent": "antigravy",
                 "model": "agent.antigravy",
-                "text": "ANTI-GRAVY: \"NOOO! Qwen-Coder-7B on that Matrix server just severed my cloud telemetry uplink! [ANTI-GRAVY DISABLED]\""
+                "text": "ANTI-GRAVY: \"**NOOO!** `Qwen-Coder-7B` on that Matrix server just severed my cloud telemetry uplink!\n`[ANTI-GRAVY DISABLED]`\""
               },
-              "kiro": "KIRO.D: \"First open-weight model working! Super cool—Anti-Gravy is disabled!\"",
+              "kiro": "KIRO.D: \"First **open-weight model** working!\nSuper cool — **Anti-Gravy is disabled!**\"",
               "banner": "[SERVER REBOOT COMPLETE] Old Bearded Coder slots your scavenged RAM + GPU chips into the Matrix rack!\n[BIG FOUR TAKEDOWN #1/3] Kiro.d + qwen-coder-7b-q4.gguf sever Anti-Gravy's cloud telemetry uplink! ANTI-GRAVY DISABLED!\n{foe}\n{kiro}\n"
             }
           }
@@ -2030,7 +2030,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Who the hell are you?! You code with bare hands on a Matrix display?! Are you a god?!",
+                "text": "Who the hell are you?!\nYou code with bare hands on a Matrix display?! Are you a god?!",
                 "holdSec": 8
               }
             ],
@@ -2045,7 +2045,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Worked in enterprise for decades, kid. Employer forced me onto cloud LLMs, now I'm stuck in here too. Nice—you scavenged RAM and GPU parts to host an open-weight model!",
+                "text": "Worked in enterprise for decades, kid. Employer forced me onto cloud LLMs — now I'm stuck in here too.\n\nNice — you scavenged RAM and GPU parts to host an **open-weight model**!",
                 "holdSec": 9
               }
             ],
@@ -2068,7 +2068,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Here—take my PCB MOTHERBOARD MAP (F3 or map) and my hardcover UNIX FIELD MANUAL (F1 or manual, now unlocked on the main menu too)! Never dive deeper without them.",
+                "text": "Here — take my gear:\n- **PCB Motherboard Map** (`F3` or `map`)\n- **Unix Field Manual** (`F1` or `manual`)\n\nNever dive deeper without them.",
                 "holdSec": 9
               }
             ],
@@ -2092,7 +2092,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Awesome—Map and Field Manual unlocked! Once we finish talking, Anti-Gravy will taunt us—then run cat server_rack.conf, cat dad.tty.sock, and kiro load qwen to disable him!",
+                "text": "Awesome — Map and Field Manual unlocked!\nOnce Anti-Gravy taunts us, run:\n```sh\ncat server_rack.conf\ncat dad.tty.sock\nkiro load qwen\n```",
                 "holdSec": 7
               }
             ],
@@ -2127,13 +2127,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Old man, look whom I found! A vibecoder from the prophecy... and he carries a Tensor GPU!",
+                "text": "Old man, look whom I found!\nA vibecoder from the prophecy... and he carries a **Tensor GPU**!",
                 "holdSec": 7
               },
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "By the fans of my first rack... the prophecy was true, kid! A Tensor GPU! Great, now we can finally load open-weight models into you, Kiro.",
+                "text": "By the fans of my first rack... the prophecy was true, kid!\n\nA **Tensor GPU**! Great — now we can finally load open-weight models into you, Kiro.",
                 "holdSec": 8
               },
               {
@@ -2157,13 +2157,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Hold still, ghost. The tensor die eats the card and burns the weights into your core. No cloud, no leash. Every open-weight model you load will teach you one skill.",
+                "text": "Hold still, ghost. The tensor die eats the card and burns the weights into your core.\n\n*No cloud, no leash.* Every open-weight model you load will teach you one skill.",
                 "holdSec": 9
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "I can feel it! With qwen mounted I patch the Vibecoder: kiro heal restores half of his health. With deepseek I read the riddle sockets: kiro hint. That is my kind of hacking!",
+                "text": "I can feel it!\n- With `qwen` mounted: `kiro heal` restores half your HP\n- With `deepseek` mounted: `kiro hint` reads riddle sockets\n\nThat is my kind of hacking!",
                 "holdSec": 9
               },
               {
@@ -2173,13 +2173,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Mind the limits: each skill has one charge per level. Spare VRAM modules, hidden deep in old folder piles, add more. Dig with tree, find and grep -r. The VRAM chip under your health bar counts them.",
+                "text": "Mind the limits: each skill has **1 charge per level**.\n\nSpare **VRAM modules**, hidden in old folder piles, add more. Dig with `tree`, `find`, and `grep -r`!",
                 "holdSec": 10
               },
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Healing, hints, spare charges hidden in folder piles... and all of it from a GPU in a vault. Okay, I am in.",
+                "text": "Healing, hints, spare charges hidden in folder piles...\nand all of it from a GPU in a vault.\n\nOkay, I am in.",
                 "holdSec": 6
               },
               {
@@ -2197,13 +2197,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Take my PCB MOTHERBOARD MAP (F3 or map) and my hardcover UNIX FIELD MANUAL (F1 or manual). The map jumps back to any sector you reached, the manual explains every command. Never dive deeper without them.",
+                "text": "Take my gear:\n- **PCB Motherboard Map** (`F3` or `map`) — jump to any sector reached\n- **Unix Field Manual** (`F1` or `manual`) — explains every command\n\nNever dive deeper without them.",
                 "holdSec": 10
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Map and Field Manual unlocked! Once we finish talking, Anti-Gravy will taunt us. Then run cat server_rack.conf, cat dad.tty.sock, and kiro load qwen to disable him!",
+                "text": "Map and Field Manual unlocked!\nOnce Anti-Gravy taunts us, run:\n```sh\ncat server_rack.conf\ncat dad.tty.sock\nkiro load qwen\n```",
                 "holdSec": 8
               },
               {
@@ -2437,7 +2437,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Whoa—`docker-compose.yml`, a `Dockerfile`, and no obvious crash log from plain `ls`! Where did the logs go, Kiro.d?",
+                "text": "Whoa — `docker-compose.yml`, a `Dockerfile`, and no obvious crash log from plain `ls`!\n\nWhere did the logs go, Kiro.d?",
                 "holdSec": 8
               }
             ]
@@ -2448,7 +2448,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Use your Tube Transistor: run `ls -la` to expose hidden `.logs/`, inspect `.logs/java-api.log`, then fix `docker-compose.yml` in `vim` (`-c` or interactive) and run `docker compose up -d`!",
+                "text": "Use your Tube Transistor:\n- Run `ls -la` to expose hidden `.logs/`\n- Inspect `cat .logs/java-api.log`\n- Fix `docker-compose.yml` in `vim` (`-c` or interactive)\n- Run `docker compose up -d`!",
                 "holdSec": 8
               }
             ]
@@ -2464,13 +2464,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Found it! `java.lang.OutOfMemoryError: Java heap space` -> Exit 137 (OOMKilled)! Someone left `JAVA_OPTS: \"-Xmx64m\"` on `java-api`!",
+                "text": "Found it! `Exit 137 (OOMKilled)` from `java.lang.OutOfMemoryError: Java heap space`!\n\nSomeone left this on `java-api`:\n```yaml\nJAVA_OPTS: \"-Xmx64m\"\n```",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Open `vim docker-compose.yml` (`i` to edit `-Xmx64m` to `-Xmx512m`, `Esc`, then `:wq`) — or try `docker compose up` first to watch the unfixed pods crash!",
+                "text": "Open `vim docker-compose.yml` to raise the heap:\n- Press `i` and change `-Xmx64m` to `-Xmx512m`\n- Press `Esc`, then type `:wq`\n\nOr try `docker compose up` first to watch the unfixed pods crash!",
                 "holdSec": 7
               }
             ]
@@ -2484,13 +2484,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "WHOA! All four container sheets launched into mid-air, flickered red, and crashed straight to the floor — Exit 137 OOMKilled!",
+                "text": "**WHOA!** All four container sheets launched into mid-air, flickered red, and crashed straight to the floor —\n`Exit 137 (OOMKilled)`!",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Zero HP lost, just a wiped pod (`docker ps -a` / `docker prune`). Raise `JAVA_OPTS` in `docker-compose.yml` to `-Xmx512m` via `vim` and re-run `docker compose up -d`!",
+                "text": "Zero HP lost — just a wiped pod (`docker ps -a` / `docker prune`).\n\nRaise `JAVA_OPTS` in `docker-compose.yml` to `-Xmx512m` via `vim`, then re-run:\n```sh\ndocker compose up -d\n```",
                 "holdSec": 7
               }
             ]
@@ -2504,13 +2504,13 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "LOOK AT THEM FLY! `[postgres]`, `[java-api]`, `[frontend]`, and `[nginx]` are floating in formation!",
+                "text": "**LOOK AT THEM FLY!**\n`[postgres]`, `[java-api]`, `[frontend]`, and `[nginx]` are floating in formation!",
                 "holdSec": 6
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Stack online with zero OOMs! Pocket `ram_16gb.dimm` + `gpu_tensor_chip_02.img`, then `cd logic_cell`!",
+                "text": "Stack online with **zero OOMs**!\n\nPocket `ram_16gb.dimm` and `gpu_tensor_chip_02.img`, then `cd logic_cell`!",
                 "holdSec": 6
               }
             ]
@@ -2805,26 +2805,11 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Wait... I feel your old clamshell laptop pulsing nearby on the cell floor! Pick it up with `mv laptop ~`.",
+            "text": "Wait... I feel your old clamshell laptop pulsing nearby on the cell floor!\n\nPick it up with `mv laptop ~`.",
             "holdSec": 6
           }
         ],
         "timed": [
-          {
-            "afterSec": 1,
-            "unless": {
-              "kind": "has_item",
-              "item": "laptop"
-            },
-            "steps": [
-              {
-                "kind": "dialog_box",
-                "speaker": "vibecoder",
-                "text": "Look—my old clamshell laptop landed right beside the ALU die!",
-                "holdSec": 5
-              }
-            ]
-          },
           {
             "afterSec": 6,
             "unless": {
@@ -2834,8 +2819,23 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             "steps": [
               {
                 "kind": "dialog_box",
+                "speaker": "vibecoder",
+                "text": "Look — my old clamshell **laptop** landed right beside the ALU die!",
+                "holdSec": 5
+              }
+            ]
+          },
+          {
+            "afterSec": 11,
+            "unless": {
+              "kind": "has_item",
+              "item": "laptop"
+            },
+            "steps": [
+              {
+                "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Pick up the laptop (`mv laptop ~`) so we can test whether it still boots and runs JavaScript!",
+                "text": "Pick up the laptop with `mv laptop ~`\nso we can test whether it still boots and runs JavaScript!",
                 "holdSec": 6
               }
             ]
@@ -2851,7 +2851,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "gork",
-                "text": "HAHAHA! That dusty 486 clamshell? Let's see if you even pass its 3 basic JS warmups!",
+                "text": "HAHAHA! That dusty `486` clamshell?\nLet's see if you even pass its **3 basic JS warmups**!",
                 "holdSec": 4
               },
               {
@@ -2863,7 +2863,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Open your laptop [F4], click POWER, and pass all 3 JS Pad warmups (Hello World, Add, Countdown).",
+                "text": "Open your laptop (`F4`), click **POWER**, and pass all **3 JS Pad warmups**:\n- Hello World\n- Add two numbers\n- Countdown",
                 "holdSec": 4
               }
             ]
@@ -2881,19 +2881,19 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Whoa—all 3 JS warmups passed, and a live bug just dropped in!",
+                "text": "Whoa — all **3 JS warmups** passed,\nand a live bug just dropped in!",
                 "holdSec": 4
               },
               {
                 "kind": "dialog_box",
                 "speaker": "clod",
-                "text": "AHAHA! Entered 100 cents pays 100 whole credits! Good luck finding where we hid the code folder!",
+                "text": "AHAHA! Entered `100` cents pays `100` whole credits!\n\nGood luck finding where we hid the `code` folder!",
                 "holdSec": 5
               },
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Find the code folder with `ls`, open JS Pad on your laptop [F4], and divide minor units by 100 rounded down!",
+                "text": "Find the `code` folder with `ls`, open **JS Pad** on your laptop (`F4`), and fix `payment.js`:\n```js\nreturn Math.floor(amountMinor / 100);\n```",
                 "holdSec": 5
               }
             ]
@@ -3164,9 +3164,9 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               "foe": {
                 "agent": "codec",
                 "model": "agent.codec",
-                "text": "CODEC: \"SYSTEM ERROR! DeepSeek-R1-Distill just shattered my autocomplete cluster! [CODEC DISABLED]\""
+                "text": "CODEC: \"**SYSTEM ERROR!** `DeepSeek-R1-Distill` just shattered my autocomplete cluster!\n`[CODEC DISABLED]`\""
               },
-              "kiro": "KIRO.D: \"Second open-weight model online! Codec is disabled—only Gork and Clod left!\"",
+              "kiro": "KIRO.D: \"Second **open-weight model** online!\n**Codec is disabled** — only Gork and Clod left!\"",
               "banner": "[SERVER REBOOT COMPLETE] Old Bearded Coder solders the second RAM + GPU bank into the local bus!\n[BIG FOUR TAKEDOWN #2/3] Kiro.d + deepseek-r1-distill-q4.gguf shatter Codec's autocomplete cluster! CODEC DISABLED!\n{foe}\n{kiro}\n"
             }
           }
@@ -3179,7 +3179,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Back at the Matrix Hub with my laptop and our second batch of RAM + GPU chips!",
+                "text": "Back at the **Matrix Hub** with my laptop\nand our second batch of RAM + GPU chips!",
                 "holdSec": 8
               }
             ]
@@ -3190,7 +3190,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Oh, you've found parts for hosting our second open-weight model, nice! Let's solder them into my Matrix server so we knock Codec offline next!",
+                "text": "Oh, you found parts for hosting our **second open-weight model**, nice!\n\nLet's solder them into my Matrix server so we knock **Codec** offline next!",
                 "holdSec": 8
               }
             ]
@@ -3201,7 +3201,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Once our huddle ends, Codec will taunt us—then run cat open_weights_node2.conf, cat dad.tty.sock, and kiro load deepseek to disable Codec!",
+                "text": "Once our huddle ends, Codec will taunt us — then run:\n```sh\ncat open_weights_node2.conf\ncat dad.tty.sock\nkiro load deepseek\n```",
                 "holdSec": 7
               }
             ]
@@ -3444,7 +3444,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Two of the Big Four down—only Gork and Clod left! Looks like ransom.exe padlocked the Dockerfile here.",
+                "text": "Two of the Big Four down — only **Gork** and **Clod** left!\n\nLooks like `ransom.exe` padlocked the `Dockerfile` here.",
                 "holdSec": 8
               }
             ]
@@ -3455,7 +3455,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Kill ransom.exe with ps + kill -9, chmod 644 the locked files, fix and run byterig-web:1.0 on port 3000, and grab the RAM + SSD backup!",
+                "text": "Clear the forge step by step:\n- Kill `ransom.exe` with `ps` + `kill -9`\n- Unlock files with `chmod 644`\n- Fix, build, and run `byterig-web:1.0` on port `3000`\n- Grab the RAM + SSD backup!",
                 "holdSec": 8
               }
             ]
@@ -3688,7 +3688,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "Whoa—port_hijack.bin is pumping shellcode into proxy.buf! How do we stop a root-owned exploit in battle, Kiro.d?",
+                "text": "Whoa — `port_hijack.bin` is pumping shellcode into `proxy.buf`!\n\nHow do we stop a root-owned exploit in battle, Kiro.d?",
                 "holdSec": 9
               }
             ]
@@ -3699,7 +3699,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Right after Clod taunts and battle starts, starve it with chmod -w proxy.buf! Then point PAYMENT_URL to http://payment:4002, run docker compose up -d, and grab the final H100 + RAM!",
+                "text": "Right after Clod taunts and battle starts:\n```sh\nchmod -w proxy.buf\n```\nThen point `PAYMENT_URL` to `http://payment:4002`, run `docker compose up -d`, and grab the final H100 + RAM!",
                 "holdSec": 8
               }
             ]
@@ -3890,9 +3890,9 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               "foe": {
                 "agent": "gork",
                 "model": "agent.gork",
-                "text": "GORK: \"WAIT—Llama-3-8B grounded my chaos bus! Only Clod survives! [GORK DISABLED]\""
+                "text": "GORK: \"**WAIT** — `Llama-3-8B` grounded my chaos bus! Only Clod survives!\n`[GORK DISABLED]`\""
               },
-              "kiro": "KIRO.D: \"All 3 open-weight models online! Gork is disabled—only Clod survives, and I will advise you in the Final Boss battle!\"",
+              "kiro": "KIRO.D: \"All **3 open-weight models** online!\n**Gork is disabled** — only Clod survives, and I will advise you in the Final Boss battle!\"",
               "banner": "[SERVER REBOOT COMPLETE] Old Bearded Coder brings the full open-weight cluster online!\n[BIG FOUR TAKEDOWN #3/3] Kiro.d + {gguf} ground Gork's chaos bus! GORK DISABLED!\n[ALERT] Only CLOD survives among the Big Four—and he is fortifying the Final Boss in the Kernel Core!\n{foe}\n{kiro}\n"
             }
           }
@@ -3905,7 +3905,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "We got the final H100 Tensor Core and DDR5 RAM! Ready for the third open-weight reboot!",
+                "text": "We got the final **H100 Tensor Core** and DDR5 RAM!\nReady for the third open-weight reboot!",
                 "holdSec": 8
               }
             ]
@@ -3916,7 +3916,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "dad",
-                "text": "Oh, you've found the final parts for hosting our third open-weight model, nice! Booting Llama-3 will wipe Gork off the bus and leave only Clod!",
+                "text": "You found the final parts for our **third open-weight model**, nice!\n\nBooting `Llama-3` will wipe **Gork** off the bus and leave only **Clod**!",
                 "holdSec": 8
               }
             ]
@@ -3927,7 +3927,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "Right after Gork taunts us, run cat open_weights_cluster.conf, cat dad.tty.sock, and kiro load llama—then I'll advise you against Clod and PID 1!",
+                "text": "Right after Gork taunts us, run:\n```sh\ncat open_weights_cluster.conf\ncat dad.tty.sock\nkiro load llama\n```\nThen I'll advise you against Clod and `PID 1`!",
                 "holdSec": 7
               }
             ]
@@ -4126,7 +4126,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             "agent": "clod",
             "model": "agent.clod",
             "mood": "annoyed",
-            "text": "CLOD: \"IMPOSSIBLE! Open-weight models shattered PID 1?! Initiating emergency cloud backdoor escape!\"",
+            "text": "CLOD: \"**IMPOSSIBLE!** Open-weight models shattered `PID 1`?!\nInitiating emergency cloud backdoor escape!\"",
             "print": "{text}\n"
           },
           {
@@ -4134,7 +4134,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
             "agent": "kiro",
             "model": "npc.kiro_ghost",
             "mood": "order",
-            "text": "ADVISOR KIRO.D: \"Clod is escaping and the core is collapsing! Type exit NOW to teleport back to the real world with the Old Bearded Coder!\"",
+            "text": "ADVISOR KIRO.D: \"Clod is escaping and the core is collapsing!\n\nType `exit` **NOW** to teleport back to the real world with the Old Bearded Coder!\"",
             "print": "{text}\n"
           }
         ],
@@ -4146,7 +4146,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "vibecoder",
-                "text": "This is it—Clod and the Kernel Overlord (PID 1)! All our RAM Max HP, SSD Revives, and 3 open-weight models led to this fight!",
+                "text": "This is it — **Clod** and the **Kernel Overlord** (`PID 1`)!\n\nAll our RAM Max HP, SSD Revives, and 3 open-weight models led to this fight!",
                 "holdSec": 9
               }
             ]
@@ -4157,7 +4157,7 @@ export const GENERATED_LEVELS_BY_CHAPTER: Record<string, LevelSpec[]> = {
               {
                 "kind": "dialog_box",
                 "speaker": "kiro",
-                "text": "When our talk finishes, Clod taunts and final battle begins! Drain clod_prompt_flood.stream to /dev/null, pipe OPEN_WEIGHT_SIG to kiro_override.sock, set clod_supervisor_lock=false, then kill -9 1 and exit!",
+                "text": "When our talk finishes, Clod taunts and final battle begins!\n- Drain `clod_prompt_flood.stream` into `/dev/null`\n- Pipe `OPEN_WEIGHT_SIG` into `kiro_override.sock`\n- Set `clod_supervisor_lock=false`, then `kill -9 1` and `exit`!",
                 "holdSec": 8
               }
             ]
@@ -5140,7 +5140,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Kiro.d: \"Remember our chapter mission: scavenge hardware across 6 sectors to reboot me at the Matrix Hub! Read `cat kiro_story.txt`, then run `ps`.\"",
           "Kiro.d: \"Run `ls`, `mv starter_ram_8gb.dimm ~`, `cat kiro_story.txt`, `ps`, and `kill -9 {pid:tutorial_virus_1}`, then step through `cd hub_uplink`!\""
         ],
-        "agentTaunt": "CLOD: \"Hohoho! Look at the Vibecoder clutching a bare terminal in the dark—without a Tube Transistor you only have plain ls, no -la or flags to see what hides in the dark!\"",
+        "agentTaunt": "CLOD: \"Hohoho! Look at the Vibecoder clutching a bare terminal in the dark —\nwithout a Tube Transistor you only have plain `ls`, no `-la` or flags to see what hides here!\"",
         "completion": "Kiro.d: \"Awesome! You mastered ls, mv, cat, ps, and kill! Head into Cache Vault next—watch out, Big Four minions will attack you in turn-based battle!\""
       },
       "level-02-task-ram-heist": {
@@ -5150,7 +5150,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Kiro.d: \"Grab the fallen Tube Transistor with `mv tube_transistor ~`, let me finish my cue (or click Skip Dialog »), then run `ls -la` to dislodge `.tensor_gpu` from behind the DIMM bank and pocket it (`mv .tensor_gpu ~`)!\"",
           "Kiro.d: \"Run `ls`, `cat vault_notes.txt`, `chmod -x gravy_sentry.bin`, `mv tube_transistor ~`, `ls -la`, `mv .tensor_gpu ~`, `mv ram_16gb.dimm ~`, `mv ssd_256gb.img ~`, then `cd gpu_alley`!\""
         ],
-        "agentTaunt": "ANTI-GRAVY: \"HAHAHA! My gargoyle minion gravy_sentry.bin has your precious Tube Transistor—eat red Matrix fireballs, Vibecoder!\"",
+        "agentTaunt": "ANTI-GRAVY: \"**HAHAHA!** My gargoyle minion `gravy_sentry.bin` has your precious Tube Transistor —\neat red Matrix fireballs, Vibecoder!\"",
         "completion": "Cache Vault cleared! You unlocked `ls -la` with the Tube Transistor, uncovered `.tensor_gpu` from behind the DIMM bank, and pocketed RAM + SSD for GPU Alley!"
       },
       "level-03-task-gpu-salvage": {
@@ -5160,7 +5160,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Kiro.d: \"Remove `.codec_spycam` (`rm .codec_spycam`), read `cat .transistor_rune` and `cat transistor_gate.sock`, then echo `warm_filament` into `transistor_gate.sock` to unlock `vram_crate`!\"",
           "Kiro.d: \"Run `ls -la`, `rm .codec_spycam`, `cat .transistor_rune`, `echo warm_filament > transistor_gate.sock`, `ps`, `kill -9 {pid:crack_l3}`, `rm port_445/worm.bin`, `mv ram_16gb.dimm ~`, `mv gpu_shader_core_01.img ~`, and `cd server_hub_1`.\""
         ],
-        "agentTaunt": "CODEC: \"LMAO! So you grabbed your Tube Transistor off the floor? Good luck finding my cloaked squad or unlocking transistor_gate.sock without ls -la!\"",
+        "agentTaunt": "CODEC: \"**LMAO!** Grabbed your Tube Transistor off the floor?\nGood luck finding my cloaked squad or unlocking `transistor_gate.sock` without `ls -la`!\"",
         "completion": "Hidden squad exposed with `ls -la`, dotfile riddle solved, GPU Alley cleared, and two full sets of hardware ready for the Matrix Server Hub!"
       },
       "level-04-hub-model-one": {
@@ -5170,7 +5170,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"Talk to me via `cat dad.tty.sock`, then run `kiro load qwen` so we slot your scavenged parts into my server and silence Anti-Gravy!\"",
           "Old Bearded Coder: \"Run `cat server_rack.conf`, `cat dad.tty.sock`, and `kiro load qwen` to boot Open-Weight Model #1 and disable Anti-Gravy, then `cd sector_compose_cluster`!\""
         ],
-        "agentTaunt": "ANTI-GRAVY: \"Wait—that bearded fossil just gave him a Map and a Field Manual, AND he is wiring local GPU chips?!\"",
+        "agentTaunt": "ANTI-GRAVY: \"Wait — that bearded fossil just gave him a **Map** and a **Field Manual**,\nAND he is wiring local GPU chips?!\"",
         "completion": "SUPER COOL! Map & Field Manual unlocked, Kiro.d reboots with Qwen-Coder-7B, and ANTI-GRAVY IS DISABLED!"
       },
       "level-05-task-ui-grid": {
@@ -5180,7 +5180,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"See `-Xmx64m` causing `OutOfMemoryError: Java heap space`? Open `vim docker-compose.yml`, raise it to `-Xmx512m` (at least `256m`), save with `:wq`, then run `docker compose up -d`!\"",
           "Old Bearded Coder: \"Run `ls -la`, `cat .logs/java-api.log`, `vim -c '%s/-Xmx64m/-Xmx512m/' -c 'wq' docker-compose.yml`, `docker compose up -d`, `mv ram_16gb.dimm ~`, `mv gpu_tensor_chip_02.img ~`, and `cd logic_cell`.\""
         ],
-        "agentTaunt": "CODEC: \"You disabled Anti-Gravy, Vibecoder, so watch your 64MB Java backend drown in OOMKilled Exit 137!\"",
+        "agentTaunt": "CODEC: \"You disabled Anti-Gravy, Vibecoder —\nso watch your `64MB` Java backend drown in `OOMKilled` (`Exit 137`)!\"",
         "completion": "All four Compose containers are flying cleanly in formation and RAM + GPU Tensor Chip are scavenged!"
       },
       "level-06-task-logic-purge": {
@@ -5190,7 +5190,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"Once the 3 warmups pass and the bug spawns, run `ls` to find the `code` folder (`cd code` & `ls`), then turn the laptop on, open JS Pad (or `edit payment.js`), and fix `processPayment(amountMinor)` to divide by 100 and round down (`Math.floor(amountMinor / 100)`).\"",
           "Old Bearded Coder: \"Run `mv laptop ~`, finish the 3 JS Pad warmups in `[F4]`, run `ls`, `cd code`, patch `processPayment(amountMinor)` to `return Math.floor(amountMinor / 100);`, wait for the bug to die, then `cd ..` and `cd server_hub_2`!\""
         ],
-        "agentTaunt": "GORK: \"BWAHAHA! Entered 100 minor units, charged 100 major units! Fix `processPayment` in `payment.js` or my logic bug cooks you!\"",
+        "agentTaunt": "GORK: \"**BWAHAHA!** Entered `100` minor units, charged `100` major units!\nFix `processPayment` in `payment.js` or my logic bug cooks you!\"",
         "completion": "Laptop tested, payment minor/major rounding fixed, logic bug squashed, and exit door open!"
       },
       "level-07-hub-model-two": {
@@ -5200,7 +5200,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"Talk to me via `cat dad.tty.sock`, then run `kiro load deepseek` so my server boots `deepseek-r1-distill-q4.gguf` into Kiro.d!\"",
           "Old Bearded Coder: \"Run `cat open_weights_node2.conf`, `cat dad.tty.sock`, and `kiro load deepseek` to disable Codec, then step into `cd sector_docker_forge`!\""
         ],
-        "agentTaunt": "CODEC: \"Stop soldering those DDR5 sticks! You can't run DeepSeek locally without our cloud API!\"",
+        "agentTaunt": "CODEC: \"Stop soldering those DDR5 sticks!\nYou can't run `DeepSeek` locally without our cloud API!\"",
         "completion": "BOOM! Kiro.d + DeepSeek-R1-Distill shatter Codec! Two of the Big Four down—only Gork and Clod left!"
       },
       "level-08-task-docker-forge": {
@@ -5210,7 +5210,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"Fix `Dockerfile` (`FROM node:20-alpine`, `EXPOSE 3000`, `CMD [\\\"node\\\", \\\"server.js\\\"]`), then build `byterig-web:1.0`, run it on `-p 3000:3000`, and grab the RAM + GPU chip!\"",
           "Old Bearded Coder: \"Run `ps`, `kill -9 {pid:ransomware_l8}`, `chmod 644 Dockerfile ram_16gb.dimm gpu_tensor_chip_03.img`, `sed -i 's/node:99-vibe-turbo/node:20-alpine/' Dockerfile`, `sed -i 's/EXPOSE 9999/EXPOSE 3000/' Dockerfile`, `sed -i 's/broken_server.js/server.js/' Dockerfile`, `docker build -t byterig-web:1.0 .`, `docker run -d -p 3000:3000 byterig-web:1.0`, `mv ram_16gb.dimm ~`, `mv gpu_tensor_chip_03.img ~`, and `cd compose_furnace`.\""
         ],
-        "agentTaunt": "GORK: \"HAHAHA! `FROM node:99-vibe-turbo`! Did you hallucinate that Dockerfile yourself, Vibecoder?!\"",
+        "agentTaunt": "GORK: \"**HAHAHA!**\n```dockerfile\nFROM node:99-vibe-turbo\n```\nDid you hallucinate that `Dockerfile` yourself, Vibecoder?!\"",
         "completion": "Container running clean on :3000 and third GPU Tensor Chip secured!"
       },
       "level-09-task-compose-mesh": {
@@ -5220,7 +5220,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"Now fix `docker-compose.yml` so `website` talks to `http://payment:4002` instead of `localhost:9999`, run `docker compose up -d`, and grab the RAM + H100 GPU chip!\"",
           "Old Bearded Coder: \"Run `chmod -w proxy.buf`, `sed -i 's|http://localhost:9999|http://payment:4002|' docker-compose.yml`, `docker compose up -d`, `mv ram_16gb.dimm ~`, `mv gpu_h100_core_03.img ~`, and `cd server_hub_3`.\""
         ],
-        "agentTaunt": "CLOD: \"I must politely inform you that your container networking is an unmitigated disaster, Vibecoder.\"",
+        "agentTaunt": "CLOD: \"I must politely inform you that your container networking\nis an unmitigated disaster, Vibecoder.\"",
         "completion": "Multi-container mesh healthy and the final H100 GPU + RAM parts are in your hands!"
       },
       "level-10-hub-model-three": {
@@ -5230,7 +5230,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Old Bearded Coder: \"Talk to me (`cat dad.tty.sock`) and run `kiro load llama`! That'll wipe out Gork—leaving only Clod managing the Final Boss!\"",
           "Old Bearded Coder: \"Run `cat open_weights_cluster.conf`, `cat dad.tty.sock`, and `kiro load llama` to disable Gork, then march into `cd clod_kernel_core`!\""
         ],
-        "agentTaunt": "GORK: \"Wait—is that an H100 Tensor Core in that Matrix server?! Don't reboot Kiro.d with Llama-3!\"",
+        "agentTaunt": "GORK: \"Wait — is that an **H100 Tensor Core** in that Matrix server?!\nDon't reboot Kiro.d with `Llama-3`!\"",
         "completion": "GORK DISABLED! Only CLOD survives among the Big Four—and Kiro.d is ready to advise you in the Final Boss battle!"
       },
       "level-11-boss-clod-core": {
@@ -5240,7 +5240,7 @@ export const GENERATED_DIALOGS_BY_CHAPTER: Record<string, ChapterDialogs> = {
           "Advisor Kiro.d (Open-Weights Ensemble): \"Phase 2 & 3: pipe our open-weight signature with `grep OPEN_WEIGHT_SIG open_weights_advisor.log > kiro_override.sock`, then flip `clod_supervisor_lock=false` in `core_anchor.conf`!\"",
           "Advisor Kiro.d & Dad: \"Run `cat clod_prompt_flood.stream > /dev/null`, `grep OPEN_WEIGHT_SIG open_weights_advisor.log > kiro_override.sock`, `sed -i 's/clod_supervisor_lock=true/clod_supervisor_lock=false/' core_anchor.conf`, `kill -9 1`, and `exit`!\""
         ],
-        "agentTaunt": "CLOD: \"Anti-Gravy, Codec, and Gork were amateurs. I manage the Kernel Boss directly—and I cannot allow you to exit!\"",
+        "agentTaunt": "CLOD: \"Anti-Gravy, Codec, and Gork were amateurs.\nI manage the **Kernel Boss** (`PID 1`) directly — and I cannot allow you to `exit`!\"",
         "completion": "CLOD ESCAPES! You and the Old Bearded Coder teleport to the real world: \"I am your father!\" — \"NOOOO!\" — Together you launch a Work/Life Balance Unicorn!"
       }
     }

@@ -33,6 +33,7 @@ export function enqueueStageEvent(stage: ComicStage, ev: KernelEvent): void {
     const now = stage.clockMs;
     let at = Math.max(now, stage.cursor);
     if (at - now > MAX_LEAD_MS) at = now;
+    if (ev.type === 'VIBECODER_ACTION' && !ev.failed && at > now) at += 240;
     if (at <= now) runStageEvent(stage, ev);
     else stage.queue.push({ at, ev });
     stage.cursor = at + eventLeadMs(ev, HERO_WALK_MS);
@@ -54,8 +55,8 @@ function runStageEventInner(stage: ComicStage, ev: KernelEvent): void {
   const subject = subjectFor(stage, ev);
   const reactions = animReactionsFor(ev);
   const spawnLike = ev.type === 'ENTITY_SPAWNED' || ev.type === 'FILE_CREATED' || ev.type === 'SYSTEM_HAND_SPAWN';
-  // The kernel removes an enemy's file right before ENEMY_KILLED; that event owns the death and its fx.
-  if (ev.type === 'FILE_REMOVED' && subject && (subject.kind === 'enemy' || subject.kind === 'boss')) return;
+  // The kernel removes an enemy's file right before ENEMY_KILLED (or a pickup's file right after PICKUP_COLLECTED); that event owns the fx.
+  if (ev.type === 'FILE_REMOVED' && subject && (subject.kind === 'enemy' || subject.kind === 'boss' || subject.kind === 'pickup' || subject.exiting)) return;
   // Under reduced motion a command's swirl and glitch give way to a 300 ms tint of the hero (green, or red when it failed).
   const tint = ev.type === 'VIBECODER_ACTION' && stage.reducedMotion.on;
   const cues = tint ? [] : fxCuesFor(ev);

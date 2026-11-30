@@ -283,6 +283,7 @@ export function mountLaptop(host: HTMLElement, opts: LaptopOptions = {}): Laptop
     quiet = true;
     const ok = machine.jump(to);
     quiet = false;
+    if (ok) view.frame(false);
     return ok;
   };
   if (opts.start && opts.start !== 'closed') jump(opts.start);

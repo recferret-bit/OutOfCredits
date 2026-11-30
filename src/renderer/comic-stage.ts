@@ -25,7 +25,7 @@ import { buildStageScene, layoutFill } from './stage-layout.js';
 import { syncRoomInner } from './stage-sync.js';
 import { createBatsState } from './stage-bats.js';
 import { stepStage } from './stage-frame.js';
-import { say, triggerShake } from './stage-fx.js';
+import { clearBubble, say, triggerShake } from './stage-fx.js';
 import { isLevelTransitionActiveOrArmed, skipLevelTransition as stopLevelTransition } from './stage-level-transition.js';
 
 export interface SandboxRenderConfig {
@@ -222,6 +222,10 @@ export class ComicStage {
 
   skipLevelTransition(): void {
     stopLevelTransition(this);
+  }
+
+  clearDialogueBubble(): void {
+    clearBubble(this);
   }
 
   setZoom(zoom: number): void {

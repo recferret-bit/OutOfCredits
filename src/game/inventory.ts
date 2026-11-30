@@ -27,11 +27,21 @@ export interface Inventory {
   readonly taken: readonly string[];
 }
 
+/** Default held item from carried gear: tube transistor when owned, else terminal, else empty hands. */
+export function defaultHeld(items: readonly ItemId[]): ItemId | null {
+  return items.includes('tube_transistor') ? 'tube_transistor' : items.includes('terminal') ? 'terminal' : null;
+}
+
+/** Equips the default held item (`tube_transistor` when owned, else `terminal`, else leaves hands as-is). */
+export function equipDefault(inv: Inventory): Inventory {
+  const want = defaultHeld(inv.items);
+  return want ? holdItem(inv, want) : inv;
+}
+
 /** He walks in with what the chapter's `startItems` name (default: the tube transistor and terminal); the tube transistor is held when he has it. */
 export function starterInventory(items: readonly ItemId[] = ['tube_transistor', 'terminal']): Inventory {
   const unique = items.filter((id, i) => items.indexOf(id) === i);
-  const held = unique.includes('tube_transistor') ? 'tube_transistor' : unique.includes('terminal') ? 'terminal' : null;
-  return { items: unique, held, vram: 0, taken: [] };
+  return { items: unique, held: defaultHeld(unique), vram: 0, taken: [] };
 }
 
 export function hasItem(inv: Inventory, id: ItemId): boolean {
@@ -53,11 +63,11 @@ export function takeItem(inv: Inventory, id: ItemId): Inventory {
   return giveItem(inv, id);
 }
 
-/** The item leaves the inventory; if it was in his hand, the terminal (or nothing) takes its place. Anything he does not carry changes nothing. */
+/** The item leaves the inventory; if it was in his hand, the tube transistor or terminal (or nothing) takes its place. Anything he does not carry changes nothing. */
 export function consumeItem(inv: Inventory, id: ItemId): Inventory {
   if (!hasItem(inv, id)) return inv;
   const items = inv.items.filter((x) => x !== id);
-  const held = inv.held === id ? (items.includes('terminal') ? 'terminal' : null) : inv.held;
+  const held = inv.held === id ? defaultHeld(items) : inv.held;
   return { ...inv, items, held };
 }
 

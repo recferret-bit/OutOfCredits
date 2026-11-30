@@ -1,7 +1,7 @@
 import type { TerminalSkinId } from '../contracts/terminal-skins.js';
 import type { KernelEvent } from '../contracts/events.js';
 import { maxHpFor } from '../game/bestiary.js';
-import { addVram, giveItem, hasItem, holdItem, ITEMS, starterInventory, type ItemId } from '../game/inventory.js';
+import { addVram, equipDefault, giveItem, hasItem, ITEMS, starterInventory, type ItemId } from '../game/inventory.js';
 import { setHold, skipIntro as endBattleIntro, type BattleHold } from '../game/battle.js';
 import { runLine, type Host } from '../game/shell.js';
 import type { CommandResult, FloorId, GameSnapshot, TickResult } from '../game/types.js';
@@ -16,8 +16,8 @@ import {
   emitLevelTaunt,
   hasOpeningGate,
   hasSkippableDialog,
-  levelScript,
   openingActive,
+  openingTimedDone,
   pendingLaptopTasks,
   runTimed,
   skipMidLevelDialog,
@@ -50,9 +50,8 @@ export function applyInitialLoadout(g: ChapterState, startIdx: number): void {
       for (const item of grant.items ?? []) g.inventory = giveItem(g.inventory, item);
       if (grant.vram) g.inventory = addVram(g.inventory, grant.vram);
     }
-    // A grant that gives the tube transistor also puts it in his hand.
-    if (hasItem(g.inventory, 'tube_transistor')) g.inventory = holdItem(g.inventory, 'tube_transistor');
-    else if (g.inventory.held === null && hasItem(g.inventory, 'terminal')) g.inventory = holdItem(g.inventory, 'terminal');
+    // Hold the tube transistor when carried, otherwise the terminal when carried.
+    g.inventory = equipDefault(g.inventory);
     if (core) g.kiro.loadCore(core);
 
     g.ram = bonusRam;
@@ -262,7 +261,7 @@ export function tick(g: ChapterState): TickResult {
 export function clockTick(g: ChapterState, then: (events: KernelEvent[]) => string): TickResult {
     return settle(g, (events) => {
       let out = runTimed(g, events) + syncWorldAndGates(g, events) + then(events);
-      if (openingActive(g) && g.rt.levelTicks >= (levelScript(g).openingSec ?? 0)) {
+      if (openingTimedDone(g)) {
         out += resolveOpeningTransition(g, events);
         return out;
       }
@@ -395,7 +394,9 @@ export function debugHeal(g: ChapterState): GameSnapshot {
 export function debugGrantItem(g: ChapterState, item: ItemId): TickResult {
     const had = hasItem(g.inventory, item);
     g.inventory = giveItem(g.inventory, item);
-    if (!had && (item === 'tube_transistor' || g.inventory.held === null)) g.inventory = holdItem(g.inventory, item);
+    if (!had && (item === 'tube_transistor' || (g.inventory.held === null && item === 'terminal'))) {
+      g.inventory = equipDefault(g.inventory);
+    }
     const events: KernelEvent[] = had ? [] : [{ type: 'ITEM_GIVEN', item, model: ITEMS[item].model, held: g.inventory.held === item }];
     return { output: `\x1b[36m${had ? 'Already carrying' : 'Granted'} ${ITEMS[item].label} (dev panel).\x1b[0m`, events, snapshot: snapshot(g) };
   }

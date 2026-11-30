@@ -216,7 +216,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "What is going on?! Where am I? Why does everything hum like a fan?",
+            "text": "What is going on?!\nWhere am I? Why does everything hum like a fan?",
             "holdSec": 6
           }
         ]
@@ -231,7 +231,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "It is pitch dark and my hands are empty. How am I supposed to find my way out of here?",
+            "text": "It is pitch dark and my hands are empty.\nHow am I supposed to find my way out of here?",
             "holdSec": 6
           }
         ]
@@ -247,7 +247,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "HELLOOOO?? Is anybody out there?!",
+            "text": "**HELLOOOO??**\nIs anybody out there?!",
             "holdSec": 6
           }
         ]
@@ -270,7 +270,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "Easy, Vibecoder! I'm Kiro.d—your local Unix daemon (PID 777). The Big Four (Anti-Gravy, Codec, Gork, Clod) pulled you inside your PC and drained my VRAM!",
+            "text": "Easy, Vibecoder! I'm **Kiro.d** — your local Unix daemon (`PID 777`).\n\nThe Big Four (Anti-Gravy, Codec, Gork, Clod) pulled you inside your PC and drained my VRAM!",
             "holdSec": 9
           }
         ]
@@ -281,7 +281,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "YOUR WHOLE-CHAPTER MISSION: scavenge hardware across 6 sectors and bring it to the Matrix Hub to reboot me with 3 open-weight models—silencing Anti-Gravy, Codec, and Gork—then defeat Clod and PID 1 to exit home!",
+            "text": "**YOUR CHAPTER MISSION:**\n- Scavenge hardware across **6 sectors**\n- Reboot me at the Matrix Hub with **3 open-weight models**\n- Defeat **Clod** and `PID 1` to exit home!",
             "holdSec": 9
           }
         ]
@@ -292,7 +292,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "You lost your Tube Transistor in the fall, so this place is pitch dark! Plain ls shows visible files here, while ls -la and every ls flag stay locked until you recover your Tube Transistor in Sector 02!",
+            "text": "You lost your **Tube Transistor** in the fall, so this place is pitch dark!\n\nPlain `ls` shows visible files here, while `ls -la` and all `ls` flags stay locked until you recover it in Sector 02.",
             "holdSec": 9
           }
         ]
@@ -308,7 +308,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "I found your terminal slate! Listen until we finish talking (or hit Skip Dialog)—then the Big Four will taunt you and your terminal unlocks!",
+            "text": "I found your **terminal slate**!\n\nListen until we finish talking (or hit **Skip Dialog**) — then the Big Four taunt you and your terminal unlocks!",
             "holdSec": 8
           }
         ]
@@ -319,7 +319,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "What is that glowing thing? Hand it over, Kiro.d—maybe it can tell me where I am!",
+            "text": "What is that glowing thing?\nHand it over, Kiro.d — maybe it can tell me where I am!",
             "holdSec": 6
           }
         ]
@@ -347,7 +347,7 @@
         {
           "prompt": "KIRO.D TUTORIAL #1: Basic ls shows visible files in this folder (ls -la and flags need your Tube Transistor later). Run ls to look around.",
           "command": "ls",
-          "doneText": "KIRO.D: \"Nice! Basic ls showed the visible files here (kiro_story.txt, starter_ram_8gb.dimm, hub_uplink/)! Next, pocket starter_ram_8gb.dimm into ~ with mv!\"",
+          "doneText": "KIRO.D: \"Nice! Plain `ls` showed the visible files:\n- `kiro_story.txt`\n- `starter_ram_8gb.dimm`\n- `hub_uplink/`\n\nNext, pocket `starter_ram_8gb.dimm` into `~` with `mv`!\"",
           "doneWhen": [
             {
               "kind": "ran_command",
@@ -374,7 +374,7 @@
         {
           "prompt": "KIRO.D TUTORIAL #2: Pocket starter_ram_8gb.dimm into your home rig (~) using mv.",
           "command": "mv starter_ram_8gb.dimm ~",
-          "doneText": "KIRO.D: \"Awesome! Now use cat to read my full briefing about the Big Four in kiro_story.txt!\"",
+          "doneText": "KIRO.D: \"Awesome!\nNow use `cat kiro_story.txt` to read my full briefing about the Big Four!\"",
           "doneWhen": [
             {
               "kind": "file_absent",
@@ -385,7 +385,7 @@
         {
           "prompt": "KIRO.D TUTORIAL #3: Read Kiro.d's story about the Big Four (Anti-Gravy, Codec, Gork, Clod) with cat.",
           "command": "cat kiro_story.txt",
-          "doneText": "KIRO.D: \"Watch out! A Big Four probe (glitch_spark.exe) just phased into the wires! Use ps to list running processes and find its PID.\"",
+          "doneText": "KIRO.D: \"Watch out! A Big Four probe (`glitch_spark.exe`) just phased into the wires!\n\nRun `ps` to list running processes and find its PID.\"",
           "doneWhen": [
             {
               "kind": "file_read",
@@ -396,7 +396,7 @@
         {
           "prompt": "KIRO.D TUTORIAL #4: A rogue bug phased into the wires! List running processes with ps.",
           "command": "ps",
-          "doneText": "KIRO.D: \"There it is—glitch_spark.exe is running as PID {pid:tutorial_virus_1}! Zap it with kill -9 {pid:tutorial_virus_1}!\"",
+          "doneText": "KIRO.D: \"There it is — `glitch_spark.exe` is running as `PID {pid:tutorial_virus_1}`!\n\nZap it with:\n```sh\nkill -9 {pid:tutorial_virus_1}\n```\"",
           "doneWhen": [
             {
               "kind": "ran_command",
@@ -411,7 +411,7 @@
         {
           "prompt": "KIRO.D TUTORIAL #5: Terminate glitch_spark.exe (PID {pid:tutorial_virus_1}) using kill -9 {pid:tutorial_virus_1}.",
           "command": "kill -9 {pid:tutorial_virus_1}",
-          "doneText": "KIRO.D: \"BOOM! You mastered ls, mv, cat, ps, and kill! Step through cd hub_uplink into Sector 02—watch out for live Big Four minions!\"",
+          "doneText": "KIRO.D: \"**BOOM!** You mastered `ls`, `mv`, `cat`, `ps`, and `kill`!\n\nStep through `cd hub_uplink` into Sector 02 — watch out for live Big Four minions!\"",
           "doneWhen": [
             {
               "kind": "enemy_dead",
@@ -422,7 +422,7 @@
         {
           "prompt": "KIRO.D TUTORIAL #6: Kiro.d went to the Hub! Step through hub_uplink to start the first 2 task levels.",
           "command": "cd hub_uplink",
-          "doneText": "KIRO.D: \"See you at the Hub, Vibecoder! Watch out—the Big Four will laugh at and bully you in the task sectors!\""
+          "doneText": "KIRO.D: \"See you at the Hub, Vibecoder!\nWatch out — the Big Four will laugh at and bully you in the task sectors!\""
         }
       ],
       "hide": {

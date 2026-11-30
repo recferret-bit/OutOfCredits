@@ -271,7 +271,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Awesome—my Tube Transistor lights up GPU Alley! Wait... where are Codec's enemies? Plain ls does not show a single hostile file!",
+            "text": "Awesome — my Tube Transistor lights up **GPU Alley**!\n\nWait... where are Codec's enemies? Plain `ls` does not show a single hostile file!",
             "holdSec": 8
           }
         ]
@@ -282,7 +282,7 @@
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "It is an ambush! Codec cloaked his ENTIRE squad in hidden dotfiles and dark ports! The second battle begins, run ls -la with your Tube Transistor to expose every hidden enemy AND reveal .transistor_rune for transistor_gate.sock!",
+            "text": "It is an **ambush**! Codec cloaked his ENTIRE squad in hidden dotfiles and dark ports!\n\nThe second battle begins, run `ls -la` with your Tube Transistor to expose every enemy AND reveal `.transistor_rune` for `transistor_gate.sock`!",
             "holdSec": 9
           }
         ]
@@ -293,7 +293,7 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "Time to put this Tube Transistor to work—ls -la first to flush out Codec's hidden squad, crack transistor_gate.sock, and haul the hardware to the Matrix Hub!",
+            "text": "Time to put this Tube Transistor to work:\n- Run `ls -la` first to flush out Codec's cloaked squad\n- Crack `transistor_gate.sock`\n- Haul the hardware to the Matrix Hub!",
             "holdSec": 7
           }
         ]
@@ -339,13 +339,13 @@
           {
             "kind": "dialog_box",
             "speaker": "vibecoder",
-            "text": "BINGO! ls -la lit up the whole alley—.codec_spycam, .keygen.exe, AND a worm in port_445 popped right out of stealth, plus .transistor_rune!",
+            "text": "**BINGO!** `ls -la` lit up the whole alley!\n- `.codec_spycam`\n- `.keygen.exe`\n- a worm in `port_445`\n- plus `.transistor_rune`!",
             "holdSec": 7
           },
           {
             "kind": "dialog_box",
             "speaker": "kiro",
-            "text": "That Tube Transistor paid off immediately! Read cat .transistor_rune for transistor_gate.sock, kill .keygen.exe with ps + kill -9, and rm .codec_spycam and port_445/worm.bin!",
+            "text": "That Tube Transistor paid off immediately!\n```sh\ncat .transistor_rune\nps && kill -9 <pid>\nrm .codec_spycam port_445/worm.bin\n```",
             "holdSec": 7
           }
         ]
@@ -357,14 +357,14 @@
       "id": "riddle_l3_ls",
       "path": "/srv/kiroween/gpu_alley/transistor_gate.sock",
       "speaker": "TRANSISTOR GATE",
-      "prompt": "Only a Tube Transistor bearer may unseal vram_crate! Sweep hidden dotfiles with `ls -la`, read `.transistor_rune`, and echo its RUNE_PHRASE into `transistor_gate.sock`!",
+      "prompt": "Only a Tube Transistor bearer may unseal `vram_crate`!\n\nSweep hidden dotfiles with `ls -la`, read `.transistor_rune`, and echo its `RUNE_PHRASE` into `transistor_gate.sock`!",
       "answer": "warm_filament",
       "hints": [
         "Raise your Tube Transistor with `ls -la` to reveal hidden dotfiles starting with \".\"!",
         "Inspect the hidden rune file: `cat .transistor_rune`",
         "Write the rune phrase into this socket: `echo warm_filament > transistor_gate.sock`"
       ],
-      "success": "TRANSISTOR GATE: \"The warm filament glow reveals `.transistor_rune`! `vram_crate` clicks open!\"",
+      "success": "TRANSISTOR GATE: \"The warm filament glow reveals `.transistor_rune`!\n`vram_crate` clicks open!\"",
       "opens": "/srv/kiroween/gpu_alley/vram_crate",
       "tokens": ["ls", "cat", "echo"]
     }

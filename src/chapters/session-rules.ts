@@ -1,5 +1,5 @@
 import type { KernelEvent } from '../contracts/events.js';
-import { giveItem, hasItem, holdItem, ITEMS, type ItemId } from '../game/inventory.js';
+import { equipDefault, giveItem, hasItem, ITEMS, type ItemId } from '../game/inventory.js';
 import { absPath, lookup, type VNode } from '../game/tree.js';
 import { isNodeHidden, levelScript } from './script.js';
 import type { WinRule } from './types.js';
@@ -22,13 +22,10 @@ export function grantManifestItemsUpTo(
       const had = hasItem(g.inventory, item);
       g.inventory = giveItem(g.inventory, item);
       if (!had) newlyGranted.push(item);
-      if (!had && (item === 'tube_transistor' || g.inventory.held === null)) {
-        g.inventory = holdItem(g.inventory, item);
-      }
     }
   }
-  if (g.inventory.held === null && hasItem(g.inventory, 'terminal')) {
-    g.inventory = holdItem(g.inventory, 'terminal');
+  if (newlyGranted.includes('tube_transistor') || g.inventory.held === null) {
+    g.inventory = equipDefault(g.inventory);
   }
   if (!emitRewards || newlyGranted.length === 0) return '';
   let note = '';

@@ -2,22 +2,16 @@ import type { KernelEvent } from '../contracts/events.js';
 import { isItemId } from '../contracts/inventory.js';
 import { PICKUP_INFO, maxHpFor } from '../game/bestiary.js';
 import type { Pickup } from '../game/entities.js';
-import { addVram, giveItem, holdItem, markTaken, takeItem } from '../game/inventory.js';
+import { addVram, equipDefault, giveItem, holdItem, markTaken, takeItem } from '../game/inventory.js';
 import type { Step } from '../game/shell.js';
 import { absPath, hasExec, hasWrite, isDescendantOrSelf, lookup, makeNode, modeString, resolve, walk, type VNode } from '../game/tree.js';
 import {
-  applyChmodMode,
-  applyCutText,
-  formatWc,
-  parseCutArgs,
-  parseGrepArgs,
-  parseHeadTailArgs,
-  runGrepSources,
-  sliceHeadTail,
+  applyChmodMode, applyCutText, formatWc, isHomeDest, parseCutArgs,
+  parseGrepArgs, parseHeadTailArgs, runGrepSources, sliceHeadTail,
 } from '../game/unix-applets.js';
 import { evaluateLevelClearAchievements, formatAchievementLines } from './achievements.js';
 import { recordLevelClear } from './catalog.js';
-import { computeLevelRank, creatableParent, emptyStep, ensureDirChain, globToRegExp, okStep, splitParentAndName, type ChapterState } from './session-state.js';
+import { computeLevelRank, creatableParent, emptyStep, ensureDirChain, globToRegExp, okStep, splitParentAndName, targetOf, type ChapterState } from './session-state.js';
 import { writeRedirect } from './session-redirect.js';
 import { finishTutorial, firstPickupScript, isNodeHidden } from './script.js';
 import { levelBannerText, loadLevel } from './session-level.js';
@@ -54,13 +48,16 @@ export function cmdLs(g: ChapterState, args: string[]): Step {
     }
     if (res.node.kind !== 'dir') {
       markDiscovered(g, res.node);
-      return okStep(`${longFmt ? longRow(res.node) : res.node.name}\n`);
+      return okStep(`${longFmt ? longRow(res.node) : res.node.name}\n`, [
+        { type: 'VIBECODER_ACTION', action: 'read', command: 'ls', targetEntityId: targetOf(g, res.node) },
+      ]);
     }
     if ((res.node.mode & 0o400) === 0) {
       events.push({ type: 'PERMISSION_DENIED_RATTLE', targetId: res.node.id, command: 'ls' });
       return okStep('', events, 1, `ls: cannot open directory '${targetPath}': Permission denied\n`);
     }
 
+    const lsTarget = res.node !== g.rt.cwd ? targetOf(g, res.node) : undefined;
     if (showAll) {
       if (res.node === g.rt.cwd) {
         g.rt.lantern = true;
@@ -72,9 +69,9 @@ export function cmdLs(g: ChapterState, args: string[]): Step {
         if (!isNodeHidden(g, child) && child.name.startsWith('.') && !revealed.includes(child.id)) revealed.push(child.id);
       }
       events.push({ type: 'LANTERN_REVEAL', dirId: res.node.id, revealedInodes: revealed });
-      events.push({ type: 'VIBECODER_ACTION', action: 'lantern', command: 'ls -a' });
+      events.push({ type: 'VIBECODER_ACTION', action: 'lantern', command: 'ls -a', ...(lsTarget ? { targetEntityId: lsTarget } : {}) });
     } else {
-      events.push({ type: 'VIBECODER_ACTION', action: 'read', command: 'ls' });
+      events.push({ type: 'VIBECODER_ACTION', action: 'read', command: 'ls', ...(lsTarget ? { targetEntityId: lsTarget } : {}) });
     }
     if (res.node === g.rt.cwd) {
       g.rt.commandsRun.add('ls');
@@ -218,6 +215,7 @@ export function cmdCat(g: ChapterState, args: string[], stdin: string): Step {
         if (riddle) return riddle;
         g.rt.talkedSockets.add(res.node.name);
         if (bossRule && bossRule.kind === 'boss_defeated' && res.node.name === bossRule.verifySocket) {
+          events.push({ type: 'VIBECODER_ACTION', action: 'read', command: 'cat', targetEntityId: targetOf(g, res.node) });
           return okStep(`[${res.node.name}] Awaiting ${bossRule.expectedToken} token via \`>\` redirect...\n`, events);
         }
         if (res.node.name.includes('hank') || res.node.name.endsWith('.sock')) {
@@ -234,25 +232,22 @@ export function cmdCat(g: ChapterState, args: string[], stdin: string): Step {
       const full = absPath(res.node);
       g.rt.filesRead.add(full);
       markDiscovered(g, res.node);
-      events.push({ type: 'VIBECODER_ACTION', action: 'read', command: 'cat', targetEntityId: g.rt.world.entityOf(res.node.id) });
+      events.push({ type: 'VIBECODER_ACTION', action: 'read', command: 'cat', targetEntityId: targetOf(g, res.node) });
       outText += res.node.content;
     }
     refreshExitGates(g, events);
     return okStep(outText, events);
   }
 
-function catOrStdin(g: ChapterState, file: string | undefined, stdin: string): Step | string {
-  if (!file) return stdin;
-  const c = cmdCat(g, [file], '');
-  return c.code !== 0 ? c : c.stdout;
+function catOrStdin(g: ChapterState, file: string | undefined, stdin: string): Step {
+  return file ? cmdCat(g, [file], '') : okStep(stdin);
 }
 
 export function cmdHeadTail(g: ChapterState, cmd: 'head' | 'tail', args: string[], stdin: string): Step {
     const spec = parseHeadTailArgs(args, cmd);
     if ('error' in spec) return emptyStep(1, spec.error);
-    const content = catOrStdin(g, spec.files[0], stdin);
-    if (typeof content !== 'string') return content;
-    return okStep(sliceHeadTail(content, cmd, spec.n));
+    const c = catOrStdin(g, spec.files[0], stdin);
+    return c.code !== 0 ? c : okStep(sliceHeadTail(c.stdout, cmd, spec.n), c.events);
   }
 
 export function cmdGrep(g: ChapterState, args: string[], stdin: string): Step {
@@ -260,37 +255,26 @@ export function cmdGrep(g: ChapterState, args: string[], stdin: string): Step {
     if ('error' in spec) return emptyStep(2, 'usage: grep [-ivcr] PATTERN [FILE...]\n');
     if (spec.recursive) return cmdGrepRecursive(g, spec);
 
-    let haystack = stdin;
-    if (spec.files.length > 0) {
-      const catRes = cmdCat(g, spec.files, '');
-      if (catRes.code !== 0) return catRes;
-      haystack = catRes.stdout;
-    }
+    const c = spec.files.length > 0 ? cmdCat(g, spec.files, '') : okStep(stdin);
+    if (c.code !== 0) return c;
 
-    const { stdout, hits } = runGrepSources([{ name: '', text: haystack }], { ...spec, hide: true, numbers: false, files: [] });
-    if (spec.count) return { stdout: `${hits}\n`, stderr: '', code: hits > 0 ? 0 : 1, events: [] };
-    if (hits === 0) return emptyStep(1, '');
-    return okStep(stdout);
+    const { stdout, hits } = runGrepSources([{ name: '', text: c.stdout }], { ...spec, hide: true, numbers: false, files: [] });
+    if (spec.count) return { stdout: `${hits}\n`, stderr: '', code: hits > 0 ? 0 : 1, events: c.events };
+    return hits === 0 ? okStep('', c.events, 1) : okStep(stdout, c.events);
   }
 
 export function cmdWc(g: ChapterState, args: string[], stdin: string): Step {
     const flags = args.filter((a) => a.startsWith('-')).join('');
     const files = args.filter((a) => !a.startsWith('-'));
-    let text = stdin;
-    if (files[0]) {
-      const c = cmdCat(g, files, '');
-      if (c.code !== 0) return c;
-      text = c.stdout;
-    }
-    return okStep(formatWc(text, flags));
+    const c = files[0] ? cmdCat(g, files, '') : okStep(stdin);
+    return c.code !== 0 ? c : okStep(formatWc(c.stdout, flags), c.events);
   }
 
 export function cmdCut(g: ChapterState, args: string[], stdin: string): Step {
     const spec = parseCutArgs(args);
     if ('error' in spec) return emptyStep(1, spec.error);
-    const text = catOrStdin(g, spec.files[0], stdin);
-    if (typeof text !== 'string') return text;
-    return okStep(applyCutText(text, spec));
+    const c = catOrStdin(g, spec.files[0], stdin);
+    return c.code !== 0 ? c : okStep(applyCutText(c.stdout, spec), c.events);
   }
 
 export function cmdFind(g: ChapterState, args: string[]): Step {
@@ -300,11 +284,19 @@ export function cmdFind(g: ChapterState, args: string[]): Step {
     const res = resolve(g.rt.cwd, startPath, false);
     if (!res.node) return emptyStep(1, `find: '${startPath}': ${res.error}\n`);
     const found: string[] = [];
+    const firstHit: { node?: VNode } = {};
     walk(res.node, (n) => {
       if (isNodeHidden(g, n)) return;
-      if (!rx || rx.test(n.name)) found.push(absPath(n));
+      if (!rx || rx.test(n.name)) {
+        if (!firstHit.node && n !== g.rt.cwd) firstHit.node = n;
+        found.push(absPath(n));
+      }
     });
-    return okStep(found.length ? `${found.join('\n')}\n` : '');
+    const targetNode = res.node !== g.rt.cwd ? res.node : firstHit.node;
+    const targetEntityId = targetNode ? targetOf(g, targetNode) : undefined;
+    return okStep(found.length ? `${found.join('\n')}\n` : '', [
+      { type: 'VIBECODER_ACTION', action: 'read', command: 'find', ...(targetEntityId ? { targetEntityId } : {}) },
+    ]);
   }
 
 export function cmdTouch(g: ChapterState, args: string[]): Step {
@@ -316,6 +308,7 @@ export function cmdTouch(g: ChapterState, args: string[]): Step {
         if (isNodeHidden(g, ex.node)) {
           return okStep('', events, 1, `touch: cannot touch '${a}': Permission denied\n`);
         }
+        events.push({ type: 'VIBECODER_ACTION', action: 'write', command: 'touch', targetEntityId: targetOf(g, ex.node) });
         continue;
       }
       const placed = creatableParent(g.rt.root, g.rt.cwd, a);
@@ -327,6 +320,7 @@ export function cmdTouch(g: ChapterState, args: string[]): Step {
         return okStep('', events, 1, `touch: cannot touch '${a}': Permission denied\n`);
       }
       const created = makeNode(placed.parent, placed.name, 'file', 0o644);
+      events.push({ type: 'VIBECODER_ACTION', action: 'write', command: 'touch', targetEntityId: targetOf(g, created) });
       events.push({ type: 'FILE_CREATED', inodeId: created.id, name: created.name });
     }
     return okStep('', events);
@@ -335,11 +329,13 @@ export function cmdTouch(g: ChapterState, args: string[]): Step {
 export function cmdMkdir(g: ChapterState, args: string[]): Step {
     const targets = args.filter((a) => !a.startsWith('-'));
     if (!targets[0]) return emptyStep(1, 'usage: mkdir DIR...\n');
+    const events: KernelEvent[] = [];
     for (const t of targets) {
       const full = t.startsWith('/') ? t : `${absPath(g.rt.cwd)}/${t}`;
-      ensureDirChain(g.rt.root, full);
+      const dir = ensureDirChain(g.rt.root, full);
+      events.push({ type: 'VIBECODER_ACTION', action: 'write', command: 'mkdir', targetEntityId: targetOf(g, dir) });
     }
-    return okStep('');
+    return okStep('', events);
   }
 
 export function cmdRm(g: ChapterState, args: string[]): Step {
@@ -397,8 +393,8 @@ export function cmdRm(g: ChapterState, args: string[]): Step {
       const entityId = g.rt.world.entityOf(res.node.id);
       const rmSfx = g.rt.filesByPath.get(absPath(res.node))?.sfx;
       res.node.parent?.children.delete(res.node.name);
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'rm', targetEntityId: targetOf(g, res.node) });
       events.push({ type: 'FILE_REMOVED', inodeId: res.node.id, name: res.node.name, entityId, ...(rmSfx ? { sfx: rmSfx } : {}) });
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'rm', targetEntityId: entityId });
     }
 
     g.rt.world.sync(events);
@@ -422,7 +418,10 @@ export function cmdCp(g: ChapterState, args: string[]): Step {
       const events: KernelEvent[] = [{ type: 'PERMISSION_DENIED_RATTLE', targetId: src.node.id, command: 'cp' }];
       return okStep('', events, 1, `cp: cannot open '${clean[0]}' for reading: Permission denied\n`);
     }
-    return writeRedirect(g, clean[1]!, src.node.content, false, ['cp']);
+    const step = writeRedirect(g, clean[1]!, src.node.content, false, ['cp']);
+    const act = step.events.find((e) => e.type === 'VIBECODER_ACTION');
+    if (act && act.type === 'VIBECODER_ACTION' && !act.targetEntityId) act.targetEntityId = targetOf(g, src.node);
+    return step;
   }
 
 export function collectPickupNode(g: ChapterState, pickup: Pickup, node: VNode, command: 'source' | 'mv', events: KernelEvent[]): Step {
@@ -442,7 +441,7 @@ export function collectPickupNode(g: ChapterState, pickup: Pickup, node: VNode, 
       g.ssd += pickup.amount;
     } else if (pickup.type === 'tube_transistor') {
       // The tube transistor: he gets it and holds it; taking it again changes nothing.
-      g.inventory = holdItem(giveItem(g.inventory, 'tube_transistor'), 'tube_transistor');
+      g.inventory = equipDefault(giveItem(g.inventory, 'tube_transistor'));
     } else if (pickup.type === 'tensor_gpu') {
       // The Tensor GPU is carried, not held: it joins the inventory and the strip slot lights up.
       g.inventory = takeItem(g.inventory, 'tensor_gpu');
@@ -450,12 +449,13 @@ export function collectPickupNode(g: ChapterState, pickup: Pickup, node: VNode, 
       // A VRAM module is consumed into one spare skill charge; the strip slot counts them.
       g.inventory = addVram(g.inventory, 1);
     } else if (pickup.type === 'laptop') {
-      // The laptop: he gets it and holds it; taking it again changes nothing.
-      g.inventory = holdItem(giveItem(g.inventory, 'laptop'), 'laptop');
+      // The laptop is packed into the inventory; keep holding tube_transistor (or terminal when owned), never swap to laptop.
+      g.inventory = equipDefault(takeItem(g.inventory, 'laptop'));
     }
     g.inventory = markTaken(g.inventory, g.rt.spec.id, pickup.id);
     const isGpuPart = pickup.type !== 'tensor_gpu' && pickup.type !== 'vram_module' && (/gpu|vram|tensor/i.test(node.name) || /gpu|vram|tensor/i.test(pickup.id));
     const label = isGpuPart ? `${info.label(pickup.amount)} + Local GPU Tensor Chip` : info.label(pickup.amount);
+    events.push({ type: 'VIBECODER_ACTION', action: 'collect', command, targetEntityId: pickup.id });
     events.push({
       type: 'PICKUP_COLLECTED',
       entityId: pickup.id,
@@ -465,21 +465,14 @@ export function collectPickupNode(g: ChapterState, pickup: Pickup, node: VNode, 
       ...(pickup.collectSfx ? { sfx: pickup.collectSfx } : {}),
     });
     events.push({ type: 'FILE_REMOVED', inodeId: node.id, name: node.name, entityId: pickup.id });
-    events.push({ type: 'VIBECODER_ACTION', action: 'collect', command, targetEntityId: pickup.id });
     refreshExitGates(g, events);
     const firstNote = firstPickupScript(g, pickup.type, events);
     return okStep(`[COLLECTED] ${node.name} (${label})\n${firstNote}`, events);
   }
 
-const HOME_DESTS = new Set(['~', '~/', '$HOME', '/home/dev', '/home/dev/']);
-
 function isItemPickup(g: ChapterState, node: VNode): boolean {
   const pickup = g.rt.world.pickupByInode(node.id);
   return Boolean(pickup && isItemId(pickup.type));
-}
-
-function isHomeDest(destRaw: string, fileName: string): boolean {
-  return HOME_DESTS.has(destRaw) || destRaw === `/home/dev/${fileName}` || destRaw === `~/${fileName}`;
 }
 
 function rattleVeto(events: KernelEvent[], targetId: number, command: string): void {
@@ -524,6 +517,7 @@ export function cmdMv(g: ChapterState, args: string[]): Step {
         return okStep('', events, 1, `mv: ${veto}\n`);
       }
       if (src.node.name.endsWith('.stream')) g.rt.streamDrained = true;
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'mv', targetEntityId: targetOf(g, src.node) });
       src.node.parent?.children.delete(src.node.name);
       g.rt.world.cause = 'devnull';
       sinkIntoNull(g, events, src.node.id);
@@ -537,6 +531,7 @@ export function cmdMv(g: ChapterState, args: string[]): Step {
     const dst = resolve(g.rt.cwd, destRaw, true);
     const into = dst.node && dst.node.kind === 'dir' ? dst.node : lookup(g.rt.root, splitParentAndName(destRaw.startsWith('/') ? destRaw : `${absPath(g.rt.cwd)}/${destRaw}`).parentPath);
     if (into && isDescendantOrSelf(into, src.node)) return emptyStep(1, `mv: cannot move '${clean[0]}' into itself\n`);
+    const prevTarget = targetOf(g, src.node);
     const fromDir = src.node.parent?.id ?? g.rt.cwd.id;
     let toDir: number;
     if (dst.node && dst.node.kind === 'dir') {
@@ -556,6 +551,7 @@ export function cmdMv(g: ChapterState, args: string[]): Step {
       parent.children.set(name, src.node);
       toDir = parent.id;
     }
+    events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'mv', targetEntityId: prevTarget });
     events.push({ type: 'OBJECT_MOVED', inodeId: src.node.id, fromDir, toDir, formedBridge: false, suckedIntoNull: false });
     g.rt.world.sync(events);
     refreshExitGates(g, events);
@@ -589,8 +585,8 @@ export function cmdChmod(g: ChapterState, args: string[]): Step {
       if (newMode === null) return emptyStep(1, `chmod: invalid mode: '${modeSpec}'\n`);
 
       res.node.mode = newMode;
+      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'chmod', targetEntityId: targetOf(g, res.node) });
       events.push({ type: 'INODE_MODE_CHANGED', inodeId: res.node.id, oldMode, newMode });
-      events.push({ type: 'VIBECODER_ACTION', action: 'cast', command: 'chmod', targetEntityId: g.rt.world.entityOf(res.node.id) });
     }
 
     g.rt.world.sync(events);

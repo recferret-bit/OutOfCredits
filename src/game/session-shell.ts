@@ -8,7 +8,7 @@ import { hasItem, runInventory } from './inventory.js';
 import { helpText, runMan, runManual, runMap } from './manual.js';
 import { empty, out, type Play } from './play.js';
 import { cmdKiro, statusText } from './puzzle.js';
-import { bump, causeOf, elapsedSec, noteAction, portal, push, rank } from './runtime.js';
+import { bump, causeOf, elapsedSec, noteAction, portal, push, rank, targetIdOf } from './runtime.js';
 import type { Step } from './shell.js';
 import { absPath, resolve } from './tree.js';
 import { treeWantsHidden, TREE_FLAGS_LOCKED_MESSAGE } from './search-applets.js';
@@ -52,29 +52,40 @@ function runClassicVim(g: ClassicShellHost, args: string[]): Step {
   });
   const res = runVimCli(args, io);
   if (res.kind === 'error') return empty(res.code, res.stderr);
+  const vimTarget = (raw: string | undefined): string | undefined => {
+    const node = raw ? resolve(g.run.cwd, raw, true).node : null;
+    return node ? targetIdOf(g, node) : undefined;
+  };
   if (res.kind === 'headless') {
     if (res.saved) g.run.world.cause = 'other';
+    const targetEntityId = vimTarget(args.find((a) => !a.startsWith('-') && !a.startsWith('+')));
     return {
       stdout: res.stdout,
       stderr: res.stderr,
       code: res.code,
-      events: [{ type: 'VIBECODER_ACTION', action: res.saved ? 'write' : 'read', command: `vim ${args.join(' ')}`.trim() }],
+      events: [{ type: 'VIBECODER_ACTION', action: res.saved ? 'write' : 'read', command: `vim ${args.join(' ')}`.trim(), ...(targetEntityId ? { targetEntityId } : {}) }],
     };
   }
   g.setVimRequest(res.payload);
+  const targetEntityId = vimTarget(res.payload.path || undefined);
   return out(`[VIM] Opening ${res.payload.path || '[No Name]'}\n`, [
-    { type: 'VIBECODER_ACTION', action: 'read', command: `vim ${res.payload.path || ''}`.trim() },
+    { type: 'VIBECODER_ACTION', action: 'read', command: `vim ${res.payload.path || ''}`.trim(), ...(targetEntityId ? { targetEntityId } : {}) },
   ]);
 }
 
 function runClassicDocker(g: ClassicShellHost, args: string[]): Step {
   const io = createVfsDockerIo({ cwd: () => g.run.cwd, projectName: () => 'haunted' });
   const res = runDockerCli(g.run.docker, args, io);
+  const buildOrRun = args[0] === 'build' || args[0] === 'run';
+  const order = buildOrRun ? ['Dockerfile', 'docker-compose.yml'] : ['docker-compose.yml', 'compose.yml', 'Dockerfile'];
+  const targetEntityId = order.find((n) => g.run.cwd.children.has(n));
+  const verb = args[args[0] === 'compose' ? 1 : 0] ?? '';
+  const action = /^(ps|images|logs|top|inspect)\b/.test(verb) ? 'read' : 'cast';
   return {
     stdout: res.stdout,
     stderr: res.stderr,
     code: res.code,
-    events: [{ type: 'VIBECODER_ACTION', action: 'cast', command: `docker ${args.join(' ')}`.trim() }],
+    events: [{ type: 'VIBECODER_ACTION', action, command: `docker ${args.join(' ')}`.trim(), ...(targetEntityId ? { targetEntityId } : {}) }],
   };
 }
 

@@ -1355,7 +1355,7 @@ await withProcgen(async (_p, vite) => {
       await wait(120 + EXIT_MS + 40);
       assert.equal(orch.box.pending(), 0);
 
-      // 5. Socket dialogue yields chatter until PUZZLE_DOOR_RESOLVED
+      // 5. Socket dialogue yields ALL right-side dialogs (chatter, prompt, script) until resolved or timeout, while allowing left-side Vibecoder lines
       orch.handleEvent({
         type: 'OBSTACLE_DIALOGUE_RENDERED',
         payload: { obstacleId: 'sock', speakerName: 'DAD', portraitSprite: 'socket_guardian', mood: 'hinting', bubbleStyle: 'COMIX_CLASSIC', anchorInodeId: 1, pages: [{ text: 'hi', highlightedUnixTokens: [] }], ansiTerminalBanner: '' },
@@ -1363,8 +1363,35 @@ await withProcgen(async (_p, vite) => {
       orch.handleEvent({ type: 'AGENT_TAUNT', agent: 'codec', model: 'agent.codec', text: 'Held chatter', mood: 'smug' });
       assert.equal(orch.box.activeLine(), null, 'chatter waits while socket balloon is open');
       assert.equal(orch.box.queuedLines().length, 1);
+      orch.handleEvent({ type: 'AGENT_TAUNT', agent: 'clod', model: 'agent.clod', text: 'Held order prompt', mood: 'order' });
+      assert.equal(orch.box.activeLine(), null, 'right-side prompt also waits while socket balloon is open');
+      assert.equal(orch.box.queuedLines().map((l) => l.text).join(','), 'Held order prompt', 'prompt preempted stale chatter while keeping right-side blocked');
+      orch.handleEvent({ type: 'DIALOG_BOX', speaker: 'vibecoder', name: 'VIBECODER', model: 'vibecoder.dev_terminal', text: 'Left side OK', holdMs: 100 });
+      assert.equal(orch.box.activeSide(), 'left', 'left-side Vibecoder line may still open while right-side socket balloon is locked');
+      assert.equal(orch.box.activeLine()?.text, 'Left side OK');
+      await wait(100 + EXIT_MS + 40);
+      assert.equal(orch.box.activeLine(), null, 'right-side prompt stays queued behind locked socket after left line exits');
       orch.handleEvent({ type: 'PUZZLE_DOOR_RESOLVED', socketInodeId: 1, unlockedInodeId: 2, solvedViaInput: 'ok' });
-      assert.equal(orch.box.activeLine()?.text, 'Held chatter', 'held chatter wakes after socket resolves');
+      assert.equal(orch.box.activeSide(), 'right');
+      assert.equal(orch.box.activeLine()?.text, 'Held order prompt', 'held right-side prompt wakes after socket resolves');
+
+      orch.clear();
+      assert.equal(orch.box.pending(), 0);
+
+      // 5b. Kiro / Old Coder right-side dialog is NOT cut short to 120 ms when a Big Four dialog arrives, and paired takedown lines stay ordered
+      orch.handleEvent({ type: 'AGENT_TAUNT', agent: 'kiro', model: 'npc.kiro_ghost', text: 'Kiro advises first', mood: 'order' });
+      assert.equal(orch.box.activeLine()?.text, 'Kiro advises first');
+      orch.handleEvent({ type: 'DIALOG_BOX', speaker: 'clod', name: 'CLOD', model: 'agent.clod', text: 'Big Four after Kiro', holdMs: 250 });
+      await wait(200);
+      assert.equal(orch.box.activeLine()?.text, 'Kiro advises first', 'Kiro prompt must not be cut off at 120 ms by incoming script line');
+      assert.equal(orch.box.queuedLines().map((l) => l.text).join(','), 'Big Four after Kiro');
+      assert.equal(orch.stats().maxRightConcurrent, 1);
+
+      orch.clear();
+      orch.handleEvent({ type: 'AGENT_TAUNT', agent: 'antigravy', model: 'agent.antigravy', text: 'NOOO! Disabled!', mood: 'annoyed' });
+      orch.handleEvent({ type: 'AGENT_TAUNT', agent: 'kiro', model: 'npc.kiro_ghost', text: 'Super cool!', mood: 'order' });
+      assert.equal(orch.box.activeLine()?.text, 'NOOO! Disabled!', 'paired annoyed takedown line plays first');
+      assert.deepEqual(orch.box.queuedLines().map((l) => l.text), ['Super cool!'], 'paired Kiro line stays queued behind takedown line');
 
       orch.clear();
       assert.equal(orch.box.pending(), 0);
@@ -1450,7 +1477,7 @@ await withProcgen(async (_p, vite) => {
     });
   });
 
-  await test('word-by-word dialog reveal: reveals corner & hero-drawer text progressively, honors reducedMotion, extends long holds, and cleans up on clear()', async () => {
+  await test('word-by-word & Markdown dialogs: progressive tokens, inline code chips, fenced blocks, 720-char budget, extended hold, and reduced motion', async () => {
     await withFakeDom(async (makeEl) => {
       const parent = makeEl('div');
       const heroHud = makeEl('div');
@@ -1461,7 +1488,7 @@ await withProcgen(async (_p, vite) => {
       drawer.setAttribute('id', 'hero-dialog-drawer');
       const dName = makeEl('b');
       dName.setAttribute('id', 'hero-dialog-name');
-      const dText = makeEl('p');
+      const dText = makeEl('div');
       dText.setAttribute('id', 'hero-dialog-text');
       drawer.append(dName, dText);
       heroHud.append(statusCol, drawer);
@@ -1470,29 +1497,42 @@ await withProcgen(async (_p, vite) => {
       const box = mountDialogBox(parent, stubDrawPortrait());
       const cornerRoot = parent.querySelector('.dialog-box');
       const cornerText = cornerRoot.querySelector('.dialog-text');
+      assert.equal(cornerText.tagName, 'DIV');
 
-      // Right-side corner dialog starts with word 1 visible + ghost remainder
-      const fiveWords = 'Alpha beta gamma delta epsilon';
-      box.show({ speaker: 'kiro', name: 'KIRO.D', model: 'npc.kiro_ghost', text: fiveWords, holdMs: 280 });
-      assert.equal(cornerText.textContent, fiveWords);
-      assert.equal(cornerText.querySelector('.word-reveal-shown').textContent, 'Alpha');
-      assert.equal(cornerText.querySelector('.word-reveal-ghost').textContent, ' beta gamma delta epsilon');
-      assert.equal(cornerText.querySelector('.word-reveal-ghost').style.visibility, 'hidden');
+      // Right-side corner dialog starts with step 1 visible + hidden tokens for code/fenced block
+      const mdLine = 'Run `ls -la` **now**\n- Check `.logs/`\n\n```sh\ndocker compose up -d\n```';
+      box.show({ speaker: 'kiro', name: 'KIRO.D', model: 'npc.kiro_ghost', text: mdLine, holdMs: 280 });
+      assert.deepEqual(cornerText.querySelectorAll('.wr-shown').map((n) => n.textContent), ['Run']);
+      assert.ok(cornerText.querySelectorAll('.wr-ghost').length > 0);
+      assert.equal(cornerText.querySelector('.md-code').textContent, 'ls -la');
+      assert.equal(cornerText.querySelector('.md-code').style.visibility, 'hidden');
+      assert.equal(cornerText.querySelector('.md-pre').style.visibility, 'hidden');
+      assert.equal(cornerText.querySelector('.md-li').style.visibility, 'hidden');
+      assert.equal(cornerText.querySelector('.md-strong').children[0].textContent, 'now');
 
       await wait(70);
-      assert.ok(cornerText.querySelector('.word-reveal-shown').textContent.length > 'Alpha'.length);
+      assert.ok(cornerText.querySelectorAll('.wr-shown').length > 1);
       await wait(240);
-      assert.equal(cornerText.querySelector('.word-reveal-shown').textContent, fiveWords);
-      assert.equal(cornerText.querySelector('.word-reveal-ghost').textContent, '');
+      assert.equal(cornerText.querySelectorAll('.wr-ghost').length, 0);
+      assert.equal(cornerText.querySelector('.md-code').style.visibility, '');
+      assert.equal(cornerText.querySelector('.md-pre').style.visibility, '');
       await wait(EXIT_MS + 40);
 
-      // Left-side #hero-dialog-text also reveals word by word
-      const heroLine = 'First second third fourth';
+      // Left-side #hero-dialog-text also reveals formatted Markdown word by word
+      const heroLine = 'Found `Exit 137`\nFix it!';
       box.show({ speaker: 'vibecoder', name: 'DEV', model: 'vibecoder.dev_terminal', text: heroLine, holdMs: 260 });
-      assert.equal(dText.textContent, heroLine);
-      assert.equal(dText.querySelector('.word-reveal-shown').textContent, 'First');
-      assert.equal(dText.querySelector('.word-reveal-ghost').textContent, ' second third fourth');
+      assert.deepEqual(dText.querySelectorAll('.wr-shown').map((n) => n.textContent), ['Found']);
+      assert.equal(dText.querySelector('.md-code').textContent, 'Exit 137');
+      assert.equal(dText.querySelector('.md-code').style.visibility, 'hidden');
       await wait(290 + EXIT_MS + 40);
+
+      // Orchestrator accepts structured multi-line lines > 240 chars up to the 720-char budget without truncation
+      const orch = mountDialogOrchestrator(parent, stubDrawPortrait(), { reducedMotion: () => true });
+      const longMd = `${'Run `ls -la` and inspect `.logs/`.\n'.repeat(10)}\`\`\`sh\necho ok\n\`\`\``;
+      assert.ok(longMd.length > 260 && longMd.length < 720);
+      orch.enqueue({ speaker: 'kiro', name: 'KIRO.D', model: 'npc.kiro_ghost', text: longMd, holdMs: 400 });
+      assert.equal(orch.box.activeLine()?.text, longMd.trim());
+      orch.clear();
 
       // Long gameplay line extends hold so reading time survives after final word appears
       const thirtyWords = Array.from({ length: 30 }, (_, i) => `w${i + 1}`).join(' ');
@@ -1505,12 +1545,12 @@ await withProcgen(async (_p, vite) => {
       assert.equal(cornerRoot.classList.contains('open'), false);
       assert.equal(box.pending(), 0);
 
-      // Reduced motion shows complete text immediately on frame 0
+      // Reduced motion shows complete formatted text immediately on frame 0
       const rmBox = mountDialogBox(parent, stubDrawPortrait(), { reducedMotion: () => true });
       const rmText = parent.querySelector('.dialog-box').querySelector('.dialog-text');
-      rmBox.show({ speaker: 'codec', name: 'CODEC', model: 'agent.codec', text: fiveWords, holdMs: 300 });
-      assert.equal(rmText.querySelector('.word-reveal-shown').textContent, fiveWords);
-      assert.equal(rmText.querySelector('.word-reveal-ghost').textContent, '');
+      rmBox.show({ speaker: 'codec', name: 'CODEC', model: 'agent.codec', text: mdLine, holdMs: 300 });
+      assert.equal(rmText.querySelectorAll('.wr-ghost').length, 0);
+      assert.equal(rmText.querySelector('.md-pre').style.visibility, '');
       rmBox.clear();
     });
   });
@@ -1911,6 +1951,8 @@ await withProcgen(async (_p, vite) => {
 
     const pick = sess.exec('mv laptop ~');
     assert.ok(pick.events.some((e) => e.type === 'PICKUP_COLLECTED' && e.item === 'laptop'), 'mv laptop ~ collects laptop');
+    assert.equal(pick.snapshot.inventory.held, 'tube_transistor', 'collecting laptop keeps tube_transistor held');
+    assert.equal(pick.snapshot.room.actors.find((a) => a.id === 'vibecoder')?.model, 'vibecoder.dev', 'collecting laptop keeps vibecoder.dev model');
     assert.ok(pick.events.some((e) => e.type === 'DIALOG_BOX' && e.speaker === 'gork'), 'Big Four (Gork) taunts after picking up laptop');
     assert.ok(pick.events.some((e) => e.type === 'DIALOG_BOX' && e.speaker === 'kiro'), 'Kiro prompts to test the laptop JS Pad');
     assert.deepEqual(sess.snapshot().pendingLaptopTasks, ['js-hello', 'js-add', 'js-countdown']);
@@ -1925,6 +1967,8 @@ await withProcgen(async (_p, vite) => {
 
     // Completing all 3 basic JS riddles spawns the bug, reveals code/payment.js, and fires new dialog + Big Four taunt.
     const unlocked = sess.syncLaptopTasks(['js-hello', 'js-add', 'js-countdown']);
+    assert.equal(unlocked.snapshot.inventory.held, 'tube_transistor', 'completing laptop warmups keeps tube_transistor held');
+    assert.equal(unlocked.snapshot.room.actors.find((a) => a.id === 'vibecoder')?.model, 'vibecoder.dev', 'completing laptop warmups keeps vibecoder.dev model');
     assert.ok(unlocked.events.some((e) => e.type === 'ENTITY_SPAWNED' && e.entityId === 'bug_js_l6'), 'bug enemy spawns after 3 JS riddles');
     assert.ok(unlocked.events.some((e) => e.type === 'DIALOG_BOX' && e.speaker === 'vibecoder'), 'new dialog plays on spawn');
     assert.ok(unlocked.events.some((e) => e.type === 'DIALOG_BOX' && e.speaker === 'clod'), 'Big Four (Clod) taunts when bug spawns');
@@ -2002,6 +2046,22 @@ await withProcgen(async (_p, vite) => {
     s2.exec("sed -i 's/BUG/FIXED/' payment.js");
     assert.equal(s2.snapshot().enemiesLeft, 1, 'bug stays alive until processPayment divides by 100 and floors');
     assert.equal(s2.snapshot().promptGold, false, 'exit stays locked until processPayment divides by 100 and floors');
+
+    // Collecting a laptop without tube_transistor keeps terminal held (never swaps to vibecoder.dev_laptop).
+    const termOnlyPack = rawPack();
+    termOnlyPack.manifest = { ...termOnlyPack.manifest, startItems: ['terminal'], grants: [] };
+    termOnlyPack.levels[0] = {
+      ...termOnlyPack.levels[0],
+      files: [{ path: '/lab/laptop.dev', kind: 'file', content: '' }],
+      enemies: [],
+      pickups: [{ id: 'lap1', type: 'laptop', path: '/lab/laptop.dev' }],
+      winRules: [],
+    };
+    const sTerm = createChapterSession({ chapterId: 'lab-unit', preview: true, pack: termOnlyPack });
+    assert.equal(sTerm.snapshot().inventory.held, 'terminal');
+    const termPick = sTerm.exec('mv laptop.dev ~');
+    assert.equal(termPick.snapshot.inventory.held, 'terminal', 'collecting laptop without tube_transistor keeps terminal held');
+    assert.equal(termPick.snapshot.room.actors.find((a) => a.id === 'vibecoder')?.model, 'vibecoder.dev_terminal', 'hero keeps vibecoder.dev_terminal when laptop is packed without tube_transistor');
   });
 });
 

@@ -3,7 +3,7 @@ import type { LabConfig, LabRiddle } from '../game/lab-types.js';
 import type { Step } from '../game/shell.js';
 import type { VNode } from '../game/tree.js';
 import { refreshExitGates } from './session-rules.js';
-import type { ChapterState } from './session-state.js';
+import { targetOf, type ChapterState } from './session-state.js';
 import type { LevelRiddleSpec } from './types.js';
 
 function normalizeRiddle(r: LevelRiddleSpec): LabRiddle {
@@ -43,12 +43,20 @@ export function riddleHintLine(g: ChapterState, dir: string): string | null {
 
 /** `cat riddle.sock`: the socket speaks its prompt. */
 export function riddleRead(g: ChapterState, node: VNode): Step | null {
-  return labRiddleRead(effectiveLab(g), node, () => g.rt.talkedSockets.add(node.name));
+  const step = labRiddleRead(effectiveLab(g), node, () => g.rt.talkedSockets.add(node.name));
+  if (!step) return null;
+  return {
+    ...step,
+    events: [
+      { type: 'VIBECODER_ACTION', action: 'read', command: `cat ${node.name}`, targetEntityId: targetOf(g, node) },
+      ...step.events,
+    ],
+  };
 }
 
 /** `echo answer > riddle.sock`: right answers solve it (and open its door), wrong ones get the next hint, the last one repeated. */
 export function riddleWrite(g: ChapterState, node: VNode, data: string): Step | null {
-  return labRiddleWrite(
+  const step = labRiddleWrite(
     effectiveLab(g),
     g.rt.lab,
     g.rt.root,
@@ -58,4 +66,12 @@ export function riddleWrite(g: ChapterState, node: VNode, data: string): Step | 
     (events) => refreshExitGates(g, events),
     (answer) => g.rt.socketInputs.set(node.name, answer),
   );
+  if (!step) return null;
+  return {
+    ...step,
+    events: [
+      { type: 'VIBECODER_ACTION', action: 'write', command: `> ${node.name}`, targetEntityId: targetOf(g, node) },
+      ...step.events,
+    ],
+  };
 }

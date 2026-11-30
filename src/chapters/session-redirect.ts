@@ -1,11 +1,15 @@
 import type { KernelEvent } from '../contracts/events.js';
 import type { Step } from '../game/shell.js';
-import { hasWrite, makeNode, resolve } from '../game/tree.js';
+import { hasWrite, makeNode, resolve, type VNode } from '../game/tree.js';
 import { isNodeHidden } from './script.js';
 import { cmdHank, cmdHankAudit } from './session-meta.js';
 import { riddleWrite } from './session-riddle.js';
 import { refreshExitGates, sinkIntoNull, syncValidatedCodeBugs } from './session-rules.js';
-import { creatableParent, emptyStep, okStep, type ChapterState } from './session-state.js';
+import { creatableParent, emptyStep, okStep, targetOf, type ChapterState } from './session-state.js';
+
+function pushWriteAction(g: ChapterState, events: KernelEvent[], argv: string[], node: VNode): void {
+  events.push({ type: 'VIBECODER_ACTION', action: 'write', command: argv[0] ?? '>', targetEntityId: targetOf(g, node) });
+}
 
 export function writeRedirect(g: ChapterState, path: string, data: string, append: boolean, argv: string[]): Step {
   const events: KernelEvent[] = [];
@@ -16,6 +20,12 @@ export function writeRedirect(g: ChapterState, path: string, data: string, appen
       if (src && src.name.endsWith('.stream')) {
         src.content = '';
         g.rt.streamDrained = true;
+        events.push({
+          type: 'VIBECODER_ACTION',
+          action: 'cast',
+          command: argv[0] ?? '>',
+          targetEntityId: targetOf(g, src),
+        });
         sinkIntoNull(g, events, src.id);
         return okStep('[STDERR STREAM DRAINED INTO /dev/null]\n', events);
       }
@@ -39,6 +49,7 @@ export function writeRedirect(g: ChapterState, path: string, data: string, appen
         }
         return cmdHank(g, []);
       }
+      pushWriteAction(g, events, argv, existing.node);
       events.push({
         type: 'PUZZLE_DOOR_RESOLVED',
         socketInodeId: existing.node.id,
@@ -61,7 +72,7 @@ export function writeRedirect(g: ChapterState, path: string, data: string, appen
       type: 'VIBECODER_ACTION',
       action: 'write',
       command: argv[0] ?? '>',
-      targetEntityId: g.rt.world.entityOf(existing.node.id),
+      targetEntityId: targetOf(g, existing.node),
     });
     syncValidatedCodeBugs(g);
     g.rt.world.sync(events);
@@ -73,6 +84,7 @@ export function writeRedirect(g: ChapterState, path: string, data: string, appen
   if (!placed) return emptyStep(1, `bash: ${path}: No such directory or permission denied\n`);
   const created = makeNode(placed.parent, placed.name, 'file', 0o644);
   created.content = data;
+  events.push({ type: 'VIBECODER_ACTION', action: 'write', command: argv[0] ?? '>' });
   events.push({ type: 'FILE_CREATED', inodeId: created.id, name: created.name });
   return okStep('', events);
 }

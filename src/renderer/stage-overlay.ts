@@ -368,7 +368,7 @@ export class StageOverlay {
     opts: { instant?: boolean } = {},
   ): { drop(): void } {
     const cls = ['COMIX_CLASSIC', 'JAGGED_SCREAM', 'GHOST_WHISPER', 'KERNEL_GLITCH'].includes(style) ? style : 'COMIX_CLASSIC';
-    const body = overlayNode('span', 'st-balloon-text');
+    const body = overlayNode('div', 'st-balloon-text');
     const reveal = mountWordReveal(body, text);
     const instant = opts.instant ?? isReducedMotionPreferred();
     const plan = planWordReveal(reveal.wordCount, life, { instant });

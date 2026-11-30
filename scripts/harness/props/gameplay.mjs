@@ -50,37 +50,46 @@ export default async function gameplaySuite(ctx) {
         const mvIdx = sol.findIndex((cmd) => cmd === `mv ${name} ~`);
         return { index: l.index, name, prep: l.pickup.appearWhen && mvIdx > 0 ? sol.slice(0, mvIdx) : [] };
       });
-  const pickupIdempotentProp = (type, list) => ({
-    name: `the ${type} pickup is idempotent: collecting it again (any way, any number of times) changes nothing`,
-    build: () =>
-      fc.property(
-        fc.constantFrom(...(list.length ? list.keys() : [0])),
-        fc.array(fc.constantFrom('mv', 'source', 'hold', 'tick'), { minLength: 1, maxLength: 6 }),
-        (l, again) => {
-          const session = list.length
-            ? world.open(list[l].index)
-            : world.openWith(1, (p) => {
-                const cwd = p.levels[1].cwd;
-                p.levels[1].files.push({ path: `${cwd}/${type}`, kind: 'file', content: `${type}\n` });
-                p.levels[1].pickups.push({ id: `prop_${type}`, type, path: `${cwd}/${type}` });
-              });
-          const name = list.length ? list[l].name : type;
-          for (const prepCmd of list.length ? list[l].prep : []) {
-            if (session.snapshot().skippableDialog) session.skipOpeningDialog();
-            session.exec(prepCmd);
-          }
-          const first = session.exec(`mv ${name} ~`);
-          expect(first.events.filter((e) => e.type === 'PICKUP_COLLECTED' && e.item === type).length === 1, `\`mv ${name} ~\` did not collect ${type} exactly once`);
-          const kept = JSON.stringify(session.snapshot().inventory);
-          expect(session.snapshot().inventory.held === type && kept.includes(`"${type}"`), `${type} is not held after collecting it: ${kept}`);
-          for (const how of again) {
-            const r = how === 'tick' ? session.tick() : session.exec(how === 'hold' ? `hold ${type}` : `${how} ${name}${how === 'mv' ? ' ~' : ''}`);
-            expect(!r.events.some((e) => e.type === 'PICKUP_COLLECTED' && e.item === type), `${type} was collected again by ${how}`);
-            expect(JSON.stringify(session.snapshot().inventory) === kept, `inventory changed from ${kept} to ${JSON.stringify(session.snapshot().inventory)} after ${how}`);
-          }
-        },
-      ),
-  });
+  const pickupIdempotentProp = (type, list) => {
+    const actions = type === 'tube_transistor'
+      ? fc.constantFrom('mv', 'source', 'hold', 'tick')
+      : fc.constantFrom('mv', 'source', 'tick');
+    return {
+      name: `the ${type} pickup is idempotent: collecting it again (any way, any number of times) changes nothing`,
+      build: () =>
+        fc.property(
+          fc.constantFrom(...(list.length ? list.keys() : [0])),
+          fc.array(actions, { minLength: 1, maxLength: 6 }),
+          (l, again) => {
+            const session = list.length
+              ? world.open(list[l].index)
+              : world.openWith(1, (p) => {
+                  const cwd = p.levels[1].cwd;
+                  p.levels[1].files.push({ path: `${cwd}/${type}`, kind: 'file', content: `${type}\n` });
+                  p.levels[1].pickups.push({ id: `prop_${type}`, type, path: `${cwd}/${type}` });
+                });
+            const name = list.length ? list[l].name : type;
+            for (const prepCmd of list.length ? list[l].prep : []) {
+              if (session.snapshot().skippableDialog) session.skipOpeningDialog();
+              session.exec(prepCmd);
+            }
+            const first = session.exec(`mv ${name} ~`);
+            expect(first.events.filter((e) => e.type === 'PICKUP_COLLECTED' && e.item === type).length === 1, `\`mv ${name} ~\` did not collect ${type} exactly once`);
+            const kept = JSON.stringify(session.snapshot().inventory);
+            const wantHeld = inv.defaultHeld(session.snapshot().inventory.items);
+            expect(
+              session.snapshot().inventory.held === wantHeld && session.snapshot().inventory.items.includes(type),
+              `after collecting ${type}, expected held=${String(wantHeld)} with ${type} owned: ${kept}`,
+            );
+            for (const how of again) {
+              const r = how === 'tick' ? session.tick() : session.exec(how === 'hold' ? `hold ${type}` : `${how} ${name}${how === 'mv' ? ' ~' : ''}`);
+              expect(!r.events.some((e) => e.type === 'PICKUP_COLLECTED' && e.item === type), `${type} was collected again by ${how}`);
+              expect(JSON.stringify(session.snapshot().inventory) === kept, `inventory changed from ${kept} to ${JSON.stringify(session.snapshot().inventory)} after ${how}`);
+            }
+          },
+        ),
+    };
+  };
   const transistorLevels = pickupLevelsOf('tube_transistor');
   const laptopLevels = pickupLevelsOf('laptop');
   const itemId = fc.constantFrom(...inv.ITEM_IDS);

@@ -1,3 +1,4 @@
+import { formatDialogAnsi } from '../contracts/dialog-markdown.js';
 import type { KernelEvent } from '../contracts/events.js';
 import type { TutorialState } from '../game/types.js';
 import { dom, replayClass } from './dom-lite.js';
@@ -14,11 +15,13 @@ export const AGENTS: Record<TauntSpeakerId, { name: string; colour: string; ink:
   kiro: { name: 'KIRO.D', colour: '#4cc9f0', ink: '#110e1b', rgb: [76, 201, 240] },
 };
 
-/** `[GORK] text` in the agent's colour, for the terminal. */
+/** `[GORK] text` in the agent's colour with ANSI Markdown code/multiline formatting, for the terminal. */
 export function taunt(ev: Extract<KernelEvent, { type: 'AGENT_TAUNT' }>): string {
   const a = AGENTS[ev.agent];
   const [r, g, b] = a.rgb;
-  return `\x1b[1;38;2;${r};${g};${b}m[${a.name}]\x1b[0;38;2;${r};${g};${b}m ${ev.text}\x1b[0m`;
+  const ink = `38;2;${r};${g};${b}`;
+  const body = formatDialogAnsi(ev.text, ink);
+  return body ? `\x1b[1;${ink}m[${a.name}]\x1b[0m ${body}` : `\x1b[1;${ink}m[${a.name}]\x1b[0m`;
 }
 
 export interface TutorialCard {

@@ -31,8 +31,9 @@ function paint(play: Play, snap: GameSnapshot): void {
   // No terminal in his inventory (the tutorial start): no panel until it is given, then the visor boot.
   play.shell.setDialogLocked?.(Boolean(snap.openingDialog));
   syncTerminalPresence(play, snap);
-  if (play.laptopOverlay && !snap.inventory?.items.includes('laptop')) {
-    play.laptopOverlay.close(true);
+  if (!snap.inventory?.items.includes('laptop')) {
+    play.laptopBooted = false;
+    play.laptopOverlay?.close(true);
   }
   if (play.dom.manualBtnEl) {
     const hideManual = !snap.inventory?.items.includes('manual');
@@ -186,6 +187,7 @@ function applySlice(
         break;
       case 'FLOOR_ENTERED':
         afterFloorEntered = true;
+        play.laptopBooted = false;
         play.levelEntryCommands = snap.commands;
         play.dialogs?.handleEvent(ev);
         if (isLevelExit) holdForLevelTransition(play);
