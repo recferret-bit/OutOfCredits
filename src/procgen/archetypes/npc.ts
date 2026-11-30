@@ -5,6 +5,7 @@
  */
 import { ModelCatalog } from '../core/catalog.js';
 import { buildGreybeardRig } from './npc/greybeard-rig.js';
+import { buildKiroCat } from './npc/kiro-cat.js';
 import { buildKiroGhost } from './npc/kiro-ghost.js';
 
 ModelCatalog.register({
@@ -16,4 +17,9 @@ ModelCatalog.register({
   id: 'npc.greybeard_rig', category: 'npc', label: 'Old Bearded Coder & Matrix Rig',
   lore: 'A veteran enterprise coder with a chest-length grey beard and lit cigarette, hammering bare-metal code on a Matrix-display CRT server rig to host open-weight .gguf models.',
   build: buildGreybeardRig,
+});
+ModelCatalog.register({
+  id: 'npc.kiro_cat', category: 'npc', label: 'Kiro (White Cat)',
+  lore: "The vibecoder's spoiled real-world white housecat (and the inspiration for kiro.d's name) who expects fresh kibble the instant anyone returns from the motherboard.",
+  build: buildKiroCat,
 });

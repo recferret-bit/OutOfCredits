@@ -28,16 +28,16 @@ function cloudOutline(w: number, h: number): Vec2[] {
   ];
 }
 
-/** Desk plinth and leg, the under-desk server tower with its bays and LED, and the desk top. */
+/** Open-leg copper desk (no blocking floor plinth) and under-desk server tower with bays and LED. */
 function deskAndServer(): PartSpec[] {
   return [
-    kitBox('desk.plinth', [1.44, 0.1, 0.58], 'silicon', [0, 0.05, 0]),
-    kitBox('desk.leg_l', [0.18, 0.74, 0.5], 'silicon', [0.58 * L, 0.44, 0.01]),
-    kitBox('server.tower', [0.46, 0.74, 0.52], 'pcbDark', [0.43 * R, 0.44, 0], { texture: 'tex.pcb-traces' }),
-    kitBox('server.bay_0', [0.34, 0.12, 0.06], 'solder', [0.43 * R, 0.62, -0.255]),
-    kitBox('server.bay_1', [0.34, 0.12, 0.06], 'copper', [0.43 * R, 0.43, -0.255]),
-    glowBox('server.led', [0.11, 0.055, 0.025], 'dataCyan', [0.43 * R, 0.24, -0.265], 1.5, 0.18),
-    kitBox('desk.top', [1.52, 0.1, 0.62], 'solder', [0, 0.84, -0.01]),
+    kitBox('desk.leg_l', [0.12, 0.8, 0.5], 'copper', [0.685 * L, 0.4, 0.01]),
+    kitBox('desk.leg_r', [0.11, 0.8, 0.5], 'copper', [0.685 * R, 0.4, 0.01]),
+    kitBox('server.tower', [0.44, 0.8, 0.52], 'pcbDark', [0.39 * R, 0.4, 0], { texture: 'tex.pcb-traces' }),
+    kitBox('server.bay_0', [0.32, 0.12, 0.06], 'solder', [0.39 * R, 0.61, -0.255]),
+    kitBox('server.bay_1', [0.32, 0.12, 0.06], 'silicon', [0.39 * R, 0.42, -0.255]),
+    glowBox('server.led', [0.11, 0.055, 0.025], 'dataCyan', [0.39 * R, 0.23, -0.265], 1.5, 0.18),
+    kitBox('desk.top', [1.56, 0.1, 0.62], 'copper', [0, 0.84, -0.01]),
   ];
 }
 
@@ -45,36 +45,39 @@ function deskAndServer(): PartSpec[] {
 function matrixMonitor(): PartSpec[] {
   const columns: Array<[number, number, number, number, number, number]> = [
     // x, height, y, speed, amp, index
-    [0.26, 0.28, 1.16, 2.2, 0.16, 0],
-    [0.38, 0.22, 1.14, 1.8, 0.2, 1],
-    [0.5, 0.3, 1.17, 2.5, 0.15, 2],
+    [0.29, 0.28, 1.16, 2.2, 0.16, 0],
+    [0.41, 0.22, 1.14, 1.8, 0.2, 1],
+    [0.53, 0.3, 1.17, 2.5, 0.15, 2],
   ];
   return [
-    kitBox('crt.housing', [0.62, 0.56, 0.46], 'silicon', [0.38 * R, 1.15, 0.02]),
-    kitBox('crt.bezel', [0.55, 0.47, 0.06], 'solder', [0.38 * R, 1.16, -0.205]),
-    kitBox('crt.screen', [0.46, 0.37, 0.03], 'pcbDark', [0.38 * R, 1.16, -0.24], { texture: 'tex.glyph-rain' }),
+    kitBox('crt.housing', [0.62, 0.56, 0.46], 'silicon', [0.41 * R, 1.15, 0.02]),
+    kitBox('crt.bezel', [0.55, 0.47, 0.06], 'solder', [0.41 * R, 1.16, -0.205]),
+    kitBox('crt.screen', [0.46, 0.37, 0.03], 'silicon', [0.41 * R, 1.16, -0.24], { texture: 'tex.glyph-rain' }),
     ...columns.map(([x, h, y, speed, amp, i]) => glowBox(`crt.matrix_${i}`, [0.066, h, 0.02], 'phosphor', [x * R, y, -0.26], speed, amp)),
     // Mechanical keyboard on the desk.
-    kitBox('kbd.deck', [0.5, 0.068, 0.22], 'silicon', [0.02 * L, 0.91, -0.18]),
+    kitBox('kbd.deck', [0.48, 0.068, 0.22], 'silicon', [0.1 * L, 0.915, -0.2]),
   ];
 }
 
-/** The coder: legs, broad torso, warm human skin head, hair, terminal glasses, and chest-length grey beard. */
+/** The coder: distinct legs and shoes under the desk, broad torso, head, hair, glasses, and chest-length grey beard. */
 function coderBody(): PartSpec[] {
   return [
-    kitBox('coder.legs', [0.48, 0.72, 0.38], 'silicon', [0.24 * L, 0.44, 0.02]),
-    kitPlate('coder.torso', [[-0.33, -0.34], [0.33, -0.34], [0.38, 0.31], [0, 0.39], [-0.35, 0.31]], 0.42, 'silicon', [0.2 * L, 1.19, 0.01], { bevel: 0.018 }),
-    kitPlate('coder.head', outlineRoundRect(0.42, 0.39, 0.09, 3), 0.3, 'skin', [0.18 * L, 1.65, -0.03], { bevel: 0.02 }),
-    kitPlate('coder.hair', outlineRoundRect(0.46, 0.14, 0.04, 2), 0.33, 'solder', [0.18 * L, 1.84, -0.035], { bevel: 0.014 }),
-    kitBox('coder.glasses', [0.35, 0.092, 0.05], 'silicon', [0.17 * L, 1.69, -0.205]),
-    kitBox('coder.lens_l', [0.118, 0.058, 0.02], 'phosphor', [0.25 * L, 1.69, -0.233], { outline: false }),
-    kitBox('coder.lens_r', [0.118, 0.058, 0.02], 'phosphor', [0.09 * L, 1.69, -0.233], { outline: false }),
+    kitBox('coder.leg_l', [0.18, 0.7, 0.28], 'silicon', [0.37 * L, 0.45, 0.01]),
+    kitBox('coder.leg_r', [0.18, 0.7, 0.28], 'silicon', [0.1 * L, 0.45, 0.01]),
+    kitBox('coder.shoe_l', [0.195, 0.12, 0.34], 'solder', [0.38 * L, 0.06, -0.04]),
+    kitBox('coder.shoe_r', [0.195, 0.12, 0.34], 'solder', [0.09 * L, 0.06, -0.04]),
+    kitPlate('coder.torso', [[-0.35, -0.42], [0.35, -0.42], [0.4, 0.29], [0, 0.37], [-0.37, 0.29]], 0.42, 'silicon', [0.23 * L, 1.18, 0.02], { bevel: 0.018 }),
+    kitPlate('coder.head', outlineRoundRect(0.42, 0.39, 0.09, 3), 0.3, 'skin', [0.2 * L, 1.65, -0.03], { bevel: 0.02 }),
+    kitPlate('coder.hair', outlineRoundRect(0.46, 0.14, 0.04, 2), 0.33, 'solder', [0.2 * L, 1.84, -0.035], { bevel: 0.014 }),
+    kitBox('coder.glasses', [0.35, 0.092, 0.05], 'silicon', [0.19 * L, 1.69, -0.205]),
+    kitBox('coder.lens_l', [0.118, 0.058, 0.02], 'phosphor', [0.27 * L, 1.69, -0.233], { outline: false }),
+    kitBox('coder.lens_r', [0.118, 0.058, 0.02], 'phosphor', [0.11 * L, 1.69, -0.233], { outline: false }),
     kitPlate(
       'coder.beard',
-      [[-0.21, 0.24], [0.21, 0.24], [0.24, 0.03], [0.19, -0.21], [0.07, -0.34], [-0.07, -0.34], [-0.19, -0.21], [-0.24, 0.03]],
-      0.17, 'paper', [0.17 * L, 1.35, -0.16], { bevel: 0.016 },
+      [[-0.21, 0.21], [0.21, 0.21], [0.23, 0.03], [0.17, -0.13], [0.06, -0.22], [-0.06, -0.22], [-0.17, -0.13], [-0.23, 0.03]],
+      0.17, 'paper', [0.2 * L, 1.38, -0.16], { bevel: 0.016 },
     ),
-    kitBox('coder.mustache', [0.31, 0.076, 0.07], 'solder', [0.17 * L, 1.56, -0.245]),
+    kitBox('coder.mustache', [0.31, 0.076, 0.07], 'solder', [0.19 * L, 1.56, -0.245]),
   ];
 }
 
@@ -88,41 +91,37 @@ function cigarette(): PartSpec[] {
     [-0.032, -0.026], [-0.044, 0.01], [-0.018, 0.05], [0.008, 0.028], [0.028, 0.014], [0.026, -0.024],
   ];
   return [
-    kitBox('cig.filter', [0.075, 0.058, 0.056], 'copper', [0.02 * L, 1.51, -0.275]),
-    kitBox('cig.paper', [0.145, 0.056, 0.05], 'paper', [0.075 * R, 1.51, -0.272]),
-    kitBox('cig.ash', [0.048, 0.056, 0.052], 'solder', [0.158 * R, 1.51, -0.278]),
-    kitPlate('cig.fire', flameOuter, 0.056, 'lockRed', [0.205 * R, 1.532, -0.282], {
+    kitBox('cig.filter', [0.075, 0.058, 0.056], 'copper', [0, 1.51, -0.275]),
+    kitBox('cig.paper', [0.145, 0.056, 0.05], 'paper', [0.095 * R, 1.51, -0.272]),
+    kitBox('cig.ash', [0.048, 0.056, 0.052], 'solder', [0.178 * R, 1.51, -0.278]),
+    kitPlate('cig.fire', flameOuter, 0.056, 'lockRed', [0.225 * R, 1.532, -0.282], {
       bevel: 0.006,
-      anim: { type: 'pulse', speed: 2.6, amp: 0.22, pivot: [0.195 * R, 1.51, -0.282] },
+      anim: { type: 'pulse', speed: 2.6, amp: 0.22, pivot: [0.215 * R, 1.51, -0.282] },
     }),
-    kitPlate('cig.heat', flameCore, 0.028, 'powerAmber', [0.205 * R, 1.524, -0.314], {
+    kitPlate('cig.heat', flameCore, 0.028, 'powerAmber', [0.225 * R, 1.524, -0.314], {
       outline: false,
-      anim: { type: 'pulse', speed: 3.6, amp: 0.28, phase: 0.35, pivot: [0.2 * R, 1.51, -0.314] },
+      anim: { type: 'pulse', speed: 3.6, amp: 0.28, phase: 0.35, pivot: [0.22 * R, 1.51, -0.314] },
     }),
-    kitBox('float.cig_spark', [0.032, 0.032, 0.026], 'powerAmber', [0.265 * R, 1.61, -0.305], {
+    kitBox('float.cig_spark', [0.032, 0.032, 0.026], 'powerAmber', [0.285 * R, 1.61, -0.305], {
       outline: false,
       rot: [0, 0, 0.45],
       anim: { type: 'bob', axis: 'y', speed: 2.4, amp: 0.024, phase: 0.15 },
     }),
-    kitPlate('float.smoke_0', cloudOutline(0.14, 0.098), 0.05, 'paper', [0.165 * R, 1.69, -0.26], {
+    kitPlate('float.smoke_0', cloudOutline(0.15, 0.105), 0.05, 'paper', [0.185 * R, 1.71, -0.26], {
       bevel: 0.01,
       anim: { type: 'bob', axis: 'y', speed: 1, amp: 0.024, phase: 0 },
     }),
-    kitPlate('float.smoke_1', cloudOutline(0.165, 0.115), 0.05, 'solder', [0.295 * R, 1.77, -0.22], {
+    kitPlate('float.smoke_1', cloudOutline(0.175, 0.12), 0.05, 'solder', [0.31 * R, 1.81, -0.22], {
       bevel: 0.01,
       anim: { type: 'bob', axis: 'y', speed: 1, amp: 0.028, phase: 0.25 },
     }),
-    kitPlate('float.smoke_2', cloudOutline(0.185, 0.125), 0.055, 'paper', [0.155 * R, 1.87, -0.25], {
+    kitPlate('float.smoke_2', cloudOutline(0.2, 0.135), 0.055, 'paper', [0.175 * R, 1.93, -0.25], {
       bevel: 0.012,
-      anim: { type: 'orbit', speed: 0.6, amp: 0.022, phase: 0.4, pivot: [0.155 * R, 1.87, -0.25] },
+      anim: { type: 'orbit', speed: 0.6, amp: 0.022, phase: 0.4, pivot: [0.175 * R, 1.93, -0.25] },
     }),
-    kitPlate('float.smoke_3', cloudOutline(0.21, 0.14), 0.055, 'solder', [0.305 * R, 1.96, -0.21], {
+    kitPlate('float.smoke_3', cloudOutline(0.225, 0.15), 0.055, 'solder', [0.32 * R, 2.04, -0.21], {
       bevel: 0.012,
       anim: { type: 'bob', axis: 'x', speed: 0.85, amp: 0.026, phase: 0.6 },
-    }),
-    kitPlate('float.smoke_4', cloudOutline(0.23, 0.15), 0.06, 'paper', [0.195 * R, 2.06, -0.24], {
-      bevel: 0.014,
-      anim: { type: 'orbit', speed: 0.55, amp: 0.026, phase: 0.75, pivot: [0.195 * R, 2.06, -0.24] },
     }),
   ];
 }
@@ -131,13 +130,13 @@ function cigarette(): PartSpec[] {
 function typingArms(typeSpeed: number): PartSpec[] {
   const hand = (name: string, x: number, phase: number): PartSpec => {
     const anim: AnimTag = { type: 'bob', axis: 'y', speed: typeSpeed, amp: 0.028, phase };
-    return kitBox(name, [0.13, 0.086, 0.12], 'skin', [x, 0.985, -0.22], { anim });
+    return kitBox(name, [0.13, 0.082, 0.12], 'skin', [x, 0.965, -0.24], { anim });
   };
   return [
-    kitBox('coder.arm_l', [0.15, 0.3, 0.17], 'silicon', [0.14 * L, 1.09, -0.145]),
-    kitBox('coder.arm_r', [0.15, 0.3, 0.17], 'silicon', [0.07 * R, 1.09, -0.145]),
-    hand('float.hand_l', 0.12 * L, 0),
-    hand('float.hand_r', 0.07 * R, 0.5),
+    kitBox('coder.arm_l', [0.15, 0.3, 0.17], 'silicon', [0.26 * L, 1.09, -0.155]),
+    kitBox('coder.arm_r', [0.15, 0.3, 0.17], 'silicon', [0.02 * L, 1.09, -0.155]),
+    hand('float.hand_l', 0.22 * L, 0),
+    hand('float.hand_r', 0.02 * L, 0.5),
   ];
 }
 

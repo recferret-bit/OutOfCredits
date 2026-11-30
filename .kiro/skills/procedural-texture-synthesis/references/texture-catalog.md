@@ -43,6 +43,10 @@ Source: `src/procgen/textures/surfaces.ts`.
 | `tex.coffee_brew` | 64x64 | surface, tiles | `gravyBrown` `copper` | Dark-roast coffee well ringed by golden crema and paper steam glints (`src/procgen/textures/decals.ts`). CPU/albedo base for `agent.antigravy` (`coffee_heat` shader). |
 | `tex.accretion_halo` | 64x64 | surface, tiles | `corruptMagenta` `corruptViolet` `voidPurple` `malwareEye` | Concentric relativistic planetary ring bands around an event-horizon core (`src/procgen/textures/decals.ts`). CPU/albedo base for `agent.gork` (`accretion_halo` shader). |
 | `tex.crt_code` | 64x64 | surface, tiles | `codecNavy` `codecSteel` | Clean dark recessed CRT monitor glass framing the `>_` prompt symbols without code lines (`src/procgen/textures/decals.ts`). CPU/albedo base for `agent.codec` (`crt_code` shader). |
+| `tex.book-css` | 64x128 | surface | `hoodie` | Hardcover book spine titled "CSS" for prop.bookshelf. |
+| `tex.book-docker` | 64x128 | surface | `pcbBlue` `plastic` | Hardcover book spine titled "DOCKER" for prop.bookshelf. |
+| `tex.book-cpp` | 64x128 | surface | `pcb` | Hardcover book spine titled "C++" for prop.bookshelf. |
+| `tex.book-unix` | 64x128 | surface | `pcbRed` | Hardcover book spine titled "UNIX" for prop.bookshelf. |
 
 Notes:
 

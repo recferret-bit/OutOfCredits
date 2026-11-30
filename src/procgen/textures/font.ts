@@ -35,11 +35,22 @@ export const TEX_GLYPH_W = 3;
 export const TEX_GLYPH_H = 5;
 export const TEX_KANA_COUNT = KANA.length;
 
-function stamp(buf: PixelBuffer, bits: string, x: number, y: number, hex: number, scale: number): void {
+function stamp(
+  buf: PixelBuffer,
+  bits: string,
+  x: number,
+  y: number,
+  hex: number,
+  scaleX: number,
+  scaleY = scaleX,
+  vertical = false,
+): void {
   for (let r = 0; r < TEX_GLYPH_H; r++) {
     for (let c = 0; c < TEX_GLYPH_W; c++) {
       if (bits[r * TEX_GLYPH_W + c] !== '1') continue;
-      for (let j = 0; j < scale; j++) for (let i = 0; i < scale; i++) setPixel(buf, x + c * scale + i, y + r * scale + j, hex);
+      const px = x + (vertical ? TEX_GLYPH_H - 1 - r : c) * scaleX;
+      const py = y + (vertical ? c : r) * scaleY;
+      for (let j = 0; j < scaleY; j++) for (let i = 0; i < scaleX; i++) setPixel(buf, px + i, py + j, hex);
     }
   }
 }
@@ -47,6 +58,11 @@ function stamp(buf: PixelBuffer, bits: string, x: number, y: number, hex: number
 /** Width in pixels of `text` drawn by texText at `scale` (3 px glyph + 1 px gap, times scale). */
 export function texTextWidth(text: string, scale = 1): number {
   return text.length === 0 ? 0 : (text.length * (TEX_GLYPH_W + 1) - 1) * scale;
+}
+
+/** Height in pixels of vertical `text` drawn by texTextVertical at `scaleY` (3 px glyph + 1 px gap along spine, times scaleY). */
+export function texTextVerticalHeight(text: string, scaleY = 1): number {
+  return texTextWidth(text, scaleY);
 }
 
 /** Draw text with its top-left corner at (x, y). Lower case maps to capitals, unknown characters to a blank. Returns the width drawn. */
@@ -57,6 +73,24 @@ export function texText(buf: PixelBuffer, text: string, x: number, y: number, he
     cx += (TEX_GLYPH_W + 1) * scale;
   }
   return texTextWidth(text, scale);
+}
+
+/** Draw text rotated 90 degrees clockwise (reading top-to-bottom along a vertical spine) with its top-left corner at (x, y). */
+export function texTextVertical(
+  buf: PixelBuffer,
+  text: string,
+  x: number,
+  y: number,
+  hex: number,
+  scaleX = 1,
+  scaleY = scaleX,
+): number {
+  let cy = y;
+  for (const ch of text.toUpperCase()) {
+    stamp(buf, ROWS[ch] ?? ROWS[' ']!, x, cy, hex, scaleX, scaleY, true);
+    cy += (TEX_GLYPH_W + 1) * scaleY;
+  }
+  return texTextVerticalHeight(text, scaleY);
 }
 
 /** Draw katakana-like mark `index` (wraps around TEX_KANA_COUNT) with its top-left corner at (x, y). */

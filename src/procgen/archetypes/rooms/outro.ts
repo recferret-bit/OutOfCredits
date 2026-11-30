@@ -17,12 +17,36 @@ export function buildOutro(seed: number): ModelSpec {
 
   // The window: dawn. Above head height, over the screen-right half where he stands.
   const wx = -1.6, wy = 3.55, ww = 2.3, wh = 1.7;
+  const sx = wx - 0.48, sy = wy - wh / 2 + 0.02;
   b.plaque('window-sky', [ww, wh, 0.04], 'lantern', [wx, wy]);
-  const sun: Vec2[] = [];
-  for (let i = 0; i <= 10; i++) sun.push([round(Math.cos((i / 10) * Math.PI) * 0.55), round(Math.sin((i / 10) * Math.PI) * 0.55)]);
-  b.relief('sun', sun, 0.06, 'hoodie', [wx - 0.45, wy - wh / 2], {
+  const rays: ReadonlyArray<readonly [number, number, number]> = [
+    [0.34, 0.55, 0.95],
+    [0.78, 0.55, 0.98],
+    [1.24, 0.55, 0.96],
+    [1.72, 0.55, 0.92],
+    [2.28, 0.53, 0.78],
+  ];
+  rays.forEach(([ang, r0, r1], i) => {
+    const spread = 0.11;
+    const cx = round(sx + ((r0 + r1) * 0.5) * Math.cos(ang));
+    const cy = round(sy + ((r0 + r1) * 0.5) * Math.sin(ang));
+    const ray: Vec2[] = [
+      [round(sx + r0 * Math.cos(ang - spread) - cx), round(sy + r0 * Math.sin(ang - spread) - cy)],
+      [round(sx + r1 * Math.cos(ang - spread * 0.35) - cx), round(sy + r1 * Math.sin(ang - spread * 0.35) - cy)],
+      [round(sx + r1 * Math.cos(ang + spread * 0.35) - cx), round(sy + r1 * Math.sin(ang + spread * 0.35) - cy)],
+      [round(sx + r0 * Math.cos(ang + spread) - cx), round(sy + r0 * Math.sin(ang + spread) - cy)],
+    ];
+    b.relief('sun-ray', ray, 0.052, 'hoodie', [cx, cy], {
+      outline: false,
+      anim: { type: 'pulse', speed: 0.75, amp: 0.22, phase: round(i * 0.2), pivot: [round(sx), round(sy), onWall(0.052)] },
+    });
+  });
+  const sun: Vec2[] = [[0.52, -0.09]];
+  for (let i = 0; i <= 10; i++) sun.push([round(Math.cos((i / 10) * Math.PI) * 0.52), round(Math.sin((i / 10) * Math.PI) * 0.52)]);
+  sun.push([-0.52, -0.09]);
+  b.relief('sun', sun, 0.064, 'hoodie', [sx, sy], {
     outline: false,
-    anim: { type: 'bob', axis: 'y', speed: 0.03, amp: 0.06 },
+    anim: { type: 'bob', axis: 'y', speed: 0.45, amp: 0.065 },
   });
   windowFrame(b, wx, wy, ww, wh);
 

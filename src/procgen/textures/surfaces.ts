@@ -1,6 +1,6 @@
-import { INK, PAPER } from '../core/palette.js';
+import { INK, PAPER, type ZoneId } from '../core/palette.js';
 import type { PixelBuffer } from '../core/types.js';
-import { texHexByte, texKana, texText, texTextWidth } from './font.js';
+import { TEX_GLYPH_H, texHexByte, texKana, texText, texTextVertical, texTextVerticalHeight, texTextWidth } from './font.js';
 import { drawPcb, PCB_SURFACE_TEXTURES, surface } from './surfaces-pcb.js';
 import {
   texCellNoise, texColor as C, texCrosshatch, texDisc, texFrame, texGet, texHalftone, texNew, texNoiseField,
@@ -262,7 +262,60 @@ const deckPlate = surface('tex.deck-plate', 'Dark deck plate', ['silicon', 'rubb
     return buf;
   });
 
+interface BookSpineOpts {
+  id: string;
+  label: string;
+  title: string;
+  zones: readonly ZoneId[];
+  cover: number;
+  shade: number;
+  band: number;
+  text: number;
+  scaleX: number;
+  scaleY: number;
+}
+
+function bookSpine(o: BookSpineOpts): TexEntry {
+  return {
+    id: o.id,
+    label: o.label,
+    usage: 'surface',
+    tileable: false,
+    staticLayout: true,
+    zones: o.zones,
+    purpose: `Hardcover book spine titled "${o.title}" for prop.bookshelf.`,
+    build: () => {
+      const buf = texNew(64, 128, o.cover);
+      texRect(buf, 0, 0, 4, 128, o.shade);
+      texRect(buf, 4, 6, 60, 6, o.band);
+      texRect(buf, 4, 116, 60, 6, o.band);
+      const tx = (4 + Math.floor((60 - TEX_GLYPH_H * o.scaleX) / 2)) & ~1;
+      const ty = Math.floor((128 - texTextVerticalHeight(o.title, o.scaleY)) / 2) & ~1;
+      texTextVertical(buf, o.title, tx, ty, o.text, o.scaleX, o.scaleY);
+      return buf;
+    },
+  };
+}
+
+const bookCss = bookSpine({
+  id: 'tex.book-css', label: 'Book spine: CSS', title: 'CSS', zones: ['hoodie'],
+  cover: C('hoodie'), shade: C('hoodie', 1), band: PAPER, text: INK, scaleX: 7, scaleY: 7,
+});
+const bookDocker = bookSpine({
+  id: 'tex.book-docker', label: 'Book spine: DOCKER', title: 'DOCKER', zones: ['pcbBlue', 'plastic'],
+  cover: PAPER, shade: C('plastic', 1), band: C('pcbBlue'), text: INK, scaleX: 6, scaleY: 4,
+});
+const bookCpp = bookSpine({
+  id: 'tex.book-cpp', label: 'Book spine: C++', title: 'C++', zones: ['pcb'],
+  cover: C('pcb'), shade: C('pcb', 1), band: PAPER, text: PAPER, scaleX: 7, scaleY: 7,
+});
+const bookUnix = bookSpine({
+  id: 'tex.book-unix', label: 'Book spine: UNIX', title: 'UNIX', zones: ['pcbRed'],
+  cover: C('pcbRed'), shade: C('pcbRed', 1), band: PAPER, text: PAPER, scaleX: 6, scaleY: 5,
+});
+
 export const SURFACE_TEXTURES: readonly TexEntry[] = [
   pcbTraces, ...PCB_SURFACE_TEXTURES, heatsinkFins, chipLabel, cautionStripes, paperLines, crosshatch, halftone, glyphRain,
   hexDump, ribbonCable, platter, corruption, ice, stone, grille, deckPlate,
+  bookCss, bookDocker, bookCpp, bookUnix,
 ];

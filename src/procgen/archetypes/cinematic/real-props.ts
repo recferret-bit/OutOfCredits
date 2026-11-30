@@ -1,6 +1,6 @@
 import { ModelCatalog } from '../../core/catalog.js';
 import type { ModelSpec, PartSpec } from '../../core/types.js';
-import { kitBox } from '../../kit/greebles.js';
+import { kitBox, kitPlate, outlineStroke } from '../../kit/greebles.js';
 
 // ---------------------------------------------------------------- prop.coffee_mug
 
@@ -8,9 +8,22 @@ function buildCoffeeMug(_seed: number): ModelSpec {
   // Proportions stay <= 0.6 depth/major ratio while scaling smoothly on desk tops.
   const parts: PartSpec[] = [
     { name: 'cup', shape: { kind: 'cylinder', rTop: 0.095, rBottom: 0.088, height: 0.34, sides: 12 }, zone: 'paper', pos: [0, 0.17, 0] },
-    { name: 'coffee', shape: { kind: 'cylinder', rTop: 0.078, rBottom: 0.078, height: 0.04, sides: 10 }, zone: 'hair', pos: [0, 0.33, 0], outline: false },
+    {
+      name: 'coffee',
+      shape: { kind: 'cylinder', rTop: 0.078, rBottom: 0.078, height: 0.04, sides: 10 },
+      zone: 'hair',
+      pos: [0, 0.33, 0],
+      outline: false,
+      shader: 'coffee_heat',
+    },
     { name: 'handle', shape: { kind: 'torus', radius: 0.09, tube: 0.026 }, zone: 'paper', pos: [-0.085, 0.18, 0] },
     kitBox('band', [0.195, 0.055, 0.06], 'hoodie', [0, 0.11, -0.07]),
+    kitPlate('floatSteam0', outlineStroke([[0, -0.085], [0.022, -0.025], [-0.018, 0.03], [0.014, 0.085]], 0.042), 0.035, 'paper', [0.052, 0.47, -0.02], {
+      anim: { type: 'bob', axis: 'y', amp: 0.032, speed: 0.85, phase: 0 },
+    }),
+    kitPlate('floatSteam1', outlineStroke([[0, -0.075], [0.02, -0.022], [-0.018, 0.025], [0.012, 0.075]], 0.04), 0.035, 'paper', [-0.052, 0.51, -0.015], {
+      anim: { type: 'bob', axis: 'y', amp: 0.028, speed: 0.85, phase: 0.5 },
+    }),
   ];
   return { id: 'prop.coffee_mug', category: 'prop', label: 'Coffee mug', parts, sockets: { fx: [0, 0.17, -0.1] }, tags: ['real-world'] };
 }
@@ -52,24 +65,21 @@ function buildPcTower(_seed: number): ModelSpec {
 // ---------------------------------------------------------------- prop.bookshelf
 
 function buildBookshelf(_seed: number): ModelSpec {
-  const books: Array<readonly ['denim' | 'hoodie' | 'paper' | 'plastic' | 'skin', number]> = [
-    ['hoodie', 0.46],
-    ['paper', 0.4],
-    ['denim', 0.52],
-    ['plastic', 0.38],
-    ['hoodie', 0.44],
-    ['denim', 0.48],
+  const books: Array<readonly ['hoodie' | 'paper' | 'pcb' | 'pcbRed', number, number, string]> = [
+    ['hoodie', 0.62, 0.54, 'tex.book-css'],
+    ['paper', 0.66, 0.18, 'tex.book-docker'],
+    ['pcb', 0.64, -0.18, 'tex.book-cpp'],
+    ['pcbRed', 0.58, -0.54, 'tex.book-unix'],
   ];
   const cy = 0.2;
   const parts: PartSpec[] = [
     kitBox('shelf', [1.72, 0.12, 0.3], 'hair', [0, cy, 0]),
-    kitBox('backboard', [1.62, 0.22, 0.05], 'hair', [0, cy + 0.16, 0.12]),
+    kitBox('backboard', [1.66, 0.52, 0.05], 'hair', [0, cy + 0.31, 0.12]),
     kitBox('bracket.l', [0.1, 0.18, 0.22], 'hair', [0.64, 0.09, 0.02]),
     kitBox('bracket.r', [0.1, 0.18, 0.22], 'hair', [-0.64, 0.09, 0.02]),
   ];
-  books.forEach(([zoneId, bh], i) => {
-    const bx = 0.52 - i * 0.2;
-    parts.push(kitBox(`book.${i}`, [0.17, bh, 0.22], zoneId, [bx, cy + 0.055 + bh / 2, -0.01]));
+  books.forEach(([zoneId, bh, bx, texture], i) => {
+    parts.push(kitBox(`book.${i}`, [0.32, bh, 0.22], zoneId, [bx, cy + 0.055 + bh / 2, -0.01], { texture }));
   });
   return { id: 'prop.bookshelf', category: 'prop', label: 'Bookshelf', parts, sockets: { fx: [0, cy + 0.3, -0.15] }, tags: ['hover', 'wall', 'real-world'] };
 }

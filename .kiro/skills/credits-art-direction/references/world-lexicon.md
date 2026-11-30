@@ -110,10 +110,10 @@ Every door has a metal or plastic shell, visible contacts, a status LED part nam
 | `prop.bat_flying` |  | Side / 3/4 swooping cartoon Halloween bat with oversized pointed ears, upturned snout silhouette, glowing `powerAmber` 3/4 eyes lined in `ink`, and two-part 12 fps 3-scallop wings (`hover`, stage flock decoration) |
 | `npc.kiro_ghost` |  | `kiro.d`: self-hosted Ghost companion (`localhost` `.gguf` daemon). Swooshing `paper`-white Kiro sheet ghost with a trailing screen-left tail, two rounded bottom hem lobes, and two sleek vertical `ink` oval eyes looking screen-right |
 | `npc.greybeard_rig` |  | Old Bearded Coder (`dad.tty`): the vibecoder's human father hunched at a Matrix CRT and server tower rig, taller than the vibecoder, warm `skin` face and bare hands, chest-length `paper` beard, phosphor terminal glasses, and a cigarette burning hot (`lockRed` + `powerAmber` flame) with rising comic smoke clouds |
+| `npc.kiro_cat` |  | Kiro: the vibecoder's real-world `paper`-white housecat (`ink` outlines, pointed ears with `copper` inner ear accents, dark `ink` oval eyes, `copper` nose, whiskers, orange `hoodie` collar with `gold` bell, four `legWalk` paws, and a swinging `paper`-white tail; tagged `real-world`) |
 
 ## Rooms
 
-`room.<kind>`, where kind is a `RoomKind` from `src/contracts/room-view.ts`:
-`desk` `attic` `crypt_entrance` `crypt_hall` `chasm` `cell` `lab_hall` `catwalk` `furnace` `core` `outro`.
+`room.<kind>`, where kind is a `RoomKind` from `src/contracts/room-view.ts` (`desk` `attic` `crypt_entrance` `crypt_hall` `chasm` `cell` `lab_hall` `catwalk` `furnace` `core` `outro`) plus cinematic sets `room.intro` (desk at night) and `room.datacenter` (cold-aisle cloud AI server hall with `tex.deck-plate` floor grates, `pcbBlack` / `silicon` rack wing monoliths, overhead `heatsink` cable tray comb, chilled `copper`/`solder` coolant manifolds, and blinking signal status LEDs).
 A room is a shallow stage: back wall, floor strip, and props pushed to the edges. The middle band
 where actors stand (design x from −1.15 to 4.9, feet at y = 0) stays clear and dark.
