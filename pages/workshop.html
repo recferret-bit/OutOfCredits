@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#140f12" />
+    <meta name="description" content="Equip persistent ~/.bashrc Rig Perks with Silicon Scrap and study the Command Grimoire and Malware Dossier in Out Of Credits." />
+    <title>Out Of Credits — Workshop</title>
+    <link rel="preload" href="/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23140f12'/%3E%3Crect x='2' y='3' width='12' height='9' fill='%23ffd166'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%23140f12'/%3E%3Crect x='7' y='9' width='5' height='1' fill='%23ff6a13'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/hub/app.ts"></script>
+  </head>
+  <body>
+    <header id="hub-header" class="hub-header-wrap"></header>
+
+    <main class="hub-shell">
+      <div class="section-head" id="metagame-deck">
+        <h1 id="main-heading">Workshop</h1>
+        <span id="scrap-counter-pill" class="scrap-pill" title="Silicon Scrap earned from clearing sectors and Chaos Contracts">0 SILICON SCRAP</span>
+      </div>
+
+      <div class="section-head">
+        <h2>~/.bashrc Rig Perks</h2>
+        <span id="metagame-summary">Persistent ~/.bashrc perks &amp; field manuals</span>
+      </div>
+
+      <section id="workshop-rack" class="workshop-grid" aria-label="Rig Perks Workshop"></section>
+
+      <section class="binder-panel" aria-label="Grimoire and Bestiary Binder">
+        <div class="binder-tabs">
+          <button type="button" id="tab-grimoire" class="comic-btn teal">De-Vibed Command Grimoire</button>
+          <button type="button" id="tab-bestiary" class="comic-btn paper">Hardware Spirit &amp; Malware Dossier</button>
+        </div>
+        <div id="binder-content" class="binder-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

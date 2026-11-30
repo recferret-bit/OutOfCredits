@@ -5,11 +5,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Tab switching is instant: once the pages are fetched a click swaps the content in the same task, with no page load. */
 export async function verifyTabSwitching(evalJs, cdp = null) {
-  await evalJs(`new Promise((ok) => { const t = setInterval(() => { if (performance.getEntriesByType('resource').filter((r) => /\\/(desktop|achievements)\\.html$|\\/$/.test(new URL(r.name).pathname)).length >= 3) { clearInterval(t); ok(true); } }, 50); setTimeout(() => ok(false), 4000); })`);
+  await evalJs(`new Promise((ok) => { const t = setInterval(() => { if (performance.getEntriesByType('resource').filter((r) => /\\/(desktop|achievements|chapters|workshop)\\.html$|\\/$/.test(new URL(r.name).pathname)).length >= 5) { clearInterval(t); ok(true); } }, 50); setTimeout(() => ok(false), 4000); })`);
   await evalJs(`(() => { window.__alive = 'same document'; window.__headerNode = document.querySelector('#hub-header .hub-nav'); })()`);
   const steps = [
     ['/achievements.html', '.trophy-card'],
     ['/desktop.html', '.os-card, main article'],
+    ['/chapters.html', '#level-grid .level-card'],
+    ['/workshop.html', '#workshop-rack .perk-card'],
     ['/', '#hero-telemetry-strip .telemetry-chip'],
     ['/comix.html', '.comix-tile'],
   ];

@@ -68,13 +68,67 @@ await withProcgen(async (tiles) => {
 }, '/src/hub/comix-tiles.ts');
 
 await withProcgen(async (tabs) => {
-  await test('the header table: six items, three tabs with their own pages, Steam as the action', () => {
+  await test('the header table: seven items, five tabs with their own pages, Steam as the action', () => {
     const items = tabs.hubItems();
-    assert.deepEqual(items.map((i) => i.id), ['play', 'steam', 'desktop', 'achievements', 'comix', 'chapters']);
-    assert.deepEqual(items.filter((i) => i.kind === 'tab').map((i) => [i.tab, i.href]), [['desktop', '/desktop.html'], ['achievements', '/achievements.html'], ['comix', '/comix.html']]);
+    assert.deepEqual(items.map((i) => i.id), ['play', 'steam', 'desktop', 'achievements', 'comix', 'chapters', 'workshop']);
+    assert.deepEqual(
+      items.filter((i) => i.kind === 'tab').map((i) => [i.tab, i.href]),
+      [
+        ['desktop', '/desktop.html'],
+        ['achievements', '/achievements.html'],
+        ['comix', '/comix.html'],
+        ['chapters', '/chapters.html'],
+        ['workshop', '/workshop.html'],
+      ],
+    );
     assert.equal(items.find((i) => i.kind === 'steam').href, '/?wishlist=1');
     assert.equal(items.find((i) => i.id === 'chapters').href, '/chapters.html');
+    assert.equal(items.find((i) => i.id === 'workshop').href, '/workshop.html');
     assert.match(items.find((i) => i.id === 'play').href, /^\/play\/[^/]+$/);
+  });
+
+  await test('resolveHubTarget keeps deep links and redirects legacy /chapters.html params', () => {
+    const parse = (raw) => new URL(raw, 'http://localhost');
+    assert.deepEqual(tabs.resolveHubTarget(parse('/chapters.html?level=l2&chaos=1')), {
+      tab: 'chapters',
+      search: '?level=l2&chaos=1',
+      hash: '',
+    });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/workshop.html?tab=bestiary')), {
+      tab: 'workshop',
+      search: '?tab=bestiary',
+      hash: '',
+    });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/chapters.html?tab=achievements')), {
+      tab: 'achievements',
+      search: '',
+      hash: '',
+    });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/chapters.html?tab=grimoire')), {
+      tab: 'workshop',
+      search: '',
+      hash: '',
+    });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/chapters.html?tab=bestiary#metagame-deck')), {
+      tab: 'workshop',
+      search: '?tab=bestiary',
+      hash: '#metagame-deck',
+    });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/chapters.html#metagame-deck')), {
+      tab: 'workshop',
+      search: '',
+      hash: '#metagame-deck',
+    });
+    assert.equal(tabs.resolveHubTarget(parse('/manual.html')), null);
+    assert.deepEqual(tabs.resolveHubTarget(parse('/desktop.html'), false), { tab: 'desktop', search: '', hash: '' });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/desktop.html'), true), { tab: 'home', search: '', hash: '' });
+  });
+
+  await test('Tauri desktop omits the Desktop Builds header tab while web keeps it', () => {
+    const tauriItems = tabs.hubItems(true);
+    assert.deepEqual(tauriItems.map((i) => i.id), ['play', 'steam', 'achievements', 'comix', 'chapters', 'workshop']);
+    assert.equal(tauriItems.some((i) => i.id === 'desktop'), false);
+    assert.equal(tabs.hubItems(false).some((i) => i.id === 'desktop'), true);
   });
 }, '/src/hub/tabs.ts');
 

@@ -430,6 +430,7 @@ try {
   const permCues = await cues();
   check(permCues.includes('sfx/perm_denied') && permCues.includes('sfx/cmd_fail'), `Chapter locked cat emits perm_denied + cmd_fail (${JSON.stringify(permCues)})`);
 
+  await $('document.querySelector(\'#dev-inspector [data-grant="laptop"]\')?.click()');
   for (const [label, cmd, cue] of [
     ['kiro inspect 000 file', 'kiro inspect locktest.txt', 'sfx/perm_denied'],
     ['sed -i read-only file', "chmod 444 locktest.txt && sed -i 's/x/y/' locktest.txt", 'sfx/perm_denied'],
@@ -612,8 +613,8 @@ try {
   await sleep(450); // clear 400ms keyboard skip grace window
   await clearSpy();
   await pressKey('Escape', 'Escape', 27);
-  await waitCue('music/battle_loop', 800);
-  check((await cues()).includes('music/battle_loop'), 'Dev Inspector Play intro Esc skip restores active bed immediately');
+  await waitCue('music/floor_maze', 800);
+  check((await cues()).includes('music/floor_maze'), 'Dev Inspector Play intro Esc skip restores active bed immediately');
   await sleep(850); // let POWER_ON_MS (760ms) finish clearing 'cinematic' before Esc menu check
 
   // Esc menu Restart confirm plays level_restart ONCE (no duplicate from play/menu.ts + session.restartFloor())
@@ -697,16 +698,24 @@ try {
     `Hub SPA -> Home keeps title_theme (${JSON.stringify({ cues: homeTabCues, active: homeActive })})`,
   );
 
-  // 5. /chapters.html clicks + Chaos + Bestiary + Achievements binder export/import + Workshop perk click
+  // 5. /chapters.html + /workshop.html keep music/title_theme and emit level/chaos/binder/perk SFX
   await browser.open(`${base}/chapters.html`);
   await browser.waitFor("!!document.querySelector('#dossier-chaos')", 15000, 'chapters page');
-  await waitCue('music/level_select', 5000);
+  await waitCue('music/title_theme', 5000);
   await checkClickCue('Chapters Chaos checkbox', '#dossier-chaos', 'sfx/menu_move');
-  await checkClickCue('Chapters Bestiary tab', '#tab-bestiary', 'sfx/menu_move');
-  await checkClickCue('Chapters Achievements tab', '#tab-achievements', 'sfx/menu_move');
-  await browser.waitFor("!!document.querySelector('#chapters-export-save-btn')", 4000, 'chapters export btn');
-  const chExpCues = await checkClickCue('Chapters Export save button', '#chapters-export-save-btn', 'sfx/cmd_ok');
-  check(!chExpCues.includes('sfx/menu_move'), `Chapters export plays cmd_ok without menu_move (${JSON.stringify(chExpCues)})`);
+  await checkClickCue('Chapters Level card switch', '.level-card:not(.active)', 'sfx/menu_move');
+
+  await browser.open(`${base}/workshop.html`);
+  await browser.waitFor("!!document.querySelector('#tab-bestiary')", 15000, 'workshop page');
+  await waitCue('music/title_theme', 5000);
+  await checkClickCue('Workshop Bestiary tab', '#tab-bestiary', 'sfx/menu_move');
+  if (await $('!!document.querySelector(".perk-action-btn")')) {
+    await clearSpy();
+    await realClick('.perk-action-btn', 400);
+    const perkCues = await cues();
+    check(perkCues.some((c) => c === 'sfx/cmd_fail' || c === 'sfx/cmd_ok' || c === 'sfx/achievement'), `Workshop perk click plays outcome SFX (${JSON.stringify(perkCues)})`);
+  }
+
   const simImport = async (sel, content, expected) => {
     await clearSpy();
     await $(`(() => {
@@ -719,15 +728,6 @@ try {
     await waitCue(expected, 4000);
     check((await cues()).includes(expected), `${sel} import emits ${expected} (${JSON.stringify(await cues())})`);
   };
-  await simImport('#chapters-import-save-input', '{bad-json', 'sfx/cmd_fail');
-  await simImport('#chapters-import-save-input', '{"format":"out-of-credits-save","version":1}', 'sfx/cmd_ok');
-  await checkClickCue('Chapters Level card switch', '.level-card:not(.active)', 'sfx/menu_move');
-  if (await $('!!document.querySelector(".perk-action-btn")')) {
-    await clearSpy();
-    await realClick('.perk-action-btn', 400);
-    const perkCues = await cues();
-    check(perkCues.some((c) => c === 'sfx/cmd_fail' || c === 'sfx/cmd_ok' || c === 'sfx/achievement'), `Workshop perk click plays outcome SFX (${JSON.stringify(perkCues)})`);
-  }
 
   // 5b. Direct /achievements.html (export/import save, file input guard), /desktop.html, and persisted readSoundPref mute
   await browser.open(`${base}/achievements.html`);

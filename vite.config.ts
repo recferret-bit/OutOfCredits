@@ -58,7 +58,7 @@ export default defineConfig(({ command }) => {
         transformIndexHtml: {
           order: 'post',
           handler: (html, ctx) =>
-            /^\/(index|desktop|achievements|comix|chapters)\.html$/.test(ctx.path)
+            /^\/(index|desktop|achievements|comix|chapters|workshop)\.html$/.test(ctx.path)
               ? html.replace(/<script type="module"/g, '<script type="module" blocking="render"')
               : html,
         },
@@ -77,6 +77,7 @@ export default defineConfig(({ command }) => {
           hub: pages('hub.html'),
           play: pages('play.html'),
           chapters: pages('chapters.html'),
+          workshop: pages('workshop.html'),
           comic: pages('comic.html'),
           comix: pages('comix.html'),
           achievements: pages('achievements.html'),

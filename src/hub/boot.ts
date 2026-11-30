@@ -15,12 +15,14 @@ import type { HubTabId } from './tabs.js';
  * First thing every hub page does: the header, the Steam waitlist dialog (the header's Steam button opens it on every
  * page), then the waitlist wiring and desktop link handling. A saved pass redraws the current page.
  */
-/** One bed for the whole landing: Home, Desktop, Achievements and Comix. */
+/** One bed for the whole landing: Home, Desktop, Achievements, Comix, Current Chapter and Workshop. */
 const HUB_BED: Record<HubTabId, MusicSurface> = {
   home: 'title',
   desktop: 'title',
   achievements: 'title',
   comix: 'title',
+  chapters: 'title',
+  workshop: 'title',
 };
 
 let hubAudio: PageAudio | null = null;

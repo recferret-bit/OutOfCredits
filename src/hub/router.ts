@@ -1,19 +1,29 @@
+import { isTauriDesktop } from '../chapters/steam-bridge.js';
 import { clearRefresh, setHubMusic } from './boot.js';
-import { mount as mountAchievements } from './page-achievements.js';
-import { mount as mountComix } from './page-comix.js';
-import { mount as mountDesktop } from './page-desktop.js';
 import { mount as mountHome } from './hub.js';
 import { markCurrentTab } from './nav.js';
-import { TAB_PATHS, tabOfPath, type HubTabId } from './tabs.js';
+import { mount as mountAchievements } from './page-achievements.js';
+import { mount as mountChapters } from './page-chapters.js';
+import { mount as mountComix } from './page-comix.js';
+import { mount as mountDesktop } from './page-desktop.js';
+import { mount as mountWorkshop } from './page-workshop.js';
+import { resolveHubTarget, TAB_PATHS, type HubTabId, type HubTarget } from './tabs.js';
 import { syncSteamCtaLabels } from './waitlist.js';
 
 /**
- * Tab switching without a page load. The four hub pages share one header and one script. Once the first page is up,
- * the other three pages are fetched and kept; a click on a tab swaps the page content in place (the header and the
+ * Tab switching without a page load. The six hub pages share one header and one script. Once the first page is up,
+ * the other five pages are fetched and kept; a click on a tab swaps the page content in place (the header and the
  * waitlist dialog never move), updates the URL and mounts the new page. Anything that goes wrong falls back to a normal
- * navigation. Spec: .kiro/specs/landing-tabs/.
+ * navigation. Specs: .kiro/specs/landing-tabs/, .kiro/specs/landing-chapters-workshop/.
  */
-const MOUNT: Record<HubTabId, () => void> = { home: mountHome, desktop: mountDesktop, achievements: mountAchievements, comix: mountComix };
+const MOUNT: Record<HubTabId, () => void> = {
+  home: mountHome,
+  desktop: mountDesktop,
+  achievements: mountAchievements,
+  comix: mountComix,
+  chapters: mountChapters,
+  workshop: mountWorkshop,
+};
 /** The parts of a hub page that change from tab to tab: everything in `<body>` after the header. */
 const CONTENT = 'body > main, body > footer.hub-footer-wrap';
 
@@ -21,6 +31,25 @@ const pages = new Map<HubTabId, Document>();
 let current: HubTabId;
 /** The newest switch; an older one still waiting for its page gives up. */
 let latest = 0;
+
+function targetHref(target: HubTarget): string {
+  return `${TAB_PATHS[target.tab]}${target.search}${target.hash}`;
+}
+
+function scrollToHashOrTop(hash: string): void {
+  if (hash.length > 1) {
+    try {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    } catch {
+      /* ignore malformed hash */
+    }
+  }
+  window.scrollTo(0, 0);
+}
 
 async function fetchPage(tab: HubTabId): Promise<Document> {
   const cached = pages.get(tab);
@@ -45,44 +74,61 @@ function swapContent(doc: Document): void {
   if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description);
 }
 
-function show(tab: HubTabId, doc: Document): void {
+function show(target: HubTarget, doc: Document): void {
   clearRefresh();
   swapContent(doc);
-  markCurrentTab(tab);
-  current = tab;
-  setHubMusic(tab);
+  markCurrentTab(target.tab);
+  current = target.tab;
+  setHubMusic(target.tab);
   syncSteamCtaLabels();
-  window.scrollTo(0, 0);
-  MOUNT[tab]();
+  MOUNT[target.tab]();
+  scrollToHashOrTop(target.hash);
 }
 
-/** Switch to a tab. Instant when its page is already fetched; a failure becomes a normal navigation. */
-async function go(tab: HubTabId, push: boolean): Promise<void> {
+/** Switch to a tab target. Instant when its page is already fetched; a failure becomes a normal navigation. */
+async function go(target: HubTarget, push: boolean): Promise<void> {
   const mine = ++latest;
-  if (tab === current) return;
+  const href = targetHref(target);
+  if (target.tab === current) {
+    if (push && href === `${location.pathname}${location.search}${location.hash}`) return;
+    if (push) history.pushState(null, '', href);
+    clearRefresh();
+    MOUNT[current]();
+    scrollToHashOrTop(target.hash);
+    return;
+  }
   try {
-    const doc = pages.get(tab) ?? (await fetchPage(tab));
+    const doc = pages.get(target.tab) ?? (await fetchPage(target.tab));
     if (mine !== latest) return;
-    if (push) history.pushState(null, '', TAB_PATHS[tab]);
-    show(tab, doc);
+    if (push) history.pushState(null, '', href);
+    show(target, doc);
   } catch {
-    location.assign(TAB_PATHS[tab]);
+    location.assign(href);
   }
 }
 
-/** The tab a plain left click on this link opens, or null when the browser should handle it. */
-function tabOfClick(ev: MouseEvent): HubTabId | null {
+/** The hub target a plain left click on this link opens, or null when the browser should handle it. */
+function targetOfClick(ev: MouseEvent): HubTarget | null {
   if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return null;
   const a = ev.target instanceof Element ? ev.target.closest('a[href]') : null;
   if (!a || (a.getAttribute('target') ?? '_self') !== '_self' || a.hasAttribute('download')) return null;
-  const url = new URL(a.getAttribute('href') ?? '', location.href);
-  return url.origin === location.origin && !url.search && !url.hash ? tabOfPath(url.pathname) : null;
+  const raw = a.getAttribute('href') ?? '';
+  if (!raw || raw.startsWith('#')) return null;
+  const url = new URL(raw, location.href);
+  if (url.origin !== location.origin) return null;
+  if (url.pathname === location.pathname && url.search === location.search && url.hash) return null;
+  if (url.pathname === '/' && url.search) return null;
+  return resolveHubTarget(url);
 }
 
 /** Fetch every page in the background once the first one is drawn (the one on screen too: it is a tab to come back to). */
 function preloadAll(): void {
   const run = (): void => {
-    for (const tab of Object.keys(TAB_PATHS) as HubTabId[]) void fetchPage(tab).catch(() => {});
+    const tauri = isTauriDesktop();
+    for (const tab of Object.keys(TAB_PATHS) as HubTabId[]) {
+      if (tab === 'desktop' && tauri) continue;
+      void fetchPage(tab).catch(() => {});
+    }
   };
   if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
   else setTimeout(run, 200);
@@ -91,17 +137,28 @@ function preloadAll(): void {
 /** Mount the page already in the document and take over the tab links. */
 export function startHubRouter(first: HubTabId): void {
   current = first;
-  MOUNT[first]();
+  const initial = resolveHubTarget(location);
+  if (initial && initial.tab !== first) {
+    history.replaceState(null, '', targetHref(initial));
+    void go(initial, false);
+  } else {
+    MOUNT[first]();
+    if (location.hash) scrollToHashOrTop(location.hash);
+  }
   document.addEventListener('click', (ev) => {
-    const tab = tabOfClick(ev);
-    if (!tab) return;
+    const target = targetOfClick(ev);
+    if (!target) return;
     ev.preventDefault();
-    void go(tab, true);
+    void go(target, true);
   });
   window.addEventListener('popstate', () => {
-    const tab = tabOfPath(location.pathname);
-    if (tab) void go(tab, false);
-    else location.reload();
+    const target = resolveHubTarget(location);
+    if (target) {
+      if (location.pathname !== TAB_PATHS[target.tab]) history.replaceState(null, '', targetHref(target));
+      void go(target, false);
+    } else {
+      location.reload();
+    }
   });
   preloadAll();
 }
