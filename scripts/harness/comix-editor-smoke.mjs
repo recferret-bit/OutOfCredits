@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Drives the Comix Editor (/comix-editor) in headless Chrome and verifies the full connected workflow:
-//   1. Loads intro (3 pages) and outro (2 pages) with writable dev API
+//   1. Loads intro (3 pages) and outro (4 pages) with writable dev API
 //   2. Opens every Comix tab and every Page tab with zero console/page errors
 //   3. Clicks a panel in the 2D Page Layout Mini-Map and verifies live /cinematic.html iframe freeze-frame
 //   4. Runs the 60fps Timeline Verifier from the Check tab on both sequences

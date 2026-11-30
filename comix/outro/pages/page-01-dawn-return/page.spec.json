@@ -1,19 +1,13 @@
 {
   "id": "page-01-dawn-return",
   "index": 0,
-  "title": "Reverse Storm & Dawn Desk",
-  "summary": "Reverse lightning blasts out of the monitor, flinging the Vibecoder back into his chair and shattering the pursuing agents before a quiet dawn settles.",
+  "title": "Reverse Storm & AGI Debrief",
+  "summary": "Reverse lightning blasts both the Vibecoder and the Old Coder out of the monitor into the dawn bedroom while pursuing AI holograms shatter, before the two debate whether the agents were real AGI.",
   "from": 0,
-  "until": 9,
-  "cues": {
-    "REVERSE": 0.5,
-    "LAND": 1.5,
-    "SHATTER": 2.1,
-    "DAWN": 5
-  },
+  "until": 12,
   "turn": {
-    "from": "TURN",
-    "to": "SPLASH",
+    "from": "P2",
+    "to": "P2+0.65",
     "ease": "quad"
   },
   "panels": [
@@ -21,47 +15,47 @@
       "id": "reverse_storm",
       "title": "The Storm Runs Backwards",
       "from": "0",
-      "until": "5",
+      "until": "5.2",
       "layout": {
         "landscape": [
           0,
           0,
-          0.6,
+          0.56,
           1
         ],
         "portrait": [
           0,
           0,
           1,
-          0.56
+          0.52
         ]
       },
       "camera": {
         "from": {
-          "x": 2,
-          "y": 1.75,
-          "w": 4.2,
-          "h": 3.6
+          "x": 0.65,
+          "y": 1.85,
+          "w": 6.65,
+          "h": 3.8
         }
       },
       "letters": [
         {
           "kind": "caption",
-          "text": "Then the storm ran backwards.",
+          "text": "The reverse storm flung BOTH coders back out of the machine.",
           "from": "+0.15",
-          "typeDur": 0.95
+          "typeDur": 1.05
         },
         {
           "kind": "sfx",
           "text": "MOOKARK!",
           "at": "REVERSE+0.05",
-          "hold": 1.2,
+          "hold": 1.15,
           "color": "#4cc9f0",
           "tilt": 8,
           "anchor": "frac",
-          "x": 0.5,
+          "x": 0.34,
           "y": 0.24,
-          "size": 0.15,
+          "size": 0.14,
           "activePanelOnly": true
         },
         {
@@ -73,9 +67,23 @@
           "tilt": -10,
           "anchor": "point",
           "point": "seat",
+          "dx": -0.04,
+          "dy": -0.06,
+          "size": 0.1,
+          "activePanelOnly": true
+        },
+        {
+          "kind": "sfx",
+          "text": "CRASH!",
+          "at": "DAD_LAND",
+          "hold": 0.9,
+          "color": "#39ff88",
+          "tilt": 7,
+          "anchor": "point",
+          "point": "dadSeat",
           "dx": -0.05,
-          "dy": -0.05,
-          "size": 0.11,
+          "dy": -0.06,
+          "size": 0.092,
           "activePanelOnly": true
         },
         {
@@ -86,8 +94,8 @@
           "color": "#ef476f",
           "tilt": 6,
           "anchor": "frac",
-          "x": 0.62,
-          "y": 0.34,
+          "x": 0.45,
+          "y": 0.36,
           "size": 0.11,
           "activePanelOnly": true
         },
@@ -127,6 +135,19 @@
           },
           "seed": 4,
           "text": "HOME!"
+        },
+        {
+          "kind": "fx",
+          "at": "DAD_LAND",
+          "preset": "fx.hop",
+          "point": "dadSeat",
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": -0.15
+          },
+          "seed": 9,
+          "text": "RIG!"
         },
         {
           "kind": "state",
@@ -218,21 +239,21 @@
             "monitor-screen"
           ],
           "from": "0",
-          "until": "TURN",
+          "until": "P2",
           "visible": true
         },
         {
           "kind": "actor_visibility",
           "actor": "hero",
           "from": "REVERSE+0.1",
-          "until": "TURN",
+          "until": "P2",
           "visible": true
         },
         {
           "kind": "actor_motion",
           "actor": "hero",
           "from": "REVERSE+0.1",
-          "until": "TURN",
+          "until": "5.2",
           "span": [
             "REVERSE+0.1",
             "LAND"
@@ -259,9 +280,39 @@
         },
         {
           "kind": "actor_visibility",
+          "actor": "dad",
+          "from": "REVERSE+0.25",
+          "until": "P2",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "dad",
+          "from": "REVERSE+0.25",
+          "until": "5.2",
+          "span": [
+            "REVERSE+0.25",
+            "DAD_LAND"
+          ],
+          "fromPos": {
+            "x": 3,
+            "y": 1.35,
+            "z": 0.25
+          },
+          "toPos": "dadSeat",
+          "arc": 1.25,
+          "scaleFrom": 0.25,
+          "scaleTo": 0.88,
+          "rotZFrom": -0.6,
+          "rotZTo": 0,
+          "steps": 10,
+          "deform": "squash_land"
+        },
+        {
+          "kind": "actor_visibility",
           "actor": "clod",
           "from": "REVERSE+0.4",
-          "until": "TURN",
+          "until": "5.2",
           "visible": true,
           "hideWhenDead": true
         },
@@ -269,7 +320,7 @@
           "kind": "actor_motion",
           "actor": "clod",
           "from": "REVERSE+0.4",
-          "until": "TURN",
+          "until": "5.2",
           "span": [
             "REVERSE+0.4",
             "SHATTER-0.1"
@@ -290,7 +341,7 @@
           "kind": "actor_visibility",
           "actor": "gork",
           "from": "REVERSE+0.52",
-          "until": "TURN",
+          "until": "5.2",
           "visible": true,
           "hideWhenDead": true
         },
@@ -298,7 +349,7 @@
           "kind": "actor_motion",
           "actor": "gork",
           "from": "REVERSE+0.52",
-          "until": "TURN",
+          "until": "5.2",
           "span": [
             "REVERSE+0.52",
             "SHATTER-0.1"
@@ -319,7 +370,7 @@
           "kind": "actor_visibility",
           "actor": "codec",
           "from": "REVERSE+0.64",
-          "until": "TURN",
+          "until": "5.2",
           "visible": true,
           "hideWhenDead": true
         },
@@ -327,7 +378,7 @@
           "kind": "actor_motion",
           "actor": "codec",
           "from": "REVERSE+0.64",
-          "until": "TURN",
+          "until": "5.2",
           "span": [
             "REVERSE+0.64",
             "SHATTER-0.1"
@@ -348,7 +399,7 @@
           "kind": "actor_visibility",
           "actor": "antigravy",
           "from": "REVERSE+0.76",
-          "until": "TURN",
+          "until": "5.2",
           "visible": true,
           "hideWhenDead": true
         },
@@ -356,7 +407,7 @@
           "kind": "actor_motion",
           "actor": "antigravy",
           "from": "REVERSE+0.76",
-          "until": "TURN",
+          "until": "5.2",
           "span": [
             "REVERSE+0.76",
             "SHATTER-0.1"
@@ -411,75 +462,134 @@
           "until": "LAND+0.3",
           "amp": 0.05,
           "ampTo": 0
+        },
+        {
+          "kind": "camera_shake",
+          "from": "DAD_LAND",
+          "until": "DAD_LAND+0.3",
+          "amp": 0.06,
+          "ampTo": 0
         }
       ]
     },
     {
-      "id": "dawn_desk",
-      "title": "Dawn & Green Build",
-      "from": "5",
-      "until": "9",
+      "id": "agi_talk",
+      "title": "Is It AGI Yet?",
+      "from": "5.2",
+      "until": "P2",
       "layout": {
         "landscape": [
-          0.6,
+          0.56,
           0,
-          0.4,
+          0.44,
           1
         ],
         "portrait": [
           0,
-          0.56,
+          0.52,
           1,
-          0.44
+          0.48
         ]
       },
       "camera": {
         "from": {
-          "x": 0.2,
-          "y": 1.95,
-          "w": 3,
-          "h": 3.4
+          "x": -0.48,
+          "y": 1.72,
+          "w": 4.65,
+          "h": 3.6
         }
       },
       "letters": [
         {
           "kind": "caption",
-          "text": "Dawn. Production is green.",
+          "text": "Dawn. Both coders breathe real air.",
           "from": "+0.2",
-          "typeDur": 1.1
+          "typeDur": 1,
+          "maxWidth": "88cqw"
         },
         {
           "kind": "bubble",
-          "text": "...was it all a dream?",
-          "at": "+1.8",
+          "text": "WAIT... WERE THOSE AGENTS REAL AGI?!",
+          "at": "AGI_WAIT",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.25,
+          "y": 0.24,
+          "w": 0.44,
+          "wChars": 15,
+          "fontH": 0.028,
+          "fontW": 0.03,
+          "minFont": 11,
+          "tailPoint": "heroHead"
+        },
+        {
+          "kind": "bubble",
+          "text": "NAH. JUST BENCHMARK HYPE, RENTED GPUS & TOKEN LOOPS.",
+          "at": "AGI_WAIT+1.7",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.72,
+          "y": 0.37,
+          "w": 0.46,
+          "wChars": 16,
+          "fontH": 0.028,
+          "fontW": 0.03,
+          "minFont": 11,
+          "tailPoint": "dadHead"
+        },
+        {
+          "kind": "bubble",
+          "text": "STILL FELT AWFULLY SENTIENT IN THERE...",
+          "at": "AGI_WAIT+3.6",
           "style": "thought",
           "activePanelOnly": true,
           "anchor": "panel",
           "x": 0.5,
-          "y": 0.2,
-          "w": 0.8,
-          "wChars": 10,
-          "yFloor": 3.8,
-          "fontH": 0.065,
-          "fontW": 0.065,
-          "minFont": 13,
-          "fontOfMin": 0.065,
-          "tailPoint": {
-            "x": 0.95,
-            "y": 1.75,
-            "z": -0.2
-          }
+          "y": 0.51,
+          "w": 0.42,
+          "wChars": 15,
+          "fontH": 0.028,
+          "fontW": 0.03,
+          "minFont": 11,
+          "tailPoint": "heroHead"
         }
       ],
       "beats": [
         {
           "kind": "look",
-          "at": "+1.0",
+          "at": "+0.1",
           "actors": [
             "hero"
           ],
           "x": -1,
-          "y": 0.6
+          "y": 0.1
+        },
+        {
+          "kind": "look",
+          "at": "AGI_WAIT+1.6",
+          "actors": [
+            "dad"
+          ],
+          "x": 1,
+          "y": 0.15
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "actor_motion",
+          "actor": "hero",
+          "from": "5.2",
+          "until": "P2",
+          "fromPos": "seat"
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "dad",
+          "from": "5.2",
+          "until": "P2",
+          "fromPos": "dadSeat"
         }
       ]
     }

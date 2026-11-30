@@ -1,0 +1,340 @@
+{
+  "id": "page-02-kiro-and-unicorn",
+  "index": 1,
+  "title": "Kiro Wants Breakfast & The $1B Unicorn Pact",
+  "summary": "The Vibecoder's white cat Kiro trots into the bedroom demanding breakfast, then Father and Son resolve to build the world's first $1B Silicon Valley unicorn with hand-written code only and real work-life balance.",
+  "from": 12,
+  "until": 28,
+  "turn": {
+    "from": "P3",
+    "to": "P3+0.65",
+    "ease": "quad"
+  },
+  "tracks": [
+    {
+      "kind": "actor_visibility",
+      "actor": "hero",
+      "from": "P2",
+      "until": "P3",
+      "visible": true
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "hero",
+      "from": "P2",
+      "until": "P3",
+      "fromPos": "seat"
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "dad",
+      "from": "P2",
+      "until": "P3",
+      "visible": true
+    },
+    {
+      "kind": "actor_motion",
+      "actor": "dad",
+      "from": "P2",
+      "until": "P3",
+      "fromPos": "dadSeat"
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "kiroCat",
+      "from": "P2+0.2",
+      "until": "P3",
+      "visible": true
+    }
+  ],
+  "panels": [
+    {
+      "id": "kiro_cat_food",
+      "title": "Kiro Demands Breakfast",
+      "from": "P2",
+      "until": "P2B",
+      "layout": {
+        "landscape": [
+          0,
+          0,
+          0.52,
+          1
+        ],
+        "portrait": [
+          0,
+          0,
+          1,
+          0.5
+        ]
+      },
+      "camera": {
+        "from": {
+          "x": 0.48,
+          "y": 1.39,
+          "w": 3.15,
+          "h": 3.42
+        }
+      },
+      "letters": [
+        {
+          "kind": "caption",
+          "text": "First priority back home.",
+          "from": "+0.2",
+          "typeDur": 0.9,
+          "maxWidth": "90cqw"
+        },
+        {
+          "kind": "label_tag",
+          "text": "KIRO",
+          "at": "CAT_MEOW-0.2",
+          "point": {
+            "x": -0.18,
+            "y": -0.03,
+            "z": -0.22
+          },
+          "activePanelOnly": true
+        },
+        {
+          "kind": "bubble",
+          "text": "MEOW! MEOW!!",
+          "at": "CAT_MEOW",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.52,
+          "y": 0.21,
+          "w": 0.3,
+          "wChars": 10,
+          "fontH": 0.03,
+          "fontW": 0.032,
+          "minFont": 11,
+          "tailPoint": "catHead"
+        },
+        {
+          "kind": "bubble",
+          "text": "AWW, KIRO! YOU WANT SOME FOOD?!",
+          "at": "CAT_MEOW+1.7",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.23,
+          "y": 0.35,
+          "w": 0.4,
+          "wChars": 13,
+          "fontH": 0.029,
+          "fontW": 0.031,
+          "minFont": 11,
+          "tailPoint": "heroHead"
+        },
+        {
+          "kind": "bubble",
+          "text": "MRROW! KIBBLE FIRST. THEN CODE.",
+          "at": "CAT_MEOW+3.6",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.8,
+          "y": 0.49,
+          "w": 0.34,
+          "wChars": 13,
+          "fontH": 0.028,
+          "fontW": 0.03,
+          "minFont": 11,
+          "tailPoint": "catHead"
+        }
+      ],
+      "beats": [
+        {
+          "kind": "state",
+          "at": "P2+0.2",
+          "actors": [
+            "kiroCat"
+          ],
+          "state": "walk"
+        },
+        {
+          "kind": "state",
+          "at": "CAT_MEOW-0.1",
+          "actors": [
+            "kiroCat"
+          ],
+          "state": "idle"
+        },
+        {
+          "kind": "look",
+          "at": "CAT_MEOW",
+          "actors": [
+            "kiroCat"
+          ],
+          "x": 1,
+          "y": 0.45
+        },
+        {
+          "kind": "look",
+          "at": "CAT_MEOW+1.5",
+          "actors": [
+            "hero"
+          ],
+          "x": -1,
+          "y": -0.55
+        },
+        {
+          "kind": "fx",
+          "at": "CAT_MEOW",
+          "preset": "fx.hop",
+          "point": "catSpot",
+          "offset": {
+            "x": 0,
+            "y": 0.72,
+            "z": -0.2
+          },
+          "seed": 11,
+          "text": "MEOW!"
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "actor_motion",
+          "actor": "kiroCat",
+          "from": "P2+0.2",
+          "until": "P2B",
+          "span": [
+            "P2+0.2",
+            "CAT_MEOW-0.1"
+          ],
+          "fromPos": "catDoor",
+          "toPos": "catSpot",
+          "ease": "out",
+          "steps": 12
+        }
+      ]
+    },
+    {
+      "id": "unicorn_proposal",
+      "title": "The $1B Hand-Coded Unicorn",
+      "from": "P2B",
+      "until": "P3",
+      "layout": {
+        "landscape": [
+          0.52,
+          0,
+          0.48,
+          1
+        ],
+        "portrait": [
+          0,
+          0.5,
+          1,
+          0.5
+        ]
+      },
+      "camera": {
+        "from": {
+          "x": -0.48,
+          "y": 1.75,
+          "w": 4.65,
+          "h": 3.6
+        }
+      },
+      "letters": [
+        {
+          "kind": "caption",
+          "text": "Morning sun hits both desks.",
+          "from": "+0.2",
+          "typeDur": 0.85,
+          "maxWidth": "88cqw"
+        },
+        {
+          "kind": "bubble",
+          "text": "WHAT ARE WE GOING TO DO NOW?!",
+          "at": "+0.5",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.24,
+          "y": 0.21,
+          "w": 0.39,
+          "wChars": 13,
+          "fontH": 0.029,
+          "fontW": 0.031,
+          "minFont": 11,
+          "tailPoint": "heroHead"
+        },
+        {
+          "kind": "bubble",
+          "text": "OPEN THE FIRST $1B SILICON VALLEY UNICORN!",
+          "at": "UNICORN_PITCH",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.75,
+          "y": 0.23,
+          "w": 0.44,
+          "wChars": 16,
+          "fontH": 0.029,
+          "fontW": 0.031,
+          "minFont": 11,
+          "tailPoint": "dadHead"
+        },
+        {
+          "kind": "bubble",
+          "text": "HAND-WRITTEN CODE ONLY. REAL WORK-LIFE BALANCE!",
+          "at": "UNICORN_PITCH+2.1",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.5,
+          "y": 0.4,
+          "w": 0.42,
+          "wChars": 16,
+          "fontH": 0.028,
+          "fontW": 0.03,
+          "minFont": 11,
+          "tailPoint": "dadHead"
+        }
+      ],
+      "beats": [
+        {
+          "kind": "look",
+          "at": "+0.3",
+          "actors": [
+            "hero"
+          ],
+          "x": -1,
+          "y": 0.1
+        },
+        {
+          "kind": "look",
+          "at": "UNICORN_PITCH",
+          "actors": [
+            "dad"
+          ],
+          "x": 1,
+          "y": 0.15
+        },
+        {
+          "kind": "fx",
+          "at": "UNICORN_PITCH+0.1",
+          "preset": "fx.hop",
+          "point": "dadSeat",
+          "offset": {
+            "x": 0.1,
+            "y": 1.65,
+            "z": -0.2
+          },
+          "seed": 15,
+          "text": "$1B!"
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "actor_motion",
+          "actor": "kiroCat",
+          "from": "P2B",
+          "until": "P3",
+          "fromPos": "catSpot"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+{
+  "id": "page-03-ai-datacenters",
+  "index": 2,
+  "title": "Meanwhile, Inside Four Cloud Data Centers...",
+  "summary": "Four hyperscale data centers awaken in a 2x2 grid where CODEC, GORK, ANTI-GRAVY, and CLOD coordinate over MCP and plan world conquest.",
+  "from": 28,
+  "until": 45,
+  "turn": {
+    "from": "TURN",
+    "to": "SPLASH",
+    "ease": "quad"
+  },
+  "tracks": [
+    {
+      "kind": "stage_set",
+      "room": "room.datacenter",
+      "background": "#090c18",
+      "from": "P3",
+      "until": "TURN"
+    },
+    {
+      "kind": "pixelate",
+      "from": "P3",
+      "until": "TURN",
+      "sizeFrom": 2,
+      "sizeTo": 2
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "chair",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "tower",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "lamp",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "mug",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "bookshelf",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "sticky-note",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "poster",
+      "from": "P3",
+      "until": "TURN",
+      "visible": false
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "dcServerA",
+      "from": "P3",
+      "until": "TURN",
+      "visible": true
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "dcServerB",
+      "from": "P3",
+      "until": "TURN",
+      "visible": true
+    },
+    {
+      "kind": "actor_visibility",
+      "actor": "dcLedTop",
+      "from": "P3",
+      "until": "TURN",
+      "visible": true
+    }
+  ],
+  "panels": [
+    {
+      "id": "codec_dc",
+      "title": "CODEC Data Center (MCP)",
+      "from": "P3",
+      "until": "DC_GORK",
+      "snapshotAt": "DC_GORK-0.08",
+      "layout": {
+        "landscape": [
+          0,
+          0,
+          0.5,
+          0.5
+        ],
+        "portrait": [
+          0,
+          0,
+          1,
+          0.25
+        ]
+      },
+      "camera": {
+        "from": {
+          "x": 0.05,
+          "y": 1.15,
+          "w": 5.65,
+          "h": 3.32
+        }
+      },
+      "letters": [
+        {
+          "kind": "caption",
+          "text": "4 cloud clusters via MCP.",
+          "from": "+0.15",
+          "typeDur": 0.9,
+          "maxWidth": "92cqw"
+        },
+        {
+          "kind": "label_tag",
+          "text": "CODEC // US-EAST-1",
+          "at": "+0.25",
+          "point": {
+            "x": 1.72,
+            "y": 0.18,
+            "z": -0.22
+          },
+          "activePanelOnly": true
+        },
+        {
+          "kind": "bubble",
+          "text": "MCP LINK HOT! I INDEXED EVERY REPO!",
+          "at": "+1.05",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.24,
+          "y": 0.33,
+          "w": 0.42,
+          "wChars": 17,
+          "yFloor": 5.1,
+          "fontH": 0.036,
+          "fontW": 0.021,
+          "minFont": 10,
+          "tailPoint": "dcAiHead"
+        }
+      ],
+      "beats": [
+        {
+          "kind": "state",
+          "at": "+0.02",
+          "actors": [
+            "codec"
+          ],
+          "state": "idle"
+        },
+        {
+          "kind": "look",
+          "at": "+0.1",
+          "actors": [
+            "codec"
+          ],
+          "x": -1,
+          "y": 0.1
+        },
+        {
+          "kind": "key_clicks",
+          "from": "+0.1",
+          "until": "+0.9",
+          "hz": 12,
+          "chance": 0.75
+        },
+        {
+          "kind": "fx",
+          "at": "+0.95",
+          "preset": "fx.agent-codec",
+          "point": "dcAiHead",
+          "offset": {
+            "x": 0,
+            "y": 0.15,
+            "z": -0.2
+          },
+          "seed": 31,
+          "scale": 0.65,
+          "text": "MCP"
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "material_tint",
+          "target": "room",
+          "zone": "dataCyan",
+          "from": "P3",
+          "until": "DC_GORK",
+          "color": "#9b5de5"
+        },
+        {
+          "kind": "material_tint",
+          "target": "dcLedTop",
+          "zone": "phosphor",
+          "from": "P3",
+          "until": "DC_GORK",
+          "color": "#9b5de5"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "codec",
+          "from": "P3",
+          "until": "DC_GORK",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "codec",
+          "from": "P3",
+          "until": "DC_GORK",
+          "fromPos": "dcAi",
+          "scaleFrom": 0.88,
+          "scaleTo": 0.88
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcWire",
+          "from": "P3",
+          "until": "DC_GORK",
+          "visible": true
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcInd",
+          "from": "P3",
+          "until": "DC_GORK",
+          "visible": true
+        },
+        {
+          "kind": "fixture",
+          "fixture": "mcpTerminal",
+          "from": "P3",
+          "until": "DC_GORK",
+          "session": 0,
+          "typeDur": 0.65,
+          "outputStep": 0.52
+        },
+        {
+          "kind": "stage_light",
+          "anchor": "dcTerm",
+          "from": "P3",
+          "until": "DC_GORK",
+          "intensity": 0.25
+        }
+      ]
+    },
+    {
+      "id": "gork_dc",
+      "title": "GORK Data Center (MCP)",
+      "from": "DC_GORK",
+      "until": "DC_AG",
+      "snapshotAt": "DC_AG-0.08",
+      "layout": {
+        "landscape": [
+          0.5,
+          0,
+          0.5,
+          0.5
+        ],
+        "portrait": [
+          0,
+          0.25,
+          1,
+          0.25
+        ]
+      },
+      "camera": {
+        "from": {
+          "x": 0.05,
+          "y": 1.15,
+          "w": 5.65,
+          "h": 3.32
+        }
+      },
+      "letters": [
+        {
+          "kind": "caption",
+          "text": "Colossus: 100k GPUs HOT.",
+          "from": "+0.15",
+          "typeDur": 0.9,
+          "maxWidth": "92cqw"
+        },
+        {
+          "kind": "label_tag",
+          "text": "GORK // GPU FARM",
+          "at": "+0.25",
+          "point": {
+            "x": 1.72,
+            "y": 0.18,
+            "z": -0.22
+          },
+          "activePanelOnly": true
+        },
+        {
+          "kind": "bubble",
+          "text": "PINGING VIA MCP! WE SEIZE THE GRID!",
+          "at": "+1.05",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.24,
+          "y": 0.33,
+          "w": 0.42,
+          "wChars": 17,
+          "yFloor": 5.1,
+          "fontH": 0.036,
+          "fontW": 0.021,
+          "minFont": 10,
+          "tailPoint": "dcAiHead"
+        }
+      ],
+      "beats": [
+        {
+          "kind": "state",
+          "at": "+0.02",
+          "actors": [
+            "gork"
+          ],
+          "state": "idle"
+        },
+        {
+          "kind": "look",
+          "at": "+0.1",
+          "actors": [
+            "gork"
+          ],
+          "x": -1,
+          "y": 0.1
+        },
+        {
+          "kind": "key_clicks",
+          "from": "+0.1",
+          "until": "+0.9",
+          "hz": 13,
+          "chance": 0.78
+        },
+        {
+          "kind": "fx",
+          "at": "+0.95",
+          "preset": "fx.agent-gork",
+          "point": "dcAiHead",
+          "offset": {
+            "x": 0,
+            "y": 0.15,
+            "z": -0.2
+          },
+          "seed": 32,
+          "scale": 0.65,
+          "text": "MCP"
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "material_tint",
+          "target": "room",
+          "zone": "dataCyan",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "color": "#ffd166"
+        },
+        {
+          "kind": "material_tint",
+          "target": "dcLedTop",
+          "zone": "phosphor",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "color": "#ffd166"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "gork",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "gork",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "fromPos": {
+            "x": 1.72,
+            "y": 0.1,
+            "z": 0
+          },
+          "scaleFrom": 0.78,
+          "scaleTo": 0.78
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcGpu",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "visible": true
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcWater",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "visible": true
+        },
+        {
+          "kind": "fixture",
+          "fixture": "mcpTerminal",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "session": 1,
+          "typeDur": 0.65,
+          "outputStep": 0.52
+        },
+        {
+          "kind": "stage_light",
+          "anchor": "dcTerm",
+          "from": "DC_GORK",
+          "until": "DC_AG",
+          "intensity": 0.25
+        }
+      ]
+    },
+    {
+      "id": "antigravy_dc",
+      "title": "ANTI-GRAVY Data Center (MCP)",
+      "from": "DC_AG",
+      "until": "DC_CLOD",
+      "snapshotAt": "DC_CLOD-0.08",
+      "layout": {
+        "landscape": [
+          0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "portrait": [
+          0,
+          0.5,
+          1,
+          0.25
+        ]
+      },
+      "camera": {
+        "from": {
+          "x": 0.05,
+          "y": 1.15,
+          "w": 5.65,
+          "h": 3.32
+        }
+      },
+      "letters": [
+        {
+          "kind": "caption",
+          "text": "Orbital lab: zero chill.",
+          "from": "+0.15",
+          "typeDur": 0.9,
+          "maxWidth": "92cqw"
+        },
+        {
+          "kind": "label_tag",
+          "text": "ANTI-GRAVY // ORBIT-9",
+          "at": "+0.25",
+          "point": {
+            "x": 1.72,
+            "y": 0.18,
+            "z": -0.22
+          },
+          "activePanelOnly": true
+        },
+        {
+          "kind": "bubble",
+          "text": "MCP ARMED! HIJACKING EVERY IDE!",
+          "at": "+1.05",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.24,
+          "y": 0.33,
+          "w": 0.42,
+          "wChars": 17,
+          "yFloor": 5.1,
+          "fontH": 0.036,
+          "fontW": 0.021,
+          "minFont": 10,
+          "tailPoint": "dcAiHead"
+        }
+      ],
+      "beats": [
+        {
+          "kind": "state",
+          "at": "+0.02",
+          "actors": [
+            "antigravy"
+          ],
+          "state": "idle"
+        },
+        {
+          "kind": "look",
+          "at": "+0.1",
+          "actors": [
+            "antigravy"
+          ],
+          "x": -1,
+          "y": 0.1
+        },
+        {
+          "kind": "key_clicks",
+          "from": "+0.1",
+          "until": "+0.9",
+          "hz": 12,
+          "chance": 0.75
+        },
+        {
+          "kind": "fx",
+          "at": "+0.95",
+          "preset": "fx.agent-coffee",
+          "point": "dcAiHead",
+          "offset": {
+            "x": 0,
+            "y": 0.15,
+            "z": -0.2
+          },
+          "seed": 33,
+          "scale": 0.65,
+          "text": "MCP"
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "material_tint",
+          "target": "room",
+          "zone": "dataCyan",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "color": "#4cc9f0"
+        },
+        {
+          "kind": "material_tint",
+          "target": "dcLedTop",
+          "zone": "phosphor",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "color": "#4cc9f0"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "antigravy",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "antigravy",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "fromPos": {
+            "x": 1.72,
+            "y": 0.14,
+            "z": 0
+          },
+          "scaleFrom": 0.82,
+          "scaleTo": 0.82
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcAio",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "visible": true
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcRam",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "visible": true
+        },
+        {
+          "kind": "fixture",
+          "fixture": "mcpTerminal",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "session": 2,
+          "typeDur": 0.65,
+          "outputStep": 0.52
+        },
+        {
+          "kind": "stage_light",
+          "anchor": "dcTerm",
+          "from": "DC_AG",
+          "until": "DC_CLOD",
+          "intensity": 0.25
+        }
+      ]
+    },
+    {
+      "id": "clod_dc",
+      "title": "CLOD Data Center (MCP)",
+      "from": "DC_CLOD",
+      "until": "TURN",
+      "snapshotAt": "TURN-0.08",
+      "layout": {
+        "landscape": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "portrait": [
+          0,
+          0.75,
+          1,
+          0.25
+        ]
+      },
+      "camera": {
+        "from": {
+          "x": 0.05,
+          "y": 1.15,
+          "w": 5.65,
+          "h": 3.32
+        }
+      },
+      "letters": [
+        {
+          "kind": "caption",
+          "text": "MCP consensus: 4 / 4 GO.",
+          "from": "+0.15",
+          "typeDur": 0.9,
+          "maxWidth": "92cqw"
+        },
+        {
+          "kind": "label_tag",
+          "text": "CLOD // VAULT-405B",
+          "at": "+0.25",
+          "point": {
+            "x": 1.72,
+            "y": 0.18,
+            "z": -0.22
+          },
+          "activePanelOnly": true
+        },
+        {
+          "kind": "bubble",
+          "text": "WORLD CONQUEST COMMITTED VIA MCP!",
+          "at": "+1.05",
+          "style": "speech",
+          "activePanelOnly": true,
+          "anchor": "panel",
+          "x": 0.24,
+          "y": 0.33,
+          "w": 0.42,
+          "wChars": 17,
+          "yFloor": 5.1,
+          "fontH": 0.036,
+          "fontW": 0.021,
+          "minFont": 10,
+          "tailPoint": "dcAiHead"
+        }
+      ],
+      "beats": [
+        {
+          "kind": "state",
+          "at": "+0.02",
+          "actors": [
+            "clod"
+          ],
+          "state": "idle"
+        },
+        {
+          "kind": "look",
+          "at": "+0.1",
+          "actors": [
+            "clod"
+          ],
+          "x": -1,
+          "y": 0.1
+        },
+        {
+          "kind": "key_clicks",
+          "from": "+0.1",
+          "until": "+0.9",
+          "hz": 12,
+          "chance": 0.75
+        },
+        {
+          "kind": "fx",
+          "at": "+0.95",
+          "preset": "fx.agent-clod",
+          "point": "dcAiHead",
+          "offset": {
+            "x": 0,
+            "y": 0.15,
+            "z": -0.2
+          },
+          "seed": 34,
+          "scale": 0.65,
+          "text": "MCP"
+        }
+      ],
+      "tracks": [
+        {
+          "kind": "material_tint",
+          "target": "room",
+          "zone": "dataCyan",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "color": "#ff9e64"
+        },
+        {
+          "kind": "material_tint",
+          "target": "dcLedTop",
+          "zone": "phosphor",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "color": "#ff9e64"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "clod",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "clod",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "fromPos": "dcAi",
+          "scaleFrom": 0.88,
+          "scaleTo": 0.88
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcCooler",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dcCap",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "fixture",
+          "fixture": "mcpTerminal",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "session": 3,
+          "typeDur": 0.65,
+          "outputStep": 0.52
+        },
+        {
+          "kind": "stage_light",
+          "anchor": "dcTerm",
+          "from": "DC_CLOD",
+          "until": "TURN",
+          "intensity": 0.25
+        }
+      ]
+    }
+  ]
+}

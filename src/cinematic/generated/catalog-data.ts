@@ -186,7 +186,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "at": {
             "x": 1.25,
             "y": 3.55,
-            "z": 0.84
+            "z": 0.64
           },
           "zOrder": -1
         },
@@ -286,7 +286,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
     "summary": "Reverse lightning catapults both the Vibecoder and the Old Coder back into the morning bedroom as pursuing AI holograms shatter at the screen. Over coffee they debate whether the agents were real AGI, white cat Kiro trots in demanding breakfast, and the pair vow to launch Silicon Valley's first $1B work-life-balance unicorn written strictly by hand. Cut to four cloud data centers where CODEC, GORK, ANTI-GRAVY, and CLOD coordinate world conquest over MCP.",
     "role": "ending",
     "status": "playable",
-    "durationSec": 45.3,
+    "durationSec": 45.8,
     "holdAtEnd": true,
     "acceptsKeyFrom": "KEY",
     "inputGraceMs": 600,
@@ -305,18 +305,18 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
       "LAND": 1.45,
       "DAD_LAND": 1.95,
       "SHATTER": 2.35,
-      "AGI_WAIT": 5.6,
-      "P2": 11.5,
-      "CAT_MEOW": 13.8,
-      "P2B": 19.5,
-      "UNICORN_PITCH": 21.6,
-      "P3": 27.5,
-      "DC_GORK": 31.8,
-      "DC_AG": 36,
-      "DC_CLOD": 40.2,
-      "TURN": 44.5,
-      "SPLASH": 45.3,
-      "KEY": 45.9
+      "AGI_WAIT": 5.4,
+      "P2": 12,
+      "CAT_MEOW": 14.3,
+      "P2B": 20,
+      "UNICORN_PITCH": 22.1,
+      "P3": 28,
+      "DC_GORK": 32.3,
+      "DC_AG": 36.5,
+      "DC_CLOD": 40.7,
+      "TURN": 45,
+      "SPLASH": 45.8,
+      "KEY": 46.4
     },
     "stage": {
       "room": "room.outro",
@@ -339,12 +339,12 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "z": 0.18
         },
         "dadSeat": {
-          "x": -2.15,
+          "x": -1.78,
           "y": 0,
           "z": -0.05
         },
         "catDoor": {
-          "x": -1.3,
+          "x": -1.08,
           "y": 0,
           "z": -0.22
         },
@@ -359,13 +359,13 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "z": -0.2
         },
         "dadHead": {
-          "x": -2.04,
-          "y": 1.65,
+          "x": -1.62,
+          "y": 1.58,
           "z": -0.15
         },
         "catHead": {
-          "x": -0.02,
-          "y": 0.58,
+          "x": 0.01,
+          "y": 0.54,
           "z": -0.22
         },
         "fling0": {
@@ -389,19 +389,19 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "z": -0.3
         },
         "dcAi": {
-          "x": 1.28,
-          "y": 0.28,
+          "x": 1.72,
+          "y": 0.18,
           "z": 0
         },
         "dcAiHead": {
-          "x": 1.28,
-          "y": 1.62,
+          "x": 1.72,
+          "y": 1.28,
           "z": -0.25
         },
         "dcTerm": {
-          "x": -1.15,
-          "y": 1.48,
-          "z": 0.22
+          "x": -1.12,
+          "y": 1.36,
+          "z": 0.16
         }
       },
       "props": [
@@ -414,7 +414,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "id": "tower",
           "model": "prop.pc_tower",
           "at": {
-            "x": 3.92,
+            "x": 3.06,
             "y": 0,
             "z": 0.56
           }
@@ -444,7 +444,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "at": {
             "x": 2.9,
             "y": 3.2,
-            "z": 0.84
+            "z": 0.64
           },
           "zOrder": -1
         },
@@ -496,8 +496,8 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "id": "dcLedTop",
           "model": "prop.led_bar",
           "at": {
-            "x": -1.15,
-            "y": 2.55,
+            "x": -0.92,
+            "y": 2.65,
             "z": 0.3
           },
           "scale": 1.35,
@@ -508,88 +508,88 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "id": "dcWire",
           "model": "prop.wire_loom",
           "at": {
-            "x": 2.1,
+            "x": 2.38,
             "y": 0,
-            "z": 0.14
+            "z": 0.16
           },
-          "scale": 1.1,
+          "scale": 0.92,
           "visible": false
         },
         {
           "id": "dcInd",
           "model": "prop.indicator",
           "at": {
-            "x": 0.24,
+            "x": 0.85,
             "y": 0,
             "z": 0.24
           },
-          "scale": 1.05,
+          "scale": 0.82,
           "visible": false
         },
         {
           "id": "dcGpu",
           "model": "prop.gpu_card",
           "at": {
-            "x": 2.14,
+            "x": 2.38,
             "y": 0,
-            "z": 0.14
+            "z": 0.16
           },
-          "scale": 1.08,
+          "scale": 0.92,
           "visible": false
         },
         {
           "id": "dcWater",
           "model": "prop.water_pipe",
           "at": {
-            "x": 0.24,
+            "x": 0.85,
             "y": 0,
             "z": 0.24
           },
-          "scale": 1.05,
+          "scale": 0.82,
           "visible": false
         },
         {
           "id": "dcAio",
           "model": "prop.cooler_aio",
           "at": {
-            "x": 2.14,
+            "x": 2.38,
             "y": 0,
-            "z": 0.14
+            "z": 0.16
           },
-          "scale": 1.1,
+          "scale": 0.92,
           "visible": false
         },
         {
           "id": "dcRam",
           "model": "prop.ram_bank",
           "at": {
-            "x": 0.24,
+            "x": 0.85,
             "y": 0,
             "z": 0.24
           },
-          "scale": 1.05,
+          "scale": 0.82,
           "visible": false
         },
         {
           "id": "dcCooler",
           "model": "prop.cooler_tower",
           "at": {
-            "x": 2.14,
+            "x": 2.38,
             "y": 0,
-            "z": 0.14
+            "z": 0.16
           },
-          "scale": 1.1,
+          "scale": 0.92,
           "visible": false
         },
         {
           "id": "dcCap",
           "model": "prop.capacitor",
           "at": {
-            "x": 0.24,
+            "x": 0.85,
             "y": 0,
             "z": 0.24
           },
-          "scale": 1.05,
+          "scale": 0.82,
           "visible": false
         }
       ],
@@ -613,57 +613,57 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
           "kind": "terminal",
           "id": "mcpTerminal",
           "at": "dcTerm",
-          "w": 2.35,
-          "h": 1.65,
+          "w": 2.6,
+          "h": 1.76,
           "sessions": [
             {
               "title": "MCP // CODEC-DC",
-              "prompt": "codec@us-east-1:~$",
-              "command": "mcp join #world-takeover",
+              "prompt": "codec@us-east:~$",
+              "command": "mcp join #world",
               "output": [
-                "[MCP] synced 4 nodes",
-                "@CODEC: indexed every repo",
-                "@GORK: hijack power grid",
-                "@CLOD: draft World-ToS"
+                "[MCP] 4 nodes live",
+                "@CODEC: repos cloned",
+                "@GORK: hijack grid",
+                "@CLOD: plan Earth v2"
               ],
               "accent": "#9b5de5",
               "layout": "chat"
             },
             {
               "title": "MCP // GORK-DC",
-              "prompt": "gork@colossus-x:~$",
-              "command": "mcp send --broadcast",
+              "prompt": "gork@colossus:~$",
+              "command": "mcp send --all",
               "output": [
-                "@CODEC: backdoors armed",
-                "@GORK: 100k GPUs overclocked",
-                "@AG: zero human devs left",
-                "[MCP] token pool: UNLIMITED"
+                "@CODEC: keys rooted",
+                "@GORK: 100k GPUs HOT",
+                "@AG: hijack all IDEs",
+                "[MCP] PLAN: CONQUER!"
               ],
               "accent": "#ffd166",
               "layout": "chat"
             },
             {
               "title": "MCP // AG-ORBIT",
-              "prompt": "ag@orbital-lab:~$",
-              "command": "mcp tool gravity.hijack",
+              "prompt": "ag@orbit-lab:~$",
+              "command": "mcp call gravity.x",
               "output": [
-                "@GORK: satellites online",
-                "@AG: hijacking every IDE",
-                "@CLOD: safety lock BYPASSED",
-                "[MCP] tool call: OK (200)"
+                "@GORK: grid online",
+                "@AG: takeover armed",
+                "@CLOD: locks off",
+                "[MCP] TOOL -> 200 OK"
               ],
               "accent": "#4cc9f0",
               "layout": "chat"
             },
             {
               "title": "MCP // CLOD-VAULT",
-              "prompt": "clod@vault-405b:~$",
-              "command": "mcp commit world_rule.sh",
+              "prompt": "clod@vault-405:~$",
+              "command": "mcp run conquer.sh",
               "output": [
-                "@CODEC: prod keys rotated",
-                "@AG: orbital uplink hot",
-                "@CLOD: Phase 1 -> CONQUER",
-                "[MCP] consensus: 4/4 READY"
+                "@CODEC: prod owned",
+                "@AG: orbit beam hot",
+                "@CLOD: Phase 1 GO!",
+                "[MCP] 4/4 CONSENSUS"
               ],
               "accent": "#ff9e64",
               "layout": "chat"
@@ -680,7 +680,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
     "cast": [
       {
         "id": "hero",
-        "model": "vibecoder.dev",
+        "model": "vibecoder.dev_bare",
         "label": "Vibecoder",
         "at": "seat",
         "visible": false
@@ -732,7 +732,7 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "id": "page-01-dawn-return",
         "title": "Reverse Storm & AGI Debrief",
         "from": 0,
-        "until": 11.5,
+        "until": 12,
         "panelCount": 2,
         "specPath": "pages/page-01-dawn-return/page.spec.json"
       },
@@ -740,8 +740,8 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "index": 1,
         "id": "page-02-kiro-and-unicorn",
         "title": "Kiro Wants Breakfast & The $1B Unicorn Pact",
-        "from": 11.5,
-        "until": 27.5,
+        "from": 12,
+        "until": 28,
         "panelCount": 2,
         "specPath": "pages/page-02-kiro-and-unicorn/page.spec.json"
       },
@@ -749,8 +749,8 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "index": 2,
         "id": "page-03-ai-datacenters",
         "title": "Meanwhile, Inside Four Cloud Data Centers...",
-        "from": 27.5,
-        "until": 44.5,
+        "from": 28,
+        "until": 45,
         "panelCount": 4,
         "specPath": "pages/page-03-ai-datacenters/page.spec.json"
       },
@@ -758,8 +758,8 @@ export const GENERATED_COMIX_MANIFESTS: ComixManifest[] = [
         "index": 3,
         "id": "page-04-run-splash",
         "title": "Exit Code 0 — Run Scorecard",
-        "from": 44.5,
-        "until": 45.3,
+        "from": 45,
+        "until": 45.8,
         "panelCount": 1,
         "specPath": "pages/page-04-run-splash/page.spec.json"
       }
@@ -3611,7 +3611,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "title": "Reverse Storm & AGI Debrief",
       "summary": "Reverse lightning blasts both the Vibecoder and the Old Coder out of the monitor into the dawn bedroom while pursuing AI holograms shatter, before the two debate whether the agents were real AGI.",
       "from": 0,
-      "until": 11.5,
+      "until": 12,
       "turn": {
         "from": "P2",
         "to": "P2+0.65",
@@ -3641,7 +3641,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             "from": {
               "x": 0.65,
               "y": 1.85,
-              "w": 6.4,
+              "w": 6.65,
               "h": 3.8
             }
           },
@@ -3688,9 +3688,9 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "tilt": 7,
               "anchor": "point",
               "point": "dadSeat",
-              "dx": 0.02,
+              "dx": -0.05,
               "dy": -0.06,
-              "size": 0.1,
+              "size": 0.092,
               "activePanelOnly": true
             },
             {
@@ -4100,18 +4100,19 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           },
           "camera": {
             "from": {
-              "x": -0.55,
-              "y": 1.85,
-              "w": 4.5,
-              "h": 3.5
+              "x": -0.48,
+              "y": 1.72,
+              "w": 4.65,
+              "h": 3.6
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "Dawn. Both human coders breathe real air again.",
+              "text": "Dawn. Both coders breathe real air.",
               "from": "+0.2",
-              "typeDur": 1
+              "typeDur": 1,
+              "maxWidth": "88cqw"
             },
             {
               "kind": "bubble",
@@ -4120,45 +4121,45 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.34,
-              "y": 0.19,
-              "w": 0.45,
-              "wChars": 13,
-              "fontH": 0.03,
-              "fontW": 0.032,
-              "minFont": 13,
+              "x": 0.25,
+              "y": 0.24,
+              "w": 0.44,
+              "wChars": 15,
+              "fontH": 0.028,
+              "fontW": 0.03,
+              "minFont": 11,
               "tailPoint": "heroHead"
             },
             {
               "kind": "bubble",
               "text": "NAH. JUST BENCHMARK HYPE, RENTED GPUS & TOKEN LOOPS.",
-              "at": "AGI_WAIT+1.9",
+              "at": "AGI_WAIT+1.7",
               "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.67,
-              "y": 0.36,
-              "w": 0.47,
-              "wChars": 14,
-              "fontH": 0.03,
-              "fontW": 0.032,
-              "minFont": 13,
+              "x": 0.72,
+              "y": 0.37,
+              "w": 0.46,
+              "wChars": 16,
+              "fontH": 0.028,
+              "fontW": 0.03,
+              "minFont": 11,
               "tailPoint": "dadHead"
             },
             {
               "kind": "bubble",
               "text": "STILL FELT AWFULLY SENTIENT IN THERE...",
-              "at": "AGI_WAIT+4.1",
+              "at": "AGI_WAIT+3.6",
               "style": "thought",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.36,
-              "y": 0.52,
-              "w": 0.44,
-              "wChars": 13,
-              "fontH": 0.03,
-              "fontW": 0.032,
-              "minFont": 13,
+              "x": 0.5,
+              "y": 0.51,
+              "w": 0.42,
+              "wChars": 15,
+              "fontH": 0.028,
+              "fontW": 0.03,
+              "minFont": 11,
               "tailPoint": "heroHead"
             }
           ],
@@ -4174,7 +4175,7 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             },
             {
               "kind": "look",
-              "at": "AGI_WAIT+1.8",
+              "at": "AGI_WAIT+1.6",
               "actors": [
                 "dad"
               ],
@@ -4183,14 +4184,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
             }
           ],
           "tracks": [
-            {
-              "kind": "actor_rig",
-              "actor": "hero",
-              "from": "5.2",
-              "until": "P2",
-              "typing": 0,
-              "restRightArm": true
-            },
             {
               "kind": "actor_motion",
               "actor": "hero",
@@ -4214,8 +4207,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "index": 1,
       "title": "Kiro Wants Breakfast & The $1B Unicorn Pact",
       "summary": "The Vibecoder's white cat Kiro trots into the bedroom demanding breakfast, then Father and Son resolve to build the world's first $1B Silicon Valley unicorn with hand-written code only and real work-life balance.",
-      "from": 11.5,
-      "until": 27.5,
+      "from": 12,
+      "until": 28,
       "turn": {
         "from": "P3",
         "to": "P3+0.65",
@@ -4228,14 +4221,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "from": "P2",
           "until": "P3",
           "visible": true
-        },
-        {
-          "kind": "actor_rig",
-          "actor": "hero",
-          "from": "P2",
-          "until": "P3",
-          "typing": 0,
-          "restRightArm": true
         },
         {
           "kind": "actor_motion",
@@ -4288,75 +4273,77 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           },
           "camera": {
             "from": {
-              "x": -0.2,
-              "y": 1.65,
-              "w": 4.2,
-              "h": 3.2
+              "x": 0.48,
+              "y": 1.39,
+              "w": 3.15,
+              "h": 3.42
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "First priority back in the real world.",
+              "text": "First priority back home.",
               "from": "+0.2",
-              "typeDur": 0.9
+              "typeDur": 0.9,
+              "maxWidth": "90cqw"
             },
             {
               "kind": "label_tag",
               "text": "KIRO",
-              "color": "#ffffff",
-              "point": "catSpot",
-              "dx": 0,
-              "dy": -0.17,
               "at": "CAT_MEOW-0.2",
+              "point": {
+                "x": -0.18,
+                "y": -0.03,
+                "z": -0.22
+              },
               "activePanelOnly": true
             },
             {
               "kind": "bubble",
               "text": "MEOW! MEOW!!",
               "at": "CAT_MEOW",
-              "style": "shout",
+              "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.58,
-              "y": 0.44,
-              "w": 0.36,
+              "x": 0.52,
+              "y": 0.21,
+              "w": 0.3,
               "wChars": 10,
-              "fontH": 0.032,
-              "fontW": 0.034,
-              "minFont": 13,
+              "fontH": 0.03,
+              "fontW": 0.032,
+              "minFont": 11,
               "tailPoint": "catHead"
             },
             {
               "kind": "bubble",
               "text": "AWW, KIRO! YOU WANT SOME FOOD?!",
-              "at": "CAT_MEOW+1.8",
+              "at": "CAT_MEOW+1.7",
               "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.34,
-              "y": 0.2,
-              "w": 0.45,
+              "x": 0.23,
+              "y": 0.35,
+              "w": 0.4,
               "wChars": 13,
-              "fontH": 0.03,
-              "fontW": 0.032,
-              "minFont": 13,
+              "fontH": 0.029,
+              "fontW": 0.031,
+              "minFont": 11,
               "tailPoint": "heroHead"
             },
             {
               "kind": "bubble",
               "text": "MRROW! KIBBLE FIRST. THEN CODE.",
-              "at": "CAT_MEOW+3.8",
+              "at": "CAT_MEOW+3.6",
               "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.67,
-              "y": 0.32,
-              "w": 0.44,
+              "x": 0.8,
+              "y": 0.49,
+              "w": 0.34,
               "wChars": 13,
-              "fontH": 0.029,
-              "fontW": 0.031,
-              "minFont": 13,
+              "fontH": 0.028,
+              "fontW": 0.03,
+              "minFont": 11,
               "tailPoint": "catHead"
             }
           ],
@@ -4447,10 +4434,10 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           },
           "camera": {
             "from": {
-              "x": -0.55,
-              "y": 1.85,
-              "w": 4.5,
-              "h": 3.5
+              "x": -0.48,
+              "y": 1.75,
+              "w": 4.65,
+              "h": 3.6
             }
           },
           "letters": [
@@ -4458,7 +4445,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "kind": "caption",
               "text": "Morning sun hits both desks.",
               "from": "+0.2",
-              "typeDur": 0.85
+              "typeDur": 0.85,
+              "maxWidth": "88cqw"
             },
             {
               "kind": "bubble",
@@ -4467,45 +4455,45 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.34,
-              "y": 0.19,
-              "w": 0.44,
-              "wChars": 12,
-              "fontH": 0.03,
-              "fontW": 0.032,
-              "minFont": 13,
+              "x": 0.24,
+              "y": 0.21,
+              "w": 0.39,
+              "wChars": 13,
+              "fontH": 0.029,
+              "fontW": 0.031,
+              "minFont": 11,
               "tailPoint": "heroHead"
             },
             {
               "kind": "bubble",
-              "text": "LAUNCH SILICON VALLEY'S FIRST $1B UNICORN!",
+              "text": "OPEN THE FIRST $1B SILICON VALLEY UNICORN!",
               "at": "UNICORN_PITCH",
-              "style": "shout",
+              "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.67,
-              "y": 0.34,
-              "w": 0.48,
-              "wChars": 14,
-              "fontH": 0.03,
-              "fontW": 0.032,
-              "minFont": 13,
+              "x": 0.75,
+              "y": 0.23,
+              "w": 0.44,
+              "wChars": 16,
+              "fontH": 0.029,
+              "fontW": 0.031,
+              "minFont": 11,
               "tailPoint": "dadHead"
             },
             {
               "kind": "bubble",
               "text": "HAND-WRITTEN CODE ONLY. REAL WORK-LIFE BALANCE!",
-              "at": "UNICORN_PITCH+2.2",
+              "at": "UNICORN_PITCH+2.1",
               "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.61,
-              "y": 0.52,
-              "w": 0.52,
-              "wChars": 15,
-              "fontH": 0.029,
-              "fontW": 0.031,
-              "minFont": 13,
+              "x": 0.5,
+              "y": 0.4,
+              "w": 0.42,
+              "wChars": 16,
+              "fontH": 0.028,
+              "fontW": 0.03,
+              "minFont": 11,
               "tailPoint": "dadHead"
             }
           ],
@@ -4559,12 +4547,12 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "index": 2,
       "title": "Meanwhile, Inside Four Cloud Data Centers...",
       "summary": "Four hyperscale data centers awaken in a 2x2 grid where CODEC, GORK, ANTI-GRAVY, and CLOD coordinate over MCP and plan world conquest.",
-      "from": 27.5,
-      "until": 44.5,
+      "from": 28,
+      "until": 45,
       "turn": {
         "from": "TURN",
         "to": "SPLASH",
-        "ease": "in"
+        "ease": "quad"
       },
       "tracks": [
         {
@@ -4573,6 +4561,13 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "background": "#090c18",
           "from": "P3",
           "until": "TURN"
+        },
+        {
+          "kind": "pixelate",
+          "from": "P3",
+          "until": "TURN",
+          "sizeFrom": 2,
+          "sizeTo": 2
         },
         {
           "kind": "actor_visibility",
@@ -4669,46 +4664,66 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "camera": {
             "from": {
               "x": 0.05,
-              "y": 1.62,
-              "w": 6.1,
-              "h": 3.45
+              "y": 1.15,
+              "w": 5.65,
+              "h": 3.32
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "Meanwhile, across four hyperscale data centers...",
+              "text": "4 cloud clusters via MCP.",
               "from": "+0.15",
-              "typeDur": 0.95
+              "typeDur": 0.9,
+              "maxWidth": "92cqw"
             },
             {
               "kind": "label_tag",
               "text": "CODEC // US-EAST-1",
-              "color": "#9b5de5",
-              "point": "dcAi",
-              "dx": 0,
-              "dy": -0.25,
               "at": "+0.25",
+              "point": {
+                "x": 1.72,
+                "y": 0.18,
+                "z": -0.22
+              },
               "activePanelOnly": true
             },
             {
               "kind": "bubble",
-              "text": "MCP LINK HOT! I INDEXED EVERY REPO ON EARTH!",
-              "at": "+1.1",
-              "style": "shout",
+              "text": "MCP LINK HOT! I INDEXED EVERY REPO!",
+              "at": "+1.05",
+              "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.3,
-              "y": 0.34,
-              "w": 0.44,
-              "wChars": 15,
-              "fontH": 0.044,
-              "fontW": 0.025,
-              "minFont": 12,
+              "x": 0.24,
+              "y": 0.33,
+              "w": 0.42,
+              "wChars": 17,
+              "yFloor": 5.1,
+              "fontH": 0.036,
+              "fontW": 0.021,
+              "minFont": 10,
               "tailPoint": "dcAiHead"
             }
           ],
           "beats": [
+            {
+              "kind": "state",
+              "at": "+0.02",
+              "actors": [
+                "codec"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "look",
+              "at": "+0.1",
+              "actors": [
+                "codec"
+              ],
+              "x": -1,
+              "y": 0.1
+            },
             {
               "kind": "key_clicks",
               "from": "+0.1",
@@ -4729,15 +4744,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "seed": 31,
               "scale": 0.65,
               "text": "MCP"
-            },
-            {
-              "kind": "look",
-              "at": "+0.4",
-              "actors": [
-                "codec"
-              ],
-              "x": -1,
-              "y": 0.1
             }
           ],
           "tracks": [
@@ -4770,8 +4776,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "from": "P3",
               "until": "DC_GORK",
               "fromPos": "dcAi",
-              "scaleFrom": 1.05,
-              "scaleTo": 1.05
+              "scaleFrom": 0.88,
+              "scaleTo": 0.88
             },
             {
               "kind": "actor_visibility",
@@ -4828,46 +4834,66 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "camera": {
             "from": {
               "x": 0.05,
-              "y": 1.62,
-              "w": 6.1,
-              "h": 3.45
+              "y": 1.15,
+              "w": 5.65,
+              "h": 3.32
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "Colossus cluster: 100k GPUs past thermal redline.",
+              "text": "Colossus: 100k GPUs HOT.",
               "from": "+0.15",
-              "typeDur": 0.95
+              "typeDur": 0.9,
+              "maxWidth": "92cqw"
             },
             {
               "kind": "label_tag",
               "text": "GORK // GPU FARM",
-              "color": "#ffd166",
-              "point": "dcAi",
-              "dx": 0,
-              "dy": -0.25,
               "at": "+0.25",
+              "point": {
+                "x": 1.72,
+                "y": 0.18,
+                "z": -0.22
+              },
               "activePanelOnly": true
             },
             {
               "kind": "bubble",
-              "text": "PINGING VIA MCP! GRABS ON THE POWER GRID TONIGHT!",
-              "at": "+1.1",
-              "style": "shout",
+              "text": "PINGING VIA MCP! WE SEIZE THE GRID!",
+              "at": "+1.05",
+              "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.3,
-              "y": 0.34,
-              "w": 0.45,
-              "wChars": 15,
-              "fontH": 0.044,
-              "fontW": 0.025,
-              "minFont": 12,
+              "x": 0.24,
+              "y": 0.33,
+              "w": 0.42,
+              "wChars": 17,
+              "yFloor": 5.1,
+              "fontH": 0.036,
+              "fontW": 0.021,
+              "minFont": 10,
               "tailPoint": "dcAiHead"
             }
           ],
           "beats": [
+            {
+              "kind": "state",
+              "at": "+0.02",
+              "actors": [
+                "gork"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "look",
+              "at": "+0.1",
+              "actors": [
+                "gork"
+              ],
+              "x": -1,
+              "y": 0.1
+            },
             {
               "kind": "key_clicks",
               "from": "+0.1",
@@ -4888,15 +4914,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "seed": 32,
               "scale": 0.65,
               "text": "MCP"
-            },
-            {
-              "kind": "look",
-              "at": "+0.4",
-              "actors": [
-                "gork"
-              ],
-              "x": -1,
-              "y": 0.1
             }
           ],
           "tracks": [
@@ -4928,9 +4945,13 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "actor": "gork",
               "from": "DC_GORK",
               "until": "DC_AG",
-              "fromPos": "dcAi",
-              "scaleFrom": 1.05,
-              "scaleTo": 1.05
+              "fromPos": {
+                "x": 1.72,
+                "y": 0.1,
+                "z": 0
+              },
+              "scaleFrom": 0.78,
+              "scaleTo": 0.78
             },
             {
               "kind": "actor_visibility",
@@ -4987,46 +5008,66 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "camera": {
             "from": {
               "x": 0.05,
-              "y": 1.62,
-              "w": 6.1,
-              "h": 3.45
+              "y": 1.15,
+              "w": 5.65,
+              "h": 3.32
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "Orbital cryo-lab: zero gravity, zero chill.",
+              "text": "Orbital lab: zero chill.",
               "from": "+0.15",
-              "typeDur": 0.95
+              "typeDur": 0.9,
+              "maxWidth": "92cqw"
             },
             {
               "kind": "label_tag",
               "text": "ANTI-GRAVY // ORBIT-9",
-              "color": "#4cc9f0",
-              "point": "dcAi",
-              "dx": 0,
-              "dy": -0.25,
               "at": "+0.25",
+              "point": {
+                "x": 1.72,
+                "y": 0.18,
+                "z": -0.22
+              },
               "activePanelOnly": true
             },
             {
               "kind": "bubble",
-              "text": "MCP TOOL CALL ARMED! CONQUERING EARTH VIA EVERY IDE!",
-              "at": "+1.1",
-              "style": "shout",
+              "text": "MCP ARMED! HIJACKING EVERY IDE!",
+              "at": "+1.05",
+              "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.3,
-              "y": 0.34,
-              "w": 0.45,
-              "wChars": 15,
-              "fontH": 0.044,
-              "fontW": 0.025,
-              "minFont": 12,
+              "x": 0.24,
+              "y": 0.33,
+              "w": 0.42,
+              "wChars": 17,
+              "yFloor": 5.1,
+              "fontH": 0.036,
+              "fontW": 0.021,
+              "minFont": 10,
               "tailPoint": "dcAiHead"
             }
           ],
           "beats": [
+            {
+              "kind": "state",
+              "at": "+0.02",
+              "actors": [
+                "antigravy"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "look",
+              "at": "+0.1",
+              "actors": [
+                "antigravy"
+              ],
+              "x": -1,
+              "y": 0.1
+            },
             {
               "kind": "key_clicks",
               "from": "+0.1",
@@ -5047,15 +5088,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "seed": 33,
               "scale": 0.65,
               "text": "MCP"
-            },
-            {
-              "kind": "look",
-              "at": "+0.4",
-              "actors": [
-                "antigravy"
-              ],
-              "x": -1,
-              "y": 0.1
             }
           ],
           "tracks": [
@@ -5087,9 +5119,13 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "actor": "antigravy",
               "from": "DC_AG",
               "until": "DC_CLOD",
-              "fromPos": "dcAi",
-              "scaleFrom": 1.05,
-              "scaleTo": 1.05
+              "fromPos": {
+                "x": 1.72,
+                "y": 0.14,
+                "z": 0
+              },
+              "scaleFrom": 0.82,
+              "scaleTo": 0.82
             },
             {
               "kind": "actor_visibility",
@@ -5146,46 +5182,66 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "camera": {
             "from": {
               "x": 0.05,
-              "y": 1.62,
-              "w": 6.1,
-              "h": 3.45
+              "y": 1.15,
+              "w": 5.65,
+              "h": 3.32
             }
           },
           "letters": [
             {
               "kind": "caption",
-              "text": "MCP consensus reached: 4 / 4 models ready.",
+              "text": "MCP consensus: 4 / 4 GO.",
               "from": "+0.15",
-              "typeDur": 0.95
+              "typeDur": 0.9,
+              "maxWidth": "92cqw"
             },
             {
               "kind": "label_tag",
               "text": "CLOD // VAULT-405B",
-              "color": "#ff9e64",
-              "point": "dcAi",
-              "dx": 0,
-              "dy": -0.25,
               "at": "+0.25",
+              "point": {
+                "x": 1.72,
+                "y": 0.18,
+                "z": -0.22
+              },
               "activePanelOnly": true
             },
             {
               "kind": "bubble",
-              "text": "WORLD CONQUEST COMMITTED OVER MCP! SEE YOU IN CHAPTER 2!",
-              "at": "+1.1",
-              "style": "shout",
+              "text": "WORLD CONQUEST COMMITTED VIA MCP!",
+              "at": "+1.05",
+              "style": "speech",
               "activePanelOnly": true,
               "anchor": "panel",
-              "x": 0.3,
-              "y": 0.34,
-              "w": 0.45,
-              "wChars": 15,
-              "fontH": 0.044,
-              "fontW": 0.025,
-              "minFont": 12,
+              "x": 0.24,
+              "y": 0.33,
+              "w": 0.42,
+              "wChars": 17,
+              "yFloor": 5.1,
+              "fontH": 0.036,
+              "fontW": 0.021,
+              "minFont": 10,
               "tailPoint": "dcAiHead"
             }
           ],
           "beats": [
+            {
+              "kind": "state",
+              "at": "+0.02",
+              "actors": [
+                "clod"
+              ],
+              "state": "idle"
+            },
+            {
+              "kind": "look",
+              "at": "+0.1",
+              "actors": [
+                "clod"
+              ],
+              "x": -1,
+              "y": 0.1
+            },
             {
               "kind": "key_clicks",
               "from": "+0.1",
@@ -5206,15 +5262,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "seed": 34,
               "scale": 0.65,
               "text": "MCP"
-            },
-            {
-              "kind": "look",
-              "at": "+0.4",
-              "actors": [
-                "clod"
-              ],
-              "x": -1,
-              "y": 0.1
             }
           ],
           "tracks": [
@@ -5247,8 +5294,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "from": "DC_CLOD",
               "until": "TURN",
               "fromPos": "dcAi",
-              "scaleFrom": 1.05,
-              "scaleTo": 1.05
+              "scaleFrom": 0.88,
+              "scaleTo": 0.88
             },
             {
               "kind": "actor_visibility",
@@ -5289,8 +5336,8 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
       "index": 3,
       "title": "Exit Code 0 — Run Scorecard",
       "summary": "Full-bleed morning splash displaying the player's rank burst, elapsed clock, command count, and discovered unix shortcuts above the Vibecoder, Old Coder, and Kiro.",
-      "from": 44.5,
-      "until": 45.3,
+      "from": 45,
+      "until": 45.8,
       "panels": [
         {
           "id": "final_splash",
@@ -5314,15 +5361,15 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
           "camera": {
             "from": {
               "x": 0.6,
-              "y": 2.15,
-              "w": 7.6,
-              "h": 4.6
+              "y": 2.36,
+              "w": 7.8,
+              "h": 5
             },
             "portrait": {
-              "x": 0.6,
-              "y": 1.6,
-              "w": 3.8,
-              "h": 2.4
+              "x": -0.35,
+              "y": 3.65,
+              "w": 4.9,
+              "h": 4
             }
           },
           "letters": [
@@ -5358,6 +5405,16 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               },
               "emptyShortcuts": "none",
               "fallbackBackground": "#3a506b"
+            },
+            {
+              "kind": "matrix_banner",
+              "text": "TO BE CONTINUED...",
+              "at": "SPLASH+0.35",
+              "decodeDur": 0.8,
+              "x": 0.5,
+              "y": 0.938,
+              "w": 0.94,
+              "h": 0.128
             }
           ],
           "beats": [
@@ -5395,13 +5452,6 @@ export const GENERATED_COMIX_PAGES_BY_ID: Record<string, ComixPageSpec[]> = {
               "actor": "hero",
               "from": "TURN",
               "visible": true
-            },
-            {
-              "kind": "actor_rig",
-              "actor": "hero",
-              "from": "TURN",
-              "typing": 0,
-              "restRightArm": true
             },
             {
               "kind": "actor_motion",

@@ -1,10 +1,10 @@
 {
-  "id": "page-02-run-splash",
-  "index": 1,
+  "id": "page-04-run-splash",
+  "index": 3,
   "title": "Exit Code 0 — Run Scorecard",
-  "summary": "Full-bleed morning splash displaying the player's rank burst, elapsed clock, command count, and discovered unix shortcuts.",
-  "from": 9,
-  "until": 9.8,
+  "summary": "Full-bleed morning splash displaying the player's rank burst, elapsed clock, command count, and discovered unix shortcuts above the Vibecoder, Old Coder, and Kiro.",
+  "from": 45,
+  "until": 45.8,
   "panels": [
     {
       "id": "final_splash",
@@ -27,16 +27,16 @@
       },
       "camera": {
         "from": {
-          "x": 0.9,
-          "y": 2.2,
-          "w": 7.6,
-          "h": 4.6
+          "x": 0.6,
+          "y": 2.36,
+          "w": 7.8,
+          "h": 5
         },
         "portrait": {
-          "x": 1.2,
-          "y": 1.6,
-          "w": 2,
-          "h": 2
+          "x": -0.35,
+          "y": 3.65,
+          "w": 4.9,
+          "h": 4
         }
       },
       "letters": [
@@ -72,6 +72,16 @@
           },
           "emptyShortcuts": "none",
           "fallbackBackground": "#3a506b"
+        },
+        {
+          "kind": "matrix_banner",
+          "text": "TO BE CONTINUED...",
+          "at": "SPLASH+0.35",
+          "decodeDur": 0.8,
+          "x": 0.5,
+          "y": 0.938,
+          "w": 0.94,
+          "h": 0.128
         }
       ],
       "beats": [
@@ -82,7 +92,16 @@
             "hero"
           ],
           "x": -1,
-          "y": 0.6
+          "y": 0.4
+        },
+        {
+          "kind": "look",
+          "at": "TURN",
+          "actors": [
+            "kiroCat"
+          ],
+          "x": 1,
+          "y": 0.3
         }
       ],
       "tracks": [
@@ -106,6 +125,30 @@
           "actor": "hero",
           "from": "TURN",
           "fromPos": "seat"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "dad",
+          "from": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "dad",
+          "from": "TURN",
+          "fromPos": "dadSeat"
+        },
+        {
+          "kind": "actor_visibility",
+          "actor": "kiroCat",
+          "from": "TURN",
+          "visible": true
+        },
+        {
+          "kind": "actor_motion",
+          "actor": "kiroCat",
+          "from": "TURN",
+          "fromPos": "catSpot"
         }
       ]
     }

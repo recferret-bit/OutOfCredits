@@ -29,10 +29,23 @@ const BREAKAGES = [
     if (!ts) throw new Error('skip');
     ts.rows[0].model = 'agent.nope';
   }],
+  ['an unknown or non-room stage_set room', (p, i) => {
+    (p.pages[i].tracks ??= []).push({ kind: 'stage_set', room: 'agent.clod', from: '0', until: '1' });
+  }],
+  ['an unknown terminal session layout', (p) => {
+    const tf = (p.manifest.stage.fixtures ?? []).find((f) => f.kind === 'terminal');
+    if (!tf?.sessions?.length) throw new Error('skip');
+    tf.sessions[0].layout = 'bogus_layout';
+  }],
+  ['an out-of-bounds matrix_banner letter', (p, i) => {
+    const mb = p.pages[i].panels.flatMap((pn) => pn.letters ?? []).find((l) => l.kind === 'matrix_banner');
+    if (!mb) throw new Error('skip');
+    mb.w = 1.5;
+  }],
 ];
 
 /** Keys whose number is a duration or a step in seconds; tuning scales them. */
-const DURATIONS = new Set(['typeDur', 'hold', 'step', 'dur', 'duration', 'fade', 'fadeOut', 'outputStep']);
+const DURATIONS = new Set(['typeDur', 'decodeDur', 'hold', 'step', 'dur', 'duration', 'fade', 'fadeOut', 'outputStep']);
 
 /** A tuned copy of a pack: every duration scaled by `time`, every camera rect moved by `dx, dy` and zoomed by `zoom`. */
 function tune(pack, { time, dx, dy, zoom }) {

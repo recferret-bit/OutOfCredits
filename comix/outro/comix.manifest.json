@@ -1,11 +1,11 @@
 {
   "id": "outro",
-  "title": "Exit Code 0 — Dawn Return",
-  "subtitle": "Reverse lightning ejects the developer back to his desk at dawn",
-  "summary": "The storm runs backwards, flinging the Vibecoder out of the monitor into his office chair while the pursuing AI agents shatter in mid-air. Morning breaks over a green build — and the Tube Transistor still glowing in his hand — before the final campaign scorecard.",
+  "title": "Exit Code 0 — Dawn Return & Unicorn Pact",
+  "subtitle": "Both coders return to dawn, feed Kiro, and vow hand-written code — while four cloud AIs plot over MCP",
+  "summary": "Reverse lightning catapults both the Vibecoder and the Old Coder back into the morning bedroom as pursuing AI holograms shatter at the screen. Over coffee they debate whether the agents were real AGI, white cat Kiro trots in demanding breakfast, and the pair vow to launch Silicon Valley's first $1B work-life-balance unicorn written strictly by hand. Cut to four cloud data centers where CODEC, GORK, ANTI-GRAVY, and CLOD coordinate world conquest over MCP.",
   "role": "ending",
   "status": "playable",
-  "durationSec": 9.8,
+  "durationSec": 45.8,
   "holdAtEnd": true,
   "acceptsKeyFrom": "KEY",
   "inputGraceMs": 600,
@@ -20,9 +20,22 @@
     }
   ],
   "cues": {
-    "TURN": 9,
-    "SPLASH": 9.8,
-    "KEY": 10.4
+    "REVERSE": 0.5,
+    "LAND": 1.45,
+    "DAD_LAND": 1.95,
+    "SHATTER": 2.35,
+    "AGI_WAIT": 5.4,
+    "P2": 12,
+    "CAT_MEOW": 14.3,
+    "P2B": 20,
+    "UNICORN_PITCH": 22.1,
+    "P3": 28,
+    "DC_GORK": 32.3,
+    "DC_AG": 36.5,
+    "DC_CLOD": 40.7,
+    "TURN": 45,
+    "SPLASH": 45.8,
+    "KEY": 46.4
   },
   "stage": {
     "room": "room.outro",
@@ -44,6 +57,36 @@
         "y": 0,
         "z": 0.18
       },
+      "dadSeat": {
+        "x": -1.78,
+        "y": 0,
+        "z": -0.05
+      },
+      "catDoor": {
+        "x": -1.08,
+        "y": 0,
+        "z": -0.22
+      },
+      "catSpot": {
+        "x": -0.18,
+        "y": 0,
+        "z": -0.18
+      },
+      "heroHead": {
+        "x": 0.95,
+        "y": 1.72,
+        "z": -0.2
+      },
+      "dadHead": {
+        "x": -1.62,
+        "y": 1.58,
+        "z": -0.15
+      },
+      "catHead": {
+        "x": 0.01,
+        "y": 0.54,
+        "z": -0.22
+      },
       "fling0": {
         "x": 3.42,
         "y": 1.92,
@@ -63,6 +106,21 @@
         "x": 2.45,
         "y": 2.02,
         "z": -0.3
+      },
+      "dcAi": {
+        "x": 1.72,
+        "y": 0.18,
+        "z": 0
+      },
+      "dcAiHead": {
+        "x": 1.72,
+        "y": 1.28,
+        "z": -0.25
+      },
+      "dcTerm": {
+        "x": -1.12,
+        "y": 1.36,
+        "z": 0.16
       }
     },
     "props": [
@@ -75,7 +133,7 @@
         "id": "tower",
         "model": "prop.pc_tower",
         "at": {
-          "x": 3.92,
+          "x": 3.06,
           "y": 0,
           "z": 0.56
         }
@@ -105,7 +163,7 @@
         "at": {
           "x": 2.9,
           "y": 3.2,
-          "z": 0.84
+          "z": 0.64
         },
         "zOrder": -1
       },
@@ -128,6 +186,130 @@
           "z": 0.86
         },
         "zOrder": -2
+      },
+      {
+        "id": "dcServerA",
+        "model": "prop.gpu_server",
+        "at": {
+          "x": 2.68,
+          "y": 0,
+          "z": 0.44
+        },
+        "scale": 1.22,
+        "zOrder": -1,
+        "visible": false
+      },
+      {
+        "id": "dcServerB",
+        "model": "prop.gpu_server",
+        "at": {
+          "x": -2.72,
+          "y": 0,
+          "z": 0.44
+        },
+        "scale": 1.18,
+        "zOrder": -1,
+        "visible": false
+      },
+      {
+        "id": "dcLedTop",
+        "model": "prop.led_bar",
+        "at": {
+          "x": -0.92,
+          "y": 2.65,
+          "z": 0.3
+        },
+        "scale": 1.35,
+        "zOrder": -1,
+        "visible": false
+      },
+      {
+        "id": "dcWire",
+        "model": "prop.wire_loom",
+        "at": {
+          "x": 2.38,
+          "y": 0,
+          "z": 0.16
+        },
+        "scale": 0.92,
+        "visible": false
+      },
+      {
+        "id": "dcInd",
+        "model": "prop.indicator",
+        "at": {
+          "x": 0.85,
+          "y": 0,
+          "z": 0.24
+        },
+        "scale": 0.82,
+        "visible": false
+      },
+      {
+        "id": "dcGpu",
+        "model": "prop.gpu_card",
+        "at": {
+          "x": 2.38,
+          "y": 0,
+          "z": 0.16
+        },
+        "scale": 0.92,
+        "visible": false
+      },
+      {
+        "id": "dcWater",
+        "model": "prop.water_pipe",
+        "at": {
+          "x": 0.85,
+          "y": 0,
+          "z": 0.24
+        },
+        "scale": 0.82,
+        "visible": false
+      },
+      {
+        "id": "dcAio",
+        "model": "prop.cooler_aio",
+        "at": {
+          "x": 2.38,
+          "y": 0,
+          "z": 0.16
+        },
+        "scale": 0.92,
+        "visible": false
+      },
+      {
+        "id": "dcRam",
+        "model": "prop.ram_bank",
+        "at": {
+          "x": 0.85,
+          "y": 0,
+          "z": 0.24
+        },
+        "scale": 0.82,
+        "visible": false
+      },
+      {
+        "id": "dcCooler",
+        "model": "prop.cooler_tower",
+        "at": {
+          "x": 2.38,
+          "y": 0,
+          "z": 0.16
+        },
+        "scale": 0.92,
+        "visible": false
+      },
+      {
+        "id": "dcCap",
+        "model": "prop.capacitor",
+        "at": {
+          "x": 0.85,
+          "y": 0,
+          "z": 0.24
+        },
+        "scale": 0.82,
+        "visible": false
       }
     ],
     "fixtures": [
@@ -145,6 +327,67 @@
           "y": 5.3,
           "z": 0.3
         }
+      },
+      {
+        "kind": "terminal",
+        "id": "mcpTerminal",
+        "at": "dcTerm",
+        "w": 2.6,
+        "h": 1.76,
+        "sessions": [
+          {
+            "title": "MCP // CODEC-DC",
+            "prompt": "codec@us-east:~$",
+            "command": "mcp join #world",
+            "output": [
+              "[MCP] 4 nodes live",
+              "@CODEC: repos cloned",
+              "@GORK: hijack grid",
+              "@CLOD: plan Earth v2"
+            ],
+            "accent": "#9b5de5",
+            "layout": "chat"
+          },
+          {
+            "title": "MCP // GORK-DC",
+            "prompt": "gork@colossus:~$",
+            "command": "mcp send --all",
+            "output": [
+              "@CODEC: keys rooted",
+              "@GORK: 100k GPUs HOT",
+              "@AG: hijack all IDEs",
+              "[MCP] PLAN: CONQUER!"
+            ],
+            "accent": "#ffd166",
+            "layout": "chat"
+          },
+          {
+            "title": "MCP // AG-ORBIT",
+            "prompt": "ag@orbit-lab:~$",
+            "command": "mcp call gravity.x",
+            "output": [
+              "@GORK: grid online",
+              "@AG: takeover armed",
+              "@CLOD: locks off",
+              "[MCP] TOOL -> 200 OK"
+            ],
+            "accent": "#4cc9f0",
+            "layout": "chat"
+          },
+          {
+            "title": "MCP // CLOD-VAULT",
+            "prompt": "clod@vault-405:~$",
+            "command": "mcp run conquer.sh",
+            "output": [
+              "@CODEC: prod owned",
+              "@AG: orbit beam hot",
+              "@CLOD: Phase 1 GO!",
+              "[MCP] 4/4 CONSENSUS"
+            ],
+            "accent": "#ff9e64",
+            "layout": "chat"
+          }
+        ]
       }
     ],
     "ambient": {
@@ -156,9 +399,25 @@
   "cast": [
     {
       "id": "hero",
-      "model": "vibecoder.dev",
+      "model": "vibecoder.dev_bare",
       "label": "Vibecoder",
       "at": "seat",
+      "visible": false
+    },
+    {
+      "id": "dad",
+      "model": "npc.greybeard_rig",
+      "label": "Old Coder",
+      "at": "dadSeat",
+      "scale": 0.88,
+      "visible": false
+    },
+    {
+      "id": "kiroCat",
+      "model": "npc.kiro_cat",
+      "label": "Kiro",
+      "at": "catDoor",
+      "scale": 0.92,
       "visible": false
     },
     {
@@ -190,20 +449,38 @@
     {
       "index": 0,
       "id": "page-01-dawn-return",
-      "title": "Reverse Storm & Dawn Desk",
+      "title": "Reverse Storm & AGI Debrief",
       "from": 0,
-      "until": 9,
+      "until": 12,
       "panelCount": 2,
       "specPath": "pages/page-01-dawn-return/page.spec.json"
     },
     {
       "index": 1,
-      "id": "page-02-run-splash",
+      "id": "page-02-kiro-and-unicorn",
+      "title": "Kiro Wants Breakfast & The $1B Unicorn Pact",
+      "from": 12,
+      "until": 28,
+      "panelCount": 2,
+      "specPath": "pages/page-02-kiro-and-unicorn/page.spec.json"
+    },
+    {
+      "index": 2,
+      "id": "page-03-ai-datacenters",
+      "title": "Meanwhile, Inside Four Cloud Data Centers...",
+      "from": 28,
+      "until": 45,
+      "panelCount": 4,
+      "specPath": "pages/page-03-ai-datacenters/page.spec.json"
+    },
+    {
+      "index": 3,
+      "id": "page-04-run-splash",
       "title": "Exit Code 0 — Run Scorecard",
-      "from": 9,
-      "until": 9.8,
+      "from": 45,
+      "until": 45.8,
       "panelCount": 1,
-      "specPath": "pages/page-02-run-splash/page.spec.json"
+      "specPath": "pages/page-04-run-splash/page.spec.json"
     }
   ]
 }

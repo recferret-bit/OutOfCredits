@@ -40,6 +40,10 @@ await withProcgen(async (_procgen, vite) => {
   const comixCheckMod = await vite.ssrLoadModule('/src/comix-editor/check.ts');
   const comixSelMod = await vite.ssrLoadModule('/src/comix-editor/selection.ts');
   const comixSchemaMod = await vite.ssrLoadModule('/src/comix-editor/schema.ts');
+  const matrixBannerMod = await vite.ssrLoadModule('/src/cinematic/matrix-banner.ts');
+  const timelineMod = await vite.ssrLoadModule('/src/cinematic/timeline.ts');
+  const panelLifecycleMod = await vite.ssrLoadModule('/src/cinematic/panel-lifecycle.ts');
+  const settledRenderMod = await vite.ssrLoadModule('/src/cinematic/settled-render.ts');
 
   console.log('=== [1/6] dock-state: sanitizeLayout & clamp corner cases ===');
   await test('sanitizeLayout handles null, primitives, NaN/Infinity, and out-of-range dimensions', () => {
@@ -385,6 +389,62 @@ await withProcgen(async (_procgen, vite) => {
       jumpFromOtherPage,
     );
     assert.equal(noJumpWhenVisible, null);
+
+    // Regression checks for track-window selection jumps across page.tracks & panel.tracks and stage_set room category
+    const outroPack = structuredClone(new comixModelMod.ComixModel(readComix('outro')).pack());
+    const kiroJump = comixSelMod.visibilityJumpForElement(outroPack, { kind: 'actor', actorId: 'kiroCat', label: 'kiroCat' }, 0.3);
+    assert.ok(typeof kiroJump === 'number' && kiroJump >= 12 && kiroJump < 28, `kiroCat jump=${kiroJump}`);
+    const codecStay = comixSelMod.visibilityJumpForElement(outroPack, { kind: 'actor', actorId: 'codec', label: 'codec' }, 29.5);
+    assert.equal(codecStay, null, 'codec already visible on codec_dc must not jump back to page 1');
+    const dcPropJump = comixSelMod.visibilityJumpForElement(outroPack, { kind: 'prop', propId: 'dcServerA', label: 'dcServerA' }, 0.3);
+    assert.ok(typeof dcPropJump === 'number' && dcPropJump >= 28 && dcPropJump < 45, `dcServerA jump=${dcPropJump}`);
+    const mcpJump = comixSelMod.visibilityJumpForElement(outroPack, { kind: 'fixture', fixtureId: 'mcpTerminal', label: 'mcpTerminal' }, 0.3);
+    assert.ok(typeof mcpJump === 'number' && mcpJump >= 28 && mcpJump < 45, `mcpTerminal jump=${mcpJump}`);
+    const badRoomPack = structuredClone(outroPack);
+    (badRoomPack.pages[0].tracks ??= []).push({ kind: 'stage_set', room: 'agent.clod', from: '0', until: '1' });
+    const badRoomIssues = comixCheckMod.checkComixPack(badRoomPack);
+    assert.ok(badRoomIssues.some((i) => i.severity === 'error' && i.message.includes('agent.clod')));
+
+    // Regression checks for matrix_banner: deterministic decode, validation errors, and selection jump
+    const midA = matrixBannerMod.decodeMatrixText('to be continued...', 0.45, 558);
+    const midB = matrixBannerMod.decodeMatrixText('to be continued...', 0.45, 558);
+    assert.equal(midA, midB, 'decodeMatrixText must be deterministic for identical (progress, tick)');
+    assert.equal(midA.length, 'TO BE CONTINUED...'.length, 'decodeMatrixText must preserve slot count');
+    assert.equal(matrixBannerMod.decodeMatrixText('to be continued...', 1, 570), 'TO BE CONTINUED...');
+    const splashPage = outroPack.pages[outroPack.pages.length - 1];
+    const splashPanel = splashPage.panels[0];
+    const mbIdx = (splashPanel.letters ?? []).findIndex((l) => l.kind === 'matrix_banner');
+    assert.ok(mbIdx >= 0, 'outro final_splash must include a matrix_banner letter');
+    const mbRoute = comixSelMod.routeForElement(outroPack, {
+      kind: 'letter',
+      pageId: splashPage.id,
+      panelId: splashPanel.id,
+      panelIndex: 0,
+      itemIndex: mbIdx,
+      label: 'letter:matrix_banner',
+    });
+    assert.equal(mbRoute.tab, 'letters');
+    const mbJump = comixSelMod.visibilityJumpForElement(
+      outroPack,
+      { kind: 'letter', pageId: splashPage.id, panelId: splashPanel.id, panelIndex: 0, itemIndex: mbIdx, label: 'mb' },
+      0.3,
+    );
+    assert.ok(typeof mbJump === 'number' && mbJump >= 46.15, `matrix_banner jump=${mbJump}`);
+    const badMbPack = structuredClone(outroPack);
+    badMbPack.pages[badMbPack.pages.length - 1].panels[0].letters[mbIdx] = {
+      kind: 'matrix_banner',
+      text: '   ',
+      at: 'SPLASH+0.35',
+      decodeDur: -0.2,
+      x: 1.4,
+      y: 0.9,
+      w: 0,
+      h: 0.15,
+    };
+    const badMbIssues = comixCheckMod.checkComixPack(badMbPack).filter((i) => i.severity === 'error');
+    assert.ok(badMbIssues.some((i) => i.tab === 'letters' && i.message.includes('non-empty')));
+    assert.ok(badMbIssues.some((i) => i.tab === 'letters' && i.message.includes('decodeDur')));
+    assert.ok(badMbIssues.some((i) => i.tab === 'letters' && i.message.includes('x,y')));
   });
 
   console.log('=== [6/6] HTTP client & dev API security/atomic-write corner cases ===');
@@ -719,6 +779,52 @@ await withProcgen(async (_procgen, vite) => {
     assert.equal(runner.state().currentLabel, 'beat 2');
     assert.equal(runner.state().running, false);
     runner.stop();
+  });
+
+  console.log('=== [10/10] panel-lifecycle: settled transitions, archiveTurnedPages & markSettledDirty ===');
+  await test('panel lifecycle initializes outro panels, archives turned pages, and marks settled dirty on resize', () => {
+    const outroPack = new comixModelMod.ComixModel(readComix('outro')).pack();
+    const timeline = timelineMod.compileTimeline(outroPack);
+    const panels = panelLifecycleMod.createPanelLifecycle(timeline.panels);
+    assert.equal(panels.size, timeline.panels.length);
+    for (const st of Object.values(panelLifecycleMod.panelStatesSnapshot(panels))) {
+      assert.equal(st, 'hidden');
+    }
+
+    const p0Panels = timeline.panels.filter((p) => p.pageIndex === 0);
+    const p1Panels = timeline.panels.filter((p) => p.pageIndex === 1);
+    assert.ok(p0Panels.length >= 2 && p1Panels.length >= 1 && timeline.turns.length >= 1);
+
+    // Simulate page 0 panels settling and entering page 1
+    for (const p of p0Panels) {
+      const rt = panels.get(p.id);
+      assert.equal(rt.machine.send('enter'), true);
+      assert.equal(rt.machine.send('settle'), true);
+      rt.holdAt = p.until - 1e-3;
+      rt.lastStepFrame = 99;
+    }
+    const firstP1 = panels.get(p1Panels[0].id);
+    assert.equal(firstP1.machine.send('enter'), true);
+    firstP1.lastStepFrame = 55;
+
+    const mockWorld = { timeline, panels };
+    const firstTurn = timeline.turns[0];
+    // Midway through page turn (< 1): page 0 panels stay settled and get marked dirty on resize
+    settledRenderMod.archiveTurnedPages(mockWorld, (firstTurn.from + firstTurn.to) * 0.5);
+    for (const p of p0Panels) assert.equal(panels.get(p.id).machine.state, 'settled');
+    settledRenderMod.markSettledDirty(mockWorld);
+    for (const p of p0Panels) assert.equal(panels.get(p.id).lastStepFrame, -1);
+    assert.equal(firstP1.lastStepFrame, 55, 'markSettledDirty only resets settled panels');
+
+    // Completed page turn (>= 1): page 0 panels archive while page 1 panel stays active
+    settledRenderMod.archiveTurnedPages(mockWorld, firstTurn.to);
+    for (const p of p0Panels) assert.equal(panels.get(p.id).machine.state, 'archived');
+    assert.equal(firstP1.machine.state, 'active');
+
+    for (const rt of panels.values()) panelLifecycleMod.resetPanelRuntime(rt);
+    for (const st of Object.values(panelLifecycleMod.panelStatesSnapshot(panels))) {
+      assert.equal(st, 'hidden');
+    }
   });
 });
 
