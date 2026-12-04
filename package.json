@@ -1,7 +1,7 @@
 {
   "name": "out-of-credits",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A 90s comic-book game where the only controller is a unix terminal. Kiroween 2026.",
   "repository": {
     "type": "git",
