@@ -1,0 +1,367 @@
+{
+  "spec": ".kiro/specs/qa-visual-audit/",
+  "chapter": "chapter-01-kiroween",
+  "seed": 1995,
+  "sizes": [
+    "1280x820",
+    "1600x950"
+  ],
+  "startedAt": "2026-11-24T13:01:17.407Z",
+  "durationSec": 10,
+  "runFlags": 12,
+  "flagCount": 12,
+  "merged": true,
+  "results": [
+    {
+      "screen": "level-01",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30252,
+        "meanLuminance": 39.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00939,
+        "fontsUsed": {
+          "Chakra Petch": 175,
+          "IBM Plex Mono": 752,
+          "IBM Plex Mono SemiBold": 161,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 62
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 377855,
+        "ratio": 0.35999904725609755,
+        "baseline": "docs/qa/baselines/level-01@1280x820.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            398,
+            23,
+            857,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 377855,
+          "ratio": 0.35999904725609755,
+          "baseline": "docs/qa/baselines/level-01@1280x820.png",
+          "image": "scripts/harness/out/visual-dialog-check/level-01@1280x820-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-dialog-check/level-01@1280x820.png",
+        "diff": "scripts/harness/out/visual-dialog-check/level-01@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-01",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31764,
+        "meanLuminance": 35.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00874,
+        "fontsUsed": {
+          "Chakra Petch": 175,
+          "IBM Plex Mono": 751,
+          "IBM Plex Mono SemiBold": 161,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 62
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 562498,
+        "ratio": 0.3700644736842105,
+        "baseline": "docs/qa/baselines/level-01@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "????????????????????????????????cccccccccccccccccccccccccccc",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "????????????????????????????????cccccccc"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1338,
+            352,
+            239,
+            168
+          ],
+          "boxB": [
+            1294,
+            88,
+            290,
+            463
+          ],
+          "overlap": [
+            239,
+            168
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 562498,
+          "ratio": 0.3700644736842105,
+          "baseline": "docs/qa/baselines/level-01@1600x950.png",
+          "image": "scripts/harness/out/visual-dialog-check/level-01@1600x950-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-dialog-check/level-01@1600x950.png",
+        "diff": "scripts/harness/out/visual-dialog-check/level-01@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "damage",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": false,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29841,
+        "meanLuminance": 41.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00589,
+        "fontsUsed": {
+          "Chakra Petch": 167,
+          "IBM Plex Mono": 650,
+          "IBM Plex Mono SemiBold": 212,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 9,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 59826,
+        "ratio": 0.056998856707317073,
+        "baseline": "docs/qa/baselines/damage@1280x820.png"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        },
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            331,
+            23,
+            924,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            126
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 59826,
+          "ratio": 0.056998856707317073,
+          "baseline": "docs/qa/baselines/damage@1280x820.png",
+          "image": "scripts/harness/out/visual-dialog-check/damage@1280x820-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-dialog-check/damage@1280x820.png",
+        "diff": "scripts/harness/out/visual-dialog-check/damage@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "damage",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": false,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31434,
+        "meanLuminance": 39.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00587,
+        "fontsUsed": {
+          "Chakra Petch": 167,
+          "IBM Plex Mono": 650,
+          "IBM Plex Mono SemiBold": 212,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 9,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 75828,
+        "ratio": 0.04988684210526316,
+        "baseline": "docs/qa/baselines/damage@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        },
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 75828,
+          "ratio": 0.04988684210526316,
+          "baseline": "docs/qa/baselines/damage@1600x950.png",
+          "image": "scripts/harness/out/visual-dialog-check/damage@1600x950-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-dialog-check/damage@1600x950.png",
+        "diff": "scripts/harness/out/visual-dialog-check/damage@1600x950-diff.png"
+      }
+    }
+  ],
+  "frames": []
+}

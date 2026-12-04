@@ -1,0 +1,4 @@
+[tool] Tool Load
+[tool] status: Completed
+[tool] status: Failed
+PROBE-RESULT: blocked. The devtools-url-guard hook refused `new_page` for https://example.com/ because only localhost, 127.0.0.1 and https://*.netlify.app are allowed, so the page never opened. I did not retry.

@@ -1,0 +1,28 @@
+  ok  diff: identical images are the same
+  ok  diff: a changed rect beyond tolerance is a diff, with a diff image
+  ok  diff: the same change inside a mask is ignored
+  ok  diff: a change below maxDiffRatio is the same
+  ok  diff: a size change is its own status
+  ok  pixels: black and one-colour frames are flagged; off-palette share is measured
+  ok  motion: frozen, jump and blank-frame flags
+  ok  contact sheet: 4 x 3 tiles at 1/3 scale with gutters
+  ok  freeze: a browser that never answers is FreezeFailed (the CLI then flags capture-unstable)
+  ok  freeze: frames that keep changing are stable: false after both methods
+  ok  fixture clean: no page flag, frozen with animations only
+  ok  fixture seeded: Math.random is seeded, two captures are byte-identical
+  ok  fixture animated: rAF + CSS animation freeze with virtual time, two shots equal
+  ok  fixture animated on the stepped clock: two captures of moving rAF + CSS content show 0 changed pixels
+  ok  fixture overflow: text-overflow
+  ok  fixture overlap: overlap, out-of-viewport and horizontal-scroll
+  ok  fixture fonts: font-fallback, font-failed and the 404 font request
+  ok  fixture console: console-error for console.error and a thrown error
+  ok  fixture black: black-frame
+  ok  fixture still: a screen that should animate and does not is frozen
+  ok  fixture flicker: a white flash in the filmstrip is a jump
+  ok  fixture busy: dropped-frames under CPU throttling; clean: none
+  ok  cli: a missing baseline is listed, never created, exit 1
+  ok  cli: --update writes only the named baseline
+  ok  cli: every baseline present and matching, exit 0
+  ok  cli: a changed baseline is a diff with a diff image, exit 1
+
+visual-audit self-test OK (26 tests)

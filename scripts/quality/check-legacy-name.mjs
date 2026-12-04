@@ -20,6 +20,8 @@ const ALLOWED = [
   'scripts/harness/props/chapters.mjs',
   '.kiro/specs/agent-team/tasks.md', // the user's Crew workspace is still called `hauntedterminal` until they rename it
   'docs/AGENTS_CREW.md',
+  'scripts/harness/out/', // tracked run logs still name the old folder path
+
   'src/chapters/portable-save.ts',
   'src/chapters/steam-bridge.ts',
 ];

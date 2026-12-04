@@ -1,0 +1,83 @@
+FLAG level-01@1600x950            font-fallback, font-fallback, diff
+FLAG level-01@1280x820            font-fallback, font-fallback, diff
+FLAG level-01@1920x1080           font-fallback, font-fallback, diff
+FLAG level-01@1024x768            text-overflow, text-overflow, overlap, font-fallback, diff
+FLAG level-02@1600x950            font-fallback, diff
+FLAG level-02@1280x820            font-fallback, diff
+FLAG level-02@1920x1080           font-fallback
+FLAG level-02@1024x768            text-overflow, text-overflow
+FLAG level-03@1600x950            font-fallback, diff
+FLAG level-03@1280x820            font-fallback, diff
+FLAG level-03@1920x1080           font-fallback, diff
+FLAG level-03@1024x768            text-overflow, text-overflow, diff
+FLAG level-04@1600x950            font-fallback, diff
+FLAG level-04@1280x820            font-fallback
+FLAG level-04@1920x1080           font-fallback
+FLAG level-04@1024x768            text-overflow, text-overflow, overlap
+FLAG level-05@1600x950            font-fallback, diff
+FLAG level-05@1280x820            font-fallback
+FLAG level-05@1920x1080           font-fallback
+FLAG level-05@1024x768            text-overflow, text-overflow, diff
+FLAG level-06@1600x950            text-overflow, font-fallback, diff
+FLAG level-06@1280x820            font-fallback, diff
+FLAG level-06@1920x1080           font-fallback, diff
+FLAG level-06@1024x768            text-overflow, text-overflow
+FLAG level-07@1600x950            font-fallback, diff
+FLAG level-07@1280x820            font-fallback
+FLAG level-07@1920x1080           font-fallback
+FLAG level-07@1024x768            text-overflow, text-overflow, text-overflow, overlap
+FLAG level-08@1600x950            font-fallback, diff
+FLAG level-08@1280x820            font-fallback, diff
+FLAG level-08@1920x1080           font-fallback, diff
+FLAG level-08@1024x768            text-overflow, text-overflow, diff
+FLAG level-09@1600x950            font-fallback, diff
+FLAG level-09@1280x820            font-fallback
+FLAG level-09@1920x1080           font-fallback, diff
+FLAG level-09@1024x768            text-overflow, text-overflow, diff
+FLAG level-10@1600x950            font-fallback, diff
+FLAG level-10@1280x820            font-fallback
+FLAG level-10@1920x1080           font-fallback, diff
+FLAG level-10@1024x768            text-overflow, text-overflow, overlap
+FLAG level-11@1600x950            font-fallback, diff
+FLAG level-11@1280x820            font-fallback, diff
+FLAG level-11@1920x1080           font-fallback
+FLAG level-11@1024x768            text-overflow, text-overflow
+FLAG hub@1600x950                 font-fallback, font-fallback, font-fallback, font-fallback
+FLAG hub@1280x820                 font-fallback, font-fallback, font-fallback, font-fallback
+FLAG hub@1920x1080                font-fallback, font-fallback, font-fallback, font-fallback
+FLAG hub@1024x768                 text-overflow, text-overflow, text-overflow, font-fallback, font-fallback, font-fallback, font-fallback
+FLAG intro-early@1600x950         console-error, request-failed
+FLAG intro-early@1280x820         console-error, request-failed
+FLAG intro-early@1920x1080        console-error, request-failed
+FLAG intro-early@1024x768         console-error, request-failed
+FLAG intro-late@1600x950          font-fallback, console-error, request-failed
+FLAG intro-late@1280x820          font-fallback, console-error, request-failed
+FLAG intro-late@1920x1080         font-fallback, console-error, request-failed
+FLAG intro-late@1024x768          font-fallback, console-error, request-failed
+FLAG dialogue@1600x950            font-fallback, diff
+FLAG dialogue@1280x820            font-fallback, diff
+FLAG dialogue@1920x1080           font-fallback, diff
+FLAG dialogue@1024x768            text-overflow, text-overflow, overlap, diff
+FLAG damage@1600x950              font-fallback, diff
+FLAG damage@1280x820              font-fallback, diff
+FLAG damage@1920x1080             font-fallback, diff
+FLAG damage@1024x768              text-overflow, text-overflow, diff
+FLAG death-respawn@1600x950       font-fallback, diff
+FLAG death-respawn@1280x820       font-fallback, diff
+FLAG death-respawn@1920x1080      font-fallback, diff
+FLAG death-respawn@1024x768       text-overflow, text-overflow, diff
+FLAG boss-fight@1600x950          font-fallback, diff
+FLAG boss-fight@1280x820          font-fallback, diff
+FLAG boss-fight@1920x1080         font-fallback, diff
+FLAG boss-fight@1024x768          text-overflow, text-overflow, diff
+FLAG stats@1600x950               font-fallback, font-fallback, font-fallback, font-fallback, diff
+FLAG stats@1280x820               font-fallback, font-fallback, font-fallback, font-fallback
+FLAG stats@1920x1080              font-fallback, font-fallback, font-fallback, font-fallback
+FLAG stats@1024x768               text-overflow, text-overflow, font-fallback, font-fallback, font-fallback, font-fallback
+FLAG laptop@1600x950              text-overflow, text-overflow
+FLAG laptop@1280x820              text-overflow, text-overflow
+FLAG laptop@1920x1080             text-overflow, text-overflow
+FLAG laptop@1024x768              text-overflow, text-overflow
+
+80 captures, 0 frame probes, 196 flags, 201 s -> scripts/harness/out/visual-run2/summary.json
+done

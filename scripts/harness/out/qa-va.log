@@ -1,0 +1,11 @@
+FLAG battle-start@1280x820        no-baseline
+FLAG battle-start@1600x950        text-overflow, no-baseline
+ok   battle-start motion          1 filmstrips; 0/121 long frames, worst 16.8 ms 
+FLAG damage@1280x820              capture-unstable, diff
+FLAG damage@1600x950              text-overflow, diff
+ok   damage motion                1 filmstrips; 4/108 long frames, worst 66.7 ms 
+FLAG death-respawn@1280x820       diff
+FLAG death-respawn@1600x950       text-overflow, diff
+ok   death-respawn motion         1 filmstrips; 6/101 long frames, worst 116.8 ms 
+
+6 captures, 3 frame probes, 10 flags, 40 s -> scripts/harness/out/visual/summary.json (merged with earlier runs: 94 captures, 138 flags in total)

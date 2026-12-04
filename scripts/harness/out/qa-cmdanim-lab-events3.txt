@@ -1,0 +1,378 @@
+uid=3_0 RootWebArea "Out Of Credits — Terminal Lab" url="http://localhost:5400/terminal-lab/basics?tab=events"
+  uid=3_1 banner
+    uid=3_2 "TERMINAL"
+    uid=3_3 " LAB"
+    uid=3_4 combobox "Select lab" expandable haspopup="menu" value="Basics: ls, cat, grep, a virus and a pickup (basics)"
+      uid=3_5 option "Basics: ls, cat, grep, a virus and a pickup (basics)" selected
+      uid=3_6 option "Classic floor: Crypt of Logs (classic-floor) · repo"
+      uid=3_7 option "Enemy: bug (enemy-bug) · repo"
+      uid=3_8 option "Enemy: crack (enemy-crack) · repo"
+      uid=3_9 option "Enemy: exploit (enemy-exploit) · repo"
+      uid=3_10 option "Enemy: forkbomb (enemy-forkbomb) · repo"
+      uid=3_11 option "Enemy: kernel (boss) (enemy-kernel) · repo"
+      uid=3_12 option "Enemy: ransomware (enemy-ransomware) · repo"
+      uid=3_13 option "Enemy: rootkit (enemy-rootkit) · repo"
+      uid=3_14 option "Enemy: spyware (enemy-spyware) · repo"
+      uid=3_15 option "Enemy: trojan (enemy-trojan) · repo"
+      uid=3_16 option "Enemy: virus (enemy-virus) · repo"
+      uid=3_17 option "Enemy: worm (enemy-worm) · repo"
+      uid=3_18 option "Enemy: zombie (enemy-zombie) · repo"
+      uid=3_19 option "Inject: add an enemy and a pickup to a running level (inject-midrun) · repo"
+      uid=3_20 option "No damage: every enemy fires for 60 ticks (no-damage-soak) · repo"
+      uid=3_21 option "NPCs: cameos, a taunt, a bubble and an ally socket (npc-dialogue) · repo"
+      uid=3_22 option "Pickup: energy (pickup-energy) · repo"
+      uid=3_23 option "Pickup: lantern (pickup-lantern) · repo"
+      uid=3_24 option "Pickup: ram (pickup-ram) · repo"
+      uid=3_25 option "Pickup: ssd (pickup-ssd) · repo"
+      uid=3_26 option "Riddle: any of several answers (riddle-regex) · repo"
+      uid=3_27 option "Riddle: a talking socket that opens a locked door (riddle-socket) · repo"
+      uid=3_28 option "Settings: hold fire, a grant, another room, patch, emit, wait (settings) · repo"
+      uid=3_29 option "Task: bring a compose stack up (task-compose) · repo"
+      uid=3_30 option "Task: fix a Dockerfile, build and run it (task-docker) · repo"
+      uid=3_31 option "Task: fix a web page (task-html-css) · repo"
+      uid=3_32 option "Task: fix a JavaScript function (task-js-cart) · repo"
+      uid=3_33 option "Tasks: read, remove, fix, unlock, kill (task-rules) · repo"
+    uid=3_34 button "Revert to repo" disableable disabled
+    uid=3_35 button "Save to repo" description="Write scripts/harness/terminal-lab/basics.lab.json (Ctrl/Cmd+S)" disableable disabled
+    uid=3_36 combobox "Clock" description="Clock" expandable haspopup="menu" value="manual"
+      uid=3_37 option "manual" selected
+      uid=3_38 option "live 1/s"
+    uid=3_39 combobox "Enemy fire" description="Enemy fire" expandable haspopup="menu" value="fire: live"
+      uid=3_40 option "fire: live" selected
+      uid=3_41 option "fire: hold"
+    uid=3_42 status "Locked: damage is counted, never applied" atomic live="polite" relevant="additions text"
+      uid=6_0 "🛡 no damage · 16 absorbed"
+    uid=3_44 status atomic live="polite" relevant="additions text"
+      uid=3_45 "4 objects · autosaved in this browser"
+    uid=3_46 button "◧ Scene" description="Toggle Left Scene dock ([)" pressed
+    uid=3_47 button "◨ Inspector" description="Toggle Right Inspector (])" pressed
+    uid=3_48 button "◫ Console" description="Toggle Bottom Script & Console (\)" pressed
+    uid=3_49 button "⊟ Log" description="Toggle Event Log" pressed
+    uid=3_50 button "⬒ Bar" description="Toggle Viewport Toolbar" pressed
+    uid=3_51 button "▴ Top" description="Hide Top Bar (restorable from floating pill)" pressed
+    uid=3_52 button "⛶ Focus" description="Toggle Focus / Zen mode (`)"
+    uid=3_53 button "↺ Layout" description="Reset panel positions, sizes & viewport layout"
+  uid=3_54 navigation "Scene"
+    uid=3_55 button "Move Scene panel (Enter toggles float, Arrows nudge, Alt+Arrows resize)" description="Drag Scene panel (double-click to dock)"
+    uid=3_56 heading "SCENE" level="3"
+    uid=3_57 button "Hide Scene dock" description="Hide Scene dock ([)"
+    uid=3_58 button "New" description="Start a new empty lab"
+    uid=3_59 button "Duplicate" description="Copy this lab under a new id"
+    uid=3_60 button "Import…" description="Open a .lab.json file"
+    uid=3_61 button "Export" description="Download this lab as .lab.json"
+    uid=3_62 button "Delete" description="Delete this lab from the browser (the repo copy stays)"
+    uid=3_63 combobox "Import chapter level" description="Choose a chapter level to open as a lab" expandable haspopup="menu" value="01 · Wires, Chips & The Kiro Ghost (level-01-tutorial-awakening)"
+      uid=3_64 option "01 · Wires, Chips & The Kiro Ghost (level-01-tutorial-awakening)" selected
+      uid=3_65 option "02 · Cache Vault: First RAM & GPU Salvage (level-02-task-ram-heist)"
+      uid=3_66 option "03 · GPU Alley: Lockpicks & Tensor Cores (level-03-task-gpu-salvage)"
+      uid=3_67 option "04 · The Matrix Hub: Bare-Hands God & Model #1 (level-04-hub-model-one)"
+      uid=3_68 option "05 · UI Grid: Restoring the Open-Weights Console (level-05-task-ui-grid)"
+      uid=3_69 option "06 · Logic Cell: Skimmer Stone & JS Math (level-06-task-logic-purge)"
+      uid=3_70 option "07 · The Matrix Hub: Second Reboot & Codec Down (level-07-hub-model-two)"
+      uid=3_71 option "08 · Docker Forge: Ransomware & Container Build (level-08-task-docker-forge)"
+      uid=3_72 option "09 · Compose Furnace: Buffer Shield & Multi-Node Mesh (level-09-task-compose-mesh)"
+      uid=3_73 option "10 · The Matrix Hub: Third Model & Last Agent Standing (level-10-hub-model-three)"
+      uid=3_74 option "11 · Kernel Core: Clod's Boss, Escape & Father Reveal (level-11-boss-clod-core)"
+    uid=3_75 button "Open level" description="Open a copy of this chapter level in the lab (never edits chapters/)"
+    uid=3_76 button "Room, player & clock"
+    uid=3_77 heading "IN THE ROOM (4)" level="3"
+    uid=3_78 button "file /lab/server.log"
+    uid=3_79 button "Remove file /lab/server.log" description="Remove from the scene"
+    uid=3_80 button "enemy /lab/virus.exe (virus)"
+    uid=3_81 button "Remove enemy /lab/virus.exe (virus)" description="Remove from the scene"
+    uid=3_82 button "pickup /lab/energy.cell (energy)"
+    uid=3_83 button "Remove pickup /lab/energy.cell (energy)" description="Remove from the scene"
+    uid=3_84 button "prop fan-1"
+    uid=3_85 button "Remove prop fan-1" description="Remove from the scene"
+    uid=3_86 heading "PLACE" level="3"
+    uid=3_87 DisclosureTriangle "ENEMIES (12)" expandable expanded
+    uid=3_88 button "bug" description="it lives in the code: grep BUG <file>, then sed -i 's/BUG/FIXED/' <file>"
+    uid=3_89 button "spyware" description="invisible to ls: ls -a or ps shows it, then rm it or kill its PID"
+    uid=3_90 button "rootkit" description="a hidden dotfile holding a door: ls -a reveals it, rm removes it"
+    uid=3_91 button "worm" description="kill its PID, or cut it off: chmod 000 on its port directory (it starves in 3 turns)"
+    uid=3_92 button "crack" description="its binary is busy: find it with ps and kill the PID"
+    uid=3_93 button "trojan" description="chmod -x petrifies it; chmod +w then rm deletes it; kill only relaunches it"
+    uid=3_94 button "virus" description="rm on a running virus splits it: kill -9 its PID first (that also kills its copies)"
+    uid=3_95 button "exploit" description="it runs as root, so kill fails: make its buffer read-only, chmod -w stack.buf"
+    uid=3_96 button "ransomware" description="it locks pickups with chmod 000: kill its PID, then chmod 644 the locked files"
+    uid=3_97 button "zombie" description="killing one is useless, its parent forks more: kill -9 the parent PID"
+    uid=3_98 button "forkbomb" description="kill -9 666 (or freeze it with kill -STOP 666). A polite kill only enrages it"
+    uid=3_99 button "kernel" description="PID 1 cannot be killed: break its three phases"
+    uid=3_100 DisclosureTriangle "PICKUPS (4)" expandable expanded
+    uid=3_101 button "energy" description="# ENERGY CELL: restores 25 HP."
+    uid=3_102 button "ram" description="# RAM STICK: 16 GB. Every 16 GB adds 10 max HP (and heals 10)."
+    uid=3_103 button "ssd" description="# SSD IMAGE: 256 GB = one backup. Die with a backup and you restore in place at half HP."
+    uid=3_104 button "lantern" description="# LANTERN: light for a dark room."
+    uid=3_105 DisclosureTriangle "FILES (4)" expandable expanded
+    uid=3_106 button "file" description="A text file you can cat, grep and edit."
+    uid=3_107 button "directory" description="A door to another room."
+    uid=3_108 button "socket" description="A talking door: write the answer with echo ... > name.sock."
+    uid=3_109 button "patch chip" description="A one-click find and replace in the code editor."
+    uid=3_110 DisclosureTriangle "NPCS (7)" expandable
+    uid=3_111 DisclosureTriangle "RIDDLES (3)" expandable
+    uid=3_112 DisclosureTriangle "TASKS (13)" expandable
+    uid=3_113 DisclosureTriangle "CHECKS (5)" expandable
+    uid=3_114 DisclosureTriangle "PROPS: VIBECODER (4)" expandable
+    uid=3_115 DisclosureTriangle "PROPS: ITEM (3)" expandable
+    uid=3_116 DisclosureTriangle "PROPS: NPC (2)" expandable
+    uid=3_117 DisclosureTriangle "PROPS: AGENT (4)" expandable
+    uid=3_118 DisclosureTriangle "PROPS: MALWARE (10)" expandable
+    uid=3_119 DisclosureTriangle "PROPS: BOSS (2)" expandable
+    uid=3_120 DisclosureTriangle "PROPS: PICKUP (3)" expandable
+    uid=3_121 DisclosureTriangle "PROPS: DOOR (8)" expandable
+    uid=3_122 DisclosureTriangle "PROPS: PROP (11)" expandable
+  uid=3_123 region "Game Viewport"
+    uid=3_124 "CANVAS"
+    uid=3_125 button "Fit" description="Fit viewport inside center stage" pressed
+    uid=3_126 button "Zoom out canvas" description="Zoom out canvas"
+    uid=3_127 button "Fit (830×519)" description="Click to reset Canvas Zoom to Fit"
+    uid=3_128 button "Zoom in canvas" description="Zoom in canvas"
+    uid=3_129 "GAME"
+    uid=3_130 button "📱 Portrait" description="Toggle Landscape / Portrait preview viewport"
+    uid=3_131 button "↻ Reload" description="Reload the lab level"
+    uid=4_1 "Ctrl+Wheel: Canvas"
+    uid=3_132 button "⛶ Focus" description="Focus Mode (`)"
+    uid=3_133 button "Hide viewport toolbar" description="Hide viewport toolbar"
+    uid=3_134 Iframe "Terminal Lab game"
+      uid=3_135 RootWebArea "Out Of Credits — Play" url="http://localhost:5400/play/lab-basics/lab-1?draft=1&lab=1&nointro=1&t=1795540247090&seq=1"
+        uid=3_136 "100/100"
+        uid=3_137 "LEVEL 01/01 // /lab"
+        uid=3_138 "RAM"
+        uid=3_139 "0"
+        uid=3_140 "GB"
+        uid=3_141 "SSD"
+        uid=3_142 "0"
+        uid=3_143 "GB"
+        uid=3_144 "BUGS"
+        uid=4_2 "0/1"
+        uid=3_146 "FL"
+        uid=3_147 "1"
+        uid=3_148 "/1"
+        uid=3_149 "CMD"
+        uid=4_3 "6"
+        uid=6_1 "3:37"
+        uid=3_152 "II"
+        uid=3_153 button "? HINT" description="A nudge for this room"
+        uid=3_154 button "SOUND" description="Toggle sound"
+        uid=3_155 button "RESTART FLOOR" description="Restart this floor"
+        uid=3_156 "LANTERN"
+        uid=3_157 "TERMINAL"
+        uid=3_158 "LAPTOP"
+        uid=3_159 button "F2" description="Shortcut: F2"
+        uid=3_164 "BACKUP RESTORED!"
+        uid=3_165 generic live="polite" relevant="additions text"
+          uid=3_166 "TROPHY UNLOCKED"
+        uid=3_167 "TTY0"
+        uid=3_168 "SHELL"
+        uid=3_169 textbox "Terminal input"
+    uid=3_170 separator "Resize viewport width from left edge" description="Resize viewport width from left edge (Arrows resize, Enter/dblclick = Fit)" orientation="vertical" value="830" valuemax="2600" valuemin="220" valuetext=""
+    uid=3_171 separator "Resize viewport width from right edge" description="Resize viewport width from right edge (Arrows resize, Enter/dblclick = Fit)" orientation="vertical" value="830" valuemax="2600" valuemin="220" valuetext=""
+    uid=3_172 separator "Resize viewport height from top edge" description="Resize viewport height from top edge (Arrows resize, Enter/dblclick = Fit)" orientation="horizontal" value="519" valuemax="2400" valuemin="175" valuetext=""
+    uid=3_173 separator "Resize viewport height from bottom edge" description="Resize viewport height from bottom edge (Arrows resize, Enter/dblclick = Fit)" orientation="horizontal" value="519" valuemax="2400" valuemin="175" valuetext=""
+    uid=3_174 separator "Resize viewport bottom-left corner (Shift locks aspect)" description="Resize viewport bottom-left corner (Shift locks aspect) (Arrows resize, Enter/dblclick = Fit)" orientation="horizontal" value="830" valuemax="2600" valuemin="220" valuetext=""
+    uid=3_175 separator "Resize viewport bottom-right corner (Shift locks aspect)" description="Resize viewport bottom-right corner (Shift locks aspect) (Arrows resize, Enter/dblclick = Fit)" orientation="horizontal" value="830" valuemax="2600" valuemin="220" valuetext=""
+  uid=3_176 region "Script and Console"
+    uid=3_177 separator "Resize Console dock height" description="Drag to resize Console height (double-click to reset)" orientation="horizontal" value="150" valuemax="560" valuemin="115" valuetext=""
+    uid=3_178 button "Move Console panel (Enter toggles float, Arrows nudge, Alt+Arrows resize)" description="Drag Console panel (double-click to dock)"
+    uid=3_179 button "⏱ Tick" description="Advance the world one tick"
+    uid=3_180 status atomic live="polite" relevant="additions text"
+      uid=4_5 "run to step: script finished"
+    uid=3_182 button "Toggle Event Log and Console drawer" description="Toggle Event Log & Console"
+    uid=3_183 button "Hide Console dock" description="Hide Console dock (\)"
+    uid=4_6 button "⏮ Reset" description="Fresh level, back to step 1"
+    uid=4_7 button "⏭ Step" description="Run the next step"
+    uid=4_8 button "▶ Run all" description="Run until the end, a failure or a breakpoint"
+    uid=4_9 button "⏸ Pause" description="Stop after the current step" disableable disabled
+    uid=4_10 button "⏺ Record" description="Lines you type in the game terminal and ticks you press become steps"
+    uid=4_11 combobox "Add a step" expandable haspopup="menu" value="+ step"
+      uid=4_12 option "+ step" selected
+      uid=4_13 option "run"
+      uid=4_14 option "tick"
+      uid=4_15 option "expect"
+      uid=4_16 option "check"
+      uid=4_17 option "say"
+      uid=4_18 option "taunt"
+      uid=4_19 option "dialogue"
+      uid=4_20 option "emit"
+      uid=4_21 option "wait"
+      uid=4_22 option "inject"
+    uid=4_23 button "Break before this step" description="Break before this step"
+    uid=4_24 button "1 $ ls" description="$ ls"
+    uid=4_25 "✓"
+    uid=4_26 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_27 button "Move up" description="Move up"
+    uid=4_28 button "Move down" description="Move down"
+    uid=4_29 button "Remove step" description="Remove step"
+    uid=4_30 button "Break before this step" description="Break before this step"
+    uid=4_31 button "2 $ grep FATAL server.log | wc -l" description="$ grep FATAL server.log | wc -l"
+    uid=4_32 "✓"
+    uid=4_33 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_34 button "Move up" description="Move up"
+    uid=4_35 button "Move down" description="Move down"
+    uid=4_36 button "Remove step" description="Remove step"
+    uid=4_37 button "Break before this step" description="Break before this step"
+    uid=4_38 button "3 $ ps" description="$ ps"
+    uid=4_39 "✓"
+    uid=4_40 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_41 button "Move up" description="Move up"
+    uid=4_42 button "Move down" description="Move down"
+    uid=4_43 button "Remove step" description="Remove step"
+    uid=4_44 button "Break before this step" description="Break before this step"
+    uid=4_45 button "4 tick x8" description="tick x8"
+    uid=4_46 "✓"
+    uid=4_47 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_48 button "Move up" description="Move up"
+    uid=4_49 button "Move down" description="Move down"
+    uid=4_50 button "Remove step" description="Remove step"
+    uid=4_51 button "Break before this step" description="Break before this step"
+    uid=4_52 button "5 $ kill -9 4001" description="$ kill -9 4001"
+    uid=4_53 "✓"
+    uid=4_54 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_55 button "Move up" description="Move up"
+    uid=4_56 button "Move down" description="Move down"
+    uid=4_57 button "Remove step" description="Remove step"
+    uid=4_58 button "Break before this step" description="Break before this step"
+    uid=4_59 button "6 expect" description="expect"
+    uid=4_60 "✓"
+    uid=4_61 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_62 button "Move up" description="Move up"
+    uid=4_63 button "Move down" description="Move down"
+    uid=4_64 button "Remove step" description="Remove step"
+    uid=4_65 button "Break before this step" description="Break before this step"
+    uid=4_66 button "7 $ rm nothing.txt" description="$ rm nothing.txt"
+    uid=4_67 "✓"
+    uid=4_68 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_69 button "Move up" description="Move up"
+    uid=4_70 button "Move down" description="Move down"
+    uid=4_71 button "Remove step" description="Remove step"
+    uid=4_72 button "Break before this step" description="Break before this step"
+    uid=4_73 button "8 $ source energy.cell" description="$ source energy.cell"
+    uid=4_74 "·"
+    uid=4_75 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_76 button "Move up" description="Move up"
+    uid=4_77 button "Move down" description="Move down"
+    uid=4_78 button "Remove step" description="Remove step"
+    uid=4_79 button "Break before this step" description="Break before this step"
+    uid=4_80 button "9 $ ls" description="$ ls"
+    uid=4_81 "·"
+    uid=4_82 button "Run up to and including this step" description="Run up to and including this step"
+    uid=4_83 button "Move up" description="Move up"
+    uid=4_84 button "Move down" description="Move down"
+    uid=4_85 button "Remove step" description="Remove step"
+    uid=3_264 textbox "Send command to player terminal"
+    uid=3_265 button "Run"
+    uid=3_266 DisclosureTriangle "Fire an event on the stage" expandable
+    uid=3_267 heading "EVENT LOG" level="4"
+    uid=3_268 button "Clear" description="Clear event log"
+    uid=3_269 log "Event log" live="polite" relevant="additions text"
+      uid=4_86 "FLOOR_ENTERED"
+      uid=4_87 "VIBECODER_ACTION ls"
+      uid=4_88 "BATTLE_STARTED"
+      uid=4_89 "BATTLE_TURN"
+      uid=4_90 "VIBECODER_ACTION grep FATAL server.log | wc -l"
+      uid=4_91 "BATTLE_TURN"
+      uid=4_92 "BATTLE_TURN"
+      uid=4_93 "VIBECODER_ACTION ps"
+      uid=4_94 "HUD_OVERLAY_TOGGLED"
+      uid=4_95 "BATTLE_TURN"
+      uid=4_96 "BATTLE_TURN"
+      uid=4_97 "BATTLE_TURN"
+      uid=4_98 "ENEMY_ACTING virus-1"
+      uid=4_99 "ENEMY_ATTACK virus-1"
+      uid=4_100 "BATTLE_TURN"
+      uid=4_101 "BATTLE_TURN"
+      uid=4_102 "BATTLE_TURN"
+      uid=4_103 "BATTLE_TURN"
+      uid=4_104 "ENEMY_ACTING virus-1"
+      uid=4_105 "ENEMY_ATTACK virus-1"
+      uid=4_106 "BATTLE_TURN"
+      uid=4_107 "BATTLE_TURN"
+      uid=4_108 "BATTLE_TURN"
+      uid=4_109 "BATTLE_TURN"
+      uid=4_110 "ENEMY_ACTING virus-1"
+      uid=4_111 "ENEMY_ATTACK virus-1"
+      uid=4_112 "BATTLE_TURN"
+      uid=4_113 "BATTLE_TURN"
+      uid=4_114 "BATTLE_TURN"
+      uid=4_115 "BATTLE_TURN"
+      uid=4_116 "ENEMY_ACTING virus-1"
+      uid=4_117 "ENEMY_ATTACK virus-1"
+      uid=4_118 "BATTLE_TURN"
+      uid=4_119 "BATTLE_TURN"
+      uid=4_120 "BATTLE_TURN"
+      uid=4_121 "PROC_SIGNALED"
+      uid=4_122 "FILE_REMOVED virus-1"
+      uid=4_123 "ENEMY_KILLED virus-1"
+      uid=4_124 "VIBECODER_ACTION kill SIGKILL"
+      uid=4_125 "BATTLE_TURN"
+      uid=4_126 "BATTLE_ENDED"
+      uid=4_127 "VIBECODER_ACTION rm nothing.txt"
+      uid=4_128 "VIBECODER_ACTION cat nope.txt"
+  uid=3_270 main
+    uid=4_129 button "Move Inspector panel (Enter toggles float, Arrows nudge, Alt+Arrows resize)" description="Drag Inspector panel (double-click to dock)"
+    uid=4_130 tab "Object" selectable
+    uid=4_131 tab "Commands" selectable
+    uid=4_132 tab "World" selectable
+    uid=4_133 tab "Files" selectable
+    uid=4_134 tab "Transcript" selectable
+    uid=4_135 tab "Events" selectable selected
+    uid=4_136 tab "JSON" selectable
+    uid=4_137 button "Hide Inspector" description="Hide Inspector (])"
+    uid=4_138 heading "EVENTS (43, NEWEST FIRST)" level="3"
+    uid=4_139 DisclosureTriangle "VIBECODER_ACTION" expandable expanded
+    uid=5_2 "{
+  "type": "VIBECODER_ACTION",
+  "action": "type",
+  "command": "cat nope.txt",
+  "failed": true
+}"
+    uid=4_140 DisclosureTriangle "VIBECODER_ACTION" expandable
+    uid=4_141 DisclosureTriangle "BATTLE_ENDED" expandable
+    uid=4_142 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_143 DisclosureTriangle "VIBECODER_ACTION" expandable expanded focusable focused
+    uid=5_3 "{
+  "type": "VIBECODER_ACTION",
+  "action": "cast",
+  "command": "kill SIGKILL"
+}"
+    uid=4_144 DisclosureTriangle "ENEMY_KILLED" expandable
+    uid=4_145 DisclosureTriangle "FILE_REMOVED" expandable
+    uid=4_146 DisclosureTriangle "PROC_SIGNALED" expandable
+    uid=4_147 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_148 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_149 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_150 DisclosureTriangle "ENEMY_ATTACK" expandable
+    uid=4_151 DisclosureTriangle "ENEMY_ACTING" expandable
+    uid=4_152 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_153 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_154 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_155 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_156 DisclosureTriangle "ENEMY_ATTACK" expandable
+    uid=4_157 DisclosureTriangle "ENEMY_ACTING" expandable
+    uid=4_158 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_159 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_160 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_161 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_162 DisclosureTriangle "ENEMY_ATTACK" expandable
+    uid=4_163 DisclosureTriangle "ENEMY_ACTING" expandable
+    uid=4_164 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_165 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_166 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_167 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_168 DisclosureTriangle "ENEMY_ATTACK" expandable
+    uid=4_169 DisclosureTriangle "ENEMY_ACTING" expandable
+    uid=4_170 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_171 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_172 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_173 DisclosureTriangle "HUD_OVERLAY_TOGGLED" expandable
+    uid=4_174 DisclosureTriangle "VIBECODER_ACTION" expandable
+    uid=4_175 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_176 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_177 DisclosureTriangle "VIBECODER_ACTION" expandable
+    uid=4_178 DisclosureTriangle "BATTLE_TURN" expandable
+    uid=4_179 DisclosureTriangle "BATTLE_STARTED" expandable
+    uid=4_180 DisclosureTriangle "VIBECODER_ACTION" expandable
+    uid=4_181 DisclosureTriangle "FLOOR_ENTERED" expandable
+  uid=3_339 status atomic live="polite" relevant="additions text"
+  uid=3_340 separator "Resize Scene dock width" description="Drag to resize Scene width (double-click to reset)" orientation="vertical" value="232" valuemax="760" valuemin="170" valuetext=""
+  uid=3_341 separator "Resize Inspector dock width" description="Drag to resize Inspector width (double-click to reset)" orientation="vertical" value="440" valuemax="760" valuemin="170" valuetext=""

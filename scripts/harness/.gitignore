@@ -1,1 +1,9 @@
-out/
+# Harness run output is tracked (screenshots, logs, probe notes) so the crew evidence is in the repo.
+# These stay local: Node's compile cache, the live dev-server pid, pid files, and native bundles.
+out/.node-compile-cache/
+out/tauri-local/
+out/stack/
+out/*.pid
+out/**/*.pid
+out/**/pid
+

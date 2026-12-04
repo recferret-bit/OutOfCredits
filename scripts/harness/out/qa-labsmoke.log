@@ -1,0 +1,135 @@
+ok   a deep link opens a lab that is only in the repo
+ok   the ?tab= of the URL picks the Inspector tab
+ok   scene, inspector, console docks and the stage are mounted
+ok   the game viewport has a usable size
+ok   the banner is the lab one, not a chapter issue title
+ok   ls in the game terminal lists the room
+ok   reloading the game adds no browser history entries
+ok   the palette has every group
+ok   12 enemies, 5 pickups and 13 win rules are placeable
+ok   the Scene dock scrolls
+ok   the library actions are in the Scene dock
+ok   a palette chip adds the object to the scene list
+ok   the new object is selected and its form shows
+ok   the prop and the virus are on the stage
+ok   ls lists the placed objects and the NPC spoke on arrival
+ok   enemies attacked and 86 damage was absorbed; HP 100/100
+ok   the top bar badge counts the absorbed damage
+ok   editing a form field changes the lab script
+ok   scene edit swaps the session in-page without reloading the iframe
+ok   the form field keeps focus while the game swaps sessions
+ok   with nothing selected the Inspector shows the lab settings
+ok   the Checks list reports a bad reference
+ok   the issues show in the Object tab
+ok   the lab survives a page reload (autosave in this browser)
+ok   Duplicate makes a copy and opens it
+ok   New starts an empty lab
+ok   Import opens a valid .lab.json; the status line counts its objects
+ok   Import refuses an invalid lab, says why and keeps the open one
+ok   dragging a prop chip onto the viewport sets stage X from the .pv-frame drop position (even in Portrait mode)
+ok   dragging a chip onto the scene list inserts at the hovered row, and crack brings its worm
+ok   the Scene dock lists 11 chapter levels to open in the lab
+ok   an imported chapter level runs its solution steps and task checks in the browser
+ok   ?from=<chapter>/<level> opens a copy of that chapter level in the lab
+ok   malformed ?from= reports a clear error in the status line
+ok   ?from=<chapter>/<level>&draft=1 survives a malformed draft in localStorage
+ok   rapid driver toggle during wait cancels the in-flight run, swaps in-page, and preserves mute
+ok   the Script panel has its transport buttons
+ok   hiding the event log leaves the script visible
+ok   basics.lab.json: passes in the browser, transcript equals Node's (1968 bytes)
+ok   basics.lab.json gives the same transcript three runs in a row
+ok   every step is green and HP is full
+ok   classic-floor.lab.json: passes in the browser, transcript equals Node's (1644 bytes)
+ok   enemy-bug.lab.json: passes in the browser, transcript equals Node's (1272 bytes)
+ok   enemy-crack.lab.json: passes in the browser, transcript equals Node's (1399 bytes)
+ok   enemy-exploit.lab.json: passes in the browser, transcript equals Node's (1247 bytes)
+ok   enemy-forkbomb.lab.json: passes in the browser, transcript equals Node's (1654 bytes)
+ok   enemy-kernel.lab.json: passes in the browser, transcript equals Node's (1845 bytes)
+ok   enemy-ransomware.lab.json: passes in the browser, transcript equals Node's (1118 bytes)
+ok   enemy-rootkit.lab.json: passes in the browser, transcript equals Node's (494 bytes)
+ok   enemy-spyware.lab.json: passes in the browser, transcript equals Node's (1374 bytes)
+ok   enemy-trojan.lab.json: passes in the browser, transcript equals Node's (1104 bytes)
+ok   enemy-virus.lab.json: passes in the browser, transcript equals Node's (1355 bytes)
+ok   enemy-worm.lab.json: passes in the browser, transcript equals Node's (1468 bytes)
+ok   enemy-zombie.lab.json: passes in the browser, transcript equals Node's (1201 bytes)
+ok   inject-midrun.lab.json: passes in the browser, transcript equals Node's (2732 bytes)
+ok   no-damage-soak.lab.json: passes in the browser, transcript equals Node's (11641 bytes)
+ok   npc-dialogue.lab.json: passes in the browser, transcript equals Node's (1413 bytes)
+ok   pickup-energy.lab.json: passes in the browser, transcript equals Node's (1030 bytes)
+ok   pickup-lantern.lab.json: passes in the browser, transcript equals Node's (356 bytes)
+ok   pickup-ram.lab.json: passes in the browser, transcript equals Node's (1074 bytes)
+ok   pickup-ssd.lab.json: passes in the browser, transcript equals Node's (1104 bytes)
+ok   restart-level.lab.json: passes in the browser, transcript equals Node's (1707 bytes)
+ok   riddle-regex.lab.json: passes in the browser, transcript equals Node's (431 bytes)
+ok   riddle-socket.lab.json: passes in the browser, transcript equals Node's (1383 bytes)
+ok   settings.lab.json: passes in the browser, transcript equals Node's (2132 bytes)
+ok   skin.lab.json: passes in the browser, transcript equals Node's (1355 bytes)
+ok   task-compose.lab.json: passes in the browser, transcript equals Node's (790 bytes)
+ok   task-docker.lab.json: passes in the browser, transcript equals Node's (1909 bytes)
+ok   task-html-css.lab.json: passes in the browser, transcript equals Node's (709 bytes)
+ok   task-js-cart.lab.json: passes in the browser, transcript equals Node's (657 bytes)
+ok   task-rules.lab.json: passes in the browser, transcript equals Node's (1817 bytes)
+ok   a breakpoint shows on its step
+ok   Run all stops before the step with the breakpoint
+ok   Step runs exactly one step
+ok   a failed expect stops the run and marks the step red
+ok   the Inspector shows why the selected step failed
+ok   Run to here continues past the failure
+ok   after a scene change the session swaps in-page and replay puts the player back in /lab/sub at step 2
+ok   Reset goes back to a fresh level and step 1
+ok   a new step shows its form
+ok   editing the form changes the step
+ok   the JSON tab applies a whole lab (✓ Applied to replay)
+ok   the JSON tab refuses a bad lab and keeps the old one
+ok   typed lines and ticks are recorded as steps (run:echo recorded,run:pwd,tick:2)
+ok   the Checks panel shows the riddle answer to the author
+ok   solving the riddle in the terminal marks its goal done in the Inspector
+ok   an injected enemy appears on the stage and in the world without a reload
+ok   the Inspector has seven tabs (Object,Commands,World,Files,Transcript,Events,JSON)
+ok   the top bar shows the no-damage badge
+ok   the top bar fits on one row
+ok   the top bar has Save to repo
+ok   the Commands tab lists 54 commands, the ally's included
+ok   every command listed by Tab completion runs in the chapter shell
+ok   a command shows its manual page
+ok   every command ran from its Run button (54) and the game still runs
+ok   Insert puts the line in the terminal without running it
+ok   an open manual page stays open when the panel redraws
+ok   selecting an enemy shows commands made for it
+ok   running the tip killed the virus
+ok   the viewport pill names the selection
+ok   in the browser ENEMY_ATTACK fires on exactly the tick the countdown said (14/14)
+ok   the World tab shows the countdown and the damage absorbed
+ok   a World row selects its object
+ok   the Files tab shows the live tree with modes
+ok   a file row selects its object
+ok   the Transcript tab lists every step with its output
+ok   a transcript row selects its step
+ok   Copy reports its result (✕ copy failed: Failed to execute 'writeText' on 'Clipboard': Write permission denied.)
+ok   the Events tab lists the game events
+ok   an event expands to its JSON
+ok   the tab is in the URL
+ok   Back reopens the previous lab with the tab of its URL
+ok   the Tick button advances the world (attack in 3 -> 2)
+ok   with the manual clock the world does not move by itself
+ok   toggling Enemy fire swaps the session in-page
+ok   with enemy fire on hold twelve ticks absorb nothing
+ok   with the live clock the world ticks by itself
+ok   the lab sees the 31 repo labs and can write
+ok   Open from repo loads a lab, clean against the repo
+ok   a lab that is not in the repo is "new"
+ok   Save to repo writes <id>.lab.json in the canonical format
+ok   the status line names the actual TERMINAL_LAB_DIR path where it saved, and the lab is clean
+ok   Ctrl+S saves the open lab to the repo
+ok   a change made outside shows "Reload from repo"
+ok   saving over the outside edit is refused (409) and says nothing was overwritten
+ok   Reload from repo adopts the file and clears the warning
+ok   the Inspector tabs use a roving tabindex
+ok   ArrowRight, End and Home move between tabs
+ok   palette chips, library actions, steps and transport are real buttons
+ok   the event log and the status line are announced; the transport is a labelled group
+ok   window.__terminalLab offers the documented hooks
+ok   no page errors
+
+terminal lab smoke OK
+exit 0

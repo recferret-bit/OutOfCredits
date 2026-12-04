@@ -1,0 +1,1 @@
+PROBE-RESULT: `@chrome-devtools/list_pages` is not available to me, so I didn't call it. My tool list has no chrome-devtools server. Only `credits-forge` tools are loadable.

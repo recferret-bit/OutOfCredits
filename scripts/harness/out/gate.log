@@ -1,0 +1,9 @@
+  ok  a playable chapter is an open tile with progress from cleared levels only
+  ok  a chapter with no saved progress is open with 0 cleared
+  ok  a chapter that is not playable is a locked tile with no links and no progress
+  ok  the roadmap adds locked tiles CHAPTER 2 to 5 after the chapters, by default
+  ok  ids with special characters are escaped in the links
+  ok  no manifests still gives the roadmap tiles
+  ok  the header table: six items, three tabs with their own pages, Steam as the action
+
+hub unit: 7 tests passed

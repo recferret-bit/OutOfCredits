@@ -1,0 +1,20 @@
+import { launchBrowser, sleep } from '../../lib/browser.mjs';
+import { startPageServer } from '../../lib/load.mjs';
+import { createHash } from 'node:crypto';
+const { vite, base } = await startPageServer(5390);
+const b = await launchBrowser({ width: 1280, height: 820 });
+let waiters = [];
+b.on((m) => { if (m.method === 'Emulation.virtualTimeBudgetExpired') { const w = waiters; waiters = []; w.forEach((f) => f()); } });
+const advance = (budget, policy = 'advance') => new Promise(async (res) => { waiters.push(res); await b.send('Emulation.setVirtualTimePolicy', { policy, budget }); });
+let n = 0; const hash = async () => { const s = await b.send('Page.captureScreenshot', { format: 'png' }); (await import('node:fs')).writeFileSync(process.env.OUT + '-' + (n++) + '.png', Buffer.from(s.data, 'base64')); return createHash('sha1').update(s.data).digest('hex').slice(0, 10); };
+const pre = `(() => { let a = 1995 >>> 0; Math.random = () => { a |= 0; a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; try { localStorage.setItem('haunted.lab.stormOn','0'); } catch {} })();`;
+await b.send('Page.addScriptToEvaluateOnNewDocument', { source: pre });
+await b.send('Emulation.setVirtualTimePolicy', { policy: 'pause' });
+const t0 = Date.now();
+await b.open(base + (process.argv[2] ?? '/play?nointro=1'));
+await advance(Number(process.argv[3] ?? 4000), 'pauseIfNetworkFetchesPending');
+console.log('real', Date.now() - t0, 'ms; state', await b.evaluate('window.__term ? window.__term.phase()+" busy="+window.__term.busy() : "no term"').catch(e=>e.message));
+const hs = [await hash()];
+for (let i = 0; i < 5; i++) { await advance(83); hs.push(await hash()); }
+console.log('frames', hs.join(' '));
+await b.close(); await vite.close();

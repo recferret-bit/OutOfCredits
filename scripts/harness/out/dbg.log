@@ -1,0 +1,57 @@
+[visual-audit 14:51:28.046] advanced 240
+[visual-audit 14:51:28.053] advanced 16
+[visual-audit 14:51:28.156] advanced 240
+[visual-audit 14:51:28.159] advanced 16
+[visual-audit 14:51:28.162] advanced 240
+[visual-audit 14:51:28.165] advanced 16
+[visual-audit 14:51:28.171] advanced 240
+[visual-audit 14:51:28.174] advanced 16
+[visual-audit 14:51:28.178] advanced 240
+[visual-audit 14:51:28.181] advanced 16
+[visual-audit 14:51:28.186] advanced 240
+[visual-audit 14:51:28.188] advanced 16
+[visual-audit 14:51:28.255] advanced 240
+[visual-audit 14:51:28.258] advanced 16
+[visual-audit 14:51:28.259] step "cat server_rack.conf"
+[visual-audit 14:51:28.261] screenshot
+[visual-audit 14:51:28.403] advanced 80
+[visual-audit 14:51:28.403] screenshot
+[visual-audit 14:51:28.596] advanced 80
+[visual-audit 14:51:28.596] screenshot
+[visual-audit 14:51:28.761] advanced 80
+[visual-audit 14:51:28.761] screenshot
+[visual-audit 14:51:28.919] advanced 80
+[visual-audit 14:51:28.919] screenshot
+[visual-audit 14:51:29.066] advanced 80
+[visual-audit 14:51:29.066] screenshot
+[visual-audit 14:51:29.221] advanced 80
+[visual-audit 14:51:29.221] screenshot
+[visual-audit 14:51:29.368] advanced 80
+[visual-audit 14:51:29.368] screenshot
+[visual-audit 14:51:29.518] advanced 80
+[visual-audit 14:51:29.518] screenshot
+[visual-audit 14:51:29.670] advanced 80
+[visual-audit 14:51:29.670] screenshot
+[visual-audit 14:51:29.816] advanced 80
+[visual-audit 14:51:29.816] screenshot
+[visual-audit 14:51:29.966] advanced 80
+[visual-audit 14:51:29.966] screenshot
+[visual-audit 14:51:30.113] step "cat dad.tty.sock"
+[visual-audit 14:51:30.114] screenshot
+[visual-audit 14:51:30.267] advanced 80
+[visual-audit 14:51:30.267] screenshot
+[visual-audit 14:51:30.425] advanced 80
+[visual-audit 14:51:30.425] screenshot
+[visual-audit 14:51:30.566] advanced 80
+[visual-audit 14:51:30.566] screenshot
+[visual-audit 14:51:30.701] advanced 80
+[visual-audit 14:51:30.701] screenshot
+[visual-audit 14:51:48.284] step "cat server_rack.conf"
+[visual-audit 14:51:48.285] screenshot
+[visual-audit 14:51:49.446] step "cat dad.tty.sock"
+[visual-audit 14:51:49.448] screenshot
+[visual-audit 14:51:52.126] screenshot
+FLAG dialogue@1600x950            capture-unstable, font-fallback
+
+1 captures, 0 frame probes, 2 flags, 28 s -> scripts/harness/out/visual-dbg/summary.json (merged with earlier runs: 1 captures, 2 flags in total)
+exit 1

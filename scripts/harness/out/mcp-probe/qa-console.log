@@ -1,0 +1,11 @@
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] @chrome-devtools/new_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/list_console_messages
+[tool] status: InProgress
+[tool] status: Completed
+PROBE-RESULT 2

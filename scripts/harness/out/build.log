@@ -1,0 +1,88 @@
+
+> haunted-terminal@0.1.0 build
+> tsc && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 453 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/hub.html                                     0.27 kB │ gzip:   0.20 kB
+../dist/laptop-lab.html                              1.12 kB │ gzip:   0.55 kB
+../dist/storybook.html                               1.14 kB │ gzip:   0.49 kB
+../dist/comix.html                                   1.90 kB │ gzip:   0.83 kB
+../dist/comix-editor.html                            2.87 kB │ gzip:   0.87 kB
+../dist/chapter-editor.html                          3.02 kB │ gzip:   0.89 kB
+../dist/terminal-lab.html                            3.10 kB │ gzip:   0.91 kB
+../dist/achievements.html                            3.12 kB │ gzip:   1.30 kB
+../dist/chapters.html                                3.42 kB │ gzip:   1.37 kB
+../dist/comic.html                                   3.58 kB │ gzip:   1.16 kB
+../dist/desktop.html                                 4.00 kB │ gzip:   1.40 kB
+../dist/cinematic.html                               4.21 kB │ gzip:   1.45 kB
+../dist/play.html                                    4.44 kB │ gzip:   1.35 kB
+../dist/dev.html                                     6.70 kB │ gzip:   2.07 kB
+../dist/index.html                                  24.87 kB │ gzip:   7.66 kB
+../dist/assets/editor-DNwYRz5U.css                   0.40 kB │ gzip:   0.28 kB
+../dist/assets/comic-DzIQMXD3.css                    3.34 kB │ gzip:   1.18 kB
+../dist/assets/terminalLab-C73AGizk.css              3.86 kB │ gzip:   1.24 kB
+../dist/assets/comixEditor-SMsI1aLS.css              3.89 kB │ gzip:   1.26 kB
+../dist/assets/cinematic-BHZ6BTc4.css                3.99 kB │ gzip:   0.46 kB
+../dist/assets/boot-DneM7tbx.css                    11.52 kB │ gzip:   2.74 kB
+../dist/assets/storybook-BTEqNJTu.css               13.07 kB │ gzip:   2.83 kB
+../dist/assets/hub-dCoRsmOA.css                     16.61 kB │ gzip:   3.20 kB
+../dist/assets/laptopLab-BEkxwn5L.css               17.52 kB │ gzip:   4.23 kB
+../dist/assets/dom-Md4H3SOH.css                     22.13 kB │ gzip:   4.76 kB
+../dist/assets/play-B7T62ATp.css                    38.08 kB │ gzip:   8.94 kB
+../dist/assets/html-escape-ByXsAd7V.js               0.13 kB │ gzip:   0.13 kB
+../dist/assets/desktop-fxX2VIH_.js                   0.15 kB │ gzip:   0.15 kB
+../dist/assets/types-JkB-XI4z.js                     0.19 kB │ gzip:   0.16 kB
+../dist/assets/modulepreload-polyfill-B5Qt9EMX.js    0.71 kB │ gzip:   0.40 kB
+../dist/assets/greeble-grilles-ub2kX8f5.js           0.85 kB │ gzip:   0.49 kB
+../dist/assets/dom-Bo8UCdyC.js                       0.96 kB │ gzip:   0.57 kB
+../dist/assets/preload-helper-ckwbz45p.js            1.14 kB │ gzip:   0.66 kB
+../dist/assets/comix-DpTr14GO.js                     1.83 kB │ gzip:   0.90 kB
+../dist/assets/boot-gE18YkHI.js                      1.92 kB │ gzip:   0.98 kB
+../dist/assets/palette-CAvUg4J7.js                   2.30 kB │ gzip:   0.94 kB
+../dist/assets/pickups-D6Z-XoOr.js                   2.84 kB │ gzip:   1.27 kB
+../dist/assets/fixtures-DuVQ_He0.js                  2.86 kB │ gzip:   1.09 kB
+../dist/assets/real-world-CvSxbYht.js                3.00 kB │ gzip:   1.40 kB
+../dist/assets/achievements-B6JoTNJQ.js              3.07 kB │ gzip:   1.56 kB
+../dist/assets/shapes-B6l_t2fV.js                    3.77 kB │ gzip:   1.72 kB
+../dist/assets/items-C_ocPmK_.js                     3.97 kB │ gzip:   1.66 kB
+../dist/assets/vibecoder-DG3DqTJb.js                 4.08 kB │ gzip:   1.89 kB
+../dist/assets/parts-Wt0SHMEP.js                     4.18 kB │ gzip:   1.89 kB
+../dist/assets/timeline-DaMD58cj.js                  4.43 kB │ gzip:   1.90 kB
+../dist/assets/greeble-ports-DOPCVp-b.js             4.70 kB │ gzip:   2.04 kB
+../dist/assets/portable-save-7EjPGEMM.js             4.93 kB │ gzip:   2.00 kB
+../dist/assets/npc-6UXSHYBc.js                       5.67 kB │ gzip:   2.32 kB
+../dist/assets/tint-nqp5eKX3.js                      5.77 kB │ gzip:   2.73 kB
+../dist/assets/cinematic-C-IkAjHg.js                 5.89 kB │ gzip:   2.31 kB
+../dist/assets/stage-BlGFzeEi.js                     6.07 kB │ gzip:   2.49 kB
+../dist/assets/validate-geometry-CBQ_l68g.js         7.02 kB │ gzip:   2.40 kB
+../dist/assets/agents-CMs2mxt8.js                    7.46 kB │ gzip:   3.21 kB
+../dist/assets/comic-BnJskdr9.js                     8.16 kB │ gzip:   3.52 kB
+../dist/assets/hub-C-afoF7W.js                       8.18 kB │ gzip:   3.34 kB
+../dist/assets/doors-BlkEWVm1.js                     9.54 kB │ gzip:   3.85 kB
+../dist/assets/props-C1vy2hnG.js                     9.83 kB │ gzip:   3.97 kB
+../dist/assets/cinematic-BbE2ueYh.js                14.83 kB │ gzip:   5.73 kB
+../dist/assets/chapters-4DNMHh__.js                 16.33 kB │ gzip:   5.55 kB
+../dist/assets/suggest-DNYH1lkq.js                  20.50 kB │ gzip:   7.60 kB
+../dist/assets/presets-omaRkaq_.js                  21.93 kB │ gzip:   5.45 kB
+../dist/assets/textures-DeycDC_M.js                 22.10 kB │ gzip:   9.21 kB
+../dist/assets/rooms-CPHGuRh9.js                    22.27 kB │ gzip:   8.03 kB
+../dist/assets/catalog-tG2mAFxt.js                  26.89 kB │ gzip:   7.27 kB
+../dist/assets/malware-CideDlKC.js                  27.65 kB │ gzip:   9.47 kB
+../dist/assets/editor-Dbg_ymAx.js                   29.80 kB │ gzip:  10.57 kB
+../dist/assets/lab-config-CCSAzDnv.js               31.85 kB │ gzip:  11.86 kB
+../dist/assets/storybook-B7wMfn4k.js                40.16 kB │ gzip:  15.23 kB
+../dist/assets/laptopLab-DtsbVuB5.js                43.41 kB │ gzip:  16.81 kB
+../dist/assets/index-B_RoCQpS.js                    52.57 kB │ gzip:  18.11 kB
+../dist/assets/viewport-stage-sB787ZMu.js           55.20 kB │ gzip:  16.61 kB
+../dist/assets/comixEditor-CsTBGlYZ.js              85.82 kB │ gzip:  26.32 kB
+../dist/assets/terminalLab-CHblULiP.js              87.48 kB │ gzip:  31.10 kB
+../dist/assets/catalog-DlWa2Phb.js                 107.29 kB │ gzip:  33.71 kB
+../dist/assets/validate-pack-D5zz2cAg.js           197.34 kB │ gzip:  68.98 kB
+../dist/assets/pose-NPTOXsR8.js                    228.74 kB │ gzip:  67.41 kB
+../dist/assets/lightning-SOSZKAno.js               376.07 kB │ gzip:  96.38 kB
+../dist/assets/play-oHJJkeLM.js                    460.67 kB │ gzip: 129.91 kB
+✓ built in 2.04s

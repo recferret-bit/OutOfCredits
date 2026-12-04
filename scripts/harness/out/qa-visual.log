@@ -1,0 +1,4 @@
+FLAG level-01@1280x820            diff
+ok   level-01 motion              1 filmstrips; 0/121 long frames, worst 16.8 ms 
+
+1 captures, 1 frame probes, 1 flags, 12 s -> scripts/harness/out/visual/summary.json (merged with earlier runs: 11 captures, 22 flags in total)

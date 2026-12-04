@@ -1,0 +1,486 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=12
+Spec-first: no, this is a QA pass that writes only `docs/qa/`.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Failed: Read File
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+Now browser suites, one at a time.
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Now the real full run (item 2).
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] @haunted-forge/list_levels
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+22 forge calls.
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/validate_level
+[tool] status: InProgress
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @haunted-forge/solve_level
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] Read File
+[tool] Read File
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/new_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/resize_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/navigate_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/wait_for
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/resize_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/navigate_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/wait_for
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/wait_for
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed
+[tool] @chrome-devtools/emulate
+[tool] status: InProgress
+[tool] status: Failed: @chrome-devtools/emulate
+[tool] @chrome-devtools/performance_start_trace
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/wait_for
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed: @chrome-devtools/wait_for
+[tool] @chrome-devtools/performance_stop_trace
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/list_console_messages
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/list_network_requests
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+I wrote the report to `docs/qa/2026-11-18-full-main.md`. The verdict is **FAIL (7 findings: 2 medium, 5 low, none high)**. Screenshots are in `docs/qa/media/2026-11-18-full-main-1` to `-7`. I changed nothing outside `docs/qa/`; the `generated/` files are unchanged in `git status`.
+
+## What passed
+- `npm run quality` and every suite in the QA table passed. The editor and lab smoke tests ran in headless Chrome.
+- `generate-chapter.mjs --verify` cleared all 11 levels with 0 deaths.
+- `play-browser.mjs --nointro` finished a real full run: 64 commands, rank S, 85 s.
+- `haunted-forge` `validate_level` and `solve_level` were clean for all 11 levels, with 0 deaths each.
+- The visual audit exited 1 with 80 captures, all `same` as the baselines. It raised 44 flags, which the report explains:
+  - 16 terminal-panel overflows of 3 px at 1600x950 (the empty last row): expected.
+  - 8 laptop text overflows, by design: expected.
+  - 12 font-fallback flags on the hub page: finding 2.
+  - 7 jump flags on the stats screen motion: expected, same cause as before.
+  - 1 `capture-unstable` on hub@1920: a one-time timeout, gone on a re-run.
+
+## Findings
+1. **Stats HUD (medium).** After the real 11-level run the stats HUD shows `FL 5/11`. Time (1:25), commands (64) and rank S on the card are coherent. The floor comes from `src/ui/hud.ts` (`snap.room?.floor`). Owner: terminal-designer, with chapters-designer if the end room's floor comes from the pack.
+2. **Hub fonts (medium).** The hub page still falls back to Menlo, `.SF NS` and Hiragino at all four sizes. Game screens and the intros no longer do. Owner: lead-dev.
+3. **intro-late (low).** Your item 3: the empty lower half is intended, but the audit captures too early. The third panel starts at 12.5 s and the audit samples `t=12`. At `t=14` the page is full (media 4). Owner: lead-dev, move the sample to `t=14` in `screens.json`.
+4. **Throttled check (low, not done).** I could not run it. The `emulate` tool requires `pageId`, but `devtools-url-guard` refuses `pageId`. The unthrottled trace on level 03 gave INP 36 ms and CLS 0.00. Owner: you (the agent fence and hook).
+5. **`cd` error (low).** It prints the path twice: `cd: nowhere: No such file or directory: nowhere`. Owner: terminal-designer.
+6. **Toggle strip (low).** At 1600x950 the CRT/PIXEL/INK/STORM strip overlaps about 14 px of the `server_hub_1` card, with no text covered. The audit does not catch it. Owner: lead-dev.
+7. **Console issue (low).** The terminal input logs "form field should have id or name" on every play page. Owner: terminal-designer.
+
+## Earlier findings
+Fixed: the speech bubble and HUD layout, `COREDUMP!` lettering, the favicon 404, the doubled SSD restore line, and the level 07 HUD wrap at 1280x820. The SSD line printed once in a live death on level 03.
+
+Still unchecked: the `OK DONE` stamp, because the MCP round trip is longer than the stamp's 1100 ms.
+
+## Limits of this pass
+- Many stills were judged from flags and a `same` diff only. The checklist marks those rows `~`.
+- I did not open the stats motion filmstrips this pass.
+- Of the live commands, only the typos, `man ls` and `achievements` were readable in screenshots. I covered `help`, `hank`, `inventory` and `hold` in a throwaway lab (`docs/qa/labs/full-main-commands.lab.json`), and I did not read the live output of `cd hub_uplink`.
+- The hint button, `RESTART FLOOR` and `TACTICAL` were not tried.
+- The fingerprint run printed hashes, but I had no earlier list to diff.

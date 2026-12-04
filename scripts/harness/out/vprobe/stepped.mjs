@@ -1,0 +1,30 @@
+import { launchBrowser, sleep } from '../../lib/browser.mjs';
+import { startPageServer } from '../../lib/load.mjs';
+import { writeFileSync } from 'node:fs';
+const [url, lines, out, waitMs] = [process.argv[2], JSON.parse(process.argv[3] ?? '[]'), process.argv[4], Number(process.argv[5] ?? 0)];
+const { vite, base } = await startPageServer(5394);
+const b = await launchBrowser({ width: 1280, height: 820 });
+let waiter = null;
+b.on((m) => { if (m.method === 'Emulation.virtualTimeBudgetExpired' && waiter) { const w = waiter; waiter = null; w(); } });
+const budget = (ms) => new Promise((res) => { waiter = res; b.send('Emulation.setVirtualTimePolicy', { policy: 'pauseIfNetworkFetchesPending', budget: ms }); });
+const FRAME = 1000 / 30;
+let vt = 0;
+const advance = async (ms) => { for (let t = 0; t < ms; t += FRAME) { await budget(FRAME); vt += FRAME; await b.evaluate('window.__vaFrame && window.__vaFrame(), true'); } };
+const pre = `(() => { let a = 1995 >>> 0; Math.random = () => { a |= 0; a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; try { localStorage.setItem('haunted.lab.stormOn','0'); } catch {}
+ const q = new Map(); let id = 0; window.requestAnimationFrame = (cb) => { q.set(++id, cb); return id; }; window.cancelAnimationFrame = (i) => { q.delete(i); };
+ window.__vaFrame = () => { const cbs = [...q.values()]; q.clear(); const t = performance.now(); for (const cb of cbs) { try { cb(t); } catch (e) { console.error(e); } } }; })();`;
+await b.send('Page.addScriptToEvaluateOnNewDocument', { source: pre });
+await b.send('Animation.enable'); await b.send('Animation.setPlaybackRate', { playbackRate: Number(process.env.RATE ?? 1) });
+await b.send('Emulation.setVirtualTimePolicy', { policy: 'pause' });
+const t0 = Date.now();
+await b.open(base + url);
+const until = async (expr, max) => { for (let t = 0; t < max; t += 250) { if (await b.evaluate(expr).catch(() => false)) return t; await advance(250); } return -1; };
+console.log('ready at', await until('!!(window.__term && window.__term.phase()==="play" && !window.__term.busy())', 30000), 'vt ms; real', Date.now() - t0);
+for (const l of lines) { await b.evaluate(`void window.__term.submit(${JSON.stringify(l)}), true`); await advance(1000); console.log(l, 'idle after', await until('!window.__term.busy()', 30000)); }
+if (waitMs) await advance(waitMs);
+await advance(1500);
+await b.send('Animation.setPlaybackRate', { playbackRate: 0 });
+const s = await b.send('Page.captureScreenshot', { format: 'png' });
+writeFileSync(out, Buffer.from(s.data, 'base64'));
+console.log('hp', await b.evaluate('window.__game.snapshot().hp'), 'real total', Date.now() - t0, 'problems', b.problems.slice(0, 3));
+await b.close(); await vite.close();

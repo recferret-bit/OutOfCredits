@@ -1,0 +1,4428 @@
+{
+  "spec": ".kiro/specs/qa-visual-audit/",
+  "chapter": "chapter-01-kiroween",
+  "seed": 1995,
+  "sizes": [
+    "1600x950",
+    "1280x820",
+    "1920x1080",
+    "1024x768"
+  ],
+  "startedAt": "2026-11-19T10:58:28.825Z",
+  "durationSec": 231,
+  "runFlags": 43,
+  "flagCount": 43,
+  "merged": false,
+  "results": [
+    {
+      "screen": "level-01",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30996,
+        "meanLuminance": 64.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01945,
+        "fontsUsed": {
+          "Chakra Petch": 209,
+          "IBM Plex Mono SemiBold": 400,
+          "IBM Plex Mono": 1066,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 8,
+        "textMarked": 73
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-01@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$cccccccccccccccccccccccccccc",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$cccccccc"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1338,
+            368,
+            239,
+            152
+          ],
+          "boxB": [
+            1294,
+            88,
+            290,
+            463
+          ],
+          "overlap": [
+            239,
+            152
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-01@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-01@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-01",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29178,
+        "meanLuminance": 70.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01845,
+        "fontsUsed": {
+          "Chakra Petch": 209,
+          "IBM Plex Mono SemiBold": 401,
+          "IBM Plex Mono": 1066,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 8,
+        "textMarked": 73
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-01@1280x820.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-01@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-01@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-01",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32173,
+        "meanLuminance": 59.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01951,
+        "fontsUsed": {
+          "Chakra Petch": 209,
+          "IBM Plex Mono SemiBold": 400,
+          "IBM Plex Mono": 1066,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 8,
+        "textMarked": 71
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-01@1920x1080.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1658,
+            449,
+            239,
+            152
+          ],
+          "boxB": [
+            1572,
+            99,
+            333,
+            530
+          ],
+          "overlap": [
+            239,
+            152
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-01@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-01@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-01",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.27475,
+        "meanLuminance": 76.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01768,
+        "fontsUsed": {
+          "Chakra Petch": 196,
+          "IBM Plex Mono": 1037,
+          "IBM Plex Mono SemiBold": 371,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 8,
+        "textMarked": 69
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-01@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            804,
+            288,
+            198,
+            129
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            192,
+            129
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-01@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-01@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-02",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.3172,
+        "meanLuminance": 43.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00343,
+        "fontsUsed": {
+          "Chakra Petch": 190,
+          "IBM Plex Mono SemiBold": 301,
+          "IBM Plex Mono": 571,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-02@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-02@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-02@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-02",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30259,
+        "meanLuminance": 48.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00381,
+        "fontsUsed": {
+          "Chakra Petch": 190,
+          "IBM Plex Mono SemiBold": 301,
+          "IBM Plex Mono": 571,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-02@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-02@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-02@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-02",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32701,
+        "meanLuminance": 39.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00293,
+        "fontsUsed": {
+          "Chakra Petch": 190,
+          "IBM Plex Mono SemiBold": 301,
+          "IBM Plex Mono": 571,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 59
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-02@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-02@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-02@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-02",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28906,
+        "meanLuminance": 52.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00463,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono": 543,
+          "IBM Plex Mono SemiBold": 271,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 57
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-02@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-02@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-02@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-03",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31741,
+        "meanLuminance": 45.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00509,
+        "fontsUsed": {
+          "Chakra Petch": 202,
+          "IBM Plex Mono SemiBold": 313,
+          "IBM Plex Mono": 564,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 65
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-03@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-03@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-03@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-03",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30286,
+        "meanLuminance": 51.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00533,
+        "fontsUsed": {
+          "Chakra Petch": 202,
+          "IBM Plex Mono SemiBold": 313,
+          "IBM Plex Mono": 564,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 65
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-03@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-03@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-03@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-03",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32719,
+        "meanLuminance": 42,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00433,
+        "fontsUsed": {
+          "Chakra Petch": 202,
+          "IBM Plex Mono SemiBold": 313,
+          "IBM Plex Mono": 564,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 64
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-03@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-03@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-03@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-03",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28944,
+        "meanLuminance": 56.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00663,
+        "fontsUsed": {
+          "Chakra Petch": 201,
+          "IBM Plex Mono": 536,
+          "IBM Plex Mono SemiBold": 283,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 62
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-03@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            117
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-03@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-03@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-04",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30752,
+        "meanLuminance": 45.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00521,
+        "fontsUsed": {
+          "Chakra Petch": 217,
+          "IBM Plex Mono SemiBold": 394,
+          "IBM Plex Mono": 1046,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 64
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-04@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$////////////////////////////",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$////////"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-04@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-04@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-04",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28864,
+        "meanLuminance": 51.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00815,
+        "fontsUsed": {
+          "Chakra Petch": 217,
+          "IBM Plex Mono SemiBold": 394,
+          "IBM Plex Mono": 1046,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 64
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-04@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-04@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-04@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-04",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32,
+        "meanLuminance": 43.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0053,
+        "fontsUsed": {
+          "Chakra Petch": 217,
+          "IBM Plex Mono SemiBold": 394,
+          "IBM Plex Mono": 1046,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 63
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-04@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-04@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-04@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-04",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.27378,
+        "meanLuminance": 55.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00881,
+        "fontsUsed": {
+          "Chakra Petch": 217,
+          "IBM Plex Mono": 1018,
+          "IBM Plex Mono SemiBold": 304,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-04@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            240,
+            23,
+            759,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-04@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-04@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-05",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31647,
+        "meanLuminance": 43.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0042,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono SemiBold": 330,
+          "IBM Plex Mono": 601,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-05@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$bbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$bbbbbbbb"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-05@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-05@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-05",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30153,
+        "meanLuminance": 51,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00475,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono SemiBold": 330,
+          "IBM Plex Mono": 601,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-05@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-05@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-05@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-05",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32649,
+        "meanLuminance": 39.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0036,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono SemiBold": 330,
+          "IBM Plex Mono": 601,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 59
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-05@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-05@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-05@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-05",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28767,
+        "meanLuminance": 55.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0054,
+        "fontsUsed": {
+          "Chakra Petch": 188,
+          "IBM Plex Mono": 573,
+          "IBM Plex Mono SemiBold": 300,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 58
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-05@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-05@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-05@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-06",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31791,
+        "meanLuminance": 42.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0065,
+        "fontsUsed": {
+          "Chakra Petch": 186,
+          "IBM Plex Mono SemiBold": 289,
+          "IBM Plex Mono": 559,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-06@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-06@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-06@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-06",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30358,
+        "meanLuminance": 47.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0066,
+        "fontsUsed": {
+          "Chakra Petch": 186,
+          "IBM Plex Mono SemiBold": 289,
+          "IBM Plex Mono": 559,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-06@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-06@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-06@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-06",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32759,
+        "meanLuminance": 38.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00633,
+        "fontsUsed": {
+          "Chakra Petch": 186,
+          "IBM Plex Mono SemiBold": 289,
+          "IBM Plex Mono": 559,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 59
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-06@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-06@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-06@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-06",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29045,
+        "meanLuminance": 52,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00682,
+        "fontsUsed": {
+          "Chakra Petch": 185,
+          "IBM Plex Mono": 531,
+          "IBM Plex Mono SemiBold": 259,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 57
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-06@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-06@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-06@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-07",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31451,
+        "meanLuminance": 43.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00539,
+        "fontsUsed": {
+          "Chakra Petch": 218,
+          "IBM Plex Mono SemiBold": 369,
+          "IBM Plex Mono": 715,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-07@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$////////////////////////////",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$////////"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-07@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-07@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-07",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29866,
+        "meanLuminance": 49.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00708,
+        "fontsUsed": {
+          "Chakra Petch": 218,
+          "IBM Plex Mono SemiBold": 369,
+          "IBM Plex Mono": 715,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-07@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-07@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-07@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-07",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32502,
+        "meanLuminance": 40,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00532,
+        "fontsUsed": {
+          "Chakra Petch": 218,
+          "IBM Plex Mono SemiBold": 369,
+          "IBM Plex Mono": 715,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-07@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-07@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-07@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-07",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28399,
+        "meanLuminance": 53.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00868,
+        "fontsUsed": {
+          "Chakra Petch": 218,
+          "IBM Plex Mono": 687,
+          "IBM Plex Mono SemiBold": 339,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 58
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-07@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            239,
+            23,
+            760,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-07@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-07@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-08",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31563,
+        "meanLuminance": 45.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00557,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono SemiBold": 317,
+          "IBM Plex Mono": 638,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-08@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-08@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-08@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-08",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30028,
+        "meanLuminance": 51.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00685,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono SemiBold": 317,
+          "IBM Plex Mono": 638,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-08@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-08@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-08@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-08",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.3259,
+        "meanLuminance": 42.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00531,
+        "fontsUsed": {
+          "Chakra Petch": 189,
+          "IBM Plex Mono SemiBold": 317,
+          "IBM Plex Mono": 638,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-08@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-08@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-08@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-08",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28608,
+        "meanLuminance": 55.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0071,
+        "fontsUsed": {
+          "Chakra Petch": 188,
+          "IBM Plex Mono": 610,
+          "IBM Plex Mono SemiBold": 287,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 58
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-08@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-08@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-08@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-09",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31538,
+        "meanLuminance": 45.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00616,
+        "fontsUsed": {
+          "Chakra Petch": 192,
+          "IBM Plex Mono SemiBold": 326,
+          "IBM Plex Mono": 642,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-09@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-09@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-09@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-09",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29991,
+        "meanLuminance": 51.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00618,
+        "fontsUsed": {
+          "Chakra Petch": 192,
+          "IBM Plex Mono SemiBold": 326,
+          "IBM Plex Mono": 642,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-09@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-09@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-09@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-09",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32572,
+        "meanLuminance": 42.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00595,
+        "fontsUsed": {
+          "Chakra Petch": 192,
+          "IBM Plex Mono SemiBold": 326,
+          "IBM Plex Mono": 642,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-09@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-09@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-09@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-09",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28557,
+        "meanLuminance": 55,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00651,
+        "fontsUsed": {
+          "Chakra Petch": 191,
+          "IBM Plex Mono": 614,
+          "IBM Plex Mono SemiBold": 296,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 58
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-09@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-09@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-09@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-10",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31234,
+        "meanLuminance": 43.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00554,
+        "fontsUsed": {
+          "Chakra Petch": 220,
+          "IBM Plex Mono SemiBold": 377,
+          "IBM Plex Mono": 807,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-10@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$////////////////////////////",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$////////"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-10@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-10@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-10",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29538,
+        "meanLuminance": 49.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00732,
+        "fontsUsed": {
+          "Chakra Petch": 220,
+          "IBM Plex Mono SemiBold": 377,
+          "IBM Plex Mono": 807,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-10@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-10@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-10@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-10",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32347,
+        "meanLuminance": 40.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00538,
+        "fontsUsed": {
+          "Chakra Petch": 220,
+          "IBM Plex Mono SemiBold": 377,
+          "IBM Plex Mono": 807,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-10@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-10@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-10@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-10",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.27972,
+        "meanLuminance": 53.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00891,
+        "fontsUsed": {
+          "Chakra Petch": 220,
+          "IBM Plex Mono": 779,
+          "IBM Plex Mono SemiBold": 347,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-10@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            238,
+            23,
+            761,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-10@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-10@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "level-11",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30676,
+        "meanLuminance": 45.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00577,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 436,
+          "IBM Plex Mono": 923,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-11@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-11@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/level-11@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "level-11",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28749,
+        "meanLuminance": 51.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00585,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 436,
+          "IBM Plex Mono": 923,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-11@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-11@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/level-11@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "level-11",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31942,
+        "meanLuminance": 41.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00538,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 436,
+          "IBM Plex Mono": 923,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 59
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-11@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-11@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/level-11@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "level-11",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.26891,
+        "meanLuminance": 56.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00676,
+        "fontsUsed": {
+          "Chakra Petch": 175,
+          "IBM Plex Mono": 895,
+          "IBM Plex Mono SemiBold": 406,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 59
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/level-11@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/level-11@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/level-11@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "hub",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.35057,
+        "meanLuminance": 174.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00143,
+        "fontsUsed": {
+          "Chakra Petch": 1628,
+          "IBM Plex Mono SemiBold": 871,
+          "IBM Plex Mono": 4372,
+          "Chakra Petch SemiBold": 43
+        },
+        "elements": 40,
+        "textMarked": 158
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/hub@1600x950.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/hub@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/hub@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "hub",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.33433,
+        "meanLuminance": 160.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0018,
+        "fontsUsed": {
+          "Chakra Petch": 1628,
+          "IBM Plex Mono SemiBold": 871,
+          "IBM Plex Mono": 4372,
+          "Chakra Petch SemiBold": 43
+        },
+        "elements": 40,
+        "textMarked": 158
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/hub@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/hub@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/hub@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "hub",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.44045,
+        "meanLuminance": 183.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00119,
+        "fontsUsed": {
+          "Chakra Petch": 1628,
+          "IBM Plex Mono SemiBold": 871,
+          "IBM Plex Mono": 4372,
+          "Chakra Petch SemiBold": 43
+        },
+        "elements": 40,
+        "textMarked": 158
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/hub@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/hub@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/hub@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "hub",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": false,
+      "freezeMethod": "animations+virtual-time",
+      "measures": {
+        "topColourShare": 0.33564,
+        "meanLuminance": 158.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00189,
+        "fontsUsed": {
+          "Chakra Petch": 1627,
+          "IBM Plex Mono SemiBold": 871,
+          "IBM Plex Mono": 4360,
+          "Chakra Petch SemiBold": 43
+        },
+        "elements": 40,
+        "textMarked": 158
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/hub@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/hub@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/hub@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "desktop",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.63485,
+        "meanLuminance": 199.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00088,
+        "fontsUsed": {
+          "Chakra Petch": 323,
+          "IBM Plex Mono": 550
+        },
+        "elements": 14,
+        "textMarked": 32
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/desktop@1600x950.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/desktop@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/desktop@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "desktop",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.52047,
+        "meanLuminance": 187,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00128,
+        "fontsUsed": {
+          "Chakra Petch": 323,
+          "IBM Plex Mono": 550
+        },
+        "elements": 14,
+        "textMarked": 32
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/desktop@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/desktop@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/desktop@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "desktop",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.70268,
+        "meanLuminance": 207.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00065,
+        "fontsUsed": {
+          "Chakra Petch": 323,
+          "IBM Plex Mono": 550
+        },
+        "elements": 14,
+        "textMarked": 32
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/desktop@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/desktop@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/desktop@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "desktop",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.41862,
+        "meanLuminance": 181.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00171,
+        "fontsUsed": {
+          "Chakra Petch": 323,
+          "IBM Plex Mono": 547
+        },
+        "elements": 14,
+        "textMarked": 32
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/desktop@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/desktop@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/desktop@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "achievements",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.32389,
+        "meanLuminance": 184.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00105,
+        "fontsUsed": {
+          "Chakra Petch": 698,
+          "IBM Plex Mono": 1681,
+          "IBM Plex Mono SemiBold": 18
+        },
+        "elements": 26,
+        "textMarked": 96
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/achievements@1600x950.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/achievements@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/achievements@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "achievements",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.31835,
+        "meanLuminance": 173.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00131,
+        "fontsUsed": {
+          "Chakra Petch": 698,
+          "IBM Plex Mono": 1681,
+          "IBM Plex Mono SemiBold": 18
+        },
+        "elements": 26,
+        "textMarked": 96
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/achievements@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/achievements@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/achievements@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "achievements",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.41817,
+        "meanLuminance": 191.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00087,
+        "fontsUsed": {
+          "Chakra Petch": 698,
+          "IBM Plex Mono": 1681,
+          "IBM Plex Mono SemiBold": 18
+        },
+        "elements": 26,
+        "textMarked": 96
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/achievements@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/achievements@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/achievements@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "achievements",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.36824,
+        "meanLuminance": 173.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00155,
+        "fontsUsed": {
+          "Chakra Petch": 698,
+          "IBM Plex Mono": 1699,
+          "IBM Plex Mono SemiBold": 18
+        },
+        "elements": 26,
+        "textMarked": 96
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/achievements@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/achievements@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/achievements@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "comix",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.65629,
+        "meanLuminance": 205.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00087,
+        "fontsUsed": {
+          "Chakra Petch": 295,
+          "IBM Plex Mono": 313,
+          "IBM Plex Mono SemiBold": 19
+        },
+        "elements": 15,
+        "textMarked": 34
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/comix@1600x950.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/comix@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/comix@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "comix",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.55161,
+        "meanLuminance": 195.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00126,
+        "fontsUsed": {
+          "Chakra Petch": 295,
+          "IBM Plex Mono": 313,
+          "IBM Plex Mono SemiBold": 19
+        },
+        "elements": 15,
+        "textMarked": 34
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/comix@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/comix@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/comix@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "comix",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.71824,
+        "meanLuminance": 211.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00063,
+        "fontsUsed": {
+          "Chakra Petch": 295,
+          "IBM Plex Mono": 313,
+          "IBM Plex Mono SemiBold": 19
+        },
+        "elements": 15,
+        "textMarked": 34
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/comix@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/comix@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/comix@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "comix",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.44878,
+        "meanLuminance": 189,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00142,
+        "fontsUsed": {
+          "Chakra Petch": 295,
+          "IBM Plex Mono": 318,
+          "IBM Plex Mono SemiBold": 19
+        },
+        "elements": 15,
+        "textMarked": 34
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/comix@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/comix@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/comix@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "intro-early",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.63666,
+        "meanLuminance": 186,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00444,
+        "fontsUsed": {
+          "Chakra Petch": 71,
+          "IBM Plex Mono SemiBold": 56
+        },
+        "elements": 0,
+        "textMarked": 7
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-early@1600x950.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-early@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/intro-early@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "intro-early",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.63699,
+        "meanLuminance": 186.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00476,
+        "fontsUsed": {
+          "Chakra Petch": 71,
+          "IBM Plex Mono SemiBold": 56
+        },
+        "elements": 0,
+        "textMarked": 7
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-early@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-early@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/intro-early@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "intro-early",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.63658,
+        "meanLuminance": 186.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00391,
+        "fontsUsed": {
+          "Chakra Petch": 70,
+          "IBM Plex Mono SemiBold": 55
+        },
+        "elements": 0,
+        "textMarked": 7
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-early@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-early@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/intro-early@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "intro-early",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.63783,
+        "meanLuminance": 186.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0047,
+        "fontsUsed": {
+          "Chakra Petch": 71,
+          "IBM Plex Mono SemiBold": 56
+        },
+        "elements": 0,
+        "textMarked": 7
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-early@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-early@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/intro-early@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "intro-late",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.0923,
+        "meanLuminance": 98.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01648,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 118
+        },
+        "elements": 0,
+        "textMarked": 18
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-late@1600x950.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-late@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/intro-late@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "intro-late",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.09157,
+        "meanLuminance": 97.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01694,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 120
+        },
+        "elements": 0,
+        "textMarked": 18
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-late@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-late@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/intro-late@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "intro-late",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.0908,
+        "meanLuminance": 99.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01589,
+        "fontsUsed": {
+          "Chakra Petch": 175,
+          "IBM Plex Mono SemiBold": 116
+        },
+        "elements": 0,
+        "textMarked": 18
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-late@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-late@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/intro-late@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "intro-late",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.09466,
+        "meanLuminance": 96.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01575,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 120
+        },
+        "elements": 0,
+        "textMarked": 18
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/intro-late@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/intro-late@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/intro-late@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "dialogue",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29975,
+        "meanLuminance": 47.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00462,
+        "fontsUsed": {
+          "Chakra Petch": 177,
+          "IBM Plex Mono SemiBold": 413,
+          "IBM Plex Mono": 1535,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 64
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/dialogue@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ////////////////////////////",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ////////"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "=== MATRIX BARE-METAL SERVER // OPEN-WEI"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": "dev@haunted:/home/dev$"
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/dialogue@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/dialogue@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "dialogue",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29,
+        "meanLuminance": 50,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00508,
+        "fontsUsed": {
+          "Chakra Petch": 177,
+          "IBM Plex Mono SemiBold": 414,
+          "IBM Plex Mono": 1143,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 61
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/dialogue@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/dialogue@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/dialogue@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "dialogue",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30842,
+        "meanLuminance": 46,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00466,
+        "fontsUsed": {
+          "Chakra Petch": 177,
+          "IBM Plex Mono SemiBold": 433,
+          "IBM Plex Mono": 1883,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 69
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/dialogue@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/dialogue@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/dialogue@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "dialogue",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.2803,
+        "meanLuminance": 52.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00569,
+        "fontsUsed": {
+          "Chakra Petch": 177,
+          "IBM Plex Mono": 922,
+          "IBM Plex Mono SemiBold": 384,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 56
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/dialogue@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            240,
+            23,
+            759,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            368
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/dialogue@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/dialogue@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "damage",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31434,
+        "meanLuminance": 38.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00622,
+        "fontsUsed": {
+          "Chakra Petch": 193,
+          "IBM Plex Mono SemiBold": 258,
+          "IBM Plex Mono": 657,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 67
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/damage@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/damage@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/damage@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "damage",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29841,
+        "meanLuminance": 43.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00634,
+        "fontsUsed": {
+          "Chakra Petch": 193,
+          "IBM Plex Mono SemiBold": 258,
+          "IBM Plex Mono": 657,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 67
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/damage@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/damage@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/damage@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "damage",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.32494,
+        "meanLuminance": 34.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00522,
+        "fontsUsed": {
+          "Chakra Petch": 193,
+          "IBM Plex Mono SemiBold": 258,
+          "IBM Plex Mono": 657,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 66
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/damage@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/damage@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/damage@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "damage",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.2835,
+        "meanLuminance": 47.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00776,
+        "fontsUsed": {
+          "Chakra Petch": 192,
+          "IBM Plex Mono": 629,
+          "IBM Plex Mono SemiBold": 228,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 64
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/damage@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            117
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/damage@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/damage@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "death-respawn",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31157,
+        "meanLuminance": 39,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00728,
+        "fontsUsed": {
+          "Chakra Petch": 263,
+          "IBM Plex Mono SemiBold": 385,
+          "IBM Plex Mono": 657,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 72
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/death-respawn@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$!!!!!!!!"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/death-respawn@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/death-respawn@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "death-respawn",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29441,
+        "meanLuminance": 44.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00828,
+        "fontsUsed": {
+          "Chakra Petch": 263,
+          "IBM Plex Mono SemiBold": 385,
+          "IBM Plex Mono": 657,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 72
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/death-respawn@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/death-respawn@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/death-respawn@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "death-respawn",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.3229,
+        "meanLuminance": 35.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00683,
+        "fontsUsed": {
+          "Chakra Petch": 263,
+          "IBM Plex Mono SemiBold": 385,
+          "IBM Plex Mono": 657,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 71
+      },
+      "diff": {
+        "status": "same",
+        "changed": 152,
+        "ratio": 0.00007330246913580247,
+        "baseline": "docs/qa/baselines/death-respawn@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/death-respawn@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/death-respawn@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "death-respawn",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.27814,
+        "meanLuminance": 47.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.01022,
+        "fontsUsed": {
+          "Chakra Petch": 262,
+          "IBM Plex Mono": 629,
+          "IBM Plex Mono SemiBold": 355,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 10,
+        "textMarked": 69
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 1805,
+        "ratio": 0.0022951761881510415,
+        "baseline": "docs/qa/baselines/death-respawn@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            310,
+            23,
+            689,
+            58
+          ],
+          "boxB": [
+            810,
+            72,
+            199,
+            117
+          ],
+          "overlap": [
+            189,
+            9
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 1805,
+          "ratio": 0.0022951761881510415,
+          "baseline": "docs/qa/baselines/death-respawn@1024x768.png",
+          "image": "scripts/harness/out/visual-verify/death-respawn@1024x768-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/death-respawn@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/death-respawn@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "boss-fight",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29897,
+        "meanLuminance": 46.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00624,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 504,
+          "IBM Plex Mono": 1164,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 70
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/boss-fight@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ____________________________",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ________"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "KIROWEEN SPECIAL ISSUE: Kiroween: Open W"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows.xterm-focus > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/boss-fight@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/boss-fight@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "boss-fight",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.27868,
+        "meanLuminance": 52.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00616,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 444,
+          "IBM Plex Mono": 1164,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 70
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/boss-fight@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/boss-fight@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/boss-fight@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "boss-fight",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31371,
+        "meanLuminance": 42,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00559,
+        "fontsUsed": {
+          "Chakra Petch": 176,
+          "IBM Plex Mono SemiBold": 504,
+          "IBM Plex Mono": 1164,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 69
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/boss-fight@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/boss-fight@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/boss-fight@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "boss-fight",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.27125,
+        "meanLuminance": 55.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00689,
+        "fontsUsed": {
+          "Chakra Petch": 175,
+          "IBM Plex Mono": 858,
+          "IBM Plex Mono SemiBold": 366,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 63
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/boss-fight@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/boss-fight@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/boss-fight@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "stats",
+      "size": "1600x950",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30131,
+        "meanLuminance": 46.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00103,
+        "fontsUsed": {
+          "Chakra Petch": 271,
+          "IBM Plex Mono SemiBold": 116,
+          "IBM Plex Mono": 1622,
+          "Chakra Petch SemiBold": 10
+        },
+        "elements": 5,
+        "textMarked": 80
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/stats@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div#terminal-panel",
+          "box": [
+            18,
+            610,
+            1564,
+            324
+          ],
+          "overflowX": 0,
+          "overflowY": 3,
+          "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz$$$$$$$$$$$$$$$$$$$$$$$$$$$$",
+          "culprits": [
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz$$$$$$$$"
+            },
+            {
+              "selector": "div#terminal-panel > div.terminal.xterm > div.xterm-screen > div.xterm-rows",
+              "box": [
+                24,
+                614,
+                1544,
+                323
+              ],
+              "text": "dev@haunted:/sys/clod_overlord_core$ kil"
+            },
+            {
+              "selector": "div.terminal.xterm > div.xterm-screen > div.xterm-rows > div",
+              "box": [
+                24,
+                920,
+                1544,
+                17
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/stats@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/stats@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "stats",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29341,
+        "meanLuminance": 56.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.001,
+        "fontsUsed": {
+          "Chakra Petch": 271,
+          "IBM Plex Mono SemiBold": 46,
+          "IBM Plex Mono": 1287,
+          "Chakra Petch SemiBold": 10
+        },
+        "elements": 5,
+        "textMarked": 69
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/stats@1280x820.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/stats@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/stats@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "stats",
+      "size": "1920x1080",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.31244,
+        "meanLuminance": 39.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00093,
+        "fontsUsed": {
+          "Chakra Petch": 271,
+          "IBM Plex Mono SemiBold": 150,
+          "IBM Plex Mono": 1757,
+          "Chakra Petch SemiBold": 10
+        },
+        "elements": 5,
+        "textMarked": 85
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/stats@1920x1080.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/stats@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/stats@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "stats",
+      "size": "1024x768",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28277,
+        "meanLuminance": 66.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00102,
+        "fontsUsed": {
+          "Chakra Petch": 270,
+          "IBM Plex Mono": 1116,
+          "IBM Plex Mono SemiBold": 16,
+          "Chakra Petch SemiBold": 10
+        },
+        "elements": 5,
+        "textMarked": 65
+      },
+      "diff": {
+        "status": "same",
+        "changed": 0,
+        "ratio": 0,
+        "baseline": "docs/qa/baselines/stats@1024x768.png"
+      },
+      "flags": [],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/stats@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/stats@1024x768-diff.png"
+      }
+    },
+    {
+      "screen": "laptop",
+      "size": "1600x950",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.28364,
+        "meanLuminance": 81.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00077,
+        "fontsUsed": {
+          "IBM Plex Mono SemiBold": 285,
+          "Chakra Petch": 197,
+          "IBM Plex Mono": 928,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 0,
+        "textMarked": 160
+      },
+      "diff": {
+        "status": "same",
+        "changed": 128,
+        "ratio": 0.00008421052631578948,
+        "baseline": "docs/qa/baselines/laptop@1600x950.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-deck > div.lt-lid > div.lt-lid-face > div.lt-screen",
+          "box": [
+            322,
+            162,
+            651,
+            488
+          ],
+          "overflowX": 0,
+          "overflowY": 283,
+          "text": "HAUNTED BIOS v1.02   (C) 1994 Phantom Megatrends Inc.\n_   .-",
+          "culprits": [
+            {
+              "selector": "section.lt-window.focus > div.lt-wbody > div.lt-questbox > ol.lt-quests",
+              "box": [
+                358,
+                227,
+                287,
+                554
+              ],
+              "text": "JSHello, World!Every machine says it fir"
+            },
+            {
+              "selector": "div.lt-wbody > div.lt-questbox > ol.lt-quests > li",
+              "box": [
+                358,
+                600,
+                287,
+                82
+              ],
+              "text": "</>Inventory listList what you carry: a "
+            },
+            {
+              "selector": "div.lt-questbox > ol.lt-quests > li > span.lt-quest-app",
+              "box": [
+                363,
+                630,
+                30,
+                21
+              ],
+              "text": "</>"
+            }
+          ]
+        },
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-screen > div.lt-desktop > div.lt-taskbar > div.lt-taskbtns",
+          "box": [
+            385,
+            624,
+            519,
+            20
+          ],
+          "overflowX": 0,
+          "overflowY": 2,
+          "text": "Quests",
+          "culprits": [
+            {
+              "selector": "div.lt-desktop > div.lt-taskbar > div.lt-taskbtns > button.lt-taskbtn.on",
+              "box": [
+                387,
+                626,
+                61,
+                20
+              ],
+              "text": "Quests"
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/laptop@1600x950.png",
+        "diff": "scripts/harness/out/visual-verify/laptop@1600x950-diff.png"
+      }
+    },
+    {
+      "screen": "laptop",
+      "size": "1280x820",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.23706,
+        "meanLuminance": 86.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00088,
+        "fontsUsed": {
+          "IBM Plex Mono SemiBold": 285,
+          "Chakra Petch": 196,
+          "IBM Plex Mono": 928,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 0,
+        "textMarked": 160
+      },
+      "diff": {
+        "status": "same",
+        "changed": 84,
+        "ratio": 0.00008003048780487805,
+        "baseline": "docs/qa/baselines/laptop@1280x820.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-deck > div.lt-lid > div.lt-lid-face > div.lt-screen",
+          "box": [
+            211,
+            147,
+            554,
+            415
+          ],
+          "overflowX": 0,
+          "overflowY": 283,
+          "text": "HAUNTED BIOS v1.02   (C) 1994 Phantom Megatrends Inc.\n_   .-",
+          "culprits": [
+            {
+              "selector": "section.lt-window.focus > div.lt-wbody > div.lt-questbox > ol.lt-quests",
+              "box": [
+                242,
+                202,
+                244,
+                471
+              ],
+              "text": "JSHello, World!Every machine says it fir"
+            },
+            {
+              "selector": "div.lt-wbody > div.lt-questbox > ol.lt-quests > li",
+              "box": [
+                242,
+                520,
+                244,
+                69
+              ],
+              "text": "</>Inventory listList what you carry: a "
+            },
+            {
+              "selector": "div.lt-questbox > ol.lt-quests > li > span.lt-quest-app",
+              "box": [
+                246,
+                545,
+                26,
+                18
+              ],
+              "text": "</>"
+            }
+          ]
+        },
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-screen > div.lt-desktop > div.lt-taskbar > div.lt-taskbtns",
+          "box": [
+            265,
+            540,
+            441,
+            17
+          ],
+          "overflowX": 0,
+          "overflowY": 2,
+          "text": "Quests",
+          "culprits": [
+            {
+              "selector": "div.lt-desktop > div.lt-taskbar > div.lt-taskbtns > button.lt-taskbtn.on",
+              "box": [
+                267,
+                542,
+                52,
+                17
+              ],
+              "text": "Quests"
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/laptop@1280x820.png",
+        "diff": "scripts/harness/out/visual-verify/laptop@1280x820-diff.png"
+      }
+    },
+    {
+      "screen": "laptop",
+      "size": "1920x1080",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.33525,
+        "meanLuminance": 78.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00081,
+        "fontsUsed": {
+          "IBM Plex Mono SemiBold": 285,
+          "Chakra Petch": 197,
+          "IBM Plex Mono": 928,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 0,
+        "textMarked": 160
+      },
+      "diff": {
+        "status": "same",
+        "changed": 164,
+        "ratio": 0.00007908950617283951,
+        "baseline": "docs/qa/baselines/laptop@1920x1080.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-deck > div.lt-lid > div.lt-lid-face > div.lt-screen",
+          "box": [
+            433,
+            177,
+            748,
+            561
+          ],
+          "overflowX": 0,
+          "overflowY": 283,
+          "text": "HAUNTED BIOS v1.02   (C) 1994 Phantom Megatrends Inc.\n_   .-",
+          "culprits": [
+            {
+              "selector": "section.lt-window.focus > div.lt-wbody > div.lt-questbox > ol.lt-quests",
+              "box": [
+                475,
+                252,
+                329,
+                636
+              ],
+              "text": "JSHello, World!Every machine says it fir"
+            },
+            {
+              "selector": "div.lt-wbody > div.lt-questbox > ol.lt-quests > li",
+              "box": [
+                475,
+                680,
+                329,
+                94
+              ],
+              "text": "</>Inventory listList what you carry: a "
+            },
+            {
+              "selector": "div.lt-questbox > ol.lt-quests > li > span.lt-quest-app",
+              "box": [
+                481,
+                715,
+                35,
+                25
+              ],
+              "text": "</>"
+            }
+          ]
+        },
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-screen > div.lt-desktop > div.lt-taskbar > div.lt-taskbtns",
+          "box": [
+            506,
+            708,
+            596,
+            23
+          ],
+          "overflowX": 0,
+          "overflowY": 2,
+          "text": "Quests",
+          "culprits": [
+            {
+              "selector": "div.lt-desktop > div.lt-taskbar > div.lt-taskbtns > button.lt-taskbtn.on",
+              "box": [
+                508,
+                710,
+                70,
+                23
+              ],
+              "text": "Quests"
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/laptop@1920x1080.png",
+        "diff": "scripts/harness/out/visual-verify/laptop@1920x1080-diff.png"
+      }
+    },
+    {
+      "screen": "laptop",
+      "size": "1024x768",
+      "clock": "real",
+      "frozen": true,
+      "freezeMethod": "animations",
+      "measures": {
+        "topColourShare": 0.28301,
+        "meanLuminance": 94.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00148,
+        "fontsUsed": {
+          "IBM Plex Mono SemiBold": 285,
+          "Chakra Petch": 196,
+          "IBM Plex Mono": 928,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 0,
+        "textMarked": 160
+      },
+      "diff": {
+        "status": "same",
+        "changed": 80,
+        "ratio": 0.00010172526041666667,
+        "baseline": "docs/qa/baselines/laptop@1024x768.png"
+      },
+      "flags": [
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-deck > div.lt-lid > div.lt-lid-face > div.lt-screen",
+          "box": [
+            102,
+            141,
+            515,
+            386
+          ],
+          "overflowX": 0,
+          "overflowY": 283,
+          "text": "HAUNTED BIOS v1.02   (C) 1994 Phantom Megatrends Inc.\n_   .-",
+          "culprits": [
+            {
+              "selector": "section.lt-window.focus > div.lt-wbody > div.lt-questbox > ol.lt-quests",
+              "box": [
+                131,
+                192,
+                227,
+                438
+              ],
+              "text": "JSHello, World!Every machine says it fir"
+            },
+            {
+              "selector": "div.lt-wbody > div.lt-questbox > ol.lt-quests > li",
+              "box": [
+                131,
+                488,
+                227,
+                65
+              ],
+              "text": "</>Inventory listList what you carry: a "
+            },
+            {
+              "selector": "div.lt-questbox > ol.lt-quests > li > span.lt-quest-app",
+              "box": [
+                135,
+                511,
+                24,
+                17
+              ],
+              "text": "</>"
+            }
+          ]
+        },
+        {
+          "kind": "text-overflow",
+          "selector": "div.lt-screen > div.lt-desktop > div.lt-taskbar > div.lt-taskbtns",
+          "box": [
+            153,
+            506,
+            410,
+            16
+          ],
+          "overflowX": 0,
+          "overflowY": 2,
+          "text": "Quests",
+          "culprits": [
+            {
+              "selector": "div.lt-desktop > div.lt-taskbar > div.lt-taskbtns > button.lt-taskbtn.on",
+              "box": [
+                154,
+                508,
+                48,
+                16
+              ],
+              "text": "Quests"
+            }
+          ]
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-verify/laptop@1024x768.png",
+        "diff": "scripts/harness/out/visual-verify/laptop@1024x768-diff.png"
+      }
+    }
+  ],
+  "frames": []
+}

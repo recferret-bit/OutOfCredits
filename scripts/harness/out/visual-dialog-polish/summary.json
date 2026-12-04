@@ -1,0 +1,100 @@
+{
+  "spec": ".kiro/specs/qa-visual-audit/",
+  "chapter": "chapter-01-kiroween",
+  "seed": 1995,
+  "sizes": [
+    "1280x820"
+  ],
+  "startedAt": "2026-11-24T13:22:05.954Z",
+  "durationSec": 4,
+  "runFlags": 3,
+  "flagCount": 3,
+  "merged": true,
+  "results": [
+    {
+      "screen": "level-01",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30226,
+        "meanLuminance": 39.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00947,
+        "fontsUsed": {
+          "Chakra Petch": 181,
+          "IBM Plex Mono": 758,
+          "IBM Plex Mono SemiBold": 161,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 7,
+        "textMarked": 62
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 377867,
+        "ratio": 0.3600104801829268,
+        "baseline": "docs/qa/baselines/level-01@1280x820.png"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            394,
+            23,
+            861,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 377867,
+          "ratio": 0.3600104801829268,
+          "baseline": "docs/qa/baselines/level-01@1280x820.png",
+          "image": "scripts/harness/out/visual-dialog-polish/level-01@1280x820-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-dialog-polish/level-01@1280x820.png",
+        "diff": "scripts/harness/out/visual-dialog-polish/level-01@1280x820-diff.png"
+      }
+    }
+  ],
+  "frames": []
+}

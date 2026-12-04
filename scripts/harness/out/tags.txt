@@ -1,0 +1,88 @@
+PASS item.tube_transistor   no tags
+PASS item.terminal          no tags
+PASS item.laptop            no tags
+PASS item.manual            no tags
+PASS item.map               no tags
+PASS item.tensor_gpu        no tags
+PASS item.vram_module       no tags
+PASS vibecoder.dev          legWalk x4, breathe x1, armSwing x14, bob x5
+PASS vibecoder.dev_terminal legWalk x4, breathe x1, armSwing x13, bob x5
+PASS vibecoder.dev_laptop   legWalk x4, breathe x1, armSwing x13, bob x5
+PASS vibecoder.dev_manual   legWalk x4, breathe x1, armSwing x16, bob x5
+PASS vibecoder.dev_map      legWalk x4, breathe x1, armSwing x22, bob x5
+PASS vibecoder.dev_bare     legWalk x4, breathe x1, armSwing x4, bob x5
+PASS vibecoder.hand         no tags
+PASS npc.kiro_ghost         bob x3
+PASS npc.greybeard_rig      pulse x6, bob x6, orbit x2
+PASS agent.clod             breathe x1, blink x1, swing x5, jitter x1
+PASS agent.antigravy        pulse x3, bob x3, orbit x2, jitter x1
+PASS agent.gork             bob x1, orbit x2, spin x1, jitter x1
+PASS agent.codec            breathe x1, blink x1, swing x4, jitter x2
+PASS pickup.energy          bob x4, pulse x1
+PASS pickup.ram             bob x7, pulse x1
+PASS pickup.ssd             bob x7, pulse x1
+PASS pickup.gpu             bob x4, pulse x1
+PASS door.usb               no tags
+PASS door.ethernet          blink x1
+PASS door.hdmi              no tags
+PASS door.serial            no tags
+PASS door.firewall          no tags
+PASS door.loopback          no tags
+PASS door.devnull           no tags
+PASS door.socket            blink x2
+PASS prop.file              no tags
+PASS prop.tar               no tags
+PASS prop.fuse              no tags
+PASS prop.chip              no tags
+PASS prop.capacitor         no tags
+PASS prop.heatsink          no tags
+PASS prop.fan               spin x1
+PASS prop.cables            swing x4
+PASS prop.crt               no tags
+PASS prop.tombstone         no tags
+PASS prop.wire_loom         swing x4
+PASS prop.gpu_card          spin x2
+PASS prop.gpu_server        blink x1
+PASS prop.ram_bank          no tags
+PASS prop.transistor        no tags
+PASS prop.indicator         blink x7, swing x1
+PASS prop.cooler_tower      spin x1
+PASS prop.cooler_aio        spin x2, pulse x1
+PASS prop.water_pipe        bob x1, spin x1
+PASS prop.cobweb            no tags
+PASS prop.spider            swing x15
+PASS prop.bat               swing x2
+PASS malware.virus          swing x14, jitter x5, pulse x3
+PASS malware.worm           bob x14, jitter x2, spin x2
+PASS malware.trojan         jitter x2, bob x11
+PASS malware.bug            legWalk x6, blink x1, jitter x2, swing x4
+     WARN ANIM_BELOW_GROUND [legFar0]: legWalk pushes the part to y = -0.059, through the floor (y < 0)
+     WARN ANIM_BELOW_GROUND [legFar3]: legWalk pushes the part to y = -0.059, through the floor (y < 0)
+     WARN ANIM_BLINK_NOT_EMISSIVE [crack]: "toxicGreen" does not glow: the animator lends this blink 0.6 emissive while lit. Prefer an emissive zone (a signal zone, malwareEye) so it also glows when nothing animates it
+     WARN ANIM_BELOW_GROUND [legNear0]: legWalk pushes the part to y = -0.048, through the floor (y < 0)
+     WARN ANIM_BELOW_GROUND [legNear3]: legWalk pushes the part to y = -0.048, through the floor (y < 0)
+PASS malware.exploit        pulse x6, jitter x1
+PASS malware.crack          pulse x5, jitter x1, bob x2
+PASS malware.ransomware     bob x2, pulse x3, swing x3, jitter x1
+     WARN ANIM_BELOW_GROUND [jaw]: bob pushes the part to y = -0.035, through the floor (y < 0)
+PASS malware.spyware        swing x6, spin x1, blink x1, jitter x2
+     WARN ANIM_BLINK_NOT_EMISSIVE [recDot]: "corruptMagenta" does not glow: the animator lends this blink 0.6 emissive while lit. Prefer an emissive zone (a signal zone, malwareEye) so it also glows when nothing animates it
+PASS malware.rootkit        pulse x2, swing x12, jitter x2, breathe x1
+PASS malware.zombie         legWalk x2, jitter x3, swing x7, armSwing x3
+PASS boss.forkbomb          swing x12, jitter x2, pulse x2
+PASS boss.kernel            spin x3, swing x4, jitter x2, pulse x3
+PASS room.desk              blink x4, swing x4
+PASS room.attic             blink x2, swing x7
+PASS room.crypt_entrance    blink x5, swing x6
+PASS room.crypt_hall        blink x2, swing x4
+PASS room.chasm             blink x2, swing x7
+PASS room.cell              blink x3, swing x3
+PASS room.lab_hall          blink x6, swing x2
+PASS room.catwalk           blink x4, spin x1, swing x2
+PASS room.furnace           pulse x1, spin x2, blink x4, swing x3
+PASS room.core              blink x6, swing x2
+PASS room.outro             bob x1, blink x1
+PASS room.intro             blink x3
+PASS prop.office_chair      no tags
+
+79 models, 0 errors, 7 warnings

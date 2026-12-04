@@ -1,0 +1,5 @@
+
+> out-of-credits@0.1.0 quality:deadcode
+> node scripts/quality/check-deadcode.mjs
+
+deadcode gate OK (505 modules reachable, 22 stylesheets used, 0 dead exports/types)

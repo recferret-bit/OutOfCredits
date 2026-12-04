@@ -1,0 +1,83 @@
+{
+  "spec": ".kiro/specs/qa-visual-audit/",
+  "chapter": "chapter-01-kiroween",
+  "seed": 1995,
+  "sizes": [
+    "1280x820"
+  ],
+  "startedAt": "2026-11-24T13:28:38.074Z",
+  "durationSec": 4,
+  "runFlags": 3,
+  "flagCount": 3,
+  "merged": true,
+  "results": [
+    {
+      "screen": "damage",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": false,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29841,
+        "meanLuminance": 41.3,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0059,
+        "fontsUsed": {
+          "Chakra Petch": 167,
+          "IBM Plex Mono": 650,
+          "IBM Plex Mono SemiBold": 212,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 9,
+        "textMarked": 60
+      },
+      "diff": {
+        "status": "diff",
+        "changed": 60237,
+        "ratio": 0.05739043445121951,
+        "baseline": "docs/qa/baselines/damage@1280x820.png"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        },
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            331,
+            23,
+            924,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            126
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "diff",
+          "status": "diff",
+          "changed": 60237,
+          "ratio": 0.05739043445121951,
+          "baseline": "docs/qa/baselines/damage@1280x820.png",
+          "image": "scripts/harness/out/visual-dialog-3d/damage@1280x820-diff.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/visual-dialog-3d/damage@1280x820.png",
+        "diff": "scripts/harness/out/visual-dialog-3d/damage@1280x820-diff.png"
+      }
+    }
+  ],
+  "frames": []
+}

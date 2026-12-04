@@ -1,0 +1,199 @@
+ok   intro starts rain_loop
+ok   intro blocks phantom thunder_far
+ok   cinematic Pause button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   cinematic Pause stops cine_intro + rain_loop (active ["sfx/menu_move"])
+ok   cinematic stays silent while paused across 400ms
+ok   cinematic Continue button plays sfx/menu_move (got ["sfx/menu_move","music/cine_intro","sfx/rain_loop","sfx/cine_caption_in"])
+ok   cinematic Continue resumes cine_intro + rain_loop (["sfx/menu_move","music/cine_intro","sfx/rain_loop","sfx/cine_caption_in"])
+ok   cinematic Pause button (before Skip) plays sfx/menu_move (got ["sfx/menu_move"])
+ok   second Pause stops cine_intro + rain_loop (["sfx/menu_move"])
+ok   cinematic Skip button plays sfx/menu_close (got ["sfx/menu_close","sfx/lightning","sfx/title_card","sfx/thunder_close","music/floor_attic"])
+ok   cinematic Skip while paused never restarts cine_intro or rain_loop (["sfx/menu_close","sfx/lightning","sfx/title_card","sfx/thunder_close","music/floor_attic"])
+ok   level intro lightning plays lightning + thunder_close (got ["sfx/menu_close","sfx/lightning","sfx/title_card","sfx/thunder_close","music/floor_attic","sfx/emote_shock"])
+ok   Level 1 starts floor_attic (["sfx/menu_close","sfx/lightning","sfx/title_card","sfx/thunder_close","music/floor_attic","sfx/emote_shock"])
+ok   Level 1 audio loads with zero HTTP 404s ([])
+ok   HUD .item-slot click plays sfx/item_lit (got ["sfx/item_lit"])
+ok   HUD ? Hint button plays sfx/menu_move (got ["sfx/menu_move","sfx/dialog_hero"])
+ok   Hint Close button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   HUD ? Hint button (reopen) plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Hint X button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   HUD ? Hint button (Esc close) plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Hint Esc close plays sfx/menu_move once (["sfx/menu_move"])
+ok   /play?mute=1 starts muted with master gain 0
+ok   Empty-room kiro scan (0 enemies) emits sfx/xray_on
+ok   Initial ?nointro=1 load publishes FLOOR_ENTERED -> sfx/title_card
+ok   Clicking .xterm background does not play button click SFX
+ok   terminal key press/backspace/delete/tab play SFX (["sfx/key_press","sfx/key_backspace","sfx/key_press_2","sfx/key_backspace_2","sfx/tab_complete"])
+ok   failed cat plays cmd_fail and NOT reveal (["sfx/turn_player","sfx/cmd_fail","sfx/turn_enemy"])
+ok   Level 2 ls -a plays cmd_ok + exactly one lantern_on (["sfx/turn_enemy","sfx/turn_player","sfx/cmd_ok","sfx/reveal","sfx/lantern_on","sfx/sting_lantern"])
+ok   ArrowUp history navigation plays key_press variant
+ok   Holding a key repeats text and plays key_press once (["sfx/key_press"])
+ok   Holding Backspace deletes text and plays key_backspace once (["sfx/key_backspace_2"])
+ok   Fast 8-key burst keeps all text and limits key_press to 1-3 (got 1)
+ok   Sustained fast typing paces key_press at ~10/sec with >=3 variants and active <= 3 (count=5, variants=["sfx/key_press_3","sfx/key_press","sfx/key_press_2"], active=["sfx/key_press_3","sfx/key_press"])
+ok   Enter + successful command plays key_enter + cmd_ok without hero_type (["sfx/key_press_2","sfx/key_enter","sfx/cmd_ok","sfx/turn_enemy","sfx/turn_player"])
+ok   Chapter locked cat emits perm_denied + cmd_fail (["sfx/cmd_fail","sfx/turn_enemy","sfx/turn_player","sfx/file_create","sfx/hero_cast","sfx/enemy_tell","sfx/enemy_tell","sfx/player_hit","sfx/chmod","sfx/atk_bug","sfx/atk_bug","sfx/perm_denied"])
+ok   kiro inspect 000 file plays sfx/perm_denied (["sfx/cmd_fail","sfx/perm_denied","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player"])
+ok   sed -i read-only file plays sfx/perm_denied (["sfx/cmd_fail","sfx/chmod","sfx/perm_denied","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player"])
+ok   touch in read-only dir plays sfx/perm_denied (["sfx/cmd_fail","sfx/chmod","sfx/perm_denied","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player"])
+ok   chmod mode update plays sfx/chmod (["sfx/cmd_ok","sfx/chmod","sfx/hero_cast","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player"])
+ok   mv to subdir plays sfx/file_move (["sfx/cmd_ok","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/file_move"])
+ok   mv /dev/null plays sfx/null_suck (["sfx/cmd_ok","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/null_suck","sfx/kiro_advice_6"])
+ok   rm file plays sfx/file_remove (["sfx/cmd_ok","sfx/file_create","sfx/hero_cast","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/file_remove"])
+ok   First `top` plays sfx/xray_on (["sfx/cmd_ok","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/xray_on"])
+ok   Second `top` toggles X-Ray off with sfx/xray_off (["sfx/cmd_ok","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/xray_off","sfx/hp_tier_drop"])
+ok   hold manual plays cmd_ok + item_lit (["sfx/cmd_ok","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/item_lit"])
+ok   manual ls command plays manual_open without spurious initial page_turn (["sfx/cmd_ok","sfx/reveal","sfx/turn_enemy","sfx/enemy_tell","sfx/player_hit","sfx/atk_bug","sfx/turn_player","sfx/manual_open","music/manual_bed"])
+ok   Manual closes with manual_close after command open
+ok   Manual toolbar open button plays sfx/manual_open (got ["sfx/manual_open","music/manual_bed"])
+ok   Manual modal right corner flip plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Manual modal header Next button plays sfx/page_turn (got ["sfx/page_turn","sfx/lightning"])
+ok   Manual modal Index button plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Manual modal section tab (02 Look) plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Manual modal Copy button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Manual filter pill click plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Manual modal Esc close plays sfx/manual_close immediately
+ok   Manual reopen via toolbar button plays sfx/manual_open (got ["sfx/manual_open","music/manual_bed"])
+ok   Manual Insert button plays tab_complete + manual_close (["sfx/tab_complete","sfx/manual_close","music/battle_loop"])
+ok   Manual reopen for Close btn check plays sfx/manual_open (got ["sfx/manual_open","music/manual_bed"])
+ok   Manual Close (Esc) button plays only sfx/manual_close (["sfx/manual_close","music/battle_loop"])
+ok   Opening Esc menu plays sfx/menu_open
+ok   Tab inside Esc menu plays sfx/menu_move
+ok   Esc mute sets master gain to 0
+ok   Esc unmute restores gain and plays sfx/menu_move
+ok   Esc Fullscreen toggle switch plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Esc Restart arm click plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Esc Restart cancel click plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Esc Resume/Close plays only sfx/menu_close cleanly (["music/battle_loop","sfx/menu_close"])
+ok   F8 Visual Lab toggle plays sfx/menu_move
+ok   Visual Lab lighting radio switch plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Visual Lab tab button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Visual Lab enable toggle plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Visual Lab reset button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Visual Lab close button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   F9 CRT toggle plays sfx/menu_move
+ok   F10 Pixel toggle plays sfx/menu_move
+ok   Ambient storm lightning bolt plays sfx/lightning
+ok   Dev Inspector toggle button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Dev Inspector toggle emits menu_move once (["sfx/menu_move"])
+ok   #btn-lightning plays pure lightning + thunder_close (["sfx/lightning","sfx/thunder_close"])
+ok   Dev Inspector #btn-heal plays sfx/pickup_energy (got ["sfx/pickup_energy"])
+ok   Dev Inspector #btn-damage first drop from 100 HP plays player_hit_heavy + hp_tier_drop (["sfx/hp_tier_drop","sfx/player_hit_heavy"])
+ok   Dev Inspector [data-ev="lantern"] plays sfx/lantern_on (got ["sfx/lantern_on","sfx/reveal","sfx/sting_lantern"])
+ok   Dev Inspector [data-ev="hop"] plays sfx/hop (got ["sfx/hop"])
+ok   Dev Inspector [data-ev="smash3"] plays sfx/panels_smash (got ["sfx/panels_smash"])
+ok   Dev Inspector [data-ev="eloop"] plays sfx/data_flood (got ["sfx/symlink_loop","sfx/data_flood"])
+ok   Dev Inspector [data-ev="denied"] plays sfx/perm_denied (got ["sfx/perm_denied"])
+ok   Dev Inspector [data-ev="chmod_open"] plays sfx/gate_open (got ["sfx/gate_open"])
+ok   Dev Inspector [data-ev="petrify"] plays sfx/gate_locked (got ["sfx/gate_locked"])
+ok   Dev Inspector [data-ev="bridge"] plays sfx/crate_bridge (got ["sfx/crate_bridge"])
+ok   Dev Inspector [data-ev="null_sink"] plays sfx/null_suck (got ["sfx/null_suck"])
+ok   Dev Inspector [data-ev="hand_fork"] plays sfx/hand_spawn (got ["sfx/hand_spawn"])
+ok   Dev Inspector [data-ev="xray"] plays sfx/xray_on (got ["sfx/xray_on"])
+ok   Dev Inspector [data-ev="freeze"] plays sfx/sigstop (got ["sfx/sigstop"])
+ok   Dev Inspector [data-ev="kill9"] plays sfx/lightning (got ["sfx/lightning"])
+ok   Dev Inspector [data-ev="damage"] plays sfx/player_hit_heavy (got ["sfx/player_hit_heavy"])
+ok   Dev Inspector [data-ev="clear"] plays sfx/level_clear (got ["sfx/level_clear","sfx/sting_clear"])
+ok   Dev Inspector Play intro Esc skip restores active bed immediately
+ok   Esc Restart arm click plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Esc Restart confirm plays level_restart once (["sfx/title_card","sfx/menu_close","music/floor_maze","sfx/enemy_spawn","sfx/level_restart","sfx/pickup_hover","sfx/pickup_hover"])
+ok   Standalone manual active-spread tab plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Standalone manual corner flip plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Standalone manual tab button plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Standalone manual TOC section plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Standalone manual Index to Cover plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Standalone manual Cover chmod guide chip plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Standalone manual chmod checkbox plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Standalone manual chmod preset chip plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Manual Esc dismissing search results plays sfx/menu_move
+ok   Standalone manual search hit plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Standalone manual search clear plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Home FAQ <summary> toggle plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Home Waitlist CTA button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Waitlist empty export emits cmd_fail plays sfx/cmd_fail (got ["sfx/cmd_fail"])
+ok   Waitlist empty export plays only cmd_fail (["sfx/cmd_fail"])
+ok   Waitlist invalid submit emits cmd_fail plays sfx/cmd_fail (got ["sfx/cmd_fail"])
+ok   Home Waitlist checkbox plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Waitlist valid submit emits cmd_ok plays sfx/cmd_ok (got ["sfx/cmd_ok"])
+ok   Waitlist saved export emits cmd_ok plays sfx/cmd_ok (got ["sfx/cmd_ok"])
+ok   Waitlist export avoids menu_move double trigger (["sfx/cmd_ok"])
+ok   Home Waitlist close button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Hub SPA -> Achievements keeps title_theme (["sfx/menu_move"])
+ok   Hub SPA -> Comix keeps title_theme (["sfx/menu_move"])
+ok   Hub SPA -> Home keeps title_theme ({"cues":["sfx/menu_move"],"active":["music/title_theme"]})
+ok   Chapters Chaos checkbox plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Chapters Bestiary tab plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Chapters Achievements tab plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Chapters Export save button plays sfx/cmd_ok (got ["sfx/cmd_ok"])
+ok   Chapters export plays cmd_ok without menu_move (["sfx/cmd_ok"])
+ok   #chapters-import-save-input import emits sfx/cmd_fail (["sfx/cmd_fail"])
+ok   #chapters-import-save-input import emits sfx/cmd_ok (["sfx/cmd_ok"])
+ok   Chapters Level card switch plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Workshop perk click plays outcome SFX (["sfx/cmd_fail"])
+ok   Achievements Export save button plays sfx/cmd_ok (got ["sfx/cmd_ok"])
+ok   Achievements export plays cmd_ok only (["sfx/cmd_ok"])
+ok   Hidden <input type="file"> click does not double-fire menu_move
+ok   #import-save-input import emits sfx/cmd_fail (["sfx/cmd_fail"])
+ok   #import-save-input import emits sfx/cmd_ok (["sfx/cmd_ok"])
+ok   Achievements nav link plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Desktop interactive control plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Persisted readSoundPref muted=true starts startPageAudio muted (gain=0)
+ok   Comic reader Next page plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Comic reader Prev page plays sfx/page_turn (got ["sfx/page_turn"])
+ok   Comic reader Pause toggle plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Comic reader Panel click plays sfx/menu_move (got ["sfx/menu_move"])
+ok   /cinematic.html starts music/cine_intro + sfx/rain_loop (["sfx/menu_move","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   /cinematic.html Spacebar pause plays menu_move and pauses bed+rain (active ["sfx/cine_caption_in","sfx/menu_move"])
+ok   /cinematic.html stays silent while Spacebar paused
+ok   /cinematic.html Spacebar resume plays menu_move + restarts cine_intro + rain_loop (["music/cine_intro","sfx/rain_loop","sfx/menu_move"])
+ok   /cinematic.html Escape skip plays menu_close and stops rain_loop + cine_intro
+ok   Laptop Lab lid click plays sfx/lap_open (got ["sfx/lap_trackpad","sfx/lap_open"])
+ok   Laptop Lab keyboard click plays sfx/key_press (got ["sfx/key_press"])
+ok   Laptop Lab closing from booting stops sfx/lap_fan cleanly
+ok   Laptop #ll-sound mute leaks zero click (gain=0, cues=["sfx/file_create","sfx/lap_ready"])
+ok   Laptop #ll-sound unmute plays sfx/lap_trackpad (got ["sfx/lap_trackpad"])
+ok   Laptop #ll-sound unmute restores gain + plays lap_trackpad (["sfx/lap_trackpad"])
+ok   Laptop .lt-icon Enter key plays sfx/lap_trackpad
+ok   Laptop failed quest Check emits sfx/gate_locked
+ok   Terminal Lab host enabled button plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Terminal Lab <select> change emits sfx/menu_move
+ok   Terminal Lab in-place swap advances __lab.seq()
+ok   Terminal Lab iframe still plays UI + command SFX after session swap (["sfx/menu_move","sfx/cmd_ok","sfx/reveal","sfx/lantern_on","sfx/title_card","sfx/sting_lantern","music/lab_bed"])
+ok   Terminal Lab injected forkbomb plays live sfx/boss_forkbomb (["sfx/file_create","sfx/enemy_spawn","sfx/enemy_tell","sfx/boss_forkbomb"])
+ok   Level 3 crack lock-pick plays live sfx/atk_crack in Chrome
+ok   Level 3 kill -15 {pid:crack_l3} plays live sfx/sigterm
+ok   Level 8 encrypted Dockerfile cat plays live sfx/perm_denied
+ok   Level 8 ransomware plays live sfx/atk_ransomware in Chrome
+ok   Level 8 kill -STOP plays live sfx/sigstop
+ok   Level 8 kill -CONT plays live sfx/sigcont
+ok   Level 8 kill -9 plays lightning + kill (["sfx/cmd_ok","sfx/lightning","sfx/hero_cast","sfx/file_remove","sfx/kill","sfx/achievement"])
+ok   Code Editor open plays sfx/menu_open
+ok   Code Editor quick-patch .ce-chip plays sfx/cmd_ok (got ["sfx/cmd_ok","sfx/enemy_hit"])
+ok   Code Editor .ce-chip emits cmd_ok without menu_move clash (["sfx/cmd_ok","sfx/enemy_hit"])
+ok   Code Editor already-applied .ce-chip re-click plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Already-applied .ce-chip plays menu_move without re-saving (["sfx/menu_move"])
+ok   Code Editor Ctrl+S save plays sfx/cmd_ok
+ok   Code Editor Esc close plays sfx/menu_close
+ok   Boss shielded kill -9 1 plays sfx/perm_denied
+ok   Boss defeat + SIGKILL plays lightning + boss_defeated + battle_won (["sfx/cmd_ok","sfx/reveal","sfx/enemy_hit","sfx/turn_enemy","sfx/turn_player","sfx/null_suck","sfx/cmd_ok","sfx/turn_enemy","music/floor_core","sfx/file_remove","sfx/kill","sfx/puzzle_solved","sfx/battle_won","sfx/boss_defeated","sfx/cmd_ok","sfx/cmd_ok","sfx/lightning","sfx/hero_cast"])
+ok   GAME_ENDED exit plays lightning + rank_reveal (["sfx/cmd_ok","sfx/lightning","sfx/emote_shock","sfx/achievement","sfx/level_clear","sfx/rank_reveal","sfx/sting_clear","music/rank_card"])
+ok   Stats screen starts music/rank_card cleanly
+ok   Stats screen blocks phantom ambient thunder_far when stormIn expires
+ok   Stats #outro-skip checkbox plays sfx/menu_move (got ["sfx/menu_move"])
+ok   Stats #outro-export button plays sfx/cmd_ok (got ["sfx/cmd_ok"])
+ok   Stats #outro-export plays only sfx/cmd_ok without download-anchor echo (["sfx/cmd_ok"])
+ok   Stats #outro-again starts intro phase (got intro)
+ok   Stats #outro-again plays level_restart (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature sfx/title_card during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature sfx/emote_shock during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature sfx/taunt_antigravy_1 during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature sfx/taunt_clod_1 during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature sfx/enemy_spawn during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature music/floor_attic during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Stats #outro-again does not emit premature sfx/thunder_far during intro (["sfx/level_restart","sfx/rain_loop","music/cine_intro","sfx/cine_caption_in"])
+ok   Post-PlayAgain intro skip plays Level 1 arrival cues (["sfx/menu_close","sfx/lightning","sfx/thunder_close","sfx/title_card","music/floor_attic","sfx/emote_shock"])
+ok   Post-PlayAgain resets stage to Level 1 room (got "LEVEL 01/11 // /mnt/wires_and_chips")
+ok   Zero failed SFX/music HTTP fetches across suite ([])
+ok   zero browser console/page errors ([])
+
+audio-smoke OK

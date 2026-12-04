@@ -1,0 +1,94 @@
+FLAG level-01@1600x950            text-overflow, overlap
+FLAG level-01@1280x820            overlap
+FLAG level-01@1920x1080           overlap
+FLAG level-01@1024x768            overlap, overlap
+FLAG level-02@1600x950            text-overflow
+ok   level-02@1280x820            
+ok   level-02@1920x1080           
+FLAG level-02@1024x768            overlap
+FLAG level-03@1600x950            text-overflow
+ok   level-03@1280x820            
+ok   level-03@1920x1080           
+FLAG level-03@1024x768            overlap
+FLAG level-04@1600x950            text-overflow
+ok   level-04@1280x820            
+ok   level-04@1920x1080           
+FLAG level-04@1024x768            overlap
+FLAG level-05@1600x950            text-overflow
+ok   level-05@1280x820            
+ok   level-05@1920x1080           
+FLAG level-05@1024x768            overlap
+FLAG level-06@1600x950            text-overflow
+ok   level-06@1280x820            
+ok   level-06@1920x1080           
+FLAG level-06@1024x768            overlap
+FLAG level-07@1600x950            text-overflow
+ok   level-07@1280x820            
+ok   level-07@1920x1080           
+FLAG level-07@1024x768            overlap
+FLAG level-08@1600x950            text-overflow
+ok   level-08@1280x820            
+ok   level-08@1920x1080           
+FLAG level-08@1024x768            overlap
+FLAG level-09@1600x950            text-overflow
+ok   level-09@1280x820            
+ok   level-09@1920x1080           
+FLAG level-09@1024x768            overlap
+FLAG level-10@1600x950            text-overflow
+ok   level-10@1280x820            
+ok   level-10@1920x1080           
+FLAG level-10@1024x768            overlap
+FLAG level-11@1600x950            text-overflow
+ok   level-11@1280x820            
+ok   level-11@1920x1080           
+ok   level-11@1024x768            
+ok   hub@1600x950                 
+ok   hub@1280x820                 
+ok   hub@1920x1080                
+FLAG hub@1024x768                 capture-unstable
+ok   desktop@1600x950             
+ok   desktop@1280x820             
+ok   desktop@1920x1080            
+ok   desktop@1024x768             
+ok   achievements@1600x950        
+ok   achievements@1280x820        
+ok   achievements@1920x1080       
+ok   achievements@1024x768        
+ok   comix@1600x950               
+ok   comix@1280x820               
+ok   comix@1920x1080              
+ok   comix@1024x768               
+ok   intro-early@1600x950         
+ok   intro-early@1280x820         
+ok   intro-early@1920x1080        
+ok   intro-early@1024x768         
+ok   intro-late@1600x950          
+ok   intro-late@1280x820          
+ok   intro-late@1920x1080         
+ok   intro-late@1024x768          
+FLAG dialogue@1600x950            text-overflow
+ok   dialogue@1280x820            
+ok   dialogue@1920x1080           
+FLAG dialogue@1024x768            overlap
+FLAG damage@1600x950              text-overflow
+ok   damage@1280x820              
+ok   damage@1920x1080             
+FLAG damage@1024x768              overlap
+FLAG death-respawn@1600x950       text-overflow
+ok   death-respawn@1280x820       
+ok   death-respawn@1920x1080      
+FLAG death-respawn@1024x768       overlap, diff
+FLAG boss-fight@1600x950          text-overflow
+ok   boss-fight@1280x820          
+ok   boss-fight@1920x1080         
+ok   boss-fight@1024x768          
+FLAG stats@1600x950               text-overflow
+ok   stats@1280x820               
+ok   stats@1920x1080              
+ok   stats@1024x768               
+FLAG laptop@1600x950              text-overflow, text-overflow
+FLAG laptop@1280x820              text-overflow, text-overflow
+FLAG laptop@1920x1080             text-overflow, text-overflow
+FLAG laptop@1024x768              text-overflow, text-overflow
+
+92 captures, 0 frame probes, 43 flags, 231 s -> scripts/harness/out/visual-verify/summary.json

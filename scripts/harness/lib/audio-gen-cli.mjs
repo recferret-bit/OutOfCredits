@@ -48,7 +48,7 @@ export function capProblem(estimate, remaining) {
   return null;
 }
 
-/** Voice id for a premade voice name (`Laura`), looked up once and cached in the git-ignored harness output. */
+/** Voice id for a premade voice name (`Laura`), looked up once and cached in the harness output. */
 export function voiceId(root, name, env) {
   const path = join(root, IDS_CACHE);
   const cache = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};

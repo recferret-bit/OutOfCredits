@@ -1,0 +1,48 @@
+ok   sidebar lists 11 levels + chapter entry
+ok   editor is writable on the dev server
+ok   no page errors while opening 11 levels x 8 tabs
+ok   Script tab renders the 6 arrival steps and the tutorial declared in the spec
+ok   editing a field enables Save
+ok   the unsaved draft is handed to the game through localStorage
+ok   sidebar marks the level as unsaved
+ok   whole chapter clears headlessly from the draft
+ok   preview game ran a solution command and the event log filled
+ok   preview iframe is the game page
+ok   the play button on a script step fires its events on the live stage
+ok   playing a dialogue step on the live stage raises no page error
+ok   revert clears the unsaved mark
+ok   JSON pane reports syntax error cleanly without crashing
+ok   Check tab flags a misspelled spec key from the field tables
+ok   Check tab issue rows render keyboard-focusable button.issue-jump that jumps to offending tab
+ok   raw JSON replace preserves immutable level id/index so Revert restores baseline cleanly
+ok   top bar has zero horizontal scroll and zero external redirect links
+ok   centered game viewport (938px) sits between Outliner and Inspector
+ok   tablist owns only role=tab elements
+ok   ArrowRight moves roving focus across Inspector tabs
+ok   all 6 docks and bars (left, right, timeline, log, stagebar, top) hide and show cleanly
+ok   Focus mode hides docks, reveals restore pill, and expands frame (1430px)
+ok   Restore UI button exits Focus mode
+ok   splitter resizing and float undock with 8-way resizers work
+ok   Left Outliner and Right Inspector docks can swap sides
+ok   Reset Layout restores default dock slots and Fit zoom
+ok   viewport canvas zoom, custom resize (560x350), and Portrait (506x900) aspect switch work
+ok   spec item selection highlights row and .cx-sel-pill reveals its tab and opens details
+ok   browser history back/forward restores editor route via popstate
+ok   reordering an array item remaps open <details> state and selectedPath to follow the moved item
+ok   Chapter summary table uses semantic th[scope=col] + Open button, multi-control fields avoid multi-input <label>, and Clear button fits cleanly
+ok   editor notices a spec file changed on disk by someone else
+ok   a stale save is refused and the newer file on disk is kept
+ok   reload from disk adopts the new file
+ok   the test restored the level file byte for byte
+ok   saving unedited manifest and levels through the API rewrites identical bytes
+ok   API refuses paths outside the chapter spec files
+ok   API will not create files that are not part of the chapter
+ok   API requires Content-Type: application/json (no CSRF through a simple form post)
+ok   API refuses a request from another origin
+ok   API answers 409 to a stale baseEtag
+ok   API refuses non-string baseEtag
+ok   API refuses a body that is not an object
+ok   API answers 400 (never 500) to a null top-level JSON body
+ok   API answers 404 to unsupported HTTP methods
+
+chapter editor smoke OK

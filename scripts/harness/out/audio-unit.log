@@ -1,0 +1,25 @@
+  ok  every sfx id is mapped outside the catalog
+  ok  every music id is mapped outside the catalog
+  ok  catalog matches the manifests, assets exist on disk, and the pool starts at 10
+  ok  kernel events pick the sample for that action
+  ok  music priority: rank, menu, low hp, boss, floor
+  ok  a full pool of 10 reuses the oldest voice
+  ok  pickCappedSlot caps typing voices at 3 without blocking or evicting other voices
+  ok  a classic command publishes the command and its kernel events once
+  ok  the bus records events and unsubscribe stops delivery
+  ok  failed VIBECODER_ACTION emits no action SFX, hold emits item_lit, dialogs/tutorial/lightning map cleanly
+  ok  every chapter and classic directory resolves to a door cue while unknown rooms fall back to hop
+  ok  all app events and pointer control ids map cleanly without nulls or double triggers
+  ok  attackCue triggers indirect zero-damage attacks without masking genuine misses
+  ok  hp_tier_drop fires on first tier drop from full HP and post-heal tier drop
+  ok  CineAudio dispose cleanly stops rain_loop and clears audio-hold
+  ok  WebAudio hold pauses loops and beds while allowing UI one-shots and holding deferred beds
+  ok  startPageAudio initializes muted/volume from readSoundPref unless overridden
+  ok  ChapterSession & ClassicSession emit SFX events for empty scan, denials, signals, file ops, and intro restart
+  ok  CineAudio skipping while paused clears scene before releasing hold so bed does not restart
+  ok  WebAudio typing cues cap at 3 simultaneous voices without evicting other SFX
+  ok  WebAudio rapid typing sounds are rate-limited to 100ms while Enter and Tab always play
+  ok  attachOrchestrators drops hero_type after a successful command while keeping standalone type cues
+  ok  terminal handleKey suppresses audible key sounds when repeat is true while still editing
+  ok  attachOrchestrators plays dialog/taunt voices synchronously on dialog open, rotating per-agent variants cleanly
+audio-unit: 24 checks passed

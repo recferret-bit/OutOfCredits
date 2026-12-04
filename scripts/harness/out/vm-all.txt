@@ -1,0 +1,264 @@
+PASS item.tube_transistor  10 parts, 312 tris, 0.24 x 0.48 x 0.15
+     zones: lantern 36%, hair 34%, gold 23%, glass 5%, paper 2%  |  glow 36%, box fill 65%, hull gap 14%
+
+PASS item.terminal  9 parts, 436 tris, 0.47 x 0.45 x 0.11
+     zones: silicon 49%, ink 44%, hair 7%, phosphor 1%  |  glow 1%, box fill 82%, hull gap 9%
+
+PASS item.laptop  9 parts, 536 tris, 0.54 x 0.53 x 0.16
+     zones: plastic 76%, hair 15%, paper 7%, ink 1%, powerAmber 1%  |  glow 1%, box fill 79%, hull gap 10%
+
+PASS item.manual  12 parts, 504 tris, 0.38 x 0.52 x 0.13
+     zones: pcb 65%, hair 20%, paper 11%, ink 2%, hoodie 1%, phosphor 1%  |  glow 1%, box fill 85%, hull gap 7%
+
+PASS item.map  18 parts, 432 tris, 0.45 x 0.46 x 0.11
+     zones: ink 37%, pcb 28%, hair 21%, paper 10%, hoodie 3%, phosphor 1%  |  glow 1%, box fill 86%, hull gap 6%
+
+PASS item.tensor_gpu  15 parts, 404 tris, 0.48 x 0.43 x 0.14
+     zones: pcb 54%, copper 17%, gold 10%, silicon 8%, heatsink 8%, dataCyan 3%  |  glow 3%, box fill 77%, hull gap 13%
+
+PASS item.vram_module  11 parts, 420 tris, 0.42 x 0.35 x 0.11
+     zones: pcb 50%, silicon 21%, gold 14%, heatsink 13%, dataCyan 1%, ink 1%  |  glow 1%, box fill 76%, hull gap 15%
+
+PASS vibecoder.dev  27 parts, 1520 tris, 1.14 x 1.60 x 0.39
+     zones: hoodie 54%, denim 15%, skin 12%, hair 7%, paper 6%, lantern 3%, gold 1%, ink 1%  |  glow 3%, box fill 56%, hull gap 25%
+
+PASS vibecoder.dev_terminal  26 parts, 1644 tris, 1.25 x 1.60 x 0.39
+     zones: hoodie 49%, denim 14%, skin 11%, silicon 7%, ink 7%, hair 6%, paper 6%  |  glow 0%, box fill 57%, hull gap 23%
+
+PASS vibecoder.dev_laptop  26 parts, 1744 tris, 1.29 x 1.60 x 0.39
+     zones: hoodie 47%, plastic 14%, denim 13%, skin 10%, hair 8%, paper 7%, ink 1%  |  glow 0%, box fill 58%, hull gap 21%
+
+PASS vibecoder.dev_manual  29 parts, 1712 tris, 1.22 x 1.60 x 0.39
+     zones: hoodie 49%, denim 14%, skin 11%, pcb 10%, hair 8%, paper 7%, ink 1%  |  glow 0%, box fill 58%, hull gap 22%
+
+PASS vibecoder.dev_map  35 parts, 1640 tris, 1.24 x 1.60 x 0.39
+     zones: hoodie 49%, denim 14%, skin 11%, hair 8%, paper 7%, ink 6%, pcb 5%  |  glow 0%, box fill 57%, hull gap 22%
+
+PASS vibecoder.dev_bare  17 parts, 1288 tris, 0.90 x 1.60 x 0.39
+     zones: hoodie 59%, denim 16%, skin 12%, paper 6%, hair 6%, ink 1%  |  glow 0%, box fill 69%, hull gap 14%
+
+PASS vibecoder.hand  12 parts, 956 tris, 0.54 x 1.13 x 0.28
+     zones: paper 94%, lantern 4%, skin 1%, hair 1%  |  glow 4%, box fill 66%, hull gap 16%
+
+PASS npc.kiro_ghost  3 parts, 364 tris, 0.65 x 0.71 x 0.18
+     zones: paper 96%, ink 4%  |  glow 0%, box fill 75%, hull gap 5%
+
+FAIL npc.greybeard_rig  38 parts, 1096 tris, 1.52 x 2.15 x 0.63  2 errors
+     zones: silicon 42%, solder 19%, pcbDark 16%, paper 14%, phosphor 3%, skin 3%, copper 2%  |  glow 4%, box fill 65%, hull gap 22%
+  ERROR   COPLANAR_ZFIGHT  "coder.beard" (paper) and "coder.arm_l" (silicon) have camera-facing faces in the same plane, overlapping over ~114 px at game scale: they will flicker
+          fix: Offset one of the two by at least 0.01 in z (toward −z for the one that should be on top), or make it thicker/thinner so the faces are not level.
+  ERROR   COPLANAR_ZFIGHT  "coder.beard" (paper) and "coder.arm_r" (silicon) have camera-facing faces in the same plane, overlapping over ~13 px at game scale: they will flicker
+          fix: Offset one of the two by at least 0.01 in z (toward −z for the one that should be on top), or make it thicker/thinner so the faces are not level.
+
+PASS agent.clod  17 parts, 492 tris, 1.56 x 1.35 x 0.43
+     zones: clayOrange 73%, copper 17%, corruptMagenta 4%, malwareEye 2%, voidPurple 2%, ink 2%  |  glow 2%, box fill 50%, hull gap 29%
+
+PASS agent.antigravy  15 parts, 656 tris, 0.99 x 1.39 x 0.36
+     zones: gravyBlue 61%, gravyBrown 14%, paper 13%, copper 4%, malwareEye 4%, voidPurple 3%, ink 1%  |  glow 4%, box fill 53%, hull gap 26%
+
+PASS agent.gork  14 parts, 988 tris, 1.60 x 1.20 x 0.49
+     zones: corruptMagenta 63%, gorkBlack 20%, paper 10%, ink 3%, corruptViolet 2%, malwareEye 2%, solder 1%  |  glow 2%, box fill 48%, hull gap 39%
+
+PASS agent.codec  17 parts, 388 tris, 1.50 x 1.10 x 0.37
+     zones: codecNavy 46%, codecSteel 38%, solder 11%, paper 3%, malwareEye 2%, corruptViolet 1%, corruptMagenta 1%  |  glow 2%, box fill 49%, hull gap 32%
+
+PASS pickup.energy  5 parts, 328 tris, 0.32 x 0.47 x 0.20
+     zones: gold 51%, silicon 41%, powerAmber 8%  |  glow 8%, box fill 87%, hull gap 8%
+
+PASS pickup.ram  8 parts, 288 tris, 0.48 x 0.32 x 0.09
+     zones: pcb 54%, silicon 30%, gold 13%, dataCyan 3%  |  glow 3%, box fill 65%, hull gap 16%
+
+PASS pickup.ssd  8 parts, 316 tris, 0.41 x 0.52 x 0.08
+     zones: silicon 57%, plastic 28%, ink 9%, gold 6%, phosphor 1%  |  glow 1%, box fill 76%, hull gap 8%
+
+PASS pickup.gpu  5 parts, 192 tris, 0.47 x 0.39 x 0.11
+     zones: heatsink 43%, pcbBlack 25%, copper 12%, phosphor 12%, gold 8%  |  glow 12%, box fill 72%, hull gap 12%
+
+PASS door.usb  12 parts, 1192 tris, 0.94 x 1.65 x 0.36
+     zones: solder 40%, silicon 35%, plastic 14%, gold 6%, pcbDark 5%  |  glow 0%, box fill 89%, hull gap 5%
+
+PASS door.ethernet  9 parts, 668 tris, 1.10 x 1.65 x 0.36
+     zones: solder 49%, silicon 33%, gold 10%, pcbDark 5%, plastic 2%, phosphor 1%, powerAmber 1%  |  glow 1%, box fill 94%, hull gap 3%
+
+PASS door.hdmi  8 parts, 784 tris, 1.13 x 1.53 x 0.36
+     zones: silicon 41%, solder 35%, plastic 12%, gold 7%, pcbDark 5%  |  glow 0%, box fill 94%, hull gap 0%
+
+PASS door.serial  21 parts, 1000 tris, 0.90 x 1.75 x 0.30
+     zones: solder 49%, plastic 21%, heatsink 20%, pcbDark 5%, ink 4%  |  glow 0%, box fill 84%, hull gap 8%
+
+PASS door.firewall  19 parts, 968 tris, 1.10 x 1.75 x 0.35
+     zones: heatsink 53%, solder 32%, gold 7%, pcbDark 7%, lockRed 1%, ink 1%  |  glow 1%, box fill 64%, hull gap 35%
+
+PASS door.loopback  10 parts, 740 tris, 1.00 x 1.76 x 0.29
+     zones: glass 49%, pcb 32%, gold 12%, pcbDark 5%, ink 2%  |  glow 0%, box fill 89%, hull gap 2%
+
+PASS door.devnull  21 parts, 1148 tris, 1.08 x 1.49 x 0.30
+     zones: ink 41%, solder 35%, heatsink 22%, plastic 2%, silicon 1%  |  glow 0%, box fill 66%, hull gap 19%
+
+PASS door.socket  18 parts, 1208 tris, 0.78 x 1.53 x 0.30
+     zones: plastic 63%, heatsink 22%, solder 8%, ink 6%, powerAmber 2%  |  glow 2%, box fill 73%, hull gap 20%
+
+PASS prop.file  5 parts, 60 tris, 0.35 x 0.43 x 0.04
+     zones: paper 80%, ink 16%, plastic 4%  |  glow 0%, box fill 81%, hull gap 3%
+
+PASS prop.tar  11 parts, 804 tris, 0.92 x 0.48 x 0.47
+     zones: solder 50%, plastic 26%, rubber 18%, gold 4%, silicon 2%  |  glow 0%, box fill 84%, hull gap 16%
+
+PASS prop.fuse  4 parts, 272 tris, 0.50 x 0.17 x 0.15
+     zones: gold 57%, glass 30%, copper 13%  |  glow 0%, box fill 77%, hull gap 22%
+
+PASS prop.chip  5 parts, 192 tris, 0.59 x 0.30 x 0.14
+     zones: silicon 71%, solder 27%, ink 2%  |  glow 0%, box fill 78%, hull gap 16%
+
+PASS prop.capacitor  7 parts, 216 tris, 0.36 x 0.76 x 0.37
+     zones: rubber 57%, plastic 27%, silicon 8%, solder 6%, ink 3%  |  glow 0%, box fill 91%, hull gap 6%
+
+PASS prop.heatsink  6 parts, 528 tris, 0.84 x 0.56 x 0.42
+     zones: heatsink 80%, copper 19%, solder 1%, ink 1%  |  glow 0%, box fill 61%, hull gap 34%
+
+PASS prop.fan  9 parts, 572 tris, 0.74 x 0.74 x 0.27
+     zones: rubber 41%, heatsink 29%, ink 25%, silicon 4%, gold 1%  |  glow 0%, box fill 98%, hull gap 0%
+
+PASS prop.cables  14 parts, 912 tris, 1.28 x 0.95 x 0.16  1 info
+     zones: solder 41%, copper 25%, plastic 15%, silicon 11%, rubber 8%  |  glow 0%, box fill 40%, hull gap 49%
+  INFO    TUBE_ONLY_SUPPORT  lead.l.plug is joined to the body only through a tube
+          fix: Fine for something that hangs or dangles on a cable or chain. If it is meant to be rigid, add a solid bracket or overlap it with the body.
+
+PASS prop.crt  12 parts, 384 tris, 0.92 x 0.80 x 0.47
+     zones: plastic 45%, silicon 25%, rubber 23%, glass 5%, solder 1%, ink 1%  |  glow 0%, box fill 93%, hull gap 3%
+
+PASS prop.tombstone  9 parts, 392 tris, 0.75 x 0.86 x 0.26
+     zones: silicon 68%, pcbDark 18%, solder 14%  |  glow 0%, box fill 69%, hull gap 13%
+
+PASS prop.wire_loom  11 parts, 856 tris, 0.80 x 0.83 x 0.28
+     zones: rubber 61%, solder 18%, copper 10%, pcbRed 7%, gold 4%  |  glow 0%, box fill 61%, hull gap 37%
+
+PASS prop.gpu_card  14 parts, 720 tris, 1.03 x 0.79 x 0.31
+     zones: silicon 57%, pcbBlue 14%, heatsink 10%, copper 7%, gold 6%, ink 6%  |  glow 0%, box fill 90%, hull gap 5%
+
+PASS prop.gpu_server  9 parts, 324 tris, 1.02 x 0.75 x 0.32
+     zones: silicon 45%, heatsink 26%, pcbBlack 16%, gold 7%, copper 6%  |  glow 0%, box fill 99%, hull gap 0%
+
+PASS prop.ram_bank  14 parts, 216 tris, 0.88 x 0.94 x 0.34
+     zones: pcbRed 41%, silicon 40%, heatsink 13%, gold 3%, plastic 3%  |  glow 0%, box fill 76%, hull gap 12%
+
+PASS prop.transistor  10 parts, 248 tris, 0.78 x 0.64 x 0.32
+     zones: silicon 46%, pcbAmber 20%, solder 15%, heatsink 10%, copper 8%, ink 1%  |  glow 0%, box fill 66%, hull gap 19%
+
+PASS prop.indicator  17 parts, 264 tris, 0.68 x 0.86 x 0.29
+     zones: silicon 52%, ink 17%, rubber 16%, plastic 10%, powerAmber 3%, phosphor 1%, lockRed 1%  |  glow 5%, box fill 92%, hull gap 4%
+
+PASS prop.cooler_tower  11 parts, 484 tris, 0.76 x 0.86 x 0.39
+     zones: heatsink 65%, copper 20%, silicon 8%, ink 4%, rubber 3%  |  glow 0%, box fill 75%, hull gap 21%
+
+PASS prop.cooler_aio  19 parts, 1188 tris, 0.93 x 0.96 x 0.32
+     zones: silicon 41%, heatsink 35%, copper 15%, rubber 6%, ink 2%, dataCyan 1%  |  glow 1%, box fill 69%, hull gap 17%
+
+PASS prop.water_pipe  11 parts, 284 tris, 0.78 x 0.90 x 0.28
+     zones: silicon 50%, glass 27%, copper 16%, lockRed 6%, solder 1%  |  glow 6%, box fill 74%, hull gap 19%
+
+PASS prop.cobweb  15 parts, 352 tris, 0.91 x 0.91 x 0.10
+     zones: heatsink 50%, solder 37%, rubber 5%, silicon 4%, gold 4%  |  glow 0%, box fill 33%, hull gap 57%
+
+PASS prop.spider  16 parts, 296 tris, 0.68 x 0.85 x 0.16
+     zones: solder 47%, pcbAmber 28%, silicon 16%, rubber 5%, copper 2%, powerAmber 2%  |  glow 2%, box fill 39%, hull gap 49%
+
+PASS prop.bat  10 parts, 176 tris, 1.08 x 0.46 x 0.14
+     zones: pcbBlack 76%, silicon 11%, copper 6%, heatsink 4%, gold 2%, powerAmber 1%  |  glow 1%, box fill 56%, hull gap 25%
+
+PASS malware.virus  27 parts, 344 tris, 1.10 x 1.01 x 0.43
+     zones: corruptMagenta 44%, solder 22%, silicon 17%, toxicGreen 10%, malwareEye 6%, ink 2%  |  glow 6%, box fill 31%, hull gap 54%
+
+PASS malware.worm  22 parts, 1036 tris, 1.27 x 1.50 x 0.54  1 info
+     zones: toxicGreen 42%, solder 29%, silicon 20%, ink 4%, gold 3%, malwareEye 2%  |  glow 2%, box fill 33%, hull gap 50%
+  INFO    TUBE_ONLY_SUPPORT  head, eyeLid, eye, eyePupil, drillCollar, drillBase and 10 more are joined to the body only through a tube
+          fix: Fine for something that hangs or dangles on a cable or chain. If it is meant to be rigid, add a solid bracket or overlap it with the body.
+
+PASS malware.trojan  22 parts, 464 tris, 1.55 x 1.55 x 0.60
+     zones: plastic 37%, corruptViolet 26%, corruptMagenta 20%, voidPurple 15%, ink 1%, malwareEye 1%  |  glow 1%, box fill 47%, hull gap 33%
+
+PASS malware.bug  21 parts, 594 tris, 1.55 x 0.88 x 0.49
+     zones: solder 50%, silicon 39%, toxicGreen 7%, malwareEye 2%, corruptMagenta 1%, ink 1%  |  glow 2%, box fill 48%, hull gap 46%
+
+PASS malware.exploit  17 parts, 284 tris, 1.44 x 1.17 x 0.46
+     zones: toxicGreen 54%, solder 24%, corruptMagenta 12%, voidPurple 4%, malwareEye 4%, ink 2%  |  glow 4%, box fill 29%, hull gap 38%
+
+PASS malware.crack  19 parts, 540 tris, 0.61 x 1.56 x 0.40
+     zones: gold 66%, corruptMagenta 20%, plastic 5%, voidPurple 5%, ink 3%, malwareEye 2%  |  glow 2%, box fill 53%, hull gap 34%
+
+PASS malware.ransomware  19 parts, 676 tris, 1.40 x 1.31 x 0.54
+     zones: solder 44%, corruptMagenta 35%, plastic 11%, voidPurple 7%, malwareEye 2%, ink 1%  |  glow 2%, box fill 47%, hull gap 31%
+
+PASS malware.spyware  16 parts, 736 tris, 0.89 x 1.49 x 0.59  1 info
+     zones: plastic 52%, corruptViolet 29%, silicon 13%, malwareEye 4%, corruptMagenta 1%, ink 1%  |  glow 4%, box fill 35%, hull gap 47%
+  INFO    TUBE_ONLY_SUPPORT  tailPlug, tailBarbB, tailBarbA are joined to the body only through a tube
+          fix: Fine for something that hangs or dangles on a cable or chain. If it is meant to be rigid, add a solid bracket or overlap it with the body.
+
+PASS malware.rootkit  25 parts, 872 tris, 1.06 x 1.57 x 0.59  1 info
+     zones: corruptViolet 38%, ghostViolet 37%, solder 12%, silicon 8%, ink 3%, malwareEye 2%  |  glow 2%, box fill 53%, hull gap 27%
+  INFO    DEPTH_GAP  "lockBody" sits about 0.07 away from "shroud" in depth (and carries lockChain, lockShackle, lockHole): invisible to the front camera, but they do not touch
+          fix: Nothing to fix for the picture. For a clean model, move "lockBody" in z until it overlaps "shroud" by ~0.01.
+
+PASS malware.zombie  23 parts, 776 tris, 1.08 x 1.10 x 0.48  1 info
+     zones: pcbDark 42%, solder 26%, toxicGreen 20%, corruptMagenta 8%, ink 2%, malwareEye 2%  |  glow 2%, box fill 39%, hull gap 41%
+  INFO    TUBE_ONLY_SUPPORT  cableFray2, cableFray1, cableFray0 are joined to the body only through a tube
+          fix: Fine for something that hangs or dangles on a cable or chain. If it is meant to be rigid, add a solid bracket or overlap it with the body.
+
+PASS boss.forkbomb  27 parts, 964 tris, 2.48 x 2.53 x 0.58
+     zones: corruptMagenta 56%, voidPurple 20%, solder 15%, copper 6%, malwareEye 2%  |  glow 2%, box fill 36%, hull gap 54%
+
+PASS boss.kernel  23 parts, 2100 tris, 2.03 x 2.24 x 0.46  1 info
+     zones: heatsink 41%, corruptMagenta 20%, gold 14%, copper 13%, malwareEye 10%, ink 1%  |  glow 10%, box fill 44%, hull gap 42%
+  INFO    TUBE_ONLY_SUPPORT  pinB2, pinB1 are joined to the body only through a tube
+          fix: Fine for something that hangs or dangles on a cable or chain. If it is meant to be rigid, add a solid bracket or overlap it with the body.
+
+PASS room.desk  50 parts, 1196 tris, 8.45 x 5.60 x 1.54
+     zones: silicon 67%, rubber 16%, pcbDark 12%, heatsink 2%, pcbAmber 1%, solder 1%  |  glow 0%, box fill 99%, hull gap 0%
+
+PASS room.attic  58 parts, 1732 tris, 8.45 x 5.60 x 1.55  1 info
+     zones: silicon 65%, rubber 19%, pcbDark 12%, heatsink 2%, pcbBlue 1%, solder 1%  |  glow 0%, box fill 99%, hull gap 0%
+  INFO    DEPTH_GAP  "platter" sits about 0.03 away from "wall" in depth (and carries platter.2, platter-hub.2, platter-hub): invisible to the front camera, but they do not touch
+          fix: Nothing to fix for the picture. For a clean model, move "platter" in z until it overlaps "wall" by ~0.01.
+
+PASS room.crypt_entrance  49 parts, 1688 tris, 8.45 x 5.60 x 1.54
+     zones: pcbDark 61%, rubber 22%, silicon 14%, heatsink 3%  |  glow 0%, box fill 99%, hull gap 0%
+
+PASS room.crypt_hall  46 parts, 2012 tris, 8.40 x 5.60 x 1.54  2 info
+     zones: pcbDark 62%, silicon 21%, rubber 15%, heatsink 2%, pcbRed 1%  |  glow 0%, box fill 100%, hull gap 0%
+  INFO    DEPTH_GAP  "led" sits about 0.04 away from "wall" in depth: invisible to the front camera, but they do not touch
+          fix: Nothing to fix for the picture. For a clean model, move "led" in z until it overlaps "wall" by ~0.01.
+  INFO    DEPTH_GAP  "led.2" sits about 0.04 away from "wall" in depth: invisible to the front camera, but they do not touch
+          fix: Nothing to fix for the picture. For a clean model, move "led.2" in z until it overlaps "wall" by ~0.01.
+
+PASS room.chasm  50 parts, 1540 tris, 8.40 x 5.70 x 1.56
+     zones: pcbDark 68%, rubber 18%, silicon 8%, ink 3%, copper 2%, heatsink 1%  |  glow 0%, box fill 99%, hull gap 1%
+
+PASS room.cell  57 parts, 1244 tris, 8.40 x 5.60 x 1.54
+     zones: silicon 58%, pcbDark 16%, rubber 15%, ink 9%, copper 1%  |  glow 0%, box fill 100%, hull gap 0%
+
+PASS room.lab_hall  49 parts, 1420 tris, 8.56 x 5.60 x 1.54
+     zones: silicon 64%, pcbDark 22%, rubber 13%, pcbBlue 1%  |  glow 0%, box fill 99%, hull gap 1%
+
+PASS room.catwalk  55 parts, 2092 tris, 8.40 x 5.66 x 1.54  1 info
+     zones: rubber 63%, silicon 14%, copper 10%, ink 7%, heatsink 4%  |  glow 0%, box fill 100%, hull gap 0%
+  INFO    DEPTH_GAP  "fan-frame" sits about 0.08 away from "wall" in depth (and carries fan-well, fan-hub, fan-blades): invisible to the front camera, but they do not touch
+          fix: Nothing to fix for the picture. For a clean model, move "fan-frame" in z until it overlaps "wall" by ~0.01.
+
+PASS room.furnace  46 parts, 1276 tris, 8.40 x 5.60 x 1.54
+     zones: rubber 55%, silicon 27%, copper 7%, heatsink 6%, ink 3%, powerAmber 1%, pcbRed 1%  |  glow 1%, box fill 100%, hull gap 0%
+
+PASS room.core  58 parts, 1532 tris, 8.70 x 5.60 x 1.54
+     zones: silicon 47%, rubber 31%, pcbDark 18%, pcbBlack 1%, heatsink 1%, gold 1%, dataCyan 1%  |  glow 1%, box fill 97%, hull gap 2%
+
+PASS room.outro  37 parts, 500 tris, 8.40 x 5.60 x 1.52
+     zones: denim 70%, hair 13%, lantern 7%, plastic 7%, hoodie 1%, silicon 1%  |  glow 7%, box fill 100%, hull gap 0%
+
+PASS room.intro  68 parts, 1732 tris, 8.40 x 5.60 x 1.52
+     zones: rubber 63%, silicon 14%, hair 12%, plastic 4%, denim 2%, heatsink 2%, paper 1%, glass 1%  |  glow 0%, box fill 100%, hull gap 0%
+
+PASS prop.office_chair  10 parts, 736 tris, 0.92 x 1.57 x 0.52
+     zones: silicon 72%, heatsink 18%, rubber 10%  |  glow 0%, box fill 67%, hull gap 29%
+
+FAIL 79 models: 78 ok, 1 failed, 2 errors, 0 warnings (strict) in 4.0s
+issues: COPLANAR_ZFIGHT x2
+failed: npc.greybeard_rig

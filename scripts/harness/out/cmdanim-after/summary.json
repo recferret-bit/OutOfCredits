@@ -1,0 +1,201 @@
+{
+  "spec": ".kiro/specs/qa-visual-audit/",
+  "chapter": "chapter-01-kiroween",
+  "seed": 1995,
+  "sizes": [
+    "1280x820"
+  ],
+  "startedAt": "2026-11-24T17:21:57.257Z",
+  "durationSec": 18,
+  "runFlags": 6,
+  "flagCount": 6,
+  "merged": true,
+  "results": [
+    {
+      "screen": "cmd-good",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": false,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30107,
+        "meanLuminance": 36.9,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0102,
+        "fontsUsed": {
+          "Chakra Petch": 185,
+          "IBM Plex Mono": 752,
+          "IBM Plex Mono SemiBold": 192,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 66
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "docs/qa/baselines/cmd-good@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/cmdanim-after/cmd-good@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "cmd-unknown",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": false,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30019,
+        "meanLuminance": 36.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00853,
+        "fontsUsed": {
+          "Chakra Petch": 185,
+          "IBM Plex Mono": 731,
+          "IBM Plex Mono SemiBold": 242,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 66
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "docs/qa/baselines/cmd-unknown@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/cmdanim-after/cmd-unknown@1280x820.png",
+        "diff": null
+      }
+    }
+  ],
+  "frames": [
+    {
+      "screen": "cmd-good",
+      "size": "1280x820",
+      "stats": {
+        "frames": 121,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "pwd",
+          "received": 57,
+          "changes": [
+            0.01152,
+            0.02096,
+            0.01724,
+            0.02479,
+            0.01242,
+            0.00376,
+            0.00285,
+            0.00457,
+            0.00222,
+            0.00294,
+            0.00049
+          ],
+          "image": "scripts/harness/out/cmdanim-after/cmd-good@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "cmd-unknown",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "id",
+          "received": 56,
+          "changes": [
+            0.0126,
+            0.0196,
+            0.02352,
+            0.01873,
+            0.01605,
+            0.00378,
+            0.00273,
+            0.00611,
+            0.00037,
+            0.00294,
+            0.00049
+          ],
+          "image": "scripts/harness/out/cmdanim-after/cmd-unknown@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

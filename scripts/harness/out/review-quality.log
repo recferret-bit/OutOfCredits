@@ -1,0 +1,39 @@
+
+> haunted-terminal@0.1.0 quality
+> tsc --noEmit && npm run quality:root && npm run quality:size && npm run quality:layers && npm run quality:declarative && npm run quality:dup
+
+
+> haunted-terminal@0.1.0 quality:root
+> node scripts/quality/check-root.mjs
+
+root gate OK
+
+> haunted-terminal@0.1.0 quality:size
+> node scripts/quality/check-size.mjs
+
+size gate OK
+
+> haunted-terminal@0.1.0 quality:layers
+> node scripts/quality/check-layers.mjs
+
+layer gate OK
+
+> haunted-terminal@0.1.0 quality:declarative
+> node scripts/quality/check-declarative.mjs
+
+declarative gate OK
+
+> haunted-terminal@0.1.0 quality:dup
+> jscpd src --min-lines 4 --min-tokens 35 --threshold 0 --reporters console --format typescript --ignore "**/chapters/generated/**,**/cinematic/generated/**"
+
+[90mNo duplicates found.[39m
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m typescript [90m│[39m 337            [90m│[39m 55303       [90m│[39m 506324       [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 337            [90m│[39m 55303       [90m│[39m 506324       [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 0 clones.[39m
+[90mtime: 18.969ms[39m
+EXIT 0

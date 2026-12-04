@@ -1,0 +1,14 @@
+  ok  rows: names, ranges and lengths are read the way the lists write them
+  ok  requests: house settings, the output path comes from the cue name, a plan goes in as the JSON body
+  ok  cli: unknown options (a path, --output) are refused; variants are 1 to 4
+  ok  dry run is the default: nothing is sent, no file is written, no balance or voice lookup
+  ok  generate: writes the take, patches only its manifest entry, keeps every other byte, post-processes with ffmpeg
+  ok  generate: a new take is appended to the manifest, which stays valid JSON
+  ok  cap: over 15,000 estimated, or under the 30,000 reserve after the run, is refused before any request
+  ok  cap: measured spend is read after every request and stops the run past the cap
+  ok  auth: not logged in fails with the login hint and sends nothing; a failed request names the CLI message only
+  ok  voice: the id is looked up once and cached; the line and voice are stored in the entry
+  ok  no ffmpeg: the raw take stays, the entry says post: false, exit 3 with the install hint
+  ok  --check: the fixture passes; orphans both ways, unlisted and unmapped names fail; no network
+
+audio-gen unit: 12 tests passed

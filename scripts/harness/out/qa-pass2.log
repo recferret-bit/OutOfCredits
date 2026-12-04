@@ -1,0 +1,170 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+Spec-first: no, this is a QA pass that writes only a report in `docs/qa/`.
+
+I'll start by reading the report template and the earlier report, and checking the branch.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Failed: Run Command
+[tool] Run Command
+[tool] status: Failed: Run Command
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+All 80 captures match their baselines. Next, the jump flags on the stats motion pass.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Next I'll open the key images: the stats filmstrips, the dialogue and boss stills, and the 1024 stills.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/new_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] @chrome-devtools/resize_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] @chrome-devtools/take_snapshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/list_console_messages
+[tool] status: InProgress
+[tool] @chrome-devtools/new_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Only the expected websocket errors appeared. Now the boss sequence on level 11.
+[tool] @chrome-devtools/resize_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/type_text
+[tool] status: InProgress
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run Command
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+The visual pass is done and the verdict is FAIL with 5 findings. The report is at `docs/qa/2026-11-18-visual.md`.
+
+I ran the audit once, and exit 1 only means it left flags to explain. All 80 captures match the baselines you approved today, with 0 changed pixels. Frame timing had 0 long frames, and the terminal shows 16 rows at 1280x820. I opened only some of the stills. Flags and diffs cover the rest, and the report marks those rows.
+
+**Findings**
+1. **Fonts (medium):** Menlo, `.SF NS`, emoji, Hiragino and Impact still replace the self-hosted fonts in several places.
+2. **Speech bubble (high):** On level 04 after `cat dad.tty.sock`, the bubble's top is cut off and the HUD strip and buttons sit on its text. I reproduced this live at 1280x820, so it is not only a 1024x768 problem. The other 1024x768 layout flags still hold: caption cut off, masthead over HUD, tutorial card over the locked badge, hub cards cut, and "sector_docker_fo…".
+3. **Death screen lettering (low):** The sound-effect word on the death screen is partly hidden behind the HUD at 1280x820. It may be intended, so I asked for confirmation.
+4. **Favicon (low):** `/favicon.ico` returns 404 on the comix player.
+5. **Respawn line (medium):** The "SSD SNAPSHOT RESTORED" line prints twice on the death-respawn screen.
+
+**Earlier report**
+- The audit instability (old finding 7) is fixed.
+- The stats HUD (old finding 3) was not reproduced. It now shows FL 11/11, but a real run is still needed to check the totals.
+- The intro layout (old finding 4) was not checked this pass.
+- All other earlier findings still hold.
+
+**Boss kill (level 11):** I played the four commands live and the kill worked. My screenshots came back after the flash, so I did not capture it. I judged it from the filmstrip only. The 7 `jump` flags on the stats screen are the stepped kill burst and the `exit` screen change, so I marked them expected.
+
+I did not try wrong commands, `help`/`man`, early exit or the hint command. I stopped the dev server on port 5174.

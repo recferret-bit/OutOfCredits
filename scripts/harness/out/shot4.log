@@ -1,0 +1,8 @@
+url      http://127.0.0.1:5310/storybook.html?inspect=item.vram_module&dpr=1
+mode     inspect item.vram_module   catalog: 79 models, 32 textures
+model    11 parts, 420 tris, w 0.42 h 0.35 d 0.11, minY -0.003, depth ratio 0.27
+zones    pcb 50%, silicon 22%, gold 14%, heatsink 13%, dataCyan 1%, ink 1%
+scale    791.1 px/unit
+camera   dir 0.00 0.00 1.00, screen-right.x -1.00 (game frame)
+frame    946x697 @1, 797 tris drawn, 2214 distinct colours, animator: src/procgen/runtime createAnimator
+wrote    /Users/ferretrec/work/kiroween/HauntedTerminal/scripts/harness/out/lab-vram-big.png  (1280x800 @1)

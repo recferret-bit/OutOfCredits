@@ -1,0 +1,12 @@
+import { launchBrowser, sleep } from '../../lib/browser.mjs';
+import { startPageServer } from '../../lib/load.mjs';
+const { vite, base } = await startPageServer(5393);
+const b = await launchBrowser({ width: 1280, height: 820 });
+await b.open(base + '/play/chapter-01-kiroween/level-01-tutorial-awakening?nointro=1');
+await b.waitFor('!!(window.__term && window.__term.phase()==="play" && !window.__term.busy())', 30000, 'idle');
+await sleep(1500);
+console.log(JSON.stringify(await b.evaluate(`(() => { const w = document.getElementById('stage-wrapper'); const r = w.getBoundingClientRect(); const cs = getComputedStyle(w);
+  const out = [...w.querySelectorAll('*')].map((e) => [e, e.getBoundingClientRect()]).filter(([e, x]) => x.right > r.right + 1 && x.width > 0).slice(0, 8).map(([e, x]) => (e.id || e.className || e.tagName) + ' right=' + Math.round(x.right) + ' w=' + Math.round(x.width));
+  const tp = document.getElementById('terminal-panel'); 
+  return { sw: w.scrollWidth, cw: w.clientWidth, right: r.right, overflow: cs.overflowX, out, tp: { sh: tp.scrollHeight, ch: tp.clientHeight, sw: tp.scrollWidth, cw: tp.clientWidth } }; })()`), null, 1));
+await b.close(); await vite.close();

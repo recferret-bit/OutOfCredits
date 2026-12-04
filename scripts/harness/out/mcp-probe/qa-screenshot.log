@@ -1,0 +1,16 @@
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] Tool Load
+[tool] status: Completed
+[tool] @chrome-devtools/new_page
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/wait_for
+[tool] status: InProgress
+[tool] status: Completed
+[tool] @chrome-devtools/take_screenshot
+[tool] status: InProgress
+[tool] status: Completed
+PROBE-RESULT: the play page loaded and the "dev@haunted" text appeared. The snapshot shows the HUD (VIBECODER intro line, items strip, Floor 1 of 11, HINT button, SKIP DIALOG button), and I saved the screenshot to scripts/harness/out/mcp-probe/qa-shot.png without opening it.

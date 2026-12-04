@@ -1,0 +1,8 @@
+url      http://127.0.0.1:5310/storybook.html?inspect=item.tensor_gpu&dpr=1
+mode     inspect item.tensor_gpu   catalog: 79 models, 32 textures
+model    15 parts, 404 tris, w 0.48 h 0.43 d 0.14, minY 0.000, depth ratio 0.28
+zones    pcb 54%, copper 17%, gold 10%, silicon 8%, heatsink 8%, dataCyan 3%
+scale    703.7 px/unit
+camera   dir 0.00 0.00 1.00, screen-right.x -1.00 (game frame)
+frame    946x697 @1, 717 tris drawn, 2265 distinct colours, animator: src/procgen/runtime createAnimator
+wrote    /Users/ferretrec/work/kiroween/HauntedTerminal/scripts/harness/out/lab-tgpu-big.png  (1280x800 @1)

@@ -1,0 +1,135 @@
+
+> haunted-terminal@0.1.0 quality
+> tsc --noEmit && npm run quality:root && npm run quality:size && npm run quality:layers && npm run quality:declarative && npm run quality:specs && npm run quality:dup && npm run quality:agents && npm run quality:brands && npm run quality:mcp && npm run quality:props
+
+
+> haunted-terminal@0.1.0 quality:root
+> node scripts/quality/check-root.mjs
+
+root gate OK
+
+> haunted-terminal@0.1.0 quality:size
+> node scripts/quality/check-size.mjs src scripts/desktop
+
+size gate OK
+
+> haunted-terminal@0.1.0 quality:layers
+> node scripts/quality/check-layers.mjs
+
+layer gate OK
+
+> haunted-terminal@0.1.0 quality:declarative
+> node scripts/quality/check-declarative.mjs
+
+declarative gate OK
+
+> haunted-terminal@0.1.0 quality:specs
+> node scripts/quality/check-specs.mjs
+
+spec gate OK (16 specs)
+
+> haunted-terminal@0.1.0 quality:dup
+> jscpd src scripts/desktop --min-lines 4 --min-tokens 35 --threshold 0 --reporters console --format typescript,javascript --ignore "**/chapters/generated/**,**/cinematic/generated/**"
+
+[90mNo duplicates found.[39m
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m javascript [90m│[39m 9              [90m│[39m 2418        [90m│[39m 14577        [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m typescript [90m│[39m 389            [90m│[39m 62062       [90m│[39m 559451       [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 398            [90m│[39m 64480       [90m│[39m 574028       [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 0 clones.[39m
+[90mtime: 39.793ms[39m
+
+> haunted-terminal@0.1.0 quality:agents
+> node scripts/quality/check-agents.mjs && node scripts/harness/agents-unit.mjs
+
+agent gate OK (7 agents, every source file has one owner)
+  ok  globs: ** spans folders, * stays in one, braces expand
+  ok  guard tokenizer: quotes keep `>` literal; redirects, fd copies and `&>` are told apart
+  ok  guard: a redirect outside the agent's paths is blocked, inside or /dev/null is not
+  ok  guard: git history is the lead's, only on agent/<task>, never on main, never forced or amended
+  ok  shell rules: an allow-list that also refuses everything else, per agent, evaluated like Kiro does
+  ok  ownership: one owner per path in the table, designers cannot write compiled output
+  ok  scope hook: only changes since the baseline count, owners are named, shared output is ignored
+  ok  scope hook end to end: snapshot, then a change outside the paths is reported with its owner (exit 1 only with --strict)
+  ok  installer: links agents and prompts, is idempotent, refuses to overwrite, removes only its own links
+  ok  crew doctor: a ready machine passes; each missing piece is a named FAIL with a fix; secrets are never printed
+  ok  devtools url guard: only the local dev servers and https Netlify sites open; credentials and other schemes never
+  ok  devtools url guard hook end to end: exit 0 for the game, exit 2 and a reason for another site, 0 for an unreadable event
+  ok  mcp gate: the real agents pass; each planted-bad change is named
+  ok  mcp rules, as Kiro reads them: qa looks and reads, chapters-designer alone writes, the rest and the lead follow the table
+
+agents unit: 14 tests passed
+
+> haunted-terminal@0.1.0 quality:brands
+> node scripts/quality/check-brands.mjs
+
+brand gate OK (806 tracked files checked, 0 real AI brand mentions)
+
+> haunted-terminal@0.1.0 quality:mcp
+> node scripts/harness/forge-unit.mjs
+
+  ok  list_assets: the catalogs the game uses (models with category, rooms, fx)
+  ok  list_levels and get_level: the chapter, a level and the etag of its file
+  ok  validate_level: a level on disk passes; a draft with an unknown enemy type does not; the disk is untouched
+  ok  solve_level: the real solution clears with 0 deaths; a draft whose solution is only `ls` does not
+  ok  write_level refuses every bad case and leaves the copy byte-identical
+  ok  write_level: a passing change is written canonically, recompiles the catalog, and a repeat changes nothing
+  ok  property: write_level writes only a level that validates and clears with 0 deaths; a refusal changes nothing (seed 20261117, 25 runs)
+  ok  part 1 never touched the repository: chapters/ is byte-identical
+  ok  server: exactly the six forge tools, each with a description and an input schema
+  ok  server: a tool result is JSON text; a refusal is an MCP error with a code and a message
+  ok  server: bad input is rejected before the tool runs (schema)
+  ok  part 2 never touched the repository: chapters/, the catalog and the level file are unchanged
+
+forge unit: 12 tests passed
+
+> haunted-terminal@0.1.0 quality:props
+> node scripts/harness/property-tests.mjs
+
+=== terminal (7 properties) ===
+  ok     0.03s  the shell never throws on any input line (both shells) (100 runs)
+  ok     0.01s  `cp a b` then `cat b` prints what `cat a` prints (both shells) (100 runs)
+  ok     0.01s  `mv a b` keeps the content and removes `a` (both shells) (100 runs)
+  ok     0.01s  after `chmod <mode> f`, `ls -l f` and `ls -l` show that mode (both shells) (100 runs)
+  ok     0.01s  a file nobody can read cannot be copied: `cp` fails and creates nothing (both shells) (100 runs)
+  ok     0.21s  `sed` with an empty pattern is refused and changes nothing (both shells) (100 runs)
+  ok     0.01s  after `rm f`, `ls` never lists `f` (both shells) (100 runs)
+=== laptop (6 properties) ===
+  ok     0.00s  `nextState` only reaches known states and agrees with the transition table (100 runs)
+  ok     0.00s  the running machine, with timers firing at any moment, stays in known states and follows the table (100 runs)
+  ok     0.00s  the desktop keeps one window per app, a visible focus on top, and title bars on screen (100 runs)
+  ok     0.00s  the loop guard leaves loop-free code unchanged (100 runs)
+  ok     0.00s  guarded code with loops still compiles, and every loop with a condition gets a line-numbered check (100 runs)
+  ok     0.00s  `parseProgress` never throws and always returns well-formed progress (100 runs)
+=== comix (5 properties) ===
+  ok     0.14s  the shipped comixes, tuned (durations, camera pan and zoom), still simulate at 60 fps with no errors (100 runs)
+  ok     0.14s  the Check tab reports each kind of breakage a human can make, with a specific error (100 runs)
+  ok     0.19s  a corrupted comix never crashes the static check or the simulation: problems come back as issues (smoke) (100 runs)
+  ok     0.02s  the canonical writer reproduces every comix file byte for byte, and round-trips any JSON (100 runs)
+  ok     0.00s  cue time expressions resolve to finite numbers and add up (`CUE+d`, `CUE-d`, `+d`, plain seconds) (100 runs)
+=== chapters (8 properties) ===
+  ok     0.10s  random play (commands and ticks) never throws on any level (100 runs)
+  ok     0.32s  a death text (SSD restore or kernel panic) appears once in stdout and at most once in stderr, per command and per tick (100 runs)
+  ok     0.32s  the same play twice gives the same output, events and snapshots (100 runs)
+  ok     0.06s  the canonical writer reproduces every chapter file byte for byte, and round-trips any JSON (100 runs)
+  ok     0.44s  the Check tab reports each kind of breakage a human can make, with a specific error (100 runs)
+  ok     0.37s  a corrupted pack never crashes the static checks: problems come back as issues (smoke) (100 runs)
+  ok     0.22s  preview sessions never record or emit ACH_* achievements under random play (100 runs)
+  ok     0.03s  portable save import never throws on arbitrary JSON and merges ranks, scrap and ACH_* trophies monotonically (100 runs)
+=== gameplay (9 properties) ===
+  ok     0.26s  HP stays between 0 and max HP after every command and tick (100 runs)
+  ok     0.02s  collecting energy, RAM and SSD in any order (by `source` or `mv ~`) leaves HP between 0 and max HP (100 runs)
+  ok     0.11s  a killed enemy neither attacks nor is hit again until something respawns it (100 runs)
+  ok     0.09s  a pickup is collected at most once per visit of its level (100 runs)
+  ok     0.00s  the inventory holds only what it was given, once each, and `hold` only takes an owned item (100 runs)
+  ok     0.08s  in play, the hero always holds an item he owns (100 runs)
+  ok     0.09s  a level is left, or the chapter ends, only when its win rules hold (100 runs)
+  ok     0.04s  in a Kiro hub, a wrong or unknown core is refused and loads nothing; the wanted core (or a declared alias) satisfies the win rule (100 runs)
+  ok     0.10s  random play still reaches the interesting states (kills, pickups, enemy attacks, leaving a level) (1 runs)
+
+property-tests PASS: 35 properties, seed 20261117, 100 runs max each, 6.6s

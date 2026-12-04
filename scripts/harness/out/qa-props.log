@@ -1,0 +1,21 @@
+=== chapters (17 properties) ===
+  ok     0.08s  random play (commands and ticks) never throws on any level (100 runs)
+  ok     0.13s  a death text (SSD restore or kernel panic) appears once in stdout and at most once in stderr, per command and per tick (100 runs)
+  ok     0.12s  the same play twice gives the same output, events and snapshots (100 runs)
+  ok     0.01s  the canonical writer reproduces every chapter file byte for byte, and round-trips any JSON (100 runs)
+  ok     0.10s  the Check tab reports each kind of breakage a human can make, with a specific error (100 runs)
+  ok     0.14s  a corrupted pack never crashes the static checks: problems come back as issues (smoke) (100 runs)
+  ok     0.00s  rollPids: unique, in range, never a reserved or spec PID, only for enemies that have a rollable pid (100 runs)
+  ok     0.06s  a level load shows only rolled PIDs: the world and the played spec agree, the spec number is gone, and killing it answers No such process (100 runs)
+  ok     0.13s  every level solution clears with 0 deaths for any PID seed (100 runs)
+  ok     0.06s  random PIDs in play: every live enemy `ps` can see is listed under its rolled PID (1100-8899, not reserved), and `restart-level --yes` rolls again within 4 retries (100 runs)
+  ok     0.03s  a Terminal Lab session keeps the PIDs its author placed: in the world, in `ps`, and after `restart-level --yes` (100 runs)
+  ok     0.07s  a `script.locks` command is refused until its required pickup is collected via `mv <item> ~`, then works (100 runs)
+  ok     0.09s  timed `dialog_box` entries fire once each, at the tick of their afterSec, in order (100 runs)
+  ok     0.06s  standing in the exit's parent room, the exit is a `door.ethernet` actor, locked (neighbour `locked`, no gold prompt) iff a win rule fails (100 runs)
+  ok     0.03s  a level with only an `exitCommand` shows no `door.ethernet` actor, anywhere it can be walked to (100 runs)
+  ok     0.04s  preview sessions never record or emit ACH_* achievements under random play (100 runs)
+  ok     0.01s  portable save import never throws on arbitrary JSON and merges ranks, scrap and ACH_* trophies monotonically (100 runs)
+
+property-tests PASS: 17 properties, seed 20261117, 100 runs max each, 1.9s
+exit 0

@@ -1,0 +1,21 @@
+
+> haunted-terminal@0.1.0 quality:agents
+> node scripts/quality/check-agents.mjs && node scripts/harness/agents-unit.mjs
+
+agent gate OK (7 agents, every source file has one owner)
+  ok  globs: ** spans folders, * stays in one, braces expand
+  ok  guard tokenizer: quotes keep `>` literal; redirects, fd copies and `&>` are told apart
+  ok  guard: a redirect outside the agent's paths is blocked, inside or /dev/null is not
+  ok  guard: git history is the lead's, only on agent/<task>, never on main, never forced or amended
+  ok  shell rules: an allow-list that also refuses everything else, per agent, evaluated like Kiro does
+  ok  ownership: one owner per path in the table, designers cannot write compiled output
+  ok  scope hook: only changes since the baseline count, owners are named, shared output is ignored
+  ok  scope hook end to end: snapshot, then a change outside the paths is reported with its owner (exit 1 only with --strict)
+  ok  installer: links agents and prompts, is idempotent, refuses to overwrite, removes only its own links
+  ok  crew doctor: a ready machine passes; each missing piece is a named FAIL with a fix; secrets are never printed
+  ok  devtools url guard: only the local dev servers and https Netlify sites open; credentials and other schemes never
+  ok  devtools url guard hook end to end: exit 0 for the game, exit 2 and a reason for another site, 0 for an unreadable event
+  ok  mcp gate: the real agents pass; each planted-bad change is named
+  ok  mcp rules, as Kiro reads them: qa looks and reads, chapters-designer alone writes, the rest and the lead follow the table
+
+agents unit: 14 tests passed

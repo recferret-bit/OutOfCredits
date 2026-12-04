@@ -1,0 +1,4 @@
+
+> out-of-credits@0.1.0 quality:lint
+> eslint -c scripts/quality/eslint.config.mjs src scripts/quality scripts/hooks scripts/desktop scripts/mcp scripts/harness social/media .kiro/powers
+

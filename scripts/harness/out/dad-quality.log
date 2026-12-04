@@ -1,0 +1,239 @@
+
+> out-of-credits@0.1.0 quality
+> tsc --noEmit && npm run quality:deps && npm run quality:lint && npm run quality:root && npm run quality:size && npm run quality:layers && npm run quality:cycles && npm run quality:deadcode && npm run quality:declarative && npm run quality:specs && npm run quality:dup && npm run quality:agents && npm run quality:legacy-name && npm run quality:brands && npm run quality:mcp && npm run quality:props
+
+
+> out-of-credits@0.1.0 quality:deps
+> node scripts/quality/check-deps.mjs
+
+dependency version gate OK
+
+> out-of-credits@0.1.0 quality:lint
+> eslint -c scripts/quality/eslint.config.mjs src scripts/quality scripts/hooks scripts/desktop scripts/mcp scripts/harness social/media .kiro/powers
+
+
+> out-of-credits@0.1.0 quality:root
+> node scripts/quality/check-root.mjs
+
+root gate OK
+
+> out-of-credits@0.1.0 quality:size
+> node scripts/quality/check-size.mjs src scripts/desktop
+
+size gate OK
+
+> out-of-credits@0.1.0 quality:layers
+> node scripts/quality/check-layers.mjs
+
+layer gate OK
+
+> out-of-credits@0.1.0 quality:cycles
+> node scripts/quality/check-cycles.mjs
+
+cycles gate OK (505 modules, 0 runtime cycles)
+
+> out-of-credits@0.1.0 quality:deadcode
+> node scripts/quality/check-deadcode.mjs
+
+deadcode gate OK (505 modules reachable, 22 stylesheets used, 0 dead exports/types)
+
+> out-of-credits@0.1.0 quality:declarative
+> node scripts/quality/check-declarative.mjs
+
+declarative gate OK
+
+> out-of-credits@0.1.0 quality:specs
+> node scripts/quality/check-specs.mjs
+
+spec gate OK (43 specs)
+
+> out-of-credits@0.1.0 quality:dup
+> jscpd src scripts/desktop --min-lines 4 --min-tokens 35 --threshold 0 --reporters console --format typescript,javascript --ignore "**/chapters/generated/**,**/cinematic/generated/**"
+
+[90mNo duplicates found.[39m
+[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐[39m
+[90m│[39m[31m Format     [39m[90m│[39m[31m Files analyzed [39m[90m│[39m[31m Total lines [39m[90m│[39m[31m Total tokens [39m[90m│[39m[31m Clones found [39m[90m│[39m[31m Duplicated lines [39m[90m│[39m[31m Duplicated tokens [39m[90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m javascript [90m│[39m 10             [90m│[39m 2685        [90m│[39m 16513        [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m typescript [90m│[39m 490            [90m│[39m 78536       [90m│[39m 695904       [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤[39m
+[90m│[39m [1mTotal:[22m     [90m│[39m 500            [90m│[39m 81221       [90m│[39m 712417       [90m│[39m 0            [90m│[39m 0 (0.00%)        [90m│[39m 0 (0.00%)         [90m│[39m
+[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘[39m
+[90mFound 0 clones.[39m
+[90mtime: 39.783ms[39m
+
+> out-of-credits@0.1.0 quality:agents
+> node scripts/quality/check-agents.mjs && node scripts/harness/agents-unit.mjs && node scripts/harness/audio-gen-unit.mjs && node scripts/harness/social-unit.mjs
+
+agent gate OK (9 agents, every source file has one owner)
+  ok  globs: ** spans folders, * stays in one, braces expand
+  ok  guard tokenizer: quotes keep `>` literal; redirects, fd copies and `&>` are told apart
+  ok  guard: a redirect outside the agent's paths is blocked, inside or /dev/null is not
+  ok  guard: every agent may redirect into the shared scripts/harness/out/, never through a `..` segment
+  ok  guard: the shared output allows only relative top-level *.txt|*.log, never its subfolders or a script
+  ok  guard: in a line with cd or pushd, only /dev/null|stdout|stderr may be a redirect target
+  ok  guard: node runs from the repo root with a script path written out (no cd before it, no globs, no `..`)
+  ok  guard: only sound-designer runs audio-gen --generate, and only smm-agent or sound-designer runs social-media --generate
+  ok  guard: git history is the lead's, only on agent/<task>, never on main, never forced or amended
+  ok  shell rules: an allow-list that also refuses everything else, per agent, evaluated like Kiro does
+  ok  ownership: one owner per path in the table, designers cannot write compiled output
+  ok  scope hook: only changes since the baseline count, owners are named, shared output is ignored
+  ok  scope hook end to end: snapshot, then a change outside the paths is reported with its owner (exit 1 only with --strict)
+  ok  installer: links agents and prompts, is idempotent, refuses to overwrite, removes only its own links
+  ok  crew doctor: a ready machine passes; each missing piece is a named FAIL with a fix; secrets are never printed
+  ok  devtools url guard: only the local dev servers and https Netlify sites open; credentials and other schemes never
+  ok  devtools url guard hook end to end: exit 0 for the game, exit 2 and a reason for another site, 0 for an unreadable event
+  ok  mcp gate: the real agents pass; each planted-bad change is named
+  ok  mcp rules, as Kiro reads them: qa looks and reads, chapters-designer alone writes, the rest and the lead follow the table
+
+agents unit: 19 tests passed
+  ok  rows: names, ranges and lengths are read the way the lists write them
+  ok  requests: house settings, the output path comes from the cue name, a plan goes in as the JSON body
+  ok  cli: unknown options (a path, --output) are refused; variants are 1 to 4
+  ok  dry run is the default: nothing is sent, no file is written, no balance or voice lookup
+  ok  generate: writes the take, patches only its manifest entry, keeps every other byte, post-processes with ffmpeg
+  ok  generate: a new take is appended to the manifest, which stays valid JSON
+  ok  cap: over 15,000 estimated, or under the 30,000 reserve after the run, is refused before any request
+  ok  cap: measured spend is read after every request and stops the run past the cap
+  ok  auth: not logged in fails with the login hint and sends nothing; a failed request names the CLI message only
+  ok  voice: the id is looked up once and cached; the line and voice are stored in the entry
+  ok  no ffmpeg: the raw take stays, the entry says post: false, exit 3 with the install hint
+  ok  --check: the fixture passes; orphans both ways, unlisted and unmapped names fail; no network
+
+audio-gen unit: 12 tests passed
+  ok  checkSocialSpecs: real repository specs, audio references and $1M research pass with zero errors
+  ok  readVideoSpec: dynamic {chapter}/{level:N} resolution, portrait defaults and negative boundary guards
+  ok  screenshots & infographics specs: cross-references, markup escaping and planted failure detection
+  ok  cuesForKernelEvent & keystrokeCues: gameplay events map to existing public/sfx files and deduplicate cleanly
+  ok  real ffmpeg-static: frame render, square/portrait crop, multi-track in-game music + SFX + VO mix, --add-audio & compressBundle
+  ok  social ElevenLabs wrapper: dry-run default, generate + manifest, 15k cap, 30k reserve & Keychain login checks
+
+social unit: 6 tests passed
+
+> out-of-credits@0.1.0 quality:legacy-name
+> node scripts/quality/check-legacy-name.mjs
+
+legacy name gate OK
+
+> out-of-credits@0.1.0 quality:brands
+> node scripts/quality/check-brands.mjs
+
+brand gate OK (1151 tracked files checked, 0 real AI brand mentions)
+
+> out-of-credits@0.1.0 quality:mcp
+> node scripts/harness/forge-unit.mjs
+
+  ok  list_assets: the catalogs the game uses (models with category, rooms, fx)
+  ok  list_levels and get_level: the chapter, a level and the etag of its file
+  ok  validate_level: a level on disk passes; a draft with an unknown enemy type does not; the disk is untouched
+  ok  solve_level: the real solution clears with 0 deaths; a draft whose solution is only `ls` does not
+  ok  write_level refuses every bad case and leaves the copy byte-identical
+  ok  write_level: a passing change is written canonically, recompiles the catalog, and a repeat changes nothing
+  ok  property: write_level writes only a level that validates and clears with 0 deaths; a refusal changes nothing (seed 20261117, 25 runs)
+  ok  part 1 never touched the repository: chapters/ is byte-identical
+  ok  server: exactly the six forge tools, each with a description and an input schema
+  ok  server: a tool result is JSON text; a refusal is an MCP error with a code and a message
+  ok  server: bad input is rejected before the tool runs (schema)
+  ok  part 2 never touched the repository: chapters/, the catalog and the level file are unchanged
+
+forge unit: 12 tests passed
+
+> out-of-credits@0.1.0 quality:props
+> node scripts/harness/property-tests.mjs
+
+=== terminal (30 properties) ===
+  ok     0.03s  the shell never throws on any input line (both shells) (100 runs)
+  ok     0.01s  `cp a b` then `cat b` prints what `cat a` prints (both shells) (100 runs)
+  ok     0.01s  `mv a b` keeps the content and removes `a` (both shells) (100 runs)
+  ok     0.01s  after `chmod <mode> f`, `ls -l f` and `ls -l` show that mode (both shells) (100 runs)
+  ok     0.01s  a file nobody can read cannot be copied: `cp` fails and creates nothing (both shells) (100 runs)
+  ok     0.15s  `sed` with an empty pattern is refused and changes nothing (both shells) (100 runs)
+  ok     0.00s  a failed `cd` names the missing path exactly once (both shells) (100 runs)
+  ok     0.01s  after `rm f`, `ls` never lists `f` (both shells) (100 runs)
+  ok     0.02s  restart-level: a bare run only arms; the next line, or --yes, restarts; any other line, a level change or more than 20 ticks expires (both shells) (100 runs)
+  ok     0.03s  restart-level: the same sequence gives the same transcript and state (both shells) (100 runs)
+  ok     0.01s  restart-level: opening or cancelling the Esc menu leaves the pending confirm alone; its confirm (a direct restartFloor) is a level reload that drops it (both shells) (100 runs)
+  ok     0.00s  restart-level: `retry`, `man restart-level`, bad arguments and Tab completion on both shells (1 runs)
+  ok     0.00s  Esc menu: any sequence of actions keeps keys out of the terminal, focus inside, steps in sync and focus returned on close (100 runs)
+  ok     0.00s  Esc menu source touches no pause reason, turn-timer hold, shell block or session (it cannot stop the clock) (1 runs)
+  ok     0.00s  sound pref: write then read gives the same choice; junk, blocked or full storage never throws (100 runs)
+  ok     0.00s  sound pref: stored junk reads as absent or a valid choice, a throwing store reads null and writes false (100 runs)
+  ok     0.00s  sound pref key is `<slug>:sound:v1` and the old-slug key migrates to it (1 runs)
+  ok     0.01s  `skin <id>` switches for every skin id and hands the id to the page once; anything else exits 1 and asks for nothing (both shells) (100 runs)
+  ok     0.00s  skin pref: every id round-trips under `<slug>:terminal-skin:v1`; junk or a throwing store reads null; the default follows the OS (100 runs)
+  ok     0.06s  `searchManual` never throws on arbitrary queries/filters and returns bounded page indices (100 runs)
+  ok     0.00s  `formatChmodPreview` gives the octal and the POSIX rwx text of every mode 000..777 (exhaustive) (1 runs)
+  ok     0.00s  every command of both shells (COMMANDS and CHAPTER_COMMANDS) has a manual entry with syntax and an example (exhaustive) (1 runs)
+  ok     0.02s  `map <query>` exits 0 and hands the query to the page exactly once; the map resolves any query to a chapter level and `map <n>` to the level with index n (100 runs)
+  ok     0.03s  classic and chapter shells agree on POSIX unix applets (wc, grep -c, head, tail, cut, sed, rev, chmod) (100 runs)
+  ok     0.00s  `reverseLines` is an involution over arbitrary line arrays (including Unicode) and preserves line counts (100 runs)
+  ok     0.00s  `applyChmodMode` symbolic clauses mutate only targeted u/g/o bits and leave untouched bits invariant (100 runs)
+  ok     0.03s  without lantern, basic `ls [path]` shows visible entries only while any `ls` option flag is refused until lantern is carried (both shells) (100 runs)
+  ok     0.00s  UI transition tables (DIALOG, CHAPTER_MAP, ESC_MENU, NATIVE_MODAL, MANUAL_BOOK, DIALOG_SOCKET, VISUAL_LAB, SEARCH_DRAWER): every state reachable; createStateMachine and each module's own create*Machine() follow the table (can, send, reset, callbacks only on valid edges) (100 runs)
+  ok     0.00s  each UI module's create*Machine() starts in its table's initial state and answers every (state, event) pair exactly as its table (1 runs)
+  ok     0.00s  mountDialogOrchestrator enforces maxConcurrent <= 1, chatter queue cap <= 3, and socket_locked gating over arbitrary event streams (100 runs)
+=== laptop (6 properties) ===
+  ok     0.00s  `nextState` only reaches known states and agrees with the transition table (100 runs)
+  ok     0.00s  the running machine, with timers firing at any moment, stays in known states and follows the table (100 runs)
+  ok     0.00s  the desktop keeps one window per app, a visible focus on top, and title bars on screen (100 runs)
+  ok     0.00s  the loop guard leaves loop-free code unchanged (100 runs)
+  ok     0.00s  guarded code with loops still compiles, and every loop with a condition gets a check naming its own line (100 runs)
+  ok     0.00s  `parseProgress` never throws and always returns well-formed progress (100 runs)
+=== comix (5 properties) ===
+  ok     0.07s  the shipped comixes, tuned (durations, camera pan and zoom), still simulate at 60 fps with no errors (100 runs)
+  ok     0.08s  the Check tab reports each kind of breakage a human can make, with a specific error (100 runs)
+  ok     0.12s  a corrupted comix never crashes the static check or the simulation: problems come back as issues (smoke) (100 runs)
+  ok     0.01s  the canonical writer reproduces every comix file byte for byte, and round-trips any JSON (100 runs)
+  ok     0.00s  cue time expressions resolve to finite numbers and add up (`CUE+d`, `CUE-d`, `+d`, plain seconds) (100 runs)
+=== chapters (17 properties) ===
+  ok     0.06s  random play (commands and ticks) never throws on any level (100 runs)
+  ok     0.10s  a death text (SSD restore or kernel panic) appears once in stdout and at most once in stderr, per command and per tick (100 runs)
+  ok     0.10s  the same play twice gives the same output, events and snapshots (100 runs)
+  ok     0.01s  the canonical writer reproduces every chapter file byte for byte, and round-trips any JSON (100 runs)
+  ok     0.08s  the Check tab reports each kind of breakage a human can make, with a specific error (100 runs)
+  ok     0.08s  a corrupted pack never crashes the static checks: problems come back as issues (smoke) (100 runs)
+  ok     0.00s  rollPids: unique, in range, never a reserved or spec PID, only for enemies that have a rollable pid (100 runs)
+  ok     0.03s  a level load shows only rolled PIDs: the world and the played spec agree, the spec number is gone, and killing it answers No such process (100 runs)
+  ok     0.06s  every level solution clears with 0 deaths for any PID seed (100 runs)
+  ok     0.04s  random PIDs in play: every live enemy `ps` can see is listed under its rolled PID (1100-8899, not reserved), and `restart-level --yes` rolls again within 4 retries (100 runs)
+  ok     0.01s  a Terminal Lab session keeps the PIDs its author placed: in the world, in `ps`, and after `restart-level --yes` (100 runs)
+  ok     0.06s  a `script.locks` command is refused until its required pickup is collected via `mv <item> ~`, then works (100 runs)
+  ok     0.06s  timed `dialog_box` entries fire once each, at the tick of their afterSec, in order (100 runs)
+  ok     0.04s  standing in the exit's parent room, the exit is a `door.ethernet` actor, locked (neighbour `locked`, no gold prompt) iff a win rule fails (100 runs)
+  ok     0.04s  a level with only an `exitCommand` shows no `door.ethernet` actor, anywhere it can be walked to (100 runs)
+  ok     0.05s  preview sessions never record or emit ACH_* achievements under random play (100 runs)
+  ok     0.01s  portable save import never throws on arbitrary JSON and merges ranks, scrap and ACH_* trophies monotonically (100 runs)
+=== gameplay (30 properties) ===
+  ok     0.08s  every VIBECODER_ACTION of a command carries failed:true exactly when the command exits non-zero (100 runs)
+  ok     0.07s  HP stays between 0 and max HP after every command and tick (100 runs)
+  ok     0.00s  collecting energy, RAM and SSD in any order (by `source` or `mv ~`) leaves HP between 0 and max HP (100 runs)
+  ok     0.07s  a killed enemy neither attacks nor is hit again until something respawns it (100 runs)
+  ok     0.07s  a pickup is collected at most once per visit of its level (100 runs)
+  ok     0.00s  the inventory holds only what it was given, once each, and `hold` only takes an owned item (100 runs)
+  ok     0.07s  in play, the hero always holds an item he owns (100 runs)
+  ok     0.07s  a level is left, or the chapter ends, only when its win rules hold (100 runs)
+  ok     0.07s  the room floor is the level index in every snapshot, also on the ended (stats) room (100 runs)
+  ok     0.00s  the chapter end: after the last level is solved and `exit` is typed, the ended room floor is that level index (1 runs)
+  ok     0.03s  in a Kiro hub, a wrong or unknown core is refused and loads nothing; the wanted core (or a declared alias) satisfies the win rule (100 runs)
+  ok     0.04s  the lantern pickup is idempotent: collecting it again (any way, any number of times) changes nothing (100 runs)
+  ok     0.05s  the laptop pickup is idempotent: collecting it again (any way, any number of times) changes nothing (100 runs)
+  ok     0.00s  the inventory functions are idempotent: giving an owned item, or holding the held item, changes nothing (100 runs)
+  ok     0.03s  `startItems` and `grants` never put an item in the inventory twice, and give exactly the union that applies (100 runs)
+  ok     0.04s  `validatePack` accepts empty or known `startItems` and rejects unknown item ids (100 runs)
+  ok     0.03s  starting at a later level (a jump) grants only the tools already unlocked up to that level (100 runs)
+  ok     0.00s  level 1 without commands: shout, Kiro spawns, carries the terminal, gives it (held), and the inventory then holds it (1 runs)
+  ok     0.07s  every non-empty terminal command in play emits a VIBECODER_ACTION event (100 runs)
+  ok     0.06s  between calls a battle is idle, in its intro or in the player turn; the enemy turn never outlives its call (100 runs)
+  ok     0.07s  an enemy hurts the hero only inside an enemy turn (no real-time damage) (100 runs)
+  ok     0.09s  the first turn of every battle is the player's, and an empty line never changes the battle (100 runs)
+  ok     0.17s  turn timer: a player turn starts at 30 s, each unheld tick takes 1 s off, the runout is exactly one enemy turn (timeout) and the next turn starts at 30; a hold (editor, laptop) freezes it (100 runs)
+  ok     0.05s  random play still reaches the interesting states (kills, pickups, enemy attacks, battles, leaving a level) (1 runs)
+  ok     0.00s  PlayLifecycle FSM obeys its transition table; derive(): the clock pauses on any reason, the shell blocks on a non-hidden reason or an open manual or map (100 runs)
+  ok     0.00s  KiroCompanion crack FSM: a crack needs 2 steps on qwen and 3 on other cores, each non-final step adds exactly 1 and completes nothing, the final step unlocks the target, a room change aborts (100 runs)
+  ok     0.00s  AgentDirector tutorial: arrive() speaks once per run, skip, abandon and leaving the desk after arrival end it, finished and abandoned stay put until reset(), and there state(), arrive(), skip() and observe() are silent (100 runs)
+  ok     0.00s  BATTLE_TRANSITIONS + battle.ts orchestrator obey transition edges, turn timer, holds, and battleView invariants (100 runs)
+  ok     0.00s  AppBus preserves FIFO ordering, caps recent() at 200, respects unsubscribe, and publishKernel forwards in order (100 runs)
+  ok     0.00s  PlayEventBus delivers emitted PlayEvents in order and isolates unsubscribed listeners (100 runs)
+
+property-tests PASS: 88 properties, seed 20261117, 100 runs max each, 3.9s

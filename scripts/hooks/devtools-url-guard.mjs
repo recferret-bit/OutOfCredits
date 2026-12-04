@@ -8,7 +8,7 @@
 //   - an `emulate` call that sets anything but `cpuThrottlingRate` (and the `pageId` the tool requires) (user agent, headers, geolocation, network... are not
 //     qa's; spec .kiro/specs/qa-visual-audit/, Q5).
 //   node scripts/hooks/devtools-url-guard.mjs <agent-name>        (event JSON on stdin)
-// Each block is also appended to scripts/harness/out/devtools-url-guard.log (git-ignored), so the MCP probe can check that
+// Each block is also appended to scripts/harness/out/devtools-url-guard.log, so the MCP probe can check that
 // a refusal came from the fence and not from what the agent says.
 // Spec: .kiro/specs/mcp-devtools-and-forge/. Exit 0 when the call is fine, 2 with a reason on stderr when it is not.
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';

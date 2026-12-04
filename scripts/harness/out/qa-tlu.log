@@ -1,0 +1,64 @@
+  ok  control: a live virus and worm lower HP on a normal session, so the no-damage checks mean something
+  ok  lab: 30 ticks next to a live virus and worm leave HP at max; damage is counted per source; enemies still attack
+  ok  lab: a trapped `source` costs no HP and does not reboot the level
+  ok  lab: the manual clock stops tick(), labTick() moves the world; a live clock ticks and latches checks on tick()
+  ok  lab: extraActors join the room view; a game session has none and reports no goals
+  ok  normaliseLabConfig: garbage and partial configs become a complete, safe config that the session can run
+  ok  inspect(): plain data, two reads agree, and goals start with the win rules as tasks
+  ok  inspect(): an enemy state is the one the stage draws (World.stateOf), frozen included
+  ok  attackIn is null while holdEnemiesUntil is unmet, then counts down
+  ok  restartFloor starts the lab state over: absorbed damage, solved riddles, attempts and latched checks
+  ok  patterns: plain text is a substring (so /dev/null is text), re: is a regex, a bad regex is reported and matches nothing
+  ok  palette: every enemy (from BESTIARY), pickup, placeable model and agent; ids are unique
+  ok  palette: every entry placed alone gives a lab with no errors that boots and shows up in the game
+  ok  palette: every enemy and pickup in one room do not collide
+  ok  buildLabPack: implied files (worm port, exploit buffer, pickup), user files win, and the config carries clock and props
+  ok  validatePack: a lab level need not be winnable; the chapter check still demands an exit and a win rule
+  ok  enemies attack in a lab with no tasks (no end-of-level truce); enemyFire hold stops them
+  ok  a fresh lab has no issues, and hank answers in it
+  ok  checkLab: each issue names the object it is about (setup[i], steps[i]) for the jump
+  ok  store: export then import round-trips (steps, riddles, tasks, checks), defaults fill an old document
+  ok  store: bad imports are refused with a reason; ids are lowercase, at most 64 characters, no edge dashes
+  ok  store: save, list, load, delete, unique ids and duplicate
+  ok  runner: a run step reports output, exit code, events and the world after it
+  ok  runner: every expect key passes when true and fails with a reason when false
+  ok  runner: a standalone expect reads the step before it; tick, say, emit and wait run
+  ok  runner: stops on failure by default, runs on with stopOnFail false, honours breakpoints, from/to and cancel
+  ok  runner: a step the driver cannot do is a failed step, not a crash
+  ok  runner: the same script gives the same transcript three times in a row
+  ok  runner: nobody is hurt however long every enemy fires
+  ok  riddle: cat speaks the prompt, wrong answers get the next hint (the last repeats), the right one solves and opens the door
+  ok  riddle: a re: answer, a path answer (/dev/null), whitespace, and a socket without a riddle behaves as before
+  ok  riddle: matched by absolute path, so a socket with the same name in another directory is not the riddle
+  ok  riddle: opening a door only adds bits to a locked one; a read-only file and an open dir keep their mode
+  ok  riddle: hank gives the riddle hints
+  ok  goals: tasks, checks and riddles in that order, with live done flags; latched checks stay passed
+  ok  goals: every win rule template starts undone, is the only task, and its scene has no errors
+  ok  check step: unknown ids and wrong expectations fail with a reason
+  ok  inject: an enemy arrives with its file, the world counts it, it fights, and it can be killed
+  ok  inject: a pickup and a worm with its port directory; a bad inject is a failed step
+  ok  inject: a taken id, a pid in use or a missing file throws and changes nothing
+  ok  speech: every agent speaks, a taunt picks its agent from the text, a bubble anchors on the socket inode
+  ok  speech setup: npc, taunt and dialogue ops play when the level starts
+  ok  countdown: attackIn is exactly the number of ticks until ENEMY_ATTACK, for every enemy that attacks
+  ok  countdown: a crack tells on the tick after its worm is sealed, strikes on the next, and the countdown says so
+  ok  countdown: null before the first command, for a stopped process and with enemy fire on hold
+  ok  labTick forces the enemy turn of a battle; tactical is gone
+  ok  commands: every command the session completes has a group, a usage line and an example
+  ok  shell parity: readlink, ln, pkill, tutorial, logout and man work in the chapter shell with edge cases
+  ok  palette crack: places a worm + sealed port when alone, or seals and helps an existing worm so crack acts
+  ok  classic driver: runs classic floors with absorbed damage (including symlink flood), riddles, checks, props and inject
+  ok  level import: every compiled chapter level imports cleanly, passes all steps, survives corrupt drafts, and never touches chapters/
+  ok  RunControl: cancelling mid-wait and starting a fresh run never commits stale results or clobbers running state
+  ok  LabModel.add supports drop index and viewport stageX for palette drag-and-drop
+  ok  commands: every example runs in the default lab, and nothing ends the level
+  ok  context tips: every line offered for every object of every committed lab runs, and nobody is hurt
+  ok  context tips match the thing (kill a virus, seal a worm port, fix a bug, a riddle answer, docker)
+  ok  disk: without the dev API the lab is read-only and says so; a 409 becomes a ConflictError
+  ok  fixtures: valid, named after their id, canonical, with a lab for every enemy and pickup
+  ok  portrait frames: characters animate across 4 3D head poses while items stay static
+  ok  portrait filter & Doom/Quake HP face tiers: macro-pixels + distinct tier expressions
+  ok  dialog box: docks vibecoder left and NPCs/agents right, cycles head frames, and animates enter/exit
+  ok  dialog orchestrator: unifies DIALOG_BOX + AGENT_TAUNT, enforces 1 right dialog, preempts chatter, and coordinates hints & sockets
+  ok  hero HUD & horizontal dialog drawer: left vibecoder extends #hero-hud alongside HP bar while masthead/shader-dock stay absent from play.html
+terminal-lab-unit: 63 checks passed

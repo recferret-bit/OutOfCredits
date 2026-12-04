@@ -43,7 +43,7 @@ function realAncestorPath(p) {
   return path.join(fs.realpathSync(head), path.relative(head, p));
 }
 
-/** Ensures `--out` targets stay strictly inside git-ignored `social/media/out/`, `scripts/harness/out/`, or `os.tmpdir()`. */
+/** Ensures `--out` targets stay strictly inside `social/media/out/` (git-ignored), `scripts/harness/out/`, or `os.tmpdir()`. */
 export function assertSafeOutPath(outPath, root) {
   const resolved = realAncestorPath(path.resolve(outPath));
   const allowedRoots = [

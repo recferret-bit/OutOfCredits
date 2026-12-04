@@ -1,0 +1,103 @@
+FLAG level-01@1600x950            text-overflow
+ok   level-01@1280x820            
+ok   level-01@1920x1080           
+FLAG level-01@1024x768            text-overflow, overlap
+FLAG level-01 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms jump
+FLAG level-02@1600x950            text-overflow
+ok   level-02@1280x820            
+ok   level-02@1920x1080           
+FLAG level-02@1024x768            text-overflow
+ok   level-02 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-03@1600x950            text-overflow
+ok   level-03@1280x820            
+ok   level-03@1920x1080           
+FLAG level-03@1024x768            text-overflow
+ok   level-03 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-04@1600x950            text-overflow, diff
+FLAG level-04@1280x820            diff
+ok   level-04@1920x1080           
+FLAG level-04@1024x768            text-overflow, overlap, diff
+ok   level-04 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-05@1600x950            text-overflow
+ok   level-05@1280x820            
+ok   level-05@1920x1080           
+FLAG level-05@1024x768            text-overflow
+ok   level-05 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-06@1600x950            text-overflow
+ok   level-06@1280x820            
+ok   level-06@1920x1080           
+FLAG level-06@1024x768            text-overflow
+ok   level-06 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-07@1600x950            text-overflow
+ok   level-07@1280x820            
+ok   level-07@1920x1080           
+FLAG level-07@1024x768            text-overflow, text-overflow, overlap
+ok   level-07 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-08@1600x950            text-overflow
+ok   level-08@1280x820            
+ok   level-08@1920x1080           
+FLAG level-08@1024x768            text-overflow
+ok   level-08 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-09@1600x950            text-overflow
+ok   level-09@1280x820            
+ok   level-09@1920x1080           
+FLAG level-09@1024x768            text-overflow
+ok   level-09 motion              1 filmstrips; 0/121 long frames, worst 16.8 ms 
+FLAG level-10@1600x950            text-overflow
+ok   level-10@1280x820            
+ok   level-10@1920x1080           
+FLAG level-10@1024x768            text-overflow, overlap
+ok   level-10 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG level-11@1600x950            text-overflow
+ok   level-11@1280x820            
+ok   level-11@1920x1080           
+FLAG level-11@1024x768            text-overflow
+ok   level-11 motion              1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG hub@1600x950                 font-fallback, font-fallback, font-fallback
+FLAG hub@1280x820                 font-fallback, font-fallback, font-fallback
+FLAG hub@1920x1080                font-fallback, font-fallback, font-fallback
+FLAG hub@1024x768                 text-overflow, text-overflow, text-overflow, font-fallback, font-fallback, font-fallback
+ok   hub motion                   0 filmstrips; 0/121 long frames, worst 16.8 ms 
+FLAG intro-early@1600x950         console-error, request-failed
+FLAG intro-early@1280x820         console-error, request-failed
+FLAG intro-early@1920x1080        console-error, request-failed
+FLAG intro-early@1024x768         console-error, request-failed
+ok   intro-early motion           0 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG intro-late@1600x950          console-error, request-failed, diff
+FLAG intro-late@1280x820          console-error, request-failed, diff
+FLAG intro-late@1920x1080         console-error, request-failed, diff
+FLAG intro-late@1024x768          console-error, request-failed, diff
+ok   intro-late motion            0 filmstrips; 0/121 long frames, worst 16.8 ms 
+FLAG dialogue@1600x950            text-overflow, diff
+FLAG dialogue@1280x820            diff
+FLAG dialogue@1920x1080           diff
+FLAG dialogue@1024x768            text-overflow, overlap, diff
+ok   dialogue motion              2 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG damage@1600x950              text-overflow
+ok   damage@1280x820              
+ok   damage@1920x1080             
+FLAG damage@1024x768              text-overflow
+ok   damage motion                1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG death-respawn@1600x950       text-overflow, diff
+FLAG death-respawn@1280x820       diff
+FLAG death-respawn@1920x1080      diff
+FLAG death-respawn@1024x768       text-overflow, diff
+ok   death-respawn motion         1 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG boss-fight@1600x950          text-overflow
+ok   boss-fight@1280x820          
+ok   boss-fight@1920x1080         
+FLAG boss-fight@1024x768          text-overflow
+ok   boss-fight motion            2 filmstrips; 0/120 long frames, worst 16.8 ms 
+FLAG stats@1600x950               text-overflow, diff
+FLAG stats@1280x820               diff
+FLAG stats@1920x1080              diff
+FLAG stats@1024x768               text-overflow, diff
+FLAG stats motion                 5 filmstrips; 0/120 long frames, worst 16.8 ms jump, jump, jump
+FLAG laptop@1600x950              text-overflow, text-overflow
+FLAG laptop@1280x820              text-overflow, text-overflow
+FLAG laptop@1920x1080             text-overflow, text-overflow
+FLAG laptop@1024x768              text-overflow, text-overflow
+ok   laptop motion                0 filmstrips; 0/121 long frames, worst 16.8 ms 
+
+80 captures, 20 frame probes, 100 flags, 600 s -> scripts/harness/out/visual/summary.json
+exit 1

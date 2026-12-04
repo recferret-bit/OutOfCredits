@@ -1,0 +1,1191 @@
+{
+  "spec": ".kiro/specs/qa-visual-audit/",
+  "chapter": "chapter-01-kiroween",
+  "seed": 1995,
+  "sizes": [
+    "1280x820"
+  ],
+  "startedAt": "2026-11-24T17:24:12.937Z",
+  "durationSec": 158,
+  "runFlags": 23,
+  "flagCount": 23,
+  "merged": false,
+  "results": [
+    {
+      "screen": "level-01",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30218,
+        "meanLuminance": 42.6,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00954,
+        "fontsUsed": {
+          "Chakra Petch": 173,
+          "IBM Plex Mono": 747,
+          "IBM Plex Mono SemiBold": 172,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 62
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-01@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-01@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-02",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30259,
+        "meanLuminance": 45.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00328,
+        "fontsUsed": {
+          "Chakra Petch": 143,
+          "IBM Plex Mono": 646,
+          "IBM Plex Mono SemiBold": 170,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 51
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-02@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-02@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-03",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30286,
+        "meanLuminance": 47.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00466,
+        "fontsUsed": {
+          "Chakra Petch": 159,
+          "IBM Plex Mono": 638,
+          "IBM Plex Mono SemiBold": 183,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 6,
+        "textMarked": 56
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-03@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-03@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-04",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28864,
+        "meanLuminance": 53,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00743,
+        "fontsUsed": {
+          "Chakra Petch": 183,
+          "IBM Plex Mono": 1039,
+          "IBM Plex Mono SemiBold": 348,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 56
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-04@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-04@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-05",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30153,
+        "meanLuminance": 43.4,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00439,
+        "fontsUsed": {
+          "Chakra Petch": 146,
+          "IBM Plex Mono": 700,
+          "IBM Plex Mono SemiBold": 174,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 51
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            357,
+            23,
+            898,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-05@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-05@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-06",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30358,
+        "meanLuminance": 46.1,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00594,
+        "fontsUsed": {
+          "Chakra Petch": 144,
+          "IBM Plex Mono": 626,
+          "IBM Plex Mono SemiBold": 165,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 51
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-06@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-06@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-07",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29866,
+        "meanLuminance": 50.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00624,
+        "fontsUsed": {
+          "Chakra Petch": 184,
+          "IBM Plex Mono": 708,
+          "IBM Plex Mono SemiBold": 323,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 53
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-07@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-07@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-08",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30028,
+        "meanLuminance": 45,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00403,
+        "fontsUsed": {
+          "Chakra Petch": 147,
+          "IBM Plex Mono": 721,
+          "IBM Plex Mono SemiBold": 177,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 51
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            356,
+            23,
+            899,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-08@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-08@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-09",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29991,
+        "meanLuminance": 45.7,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00534,
+        "fontsUsed": {
+          "Chakra Petch": 150,
+          "IBM Plex Mono": 729,
+          "IBM Plex Mono SemiBold": 183,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 51
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "div#hud",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            386,
+            23,
+            869,
+            86
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            32
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-09@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-09@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-10",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29538,
+        "meanLuminance": 51.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00649,
+        "fontsUsed": {
+          "Chakra Petch": 186,
+          "IBM Plex Mono": 800,
+          "IBM Plex Mono SemiBold": 331,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 53
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-10@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-10@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "level-11",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28749,
+        "meanLuminance": 47.2,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00586,
+        "fontsUsed": {
+          "Chakra Petch": 134,
+          "IBM Plex Mono": 1021,
+          "IBM Plex Mono SemiBold": 281,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 3,
+        "textMarked": 52
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/level-11@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/level-11@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "cmd-lock",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": false,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.29888,
+        "meanLuminance": 36.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00867,
+        "fontsUsed": {
+          "Chakra Petch": 185,
+          "IBM Plex Mono": 731,
+          "IBM Plex Mono SemiBold": 281,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 66
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "capture-unstable",
+          "reason": "two screenshots of the frozen frame differ"
+        },
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/cmd-lock@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/cmd-lock@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "cmd-good",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30107,
+        "meanLuminance": 37,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0102,
+        "fontsUsed": {
+          "Chakra Petch": 185,
+          "IBM Plex Mono": 752,
+          "IBM Plex Mono SemiBold": 192,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 66
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/cmd-good@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/cmd-good@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "cmd-unknown",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.30019,
+        "meanLuminance": 36.8,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.00853,
+        "fontsUsed": {
+          "Chakra Petch": 185,
+          "IBM Plex Mono": 731,
+          "IBM Plex Mono SemiBold": 242,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 5,
+        "textMarked": 66
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "overlap",
+          "a": "section#tutorial-card",
+          "b": "div#stage-wrapper > div.st-overlay > div.st-layer.st-l-column > div.st-ncard.locked",
+          "boxA": [
+            1018,
+            319,
+            238,
+            126
+          ],
+          "boxB": [
+            1017,
+            77,
+            248,
+            395
+          ],
+          "overlap": [
+            238,
+            126
+          ]
+        },
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/cmd-unknown@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/cmd-unknown@1280x820.png",
+        "diff": null
+      }
+    },
+    {
+      "screen": "cmd-good-lit",
+      "size": "1280x820",
+      "clock": "stepped",
+      "frozen": true,
+      "freezeMethod": "stepped",
+      "measures": {
+        "topColourShare": 0.28946,
+        "meanLuminance": 48.5,
+        "blank": false,
+        "black": false,
+        "offPalette": 0.0062,
+        "fontsUsed": {
+          "Chakra Petch": 162,
+          "IBM Plex Mono": 848,
+          "IBM Plex Mono SemiBold": 350,
+          "Chakra Petch SemiBold": 9
+        },
+        "elements": 4,
+        "textMarked": 68
+      },
+      "diff": {
+        "status": "no-baseline"
+      },
+      "flags": [
+        {
+          "kind": "no-baseline",
+          "baseline": "scripts/harness/out/qa-cmdanim-nobase/cmd-good-lit@1280x820.png"
+        }
+      ],
+      "files": {
+        "still": "scripts/harness/out/qa-cmdanim-visual2/cmd-good-lit@1280x820.png",
+        "diff": null
+      }
+    }
+  ],
+  "frames": [
+    {
+      "screen": "level-01",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 58,
+          "changes": [
+            0.00606,
+            0.01822,
+            0.01465,
+            0.0218,
+            0.00861,
+            0.00251,
+            0.00006,
+            0.00451,
+            0.00475,
+            0.00296,
+            0.00065
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-01@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-02",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 41,
+          "changes": [
+            0.00195,
+            0.0006,
+            0.00054,
+            0.01197,
+            0,
+            0.00166,
+            0.00079,
+            0.00242,
+            0.01392,
+            0.00242,
+            0.00061
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-02@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-03",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 56,
+          "changes": [
+            0.00053,
+            0.0042,
+            0.00213,
+            0.0013,
+            0.02075,
+            0.00178,
+            0.00116,
+            0.02376,
+            0.00425,
+            0.00275,
+            0.00164
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-03@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-04",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 46,
+          "changes": [
+            0.01769,
+            0.01729,
+            0.01219,
+            0.01432,
+            0.01521,
+            0.0039,
+            0.00319,
+            0.00439,
+            0.01727,
+            0.00501,
+            0.00093
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-04@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-05",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 40,
+          "changes": [
+            0,
+            0.0023,
+            0.00218,
+            0.00053,
+            0.01279,
+            0.00177,
+            0.00138,
+            0.01437,
+            0.00237,
+            0.00238,
+            0.00189
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-05@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-06",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 55,
+          "changes": [
+            0.00053,
+            0.00369,
+            0.0031,
+            0.00158,
+            0.01624,
+            0.00271,
+            0.00152,
+            0.00323,
+            0.01695,
+            0.00228,
+            0.00196
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-06@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-07",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 57,
+          "changes": [
+            0,
+            0.00178,
+            0.0008,
+            0.00091,
+            0.01531,
+            0.00085,
+            0.00088,
+            0.00151,
+            0.01526,
+            0.00127,
+            0.00118
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-07@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-08",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 56,
+          "changes": [
+            0.00053,
+            0.0028,
+            0.00254,
+            0.00209,
+            0.0295,
+            0.00343,
+            0.00237,
+            0.02928,
+            0.00356,
+            0.00317,
+            0.00253
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-08@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-09",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 36,
+          "changes": [
+            0,
+            0.00867,
+            0.00783,
+            0.00779,
+            0.03459,
+            0.00691,
+            0.00796,
+            0.03548,
+            0.00978,
+            0.00905,
+            0.00716
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-09@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-10",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 57,
+          "changes": [
+            0,
+            0.00178,
+            0.0008,
+            0.00091,
+            0.01531,
+            0.00085,
+            0.00088,
+            0.00151,
+            0.01526,
+            0.00127,
+            0.00118
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-10@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "level-11",
+      "size": "1280x820",
+      "stats": {
+        "frames": 112,
+        "long": 4,
+        "longShare": 0.036000000000000004,
+        "worstMs": 50,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "(settle)",
+          "received": 45,
+          "changes": [
+            0.00053,
+            0.00258,
+            0.00277,
+            0.00296,
+            0.02606,
+            0.00591,
+            0.00688,
+            0.02754,
+            0.00586,
+            0.00427,
+            0.00203
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/level-11@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "cmd-lock",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "ls",
+          "received": 44,
+          "changes": [
+            0.00824,
+            0.01626,
+            0.02154,
+            0.023,
+            0.00151,
+            0.00788,
+            0.00273,
+            0.00458,
+            0.00222,
+            0.00322,
+            0.00026
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/cmd-lock@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "cmd-good",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "pwd",
+          "received": 56,
+          "changes": [
+            0.01364,
+            0.01831,
+            0.02374,
+            0.01696,
+            0.0093,
+            0.00493,
+            0.00391,
+            0.00352,
+            0.00222,
+            0.00321,
+            0.00026
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/cmd-good@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "cmd-unknown",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "id",
+          "received": 56,
+          "changes": [
+            0.01313,
+            0.02042,
+            0.01786,
+            0.02224,
+            0.00541,
+            0.00456,
+            0.00372,
+            0.00507,
+            0.00285,
+            0.00077,
+            0.0002
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/cmd-unknown@1280x820-film-1.png"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "screen": "cmd-good-lit",
+      "size": "1280x820",
+      "stats": {
+        "frames": 120,
+        "long": 0,
+        "longShare": 0,
+        "worstMs": 16.8,
+        "medianMs": 16.7
+      },
+      "motion": [
+        {
+          "line": "pwd",
+          "received": 39,
+          "changes": [
+            0.00797,
+            0.01827,
+            0.00913,
+            0.03237,
+            0.03887,
+            0.02644,
+            0.02455,
+            0.02521,
+            0.03821,
+            0.00173,
+            0.00085
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/cmd-good-lit@1280x820-film-1.png"
+        },
+        {
+          "line": "cat nothing_here.txt",
+          "received": 55,
+          "changes": [
+            0,
+            0.02679,
+            0.00191,
+            0.01351,
+            0.03237,
+            0.01503,
+            0.00295,
+            0.00412,
+            0.0037,
+            0.00381,
+            0.01632
+          ],
+          "image": "scripts/harness/out/qa-cmdanim-visual2/cmd-good-lit@1280x820-film-2.png"
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

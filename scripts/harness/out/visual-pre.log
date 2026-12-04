@@ -1,0 +1,94 @@
+FLAG level-01@1600x950            text-overflow, overlap, diff
+FLAG level-01@1280x820            overlap, diff
+FLAG level-01@1920x1080           overlap, diff
+FLAG level-01@1024x768            overlap, overlap, diff
+FLAG level-02@1600x950            text-overflow, diff
+FLAG level-02@1280x820            diff
+FLAG level-02@1920x1080           diff
+FLAG level-02@1024x768            overlap, diff
+FLAG level-03@1600x950            text-overflow, diff
+FLAG level-03@1280x820            diff
+FLAG level-03@1920x1080           diff
+FLAG level-03@1024x768            overlap, diff
+FLAG level-04@1600x950            text-overflow, diff
+FLAG level-04@1280x820            diff
+FLAG level-04@1920x1080           diff
+FLAG level-04@1024x768            overlap, diff
+FLAG level-05@1600x950            text-overflow, diff
+FLAG level-05@1280x820            diff
+FLAG level-05@1920x1080           diff
+FLAG level-05@1024x768            overlap, diff
+FLAG level-06@1600x950            text-overflow, diff
+FLAG level-06@1280x820            diff
+FLAG level-06@1920x1080           diff
+FLAG level-06@1024x768            overlap, diff
+FLAG level-07@1600x950            text-overflow, diff
+FLAG level-07@1280x820            diff
+FLAG level-07@1920x1080           diff
+FLAG level-07@1024x768            overlap, diff
+FLAG level-08@1600x950            text-overflow, diff
+FLAG level-08@1280x820            diff
+FLAG level-08@1920x1080           diff
+FLAG level-08@1024x768            overlap, diff
+FLAG level-09@1600x950            text-overflow, diff
+FLAG level-09@1280x820            diff
+FLAG level-09@1920x1080           diff
+FLAG level-09@1024x768            overlap, diff
+FLAG level-10@1600x950            text-overflow, diff
+FLAG level-10@1280x820            diff
+FLAG level-10@1920x1080           diff
+FLAG level-10@1024x768            overlap, diff
+FLAG level-11@1600x950            text-overflow, diff
+FLAG level-11@1280x820            diff
+FLAG level-11@1920x1080           diff
+FLAG level-11@1024x768            diff
+FLAG hub@1600x950                 size-changed
+FLAG hub@1280x820                 size-changed
+FLAG hub@1920x1080                capture-unstable, size-changed
+FLAG hub@1024x768                 size-changed
+FLAG desktop@1600x950             no-baseline
+FLAG desktop@1280x820             no-baseline
+FLAG desktop@1920x1080            no-baseline
+FLAG desktop@1024x768             no-baseline
+FLAG achievements@1600x950        no-baseline
+FLAG achievements@1280x820        no-baseline
+FLAG achievements@1920x1080       no-baseline
+FLAG achievements@1024x768        no-baseline
+FLAG comix@1600x950               no-baseline
+FLAG comix@1280x820               no-baseline
+FLAG comix@1920x1080              no-baseline
+FLAG comix@1024x768               no-baseline
+ok   intro-early@1600x950         
+ok   intro-early@1280x820         
+ok   intro-early@1920x1080        
+ok   intro-early@1024x768         
+FLAG intro-late@1600x950          diff
+FLAG intro-late@1280x820          diff
+FLAG intro-late@1920x1080         diff
+FLAG intro-late@1024x768          diff
+FLAG dialogue@1600x950            text-overflow, diff
+FLAG dialogue@1280x820            diff
+FLAG dialogue@1920x1080           diff
+FLAG dialogue@1024x768            overlap, diff
+FLAG damage@1600x950              text-overflow, diff
+FLAG damage@1280x820              diff
+FLAG damage@1920x1080             diff
+FLAG damage@1024x768              overlap, diff
+FLAG death-respawn@1600x950       text-overflow, diff
+FLAG death-respawn@1280x820       diff
+FLAG death-respawn@1920x1080      diff
+FLAG death-respawn@1024x768       overlap, diff
+FLAG boss-fight@1600x950          text-overflow, diff
+FLAG boss-fight@1280x820          diff
+FLAG boss-fight@1920x1080         diff
+FLAG boss-fight@1024x768          diff
+FLAG stats@1600x950               text-overflow, diff
+FLAG stats@1280x820               diff
+FLAG stats@1920x1080              diff
+FLAG stats@1024x768               diff
+FLAG laptop@1600x950              text-overflow, text-overflow
+FLAG laptop@1280x820              text-overflow, text-overflow
+FLAG laptop@1920x1080             text-overflow, text-overflow
+FLAG laptop@1024x768              text-overflow, text-overflow
+
+92 captures, 0 frame probes, 126 flags, 246 s -> scripts/harness/out/visual/summary.json

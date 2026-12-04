@@ -1,0 +1,165 @@
+
+> out-of-credits@0.1.0 quality:fingerprint
+> node scripts/quality/fingerprint.mjs
+
+model   item.tube_transistor         spec=091f4969148b report=144a942f1180 raster=1d87d0abb518 mesh=a19fdd47c640 tags=97d170e1550e poses=0f93dbe65af2
+model   item.terminal                spec=f235e8954ab4 report=7c077036ae3d raster=c3affcfc98cc mesh=485636fd1f39 tags=97d170e1550e poses=b73ab2585f63
+model   item.laptop                  spec=eacd2540cbd3 report=5267f7c5bfa9 raster=62ebd2871ee8 mesh=f4c524968314 tags=97d170e1550e poses=0c3ff14ee63d
+model   item.manual                  spec=6df3fe326f4b report=c9a124549194 raster=5eb6d0fcf922 mesh=71a5608b88f4 tags=97d170e1550e poses=29c0f491592b
+model   item.map                     spec=28d1fdf3d373 report=65e1938a7356 raster=68bc16b104fc mesh=1175fb5503aa tags=97d170e1550e poses=fafdd72dd8bf
+model   item.tensor_gpu              spec=281a89b0cb55 report=e13d960ae3d7 raster=f7136685d51e mesh=63715513e77b tags=97d170e1550e poses=0e935320cbf8
+model   item.vram_module             spec=c7d6faaaa7ff report=87bad85c7369 raster=eb987a2a31d5 mesh=ca726312af57 tags=97d170e1550e poses=f9341f5092bd
+model   vibecoder.dev                spec=ee5e29521f16 report=09772dcff148 raster=5bcfa928c17e mesh=1d62c1223efe tags=97d170e1550e poses=e38055cb0f2a
+model   vibecoder.dev_terminal       spec=ecde393b4751 report=d5bb84d73cf4 raster=ddf48d831521 mesh=716915c13539 tags=97d170e1550e poses=e86deefcccea
+model   vibecoder.dev_laptop         spec=dc36bf8d8a76 report=61c0437f8f22 raster=2e514a511bdf mesh=6da023074fba tags=97d170e1550e poses=ea4c1a016440
+model   vibecoder.dev_manual         spec=e2e97f3d4cbb report=fbae3ec6e05c raster=857f5f1a975a mesh=fe125c06dcf5 tags=97d170e1550e poses=dfc82901bede
+model   vibecoder.dev_map            spec=ee1c348eed0c report=d53798073912 raster=f31306bd5bb7 mesh=cff917a504d6 tags=97d170e1550e poses=8911ce398027
+model   vibecoder.dev_bare           spec=9472713ff9e8 report=f3f449905e37 raster=dc5ccb3dc53b mesh=a9341259c21e tags=97d170e1550e poses=ca807cc9bb2e
+model   vibecoder.hand               spec=3e3639d644ab report=1813c7636299 raster=cf58bb828ab7 mesh=3ebf66c2e168 tags=97d170e1550e poses=01d0d1539d99
+model   npc.kiro_ghost               spec=f128fbd75f2d report=5d6369dfb336 raster=ae68da0a1312 mesh=367328533348 tags=97d170e1550e poses=55cac80f7a24
+model   npc.greybeard_rig            spec=04e927d01632 report=45de5c9109d2 raster=a556a09eab93 mesh=f6268bc80235 tags=97d170e1550e poses=d38f40c0acbd
+model   npc.kiro_cat                 spec=f462e0534670 report=bd81c17ebc2b raster=68ad3a140729 mesh=6c78547a9704 tags=97d170e1550e poses=f0029715480a
+model   agent.clod                   spec=0524bd643399 report=84352977f09c raster=d85d12ff9542 mesh=d1d9741f1397 tags=97d170e1550e poses=5a0370fc1246
+model   agent.antigravy              spec=bcb133dc8cd3 report=e6429c37759a raster=acbf6407efd6 mesh=6ef3986e5087 tags=97d170e1550e poses=182c8662a128
+model   agent.gork                   spec=60534cca86eb report=c604c895f6a1 raster=0e7da8a53018 mesh=0f73e58c9311 tags=97d170e1550e poses=45875cb8a024
+model   agent.codec                  spec=5e8449f883cd report=cba6e464ed79 raster=1b565dd25a58 mesh=53655ba9c340 tags=97d170e1550e poses=94527f3d1e5f
+model   pickup.energy                spec=63a996814290 report=bb030588602d raster=3c888f26fd1d mesh=1ad537ad76c6 tags=97d170e1550e poses=107460a762a7
+model   pickup.ram                   spec=9341e9f62a82 report=85165c994712 raster=f98522bc4786 mesh=2456ed3b834e tags=97d170e1550e poses=0ddd25b022fe
+model   pickup.ssd                   spec=55f24a76d9e6 report=aa56fe42b5e8 raster=3cc87bd501ab mesh=b0a28fca484b tags=97d170e1550e poses=66104aea5a4d
+model   pickup.gpu                   spec=65ddf9d7565b report=9d490c2ca5bf raster=c24bced29588 mesh=81fe15e5f8a3 tags=97d170e1550e poses=97089d5c2911
+model   door.usb                     spec=d3acf27cd93d report=f8b0ef7bdd45 raster=72da07a2129e mesh=74f31f50ff47 tags=97d170e1550e poses=960445019f2a
+model   door.ethernet                spec=50a99475445e report=a0fb4c21ff00 raster=7d5325cb62d0 mesh=c41680ca8e9e tags=97d170e1550e poses=312f0a96fc0e
+model   door.hdmi                    spec=59f60243528f report=53c53f5830d3 raster=786d6a533089 mesh=dba77c988cda tags=97d170e1550e poses=64889116d00b
+model   door.serial                  spec=c4b4f43c797b report=e2455fbe969f raster=cddf6cd311b0 mesh=bc5389cccb94 tags=97d170e1550e poses=f2ba53f742e8
+model   door.firewall                spec=43c2857494c9 report=173780764e08 raster=79b8b9964dd1 mesh=82527eb21bf1 tags=97d170e1550e poses=27e4a0da9261
+model   door.loopback                spec=cc714dd37bdb report=f8a5dc1e035a raster=53c076ae9b2a mesh=ac0e5a506445 tags=97d170e1550e poses=d9fd2110d4e8
+model   door.devnull                 spec=218ae6d0e834 report=ce445ae893c2 raster=ec27e49c2b86 mesh=b33e87668e16 tags=97d170e1550e poses=864986dde177
+model   door.socket                  spec=5f062bfc0491 report=0c3cf8be4b78 raster=9ec8f9c74b64 mesh=bd2a243a4d40 tags=97d170e1550e poses=a8fa0fad0f47
+model   prop.file                    spec=cce48c957728 report=24c68ee759f3 raster=7e9ea9ae59b3 mesh=345f4694a94c tags=97d170e1550e poses=9589e3b381aa
+model   prop.tar                     spec=87960996d90d report=26e9e9df8a22 raster=ba65153408e2 mesh=3af6d9ba8000 tags=97d170e1550e poses=088e7060996f
+model   prop.fuse                    spec=66a2414d1dd4 report=63b6d1526a46 raster=64140a2f2592 mesh=04b07a9c0e32 tags=97d170e1550e poses=500d097369e0
+model   prop.chip                    spec=a54d01ef8dfa report=7a4ea17e68e4 raster=c28af54d2993 mesh=01b8483fb161 tags=97d170e1550e poses=e3cf5ead06d7
+model   prop.capacitor               spec=505b8a206c93 report=9952a20ce698 raster=7f1a07ee5ac9 mesh=3b1c34c03a08 tags=97d170e1550e poses=564c013d8793
+model   prop.heatsink                spec=4b90f9769f3b report=d20d2659f2e5 raster=10b58f043e40 mesh=e7d5a2fb6f6a tags=97d170e1550e poses=9a7d315a6216
+model   prop.fan                     spec=d2a7aacbc7dc report=0455e9240d01 raster=d5c305573330 mesh=a7d8c32ce9e6 tags=97d170e1550e poses=90acab8bc8d5
+model   prop.cables                  spec=5ff21ca03a54 report=98cd6d868397 raster=213fd47827c6 mesh=a335e96fcb44 tags=97d170e1550e poses=dd2a25185505
+model   prop.crt                     spec=d19993eeb84b report=2364ccc82fd1 raster=b13fbd256a0b mesh=3be992b52f0a tags=97d170e1550e poses=936c131f5924
+model   prop.tombstone               spec=edb52708158b report=bb054a485153 raster=e9668f8b4076 mesh=6cff357feaed tags=97d170e1550e poses=463dca22d8c0
+model   prop.wire_loom               spec=411734f77408 report=992e0ceea5e9 raster=5293fa09e2cc mesh=98d3683bea63 tags=97d170e1550e poses=ae9d5d6de0e0
+model   prop.gpu_card                spec=4d0e84ddf035 report=204a95f5cc71 raster=5580abd4d165 mesh=42644bbd39be tags=97d170e1550e poses=70af143840f5
+model   prop.gpu_server              spec=da8c83042a13 report=e4cfdc832d0c raster=c4c904fa2db7 mesh=5941bd690f4f tags=97d170e1550e poses=27f7b09dbeb9
+model   prop.ram_bank                spec=c76bbea9c4dd report=a3cf3bc9c285 raster=7443a1043013 mesh=b186764dcea6 tags=97d170e1550e poses=91ccf640333f
+model   prop.transistor              spec=3888d3e3ad4d report=24d0836eae01 raster=7158b3fae18d mesh=b1f45e3bfa68 tags=97d170e1550e poses=129f46e03911
+model   prop.indicator               spec=77ab56aea448 report=688a1332f886 raster=9a5ba0ddf876 mesh=49d20e4146f7 tags=97d170e1550e poses=66cc35f8bb73
+model   prop.cooler_tower            spec=6d0838133b8d report=1db4c7eec307 raster=24ce3bc63aa4 mesh=101bea6e32bd tags=97d170e1550e poses=30e6b83aa397
+model   prop.cooler_aio              spec=72ae0550303e report=2c7bd5a051ba raster=88955a176c43 mesh=9e8dc326bdb1 tags=97d170e1550e poses=24f49589862a
+model   prop.water_pipe              spec=639d08582db4 report=549362474411 raster=88ac86744418 mesh=af04b2adacea tags=97d170e1550e poses=85d2ef6d0023
+model   prop.cobweb                  spec=0184b5627016 report=640503d6f03b raster=d7ef80a0bede mesh=ccab14bb2c25 tags=97d170e1550e poses=db8a668de3f3
+model   prop.spider                  spec=1a3ab57b2a68 report=1c50a47aa38b raster=0d5d12536a22 mesh=bd73ef6157f2 tags=97d170e1550e poses=4c20eee56811
+model   prop.bat                     spec=f2622f2c2f15 report=2b4a1887fb50 raster=84e33d4e42c2 mesh=9d2ec25c31ed tags=97d170e1550e poses=8f527801429f
+model   prop.bat_flying              spec=bb90e25f98c0 report=f86df701c585 raster=5548849e3327 mesh=6ce7c0e8be21 tags=97d170e1550e poses=336c38b0d644
+model   prop.platter                 spec=332a783d13ad report=18283fb129ff raster=515c5a79c6f9 mesh=8dde2bf41d8b tags=97d170e1550e poses=1a51a77f2550
+model   prop.shelf                   spec=83a1139b0488 report=a8e70c640d94 raster=89bf4331ad11 mesh=71ee2e9678b8 tags=97d170e1550e poses=44c50f4358dc
+model   prop.corner_cobweb           spec=ff1dc940eefa report=c70e227e2ef9 raster=32f6f0078e8c mesh=72c395fa6050 tags=97d170e1550e poses=a791d7df355a
+model   prop.hanging_cable           spec=e7ab30c67660 report=921ece5d1792 raster=6086f3268025 mesh=93893b5a5299 tags=97d170e1550e poses=6768e73030e5
+model   prop.pcb_plaque              spec=864759ee2df7 report=b3af0654be9c raster=c099a0c3e0f2 mesh=c7e0b086a73c tags=97d170e1550e poses=cc86f84fa82e
+model   prop.led_bar                 spec=c1fd79b9085d report=d8a140feff76 raster=851b20adaa2b mesh=81ca5c03063b tags=97d170e1550e poses=ea98e0649d09
+model   malware.virus                spec=6abd8f89c4c2 report=ddeb4fc026a2 raster=6504061cf9ba mesh=690c9b1d3781 tags=97d170e1550e poses=0294aa956ea8
+model   malware.worm                 spec=c13094c0ca8e report=da7b0ea8c1f1 raster=c26ce774c09c mesh=60a2d5febb20 tags=97d170e1550e poses=a1089e074e53
+model   malware.trojan               spec=5b95cfdafd2f report=effbb609284c raster=49c871058f0c mesh=6077c23d1bc2 tags=97d170e1550e poses=19fcab186a99
+model   malware.bug                  spec=a5251468a5bb report=8135e2abb0e0 raster=61902a40c5dd mesh=4e8f7ab458b7 tags=750baad61d1b poses=e3ddd2342e11
+model   malware.exploit              spec=3e7d2979e070 report=37fb89310bc3 raster=310474eebc2b mesh=7156e3f59d2a tags=97d170e1550e poses=72bb92c4451e
+model   malware.crack                spec=3379c45fe354 report=1000d96a3e55 raster=675672608b7a mesh=adfa656fd87d tags=97d170e1550e poses=890794cbfae0
+model   malware.ransomware           spec=1bb0c122301b report=346b1fa4b194 raster=eda61bcc5d08 mesh=442a24e45380 tags=e5659fc15f09 poses=f757d1692202
+model   malware.spyware              spec=7849c90706bf report=6850ee4b5063 raster=c8231acc23bf mesh=cc4138106c6b tags=a967079e24c6 poses=819e5e95086d
+model   malware.rootkit              spec=2cab36f6e27f report=8c80b4082bd0 raster=46ccb32470aa mesh=65b299044ea5 tags=97d170e1550e poses=325b909065ad
+model   malware.zombie               spec=b7f61b4eba55 report=c6bc5982ae5a raster=c08ab381ac92 mesh=dcc6a8d0accd tags=97d170e1550e poses=6544d19ef736
+model   boss.forkbomb                spec=e422833101f0 report=23dc0cb26b7a raster=8ba5240bacd1 mesh=0dab8d295b26 tags=97d170e1550e poses=a678a3f4fa95
+model   boss.kernel                  spec=18e24d20792a report=d757c5677cf7 raster=6e4de9b55cd4 mesh=549b5d5584bf tags=97d170e1550e poses=cb7de0b17496
+model   room.desk                    spec=7fdc64b2e8b0 report=65677bdca6c5 raster=32db158759f6 mesh=678d8a64176e tags=97d170e1550e poses=d0e009a6fc26
+model   room.attic                   spec=47894e1db5d5 report=34eaeff5d6c7 raster=071022df6989 mesh=a9606aa53794 tags=97d170e1550e poses=336b3230cb17
+model   room.crypt_entrance          spec=d534dfe72031 report=91474d57e83f raster=d99eb921284e mesh=31fced775c7d tags=97d170e1550e poses=efb80dc247fd
+model   room.crypt_hall              spec=e1088517f398 report=18394f9dc592 raster=3e62b657d30c mesh=212fe3ad510a tags=97d170e1550e poses=33c7ff5d040e
+model   room.chasm                   spec=0d22265ef3de report=01361bafe9b8 raster=cf7292d782f2 mesh=99ed377a92ad tags=97d170e1550e poses=dd6d9c9415b9
+model   room.cell                    spec=2bfddb66d8d6 report=6659326ef1a2 raster=9ead1cff8724 mesh=6c637ad19884 tags=97d170e1550e poses=d3db2a38d5e7
+model   room.lab_hall                spec=42f7a920e39c report=830f1188b936 raster=f9bbcc65a8bf mesh=f22353c3fc78 tags=97d170e1550e poses=2f504b8ca1f9
+model   room.catwalk                 spec=186c6a97a778 report=62eca1621854 raster=3634ac5c3e07 mesh=870d89a0881a tags=97d170e1550e poses=a443343c23da
+model   room.furnace                 spec=6e971a6bf8e8 report=dd3b74030fb3 raster=151312776c21 mesh=9b40408e2568 tags=97d170e1550e poses=8a76ed51bb70
+model   room.core                    spec=0805d0749232 report=8c25466ea75d raster=f072b21698ec mesh=9fca8bec95d1 tags=97d170e1550e poses=e4418bab9290
+model   room.outro                   spec=812ced443546 report=d495ce38c87c raster=ac9ddbde38ea mesh=d4bf078cfe83 tags=97d170e1550e poses=dea784e1a352
+model   room.datacenter              spec=7d8e937bbe42 report=bbc6f129fab1 raster=c6b246a62d18 mesh=ad0b95632b04 tags=97d170e1550e poses=91504a7c055c
+model   room.intro                   spec=b33be614f2f7 report=2cb7e7bcb323 raster=d4f6acf1d766 mesh=eb10e0b05f70 tags=97d170e1550e poses=7265eb1ea4da
+model   prop.office_chair            spec=107476432517 report=62283f9876fc raster=d4874c756058 mesh=0e45263607cc tags=97d170e1550e poses=ce10fecf909d
+model   prop.coffee_mug              spec=041335b6d104 report=6877a6862266 raster=bf30eca0fe4e mesh=6f90f46dd093 tags=97d170e1550e poses=6235088aadb5
+model   prop.desk_lamp               spec=a6c15f89d8fe report=242365daf17c raster=439811726ceb mesh=8abb8eadbb35 tags=97d170e1550e poses=103e4aedc380
+model   prop.pc_tower                spec=20a7bff2a1e4 report=26399132e0f7 raster=9805b2b9d02d mesh=628a02d7dd15 tags=97d170e1550e poses=cf6bc8d95e89
+model   prop.bookshelf               spec=034d985ff7cc report=f5b17463b49e raster=6a73451d897e mesh=694d05065b6e tags=97d170e1550e poses=f8d9181afb28
+model   prop.wall_poster             spec=d90e13020dd7 report=03215ee9258d raster=a9cf2629bf84 mesh=c7888685ee25 tags=97d170e1550e poses=c55905221cba
+model   prop.sticky_note             spec=c128ec89280c report=bb3d71178336 raster=80418cf880e4 mesh=ab8b668202c3 tags=97d170e1550e poses=22f8d2586e88
+texture tex.pcb-traces               px=7fa22d473db9 report=97e6a4fbef76
+texture tex.pcb-amber                px=569bfecad7f1 report=b0f5f67c332c
+texture tex.pcb-blue                 px=4640652c7bbb report=10ce66fb74ab
+texture tex.pcb-red                  px=71ebb404b8a2 report=189daa3da8e0
+texture tex.pcb-black                px=f3c2a0fb4ab0 report=2fbc8f377f3c
+texture tex.heatsink-fins            px=fe58d5031df2 report=94768d471362
+texture tex.chip-label               px=2a79f60bf24e report=4cb7a2dbe8ef
+texture tex.caution-stripes          px=754b10afbc8c report=0da8c134f586
+texture tex.paper-lines              px=736407dc8eae report=5ff232a5e045
+texture tex.crosshatch               px=e55e543f2c56 report=c7bcc2727dc4
+texture tex.halftone                 px=dad3b9a00b85 report=9b701efa56c7
+texture tex.glyph-rain               px=596458ad6f83 report=29d5b179df5b
+texture tex.hex-dump                 px=c44aadd0da56 report=cb0fc294448c
+texture tex.ribbon-cable             px=8c7983a18141 report=b3f20e9212e4
+texture tex.platter                  px=cb01ab563699 report=bc8d4c975441
+texture tex.corruption               px=c8884488a958 report=daa42f7d5b37
+texture tex.ice                      px=d53e616e1020 report=ad60eb093a45
+texture tex.stone                    px=2825e6db2f40 report=80c111e84362
+texture tex.grille                   px=deab4eb97f58 report=d8ebd4759e29
+texture tex.deck-plate               px=654c81329d90 report=ebacc1a19e78
+texture tex.book-css                 px=83977506c2a8 report=635c4f166bd4
+texture tex.book-docker              px=fa71275cb1dd report=5de0b0a54b15
+texture tex.book-cpp                 px=69681bd0f072 report=117016c368ca
+texture tex.book-unix                px=b25e6757b91c report=177962c9d8dc
+texture tex.backdrop.floor1          px=01f77cc51029 report=9a192cd1cf61
+texture tex.backdrop.floor2          px=60740d585aa9 report=ccfa78538f36
+texture tex.backdrop.floor3          px=7702a85ddbbc report=a2209cc0da3d
+texture tex.backdrop.floor4          px=2657f760ce40 report=1b687632a34d
+texture tex.backdrop.floor5          px=ac424828992c report=995d7a08d5ec
+texture tex.decal.pid-tag            px=aaefc775bd90 report=ba73bf26c68b
+texture tex.decal.rwx-lock           px=a7f28f64ac38 report=60741ff74632
+texture tex.decal.bolt               px=bb5034a68a7a report=786f85ee84ea
+texture tex.clay_cracks              px=217d16784e60 report=1488c9e33987
+texture tex.coffee_brew              px=d7c5d226a969 report=ab2a05192d06
+texture tex.accretion_halo           px=62871121371f report=9b7d9b16b9a4
+texture tex.crt_code                 px=fd774bb5d9f6 report=ee3c2d81d30f
+fx      fx.fight                     preset=3d28d9e54aea report=64b5eecb1d12 sim=5bbc721fdc46 frame=beda2b948768 emitter=1d57a883cd7c
+fx      fx.hop                       preset=76b9ff02be5d report=43d48de10fa5 sim=38bfe088b0bb frame=5275921ab52c emitter=62c7f8ab2997
+fx      fx.panel-smash               preset=01988b4c35a1 report=bfe64c40d031 sim=089cb1678bbb frame=d9cde3b3133d emitter=a6eacf2083dd
+fx      fx.permission-denied         preset=eff1dbfec67a report=a0816753f664 sim=c0b9a1b6cbe4 frame=34fa2454a6f6 emitter=cc57d249fb18
+fx      fx.gate-open                 preset=8a5e34b3ef29 report=6b13ecee0d77 sim=bf2be70916b6 frame=89be8915e3f0 emitter=d01e2b7e6797
+fx      fx.reveal                    preset=c51fe074a539 report=8e0303f1c6fe sim=d9f519544818 frame=a92ce87c51fa emitter=f68a2c6912ce
+fx      fx.rm-ash                    preset=8b2ef2c57d72 report=3a9774881cb3 sim=82cbf54befb2 frame=95031f96222a emitter=756bce0cc275
+fx      fx.touch-materialize         preset=98a5080a1220 report=b7137dca68fd sim=be443434e638 frame=8d4b57759f60 emitter=fdaa8309396c
+fx      fx.mv-dust                   preset=041c2d755397 report=002e36aa763e sim=18c644c551ff frame=37c74d32bf6e emitter=fb06095fd9b7
+fx      fx.sigkill                   preset=101150927615 report=cfd3ff319106 sim=3af8e0576b87 frame=bd209454e9ee emitter=3429f0bafd7e
+fx      fx.sigstop-ice               preset=b19d62a37bae report=9921b4216559 sim=f1750e9d012c frame=5de4a7c58c2d emitter=da9fd27e7c8c
+fx      fx.sigterm-rage              preset=a8841e82df7d report=134295679316 sim=59704b62a1cf frame=5317b505a4b8 emitter=b907f5cdd079
+fx      fx.fork-spawn                preset=d61bdfe71c5f report=be95e853f7cb sim=9619e089f472 frame=3bea3b007886 emitter=5812337118e0
+fx      fx.pickup-energy             preset=152506cfa330 report=f1b614c26120 sim=3d0d1eff56c5 frame=c53f6d9ca747 emitter=61e6e29fc5c1
+fx      fx.pickup-ram                preset=7a97df84f741 report=d11c218feb4a sim=611d12981323 frame=c56642ffa274 emitter=6c0084a9bf08
+fx      fx.pickup-ssd                preset=680a2edb0959 report=a6d7da369692 sim=4975eacc62fe frame=ccf383b85dc9 emitter=0a56ad7c6a38
+fx      fx.hit-vibecoder             preset=1926bdfb68b8 report=aecf5f9272e8 sim=e95dc346b70d frame=07cfbaec1bf6 emitter=d359599d4747
+fx      fx.malware-hit               preset=26e2615ae9cf report=f76ee1248fae sim=f8171bec6ac2 frame=204747ab0a2d emitter=125a24fcd3fb
+fx      fx.malware-death             preset=ce1260fdaa44 report=5f4aaededa9b sim=56a467a05ff5 frame=32212d288d3c emitter=06861111fea5
+fx      fx.devnull-suck              preset=a465b92b5af0 report=a0b22ad5a31a sim=c2ad1f953a4f frame=421e787f3acc emitter=d523c434a9c6
+fx      fx.lightning-strike          preset=57446abc63c0 report=aa3d4cb32633 sim=57f67a769e1f frame=63b0032bf0a9 emitter=7232d9931dfd
+fx      fx.flood-splash              preset=c64436e9f827 report=4aa32ed6aa32 sim=7d4784d3e5eb frame=1f82dbda7ae1 emitter=60a838fee8df
+fx      fx.door-unlock               preset=84bce1331f8c report=2ce6f27b9d1e sim=80d5d9793ff1 frame=f14f27b15969 emitter=18b4f4ecfdb0
+fx      fx.coredump                  preset=6d437fd002b0 report=791b5a782a95 sim=34694a12c1e8 frame=d66d630b08db emitter=2d6e8f870002
+fx      fx.matrix-cast               preset=01d53b97ad3c report=621accafbdb0 sim=9a0cdd518496 frame=94a8dd08bdc6 emitter=b9ee7527d723
+fx      fx.matrix-fault              preset=2b8ba65d4c2b report=29e53046075a sim=e1a2ba074cab frame=439d9c549a73 emitter=09aaa9eac383
+fx      fx.enemy-fireball            preset=010e040599d3 report=8ff2a80aac56 sim=70505b934e26 frame=e559f7103e35 emitter=651852c25a0e
+fx      fx.agent-clod                preset=aa74548272ea report=81ef00dea97c sim=f29c426608e4 frame=df786e513a3e emitter=3904f58cdc5b
+fx      fx.agent-coffee              preset=4b6ecccfbd5b report=539291fba1c4 sim=c5c8fce1ccdc frame=3bd322e4d46e emitter=ba671a1e84f8
+fx      fx.agent-gork                preset=2a67fa887b4b report=009477f73f1e sim=243e101812ae frame=410b379e2e7d emitter=893501129979
+fx      fx.agent-codec               preset=c6349bc35136 report=b6e69df411ba sim=766fa03e7eec frame=ad32885e7965 emitter=3cf9cfede609

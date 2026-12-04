@@ -1,0 +1,13 @@
+Scope: full, on main (commit 5107bbd; do not switch branches; you do not commit). Asked by: the user, through the main session.
+
+This is the first full pass after the visual audit and its fixes were merged (PRs #12 to #17). Baselines in docs/qa/baselines/ are current, so a diff is a real change; the audit exits 1 because of known flags (24 text-overflow, 12 font-fallback), which you must still explain one by one.
+
+Besides your normal suites and the visual pass, cover what the earlier passes skipped:
+1. Play by hand (Chrome DevTools MCP at /play?nointro=1, and the Terminal Lab headless runner or a lab script in docs/qa/labs/): wrong commands and typos, `help` and `man` on several commands, `hank` hints, leaving a level early, dying and respawning (check the SSD restore line prints once), `inventory` and `hold`, `achievements`.
+2. The stats screen on a REAL full run (play-browser.mjs --nointro, or by hand through the 11 levels): check the HUD floor counter, time, commands and rank on the stats screen are coherent (the audit starts that screen from level 11, so earlier finding 3 was never checked on a real run).
+3. The late intro comix page (intro-late): is the empty lower half intended? Look at it at 1600x950 and 1280x820 and say what you find.
+4. haunted-forge: validate_level and solve_level for all 11 levels (list_levels names the ids).
+5. Throttled check: emulate cpuThrottlingRate 4 and a performance trace on one fight screen; put the numbers in the report.
+6. Re-check every finding of docs/qa/2026-11-18-visual.md and docs/qa/2026-11-18-visual-fixes-2.md: fixed, still open, or accepted.
+
+Write docs/qa/2026-11-18-full-main.md from the template in docs/qa/README.md: every command with its exit code, every MCP call and what it returned, every flag with a verdict, the per-screen checklist, findings with owners, and a PASS or FAIL verdict. Finding screenshots go in docs/qa/media/ (git-ignored; the report names them).

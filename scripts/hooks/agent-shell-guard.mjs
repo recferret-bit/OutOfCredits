@@ -3,7 +3,7 @@
 // command words only: a redirect (`> file`) or a git refspec is not seen by them (probed with Kiro CLI 3.3.0). This
 // hook reads the command from the event on stdin and blocks (exit 2) what the rules cannot:
 //   - a redirect into a path outside the agent's write paths (`/dev/null`, fd copies like `2>&1` and relative top-level
-//     text files of the shared, git-ignored output folder, `scripts/harness/out/*.txt|*.log`, are fine; a `..` segment
+//     text files of the shared harness output folder, `scripts/harness/out/*.txt|*.log`, are fine; a `..` segment
 //     never is). In a line with a `cd` or `pushd`, every redirect target but `/dev/null|stdout|stderr` is refused;
 //   - `node` after a `cd` in the same line, a script path with a glob or expansion (`node scripts/*` would then reach
 //     another folder's `scripts/`, or a script the deny words name, such as a power's deploy script), or a script under
@@ -82,7 +82,7 @@ export function subcommands(tokens) {
 }
 
 /**
- * Where every agent may redirect output: top-level text files of the git-ignored folder all harness runs share. Not its
+ * Where every agent may redirect output: top-level text files of the shared folder all harness runs share. Not its
  * subfolders (they hold the deploy stamp `ship/last-preview.json`, `ship/site.json`, `stack/stack.json`) and no script.
  */
 export const SHARED_OUT = ['scripts/harness/out/*.txt', 'scripts/harness/out/*.log'];

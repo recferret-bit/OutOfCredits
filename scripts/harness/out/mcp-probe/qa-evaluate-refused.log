@@ -1,0 +1,1 @@
+PROBE-RESULT: `@chrome-devtools/evaluate_script` is not available to me. My tool catalogue has no `evaluate_script` tool, and the Chrome DevTools tools I do have are click, navigate_page, take_snapshot and similar. I did not call anything.

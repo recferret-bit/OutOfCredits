@@ -1,0 +1,24 @@
+{
+  "id": "worm-port-445",
+  "title": "Worm in an open port",
+  "room": { "roomKind": "lab_hall", "floorTheme": 2, "cwd": "/lab" },
+  "player": { "hp": 100, "ram": 0, "ssd": 0, "cores": ["qwen"] },
+  "clock": "manual",
+  "enemyFire": "live",
+  "setup": [
+    { "op": "dir", "path": "/lab/port_445", "mode": 493 },
+    { "op": "enemy", "id": "w1", "type": "worm", "path": "/lab/port_445/worm.bin", "pid": 445, "port": "/lab/port_445" },
+    { "op": "pickup", "id": "e1", "type": "energy", "path": "/lab/energy.cell" },
+    { "op": "prop", "id": "fan1", "model": "prop.fan" },
+    { "op": "riddle", "id": "r1", "socket": "/lab/gate.sock", "prompt": "How many FATAL lines?", "answer": "3", "hint": "grep | wc -l" },
+    { "op": "task", "id": "t1", "rule": { "kind": "enemy_neutralized", "enemyId": "w1", "description": "Stop the worm" } }
+  ],
+  "steps": [
+    { "op": "run", "line": "ps", "expect": { "code": 0, "stdout": "445" } },
+    { "op": "tick", "n": 3, "expect": { "absorbed": { "min": 1 } } },
+    { "op": "run", "line": "chmod 000 port_445", "expect": { "events": ["ENEMY_KILLED"] } },
+    { "op": "check", "id": "t1", "is": "pass" },
+    { "op": "say", "agent": "gork", "text": "Lucky.", "mood": "smug" },
+    { "op": "inject", "enemy": { "id": "v2", "type": "virus", "path": "/lab/virus.exe", "pid": 77 } }
+  ]
+}

@@ -1,0 +1,224 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+Spec-first: no. This is a QA pass that writes only `docs/qa/`.
+[tool] Check branch and read QA report template
+[tool] status: Failed: Check branch and read QA report template
+[tool] Check branch and read QA template
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Start the quality gate and other suites. Run independent ones in sequence in background-safe fashion.
+[tool] status: Failed
+
+[tool] Run full quality gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Run chapter, comix, lab and editor suites
+[tool] status: Failed: Run chapter, comix, lab and editor suites
+[tool] Verify chapter
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Verify comix
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Validate comix
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Terminal lab unit
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Terminal lab API test
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Laptop unit
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Editor unit
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Terminal lab headless runs
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Master comix gate
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Now the browser suites, sequentially.
+[tool] Play all levels in Chrome
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Chapter editor smoke
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Comix editor smoke
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Terminal lab smoke 1600
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Laptop lab smoke 1600
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Laptop smoke 1280
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Terminal smoke 1280
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Validate models
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Check anim tags
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Screenshot lab selftest
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Asset fingerprint
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] Build
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Visual audit usage and baselines
+[tool] status: Failed: Visual audit usage and baselines
+Run the audit in batches as the task suggests.
+[tool] Visual audit level screens
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Inspect summary format
+[tool] status: Failed: Inspect summary format
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Extract flags from summary
+[tool] status: Failed: Extract flags from summary
+[tool] Extract flags from summary
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Visual audit hub, intro, laptop
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Extract flags
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+Look at hub and laptop stills.
+[tool] Read File
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Visual audit remaining screens
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Extract flags
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Copy finding screenshots to docs/qa/media
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Copy remaining evidence
+[tool] status: InProgress
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Spec-first: no. This was a QA pass, and I wrote only `docs/qa/`.
+
+**Verdict: FAIL (7 findings).** Every gate I ran exited 0. The visual audit found the problems. The report is `docs/qa/2026-11-18-full.md`.
+
+The gates I ran, all with exit 0:
+- `npm run quality`, including 34 properties.
+- Chapter verify: 11 levels, 0 deaths.
+- Comix generate, validate and verify.
+- The browser playthrough to the stats screen.
+- All Terminal Lab, Laptop Lab and editor suites.
+- Model and tag validation, fingerprint, screenshot-lab selftest, and build.
+
+All 80 audit captures ran with 0 long frames. The `check-tags` run printed 7 warnings (for example `prop.office_chair` has no tags), which I did not triage.
+
+Findings:
+1. **Medium, fonts:** system fonts replace the self-hosted ones for Menlo, `.SF NS`, Apple Color Emoji, Hiragino Sans and Impact. This shows on the masthead, hub, stats and intro page 1. Owner: `lead-dev`, plus `comix-designer` for the Impact lettering.
+2. **High, 1024x768 layout:** the dialogue bubble is clipped and sits under the HUD buttons. Level captions are truncated and the masthead overlaps the HUD. Owner: `lead-dev`.
+3. **Medium, stats screen:** it shows `FL 5/11` after finishing level 11. This may be an artefact of how the audit reaches the screen, so it needs a check on a real run. Owner: `chapters-designer` and `lead-dev`.
+4. **Low, intro-late at 1600x950:** the lower 45% of the frame is empty. Owner: `comix-designer`, to confirm it is intended.
+5. **Low, favicon:** `/favicon.ico` returns 404 on the comix player. This is in `pages/`, so it is the user's change.
+6. **Medium, death-respawn:** the "SSD SNAPSHOT RESTORED" line prints twice. I did not reproduce it outside the audit or check the source. Owner: `chapters-designer`.
+7. **Medium, capture stability:** 36 of the 80 captures differ from baselines approved today, with diff ratios from about 0.2% to 16.6%. The diffs follow moving elements and shifted terminal rows, so they look like capture timing rather than regressions. I cannot confirm that. The 1280x820 captures use a weaker freeze method (`animations` only), which may explain part of it. Owner: `lead-dev`.
+
+Limits of this pass:
+- **Overwritten captures:** each audit batch overwrote the previous batch's `summary.json` and images. I judged the level batch from its printed flag list and the summary I read before the next batch started. Only the last batch's images remain on disk, so most of the media I wanted to copy was already gone. I did not open every 1920x1080 still.
+- **Chrome DevTools MCP:** not used, so none of the follow-ups were done: hover states, in-between sizes, a live reproduction of finding 6, and a throttled trace.
+- **haunted-forge:** `validate_level` and `solve_level` were not called, since no level changed.
+- **Played by hand:** none. The report lists all of this as not run.

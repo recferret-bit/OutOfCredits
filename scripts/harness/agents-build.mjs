@@ -23,7 +23,7 @@ const READ_SHELL = [
   'pwd', 'ls', 'ls *', 'cat *', 'head *', 'tail *', 'wc *', 'grep *', 'which *', 'echo *', 'cd *', 'sleep *',
   'git status', 'git status *', 'git log', 'git log *', 'git show *', 'git branch --show-current', 'git rev-parse *', 'git ls-files', 'git ls-files *',
   'git diff', 'git diff --stat*', 'git diff --name-only*', 'git diff --cached --stat*', 'git diff -- *',
-  // Compare two outputs saved under the shared, git-ignored output folder (e.g. the fingerprint before and after a change).
+  // Compare two outputs saved under the shared harness output folder (e.g. the fingerprint before and after a change).
   'diff scripts/harness/out/*',
 ];
 /**
@@ -82,7 +82,7 @@ const SOCIAL_MEDIA = ['scripts/harness/social-media.mjs', 'scripts/harness/socia
  * its `mcp` field below; `.kiro/settings/mcp.json` stays empty so a person's own session never loads these by accident.
  * Chrome DevTools MCP: headless, isolated profile, no telemetry, no JavaScript evaluation, no file: URLs, and Chrome itself
  * refuses every site but the local dev servers and Netlify (--allowedUrlPattern, Chrome 149+). Screenshots written with
- * `filePath` may only go under scripts/harness/out (--workspace), which is git-ignored.
+ * `filePath` may only go under scripts/harness/out (--workspace), the shared harness output folder.
  */
 export const MCP_SERVERS = {
   // Run from node_modules (devDependency pinned to 1.13.0), not `npx -y`: the npx lookup took ~1 s, and Kiro CLI 3.4 starts

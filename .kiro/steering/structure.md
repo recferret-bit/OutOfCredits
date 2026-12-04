@@ -20,7 +20,7 @@ Only these may sit at the root; `npm run quality:root` (`scripts/quality/check-r
 
 Rules:
 - A new player page needs `pages/<name>.html` + `build.rollupOptions.input` in `vite.config.ts` (dev pages omit `input`). Never put HTML at the root.
-- A new doc goes in `docs/`, never at the root. Generated output (`dist/`, `scripts/harness/out/`) stays git-ignored.
+- A new doc goes in `docs/`, never at the root. `dist/` stays git-ignored. `scripts/harness/out/` is tracked harness evidence, except the Node compile cache, the live stack state, pid files, and `tauri-local/` bundles.
 - Harness scripts start the page server with `startPageServer()` from `scripts/harness/lib/load.mjs`, which uses `vite.config.ts`. Do not pass `root:` to Vite yourself.
 - Changing the allowed root entries means changing `check-root.mjs` and this table in the same commit.
 
