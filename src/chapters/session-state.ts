@@ -15,7 +15,7 @@ import type { Session } from '../game/session.js';
 import type { AppBus } from '../contracts/app-bus.js';
 import type { Sfx } from '../game/sfx.js';
 import { absPath, hasWrite, lookup, type VNode } from '../game/tree.js';
-import type { CommandResult, GameSnapshot, TickResult } from '../game/types.js';
+import type { CommandResult, DeathCardView, GameSnapshot, TickResult } from '../game/types.js';
 import type { RankGrade } from './catalog.js';
 import type { LabConfig, LabInjection, LabInspect, LabLevelState } from './session-lab-types.js';
 import type { ChapterPack, LevelDialogEntry, LevelFileSpec, LevelPatchChip, LevelSpec, ScriptStep } from './types.js';
@@ -97,6 +97,11 @@ export interface ChapterSessionOptions {
    * With `clock: 'manual'`, `tick()` does nothing and the world moves on commands and `labTick()`.
    */
   lab?: LabConfig;
+  /**
+   * Play screen only. A no-backup lethal hit holds the level for the death card instead of rebooting.
+   * The headless solver, unit tests, and Terminal Lab omit it and keep today's instant reboot.
+   */
+  deathCard?: boolean;
 }
 
 export interface QuestBackup {
@@ -246,6 +251,10 @@ export interface ChapterState {
   fullRun: boolean;
   deadNow: boolean;
   deathText: string;
+  /** True when this session shows the death card instead of rebooting a no-backup death. */
+  readonly deathCard: boolean;
+  /** Set from the lethal hit until the level reloads. Null while he is up. */
+  deathHold: DeathCardView | null;
   /** The turn-based battle state machine (`src/game/battle.ts`). */
   battle: BattleState;
   /** What he carries and holds; kept across levels. */

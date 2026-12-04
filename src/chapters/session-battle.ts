@@ -34,7 +34,7 @@ export function syncClearedBattle(g: ChapterState, events: KernelEvent[]): void 
 
 /** idle -> intro when threats are in the hero's room; returns the terminal lines. Battle #1 of a level uses its Big Four `agentTaunt` when present. */
 export function maybeBeginBattle(g: ChapterState, events: KernelEvent[]): string {
-  if (g.battle.phase !== 'idle' || g.ended) return '';
+  if (g.battle.phase !== 'idle' || g.ended || g.deathHold) return '';
   const threats = currentThreats(g);
   if (threats.length === 0) return '';
   const mark = events.length;

@@ -176,6 +176,44 @@ export function hasChapterProgress(progress: ChapterProgressStore, chapterId: st
   return Object.values(progress[chapterId] ?? {}).some((rec) => rec.cleared);
 }
 
+type ClearMark = { cleared?: boolean };
+
+/**
+ * How many sectors of this chapter the local save has opened, in order.
+ * The first sector is open. Each later sector opens only when the one before it is cleared.
+ */
+export function openedSectorCount(
+  levels: readonly { id: string }[],
+  chapterProgress: Readonly<Record<string, ClearMark>> | undefined,
+): number {
+  let count = 0;
+  while (count < levels.length) {
+    const prev = levels[count - 1];
+    if (count > 0 && !chapterProgress?.[prev?.id ?? '']?.cleared) break;
+    count += 1;
+  }
+  return count;
+}
+
+/**
+ * The sector to show on Current Chapter. An opened requested id wins. Otherwise the latest
+ * opened sector that is not cleared yet, then the last opened sector.
+ */
+export function pickOpenedLevel<T extends { id: string }>(
+  levels: readonly T[],
+  chapterProgress: Readonly<Record<string, ClearMark>> | undefined,
+  requestedId: string | null,
+): T | undefined {
+  const opened = levels.slice(0, openedSectorCount(levels, chapterProgress));
+  const requested = requestedId ? opened.find((level) => level.id === requestedId) : undefined;
+  if (requested) return requested;
+  for (let i = opened.length - 1; i >= 0; i -= 1) {
+    const level = opened[i];
+    if (level && !chapterProgress?.[level.id]?.cleared) return level;
+  }
+  return opened[opened.length - 1];
+}
+
 export function readChapterProgress(): ChapterProgressStore {
   if (typeof localStorage === 'undefined') return memoryProgress;
   try {

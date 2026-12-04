@@ -1,4 +1,10 @@
-import { buildPlayUrl, getChapterLevels, type ChapterProgressStore, type LevelClearRecord } from '../chapters/catalog.js';
+import {
+  buildPlayUrl,
+  getChapterLevels,
+  openedSectorCount,
+  type ChapterProgressStore,
+  type LevelClearRecord,
+} from '../chapters/catalog.js';
 import type { ChapterLevelSummary, ChapterManifest } from '../chapters/types.js';
 import { el } from './dom.js';
 
@@ -15,17 +21,26 @@ export function renderLevelGrid(
   progress: ChapterProgressStore,
   onSelect: (lvl: ChapterLevelSummary) => void,
 ): void {
+  const openCount = openedSectorCount(state.chapter.levels, progress[state.chapter.id]);
   gridEl.replaceChildren(
-    ...state.chapter.levels.map((lvl) => {
-      const isSelected = lvl.id === state.activeLevel.id;
+    ...state.chapter.levels.map((lvl, index) => {
+      const opened = index < openCount;
+      const isSelected = opened && lvl.id === state.activeLevel.id;
       const rec = progress[state.chapter.id]?.[lvl.id];
       const stars = '*'.repeat(lvl.difficulty) + '-'.repeat(5 - lvl.difficulty);
-      const footStat = rec?.cleared
-        ? el('span', { class: 'rank-pill' }, `RANK ${rec.bestRank}${rec.chaosCleared ? ' !' : ''}`)
-        : el('span', {}, lvl.enemies.length ? `${lvl.enemies.length} threat(s)` : 'Safe Zone');
+      const footStat = !opened
+        ? el('span', { class: 'lock-pill' }, 'LOCKED')
+        : rec?.cleared
+          ? el('span', { class: 'rank-pill' }, `RANK ${rec.bestRank}${rec.chaosCleared ? ' !' : ''}`)
+          : el('span', {}, lvl.enemies.length ? `${lvl.enemies.length} threat(s)` : 'Safe Zone');
       const btn = el(
         'button',
-        { type: 'button', class: isSelected ? 'level-card active' : 'level-card', 'data-level-id': lvl.id },
+        {
+          type: 'button',
+          class: ['level-card', isSelected ? 'active' : '', opened ? '' : 'locked'].filter(Boolean).join(' '),
+          'data-level-id': lvl.id,
+          disabled: !opened,
+        },
         el(
           'div',
           {},
@@ -40,7 +55,7 @@ export function renderLevelGrid(
         ),
         el('div', { class: 'level-card-foot' }, el('span', { title: `Difficulty ${lvl.difficulty}/5` }, stars), footStat),
       );
-      btn.addEventListener('click', () => onSelect(lvl));
+      if (opened) btn.addEventListener('click', () => onSelect(lvl));
       return btn;
     }),
   );
@@ -123,6 +138,8 @@ export function renderLevelDossier(
   const level = state.activeLevel;
   const fullSpec = getChapterLevels(chapter.id).find((s) => s.id === level.id);
   const rec = progress[chapter.id]?.[level.id];
+  const openedCount = openedSectorCount(chapter.levels, progress[chapter.id]);
+  const levelOpened = chapter.levels.findIndex((lvl) => lvl.id === level.id) < openedCount;
   const playOpts = { chaos: state.launchChaos };
   const playFastUrl = buildPlayUrl(chapter.id, level, true, playOpts);
   const playFullIntroUrl = buildPlayUrl(chapter.id, level, false, { ...playOpts, intro: level.index > 1 });
@@ -165,7 +182,9 @@ export function renderLevelDossier(
         el('div', { style: 'font-size:11px;color:#9e95b5;margin-bottom:5px;font-weight:600;' }, 'ACTIVE THREATS'),
         el('div', { class: 'chip-list' }, ...threatChips),
       ),
-      ...deployControlsNodes(state, playFastUrl, playFullIntroUrl, onToggleChaos),
+      ...(levelOpened
+        ? deployControlsNodes(state, playFastUrl, playFullIntroUrl, onToggleChaos)
+        : [el('p', { class: 'lock-pill' }, 'LOCKED — clear the previous sector to open this one.')]),
       comixStripNode(chapter),
     ].filter((x): x is HTMLElement => x !== null),
   );

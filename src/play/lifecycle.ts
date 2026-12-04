@@ -4,7 +4,7 @@ export const PLAY_PHASES = ['boot', 'intro', 'play', 'outro', 'stats'] as const;
 export type Phase = (typeof PLAY_PHASES)[number];
 
 /** Every reason the game clock is stopped. Input is blocked for all of them except a hidden tab. */
-export type PauseReason = 'intro' | 'card' | 'transition' | 'outro' | 'ended' | 'cinematic' | 'hidden' | 'reveal';
+export type PauseReason = 'intro' | 'card' | 'transition' | 'outro' | 'ended' | 'cinematic' | 'hidden' | 'reveal' | 'death';
 
 export type PlayPhaseEvent =
   | 'ENTER_INTRO'
@@ -22,8 +22,8 @@ export const PLAY_PHASE_TRANSITIONS: TransitionTable<Phase, PlayPhaseEvent> = {
   stats: { PLAY_AGAIN: 'intro', ENTER_INTRO: 'intro', SWAP_LAB: 'play' },
 };
 
-const OVERLAY_STORM_BLOCKERS: readonly PauseReason[] = ['cinematic', 'intro', 'transition', 'outro', 'ended', 'hidden'];
-const MODAL_BLOCKERS: readonly PauseReason[] = ['intro', 'card', 'transition', 'outro', 'ended', 'cinematic', 'reveal'];
+const OVERLAY_STORM_BLOCKERS: readonly PauseReason[] = ['cinematic', 'intro', 'transition', 'outro', 'ended', 'hidden', 'death'];
+const MODAL_BLOCKERS: readonly PauseReason[] = ['intro', 'card', 'transition', 'outro', 'ended', 'cinematic', 'reveal', 'death'];
 
 export interface PlayOverlayState {
   menuOpen: boolean;
@@ -108,6 +108,7 @@ export function createPlayLifecycle(initiallyHidden = false): PlayLifecycle {
       machine.send('SWAP_LAB');
     },
     canOpenManualOrMap() {
+      if (reasons.has('death')) return false;
       const p = machine.state;
       return (p === 'play' && !endingStarted) || p === 'stats';
     },
@@ -130,7 +131,7 @@ export function createPlayLifecycle(initiallyHidden = false): PlayLifecycle {
         shellBlocked: nonHidden || overlays.manualOpen || overlays.mapOpen,
         hideHud: p === 'boot' || p === 'intro' || reasons.has('reveal') || reasons.has('card') || reasons.has('cinematic'),
         closeOverlays: nonHiddenNonIntro,
-        closeManual: reasons.has('cinematic') || reasons.has('outro') || reasons.has('ended'),
+        closeManual: reasons.has('cinematic') || reasons.has('outro') || reasons.has('ended') || reasons.has('death'),
       };
     },
   };

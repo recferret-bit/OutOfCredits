@@ -65,7 +65,7 @@ async function verifyHeroAndWaitlistDialog(cdp, evalJs, base, externalUrls) {
   }))()`);
 
   assert.equal(initial.playHref, '/play/chapter-01-kiroween');
-  for (const sel of ['#hub-header a.comic-btn.primary', '#hub-header [data-open-waitlist]', '.door-go']) {
+  for (const sel of ['#hub-header a.comic-btn.primary', '#hub-header [data-open-waitlist]', '#hub-header a[href="/?terminal=1"]']) {
     const ratio = await measureContrast(evalJs, sel);
     assert.ok(ratio >= 4.5, `${sel} must meet WCAG AA >= 4.5:1 contrast, got ${ratio.toFixed(2)}`);
   }
@@ -125,22 +125,24 @@ const SAMPLE_BUNDLE_JS = `{
   achievements: { schemaVersion: 1, unlocked: { first_boot: { id: 'first_boot', steamApiName: 'ACH_FIRST_BOOT', unlockedAt: 1700000000000 }, campaign_clear: { id: 'campaign_clear', steamApiName: 'ACH_CAMPAIGN_CLEAR', unlockedAt: 1700000001000 } }, stats: { malwareKilled: 3, sectorsCleared: 1, sRanksEarned: 1, clearedMechanics: ['terminal'], loadedCores: [] } },
 }`;
 
-/** The header every tab page shares: seven items, the current tab marked, Steam as a button that opens the waitlist dialog in place. */
+/** The header every tab page shares: Steam at the top right, Field Terminal right of Achievements, Desktop Builds on the right edge, the current tab marked. */
 async function checkHeader(evalJs, path, currentLabel, steamKind) {
   const h = await evalJs(`(() => ({
-    items: [...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim()),
+    main: [...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim()),
+    corner: [...document.querySelectorAll('#hub-header .hub-nav-corner > *')].map((e) => e.textContent.trim()),
     current: [...document.querySelectorAll('#hub-header [aria-current="page"]')].map((e) => e.textContent.trim()),
-    active: [...document.querySelectorAll('#hub-header .hub-nav-links .active')].map((e) => e.textContent.trim()),
-    steam: document.querySelector('#hub-header button[data-open-waitlist]') ? 'button' : 'none',
+    active: [...document.querySelectorAll('#hub-header .hub-nav-links .active, #hub-header .hub-nav-corner .active')].map((e) => e.textContent.trim()),
+    steam: document.querySelector('#hub-header .hub-nav-corner button[data-open-waitlist]') ? 'button' : 'none',
     dialog: Boolean(document.getElementById('steam-waitlist-dialog')),
     skip: Boolean(document.querySelector('#hub-header a.skip-link[href="#main-heading"]')) && Boolean(document.getElementById('main-heading')),
-    hrefs: Object.fromEntries([...document.querySelectorAll('#hub-header .hub-nav-links a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])),
+    hrefs: Object.fromEntries([...document.querySelectorAll('#hub-header .hub-nav-links a, #hub-header .hub-nav-corner a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])),
   }))()`);
   assert.deepEqual(
-    h.items,
-    ['Play Free Demo', 'Steam Coming Soon', 'Desktop Builds', 'Achievements', 'Comix', 'Current Chapter', 'Workshop'],
-    `${path}: header items`,
+    h.main,
+    ['Play Free Demo', 'Current Chapter', 'Workshop', 'Comix', 'Achievements', 'Field Terminal', 'Desktop Builds'],
+    `${path}: main header items`,
   );
+  assert.deepEqual(h.corner, ['Steam Coming Soon'], `${path}: corner header items`);
   assert.deepEqual(h.current, [currentLabel], `${path}: exactly the own tab is aria-current`);
   assert.equal(h.steam, steamKind, `${path}: Steam Coming Soon is a ${steamKind}`);
   assert.equal(h.dialog, true, `${path}: the waitlist dialog exists on every hub page`);
@@ -151,6 +153,7 @@ async function checkHeader(evalJs, path, currentLabel, steamKind) {
   assert.equal(h.hrefs.Comix, '/comix.html');
   assert.equal(h.hrefs['Current Chapter'], '/chapters.html');
   assert.equal(h.hrefs.Workshop, '/workshop.html');
+  assert.equal(h.hrefs['Field Terminal'], '/?terminal=1');
   assert.match(h.hrefs['Play Free Demo'], /^\/play\/[^/]+$/);
   if (!currentLabel.startsWith('COMIX // TTY')) assert.deepEqual(h.active, [currentLabel], `${path}: the own tab is styled active`);
 }
@@ -345,7 +348,51 @@ async function verifyWishlistDeepLinkAndMobileViewport(cdp, evalJs, base) {
 async function verifyCurrentChapterAndWorkshop(cdp, evalJs, base, externalUrls) {
   await openPage(cdp, base, '/chapters.html', `document.querySelector('#level-grid .level-card')`);
   await checkHeader(evalJs, '/chapters.html', 'Current Chapter', 'button');
+  await evalJs(`localStorage.removeItem('out-of-credits:progress:v1')`);
+  await openPage(cdp, base, '/chapters.html', `document.querySelector('#level-grid .level-card.locked')`);
+  const lockedState = await evalJs(`(() => {
+    const cards = [...document.querySelectorAll('#level-grid .level-card')];
+    const before = document.querySelector('#level-grid .level-card.active')?.getAttribute('data-level-id') || '';
+    const second = cards[1];
+    second?.focus();
+    second?.click();
+    return {
+      cards: cards.length,
+      openCount: cards.filter((card) => !card.disabled).length,
+      secondDisabled: Boolean(second?.disabled),
+      active: document.querySelector('#level-grid .level-card.active')?.getAttribute('data-level-id') || '',
+      before,
+      search: location.search,
+      hasIssueRack: Boolean(document.getElementById('issue-rack')),
+      hasWorkshopRack: Boolean(document.getElementById('workshop-rack')),
+      hasBinder: Boolean(document.getElementById('binder-content')),
+      deploy: Boolean(document.getElementById('deploy-fast-btn')),
+    };
+  })()`);
+  assert.equal(lockedState.cards, 11, '/chapters.html must show all 11 sectors of the playable chapter');
+  assert.equal(lockedState.openCount, 1, 'a fresh local save opens only the first sector');
+  assert.equal(lockedState.secondDisabled, true, 'sectors after an uncleared one stay locked');
+  assert.equal(lockedState.active, lockedState.before, 'clicking a locked sector must not select it');
+  assert.equal(lockedState.search, '', 'a locked deep-link-free page stays on the first sector');
+  assert.equal(lockedState.deploy, true, 'the opened sector keeps Deploy');
+  assert.deepEqual([lockedState.hasIssueRack, lockedState.hasWorkshopRack, lockedState.hasBinder], [false, false, false], '/chapters.html must not render #issue-rack, #workshop-rack, or #binder-content');
+
+  await evalJs(`(() => {
+    const grid = document.getElementById('level-grid');
+    const first = grid.querySelector('.level-card');
+    localStorage.setItem('out-of-credits:progress:v1', JSON.stringify({
+      [grid.dataset.chapterId]: {
+        [first.dataset.levelId]: { cleared: true, bestRank: 'C', bestCommands: 3, bestTimeSec: 12, updatedAt: 1 },
+      },
+    }));
+  })()`);
+  await openPage(cdp, base, '/chapters.html', `document.querySelectorAll('#level-grid .level-card:not(.locked)').length === 2`);
   const chState = await evalJs(`(() => {
+    const initial = [...document.querySelectorAll('#level-grid .level-card')];
+    const openCount = initial.filter((card) => !card.disabled).length;
+    const lockedId = initial.find((card) => card.disabled)?.getAttribute('data-level-id') || '';
+    initial[0]?.focus();
+    initial[0]?.click();
     const second = document.querySelectorAll('#level-grid .level-card')[1];
     second?.focus();
     second?.click();
@@ -354,25 +401,34 @@ async function verifyCurrentChapterAndWorkshop(cdp, evalJs, base, externalUrls) 
     const chaos = document.getElementById('dossier-chaos');
     chaos?.focus();
     chaos?.click();
+    const searchAfterChaos = location.search;
+    const chaosFocus = document.activeElement?.id || '';
+    const deployHref = document.getElementById('deploy-fast-btn')?.getAttribute('href') || '';
+    const link = document.createElement('a');
+    link.href = '/chapters.html?level=' + encodeURIComponent(lockedId);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
     return {
-      cards: document.querySelectorAll('#level-grid .level-card').length,
-      hasIssueRack: Boolean(document.getElementById('issue-rack')),
-      hasWorkshopRack: Boolean(document.getElementById('workshop-rack')),
-      hasBinder: Boolean(document.getElementById('binder-content')),
+      openCount,
       afterCardFocus,
       searchAfterCard,
-      searchAfterChaos: location.search,
-      chaosFocus: document.activeElement?.id || '',
-      deployHref: document.getElementById('deploy-fast-btn')?.getAttribute('href') || '',
+      searchAfterChaos,
+      chaosFocus,
+      deployHref,
+      lockedId,
+      afterLockedLink: document.querySelector('#level-grid .level-card.active')?.getAttribute('data-level-id') || '',
+      searchAfterLocked: location.search,
     };
   })()`);
-  assert.equal(chState.cards, 11, '/chapters.html must show all 11 sectors of the playable chapter');
-  assert.deepEqual([chState.hasIssueRack, chState.hasWorkshopRack, chState.hasBinder], [false, false, false], '/chapters.html must not render #issue-rack, #workshop-rack, or #binder-content');
-  assert.equal(chState.afterCardFocus, 'level-02-task-ram-heist', 'Selecting a sector card on /chapters.html must preserve focus');
+  assert.equal(chState.openCount, 2, 'clearing sector 1 in the local save opens sector 2 only');
+  assert.equal(chState.afterCardFocus, 'level-02-task-ram-heist', 'Selecting an opened sector card on /chapters.html must preserve focus');
   assert.equal(chState.searchAfterCard, '?level=level-02-task-ram-heist');
   assert.equal(chState.searchAfterChaos, '?level=level-02-task-ram-heist&chaos=1');
   assert.equal(chState.chaosFocus, 'dossier-chaos', 'Toggling Chaos Contract on /chapters.html must preserve focus');
   assert.ok(chState.deployHref.includes('chaos=1'));
+  assert.notEqual(chState.afterLockedLink, chState.lockedId, 'a link to a locked sector must not open it');
+  assert.equal(chState.searchAfterLocked.includes(chState.lockedId), false, 'the URL must drop a locked sector id');
 
   await openPage(cdp, base, '/workshop.html', `document.querySelector('#workshop-rack .perk-card')`);
   await checkHeader(evalJs, '/workshop.html', 'Workshop', 'button');
@@ -423,7 +479,7 @@ async function verifyCurrentChapterAndWorkshop(cdp, evalJs, base, externalUrls) 
       if (fetched >= 2) break;
       await new Promise((r) => setTimeout(r, 50));
     }
-    document.querySelector('a.door-card[href="/workshop.html"]')?.click();
+    document.querySelector('#hub-header a[href="/workshop.html"]')?.click();
     const afterDoor = { path: location.pathname, alive: window.__alive, perks: document.querySelectorAll('#workshop-rack .perk-card').length };
     const link = document.createElement('a');
     link.href = '/chapters.html?level=level-02-task-ram-heist';
@@ -530,10 +586,16 @@ async function verifyTauriHidesDesktopTab(cdp, evalJs, base) {
   });
   try {
     await openPage(cdp, base, '/', `document.querySelector('#hub-header .hub-nav-links')`);
-    const items = await evalJs(`[...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim())`);
+    const items = await evalJs(`(() => ({
+      main: [...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim()),
+      corner: [...document.querySelectorAll('#hub-header .hub-nav-corner > *')].map((e) => e.textContent.trim()),
+    }))()`);
     assert.deepEqual(
       items,
-      ['Play Free Demo', 'Steam Coming Soon', 'Achievements', 'Comix', 'Current Chapter', 'Workshop'],
+      {
+        main: ['Play Free Demo', 'Current Chapter', 'Workshop', 'Comix', 'Achievements', 'Field Terminal'],
+        corner: ['Steam Coming Soon'],
+      },
       'Tauri desktop header must omit Desktop Builds',
     );
     await openPage(cdp, base, '/desktop.html', `document.getElementById('hero-telemetry-strip')`);

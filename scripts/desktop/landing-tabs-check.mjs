@@ -52,6 +52,39 @@ export async function verifyTabSwitching(evalJs, cdp = null) {
   await evalJs(`history.back()`);
   await sleep(300);
   assert.equal(await evalJs(`location.pathname + ':' + Boolean(document.querySelector('#hero-telemetry-strip .telemetry-chip')) + ':' + window.__alive`), '/:true:same document', 'Back returns to Home inside the same document');
+  const terminal = await evalJs(`(() => {
+    document.querySelector('#hub-header a[href="/?terminal=1"]').click();
+    const shown = {
+      path: location.pathname,
+      search: location.search,
+      alive: window.__alive,
+      sameHeader: window.__headerNode === document.querySelector('#hub-header .hub-nav'),
+      marketingHidden: document.getElementById('home-marketing')?.hidden === true,
+      bookShown: Boolean(document.getElementById('manual-locked-panel') || document.querySelector('.mb-book-shell')),
+      current: [...document.querySelectorAll('#hub-header [aria-current="page"]')].map((e) => e.textContent.trim()),
+    };
+    document.querySelector('#hub-header a.hub-brand').click();
+    return {
+      shown,
+      home: {
+        path: location.pathname + location.search,
+        alive: window.__alive,
+        marketingHidden: document.getElementById('home-marketing')?.hidden === true,
+        hero: Boolean(document.querySelector('#hero-telemetry-strip .telemetry-chip')),
+      },
+    };
+  })()`);
+  assert.equal(terminal.shown.path, '/', 'Field Terminal stays on Home');
+  assert.equal(terminal.shown.search, '?terminal=1', 'Field Terminal sets ?terminal=1 without a page load');
+  assert.equal(terminal.shown.alive, 'same document', 'Field Terminal does not load another page');
+  assert.equal(terminal.shown.sameHeader, true, 'Field Terminal keeps the header node');
+  assert.equal(terminal.shown.marketingHidden, true, 'Field Terminal hides the hero');
+  assert.equal(terminal.shown.bookShown, true, 'Field Terminal draws the book or the locked card in the same task');
+  assert.deepEqual(terminal.shown.current, ['Field Terminal'], 'Field Terminal is the current header item');
+  assert.equal(terminal.home.path, '/', 'The brand mark brings the hero back');
+  assert.equal(terminal.home.alive, 'same document');
+  assert.equal(terminal.home.marketingHidden, false);
+  assert.equal(terminal.home.hero, true);
   assert.equal(await evalJs(`(() => { document.querySelector('#hub-header [data-open-waitlist]').click(); const o = document.getElementById('steam-waitlist-dialog').open; document.getElementById('steam-waitlist-dialog').close(); return o; })()`), true, 'The Steam dialog still opens after tab switches');
 }
 
@@ -68,30 +101,22 @@ export async function verifySteamOpensInPlace(evalJs, path) {
   assert.deepEqual(steam, { open: true, same: true, email: true }, `${path}: Steam Coming Soon opens the dialog without leaving the page`);
 }
 
-/** Verify Home hides Field Manual links before obtained (`ACH_FIELD_MANUAL`), and exposes them with WCAG AA contrast once unlocked. */
+/** Home has no entry-door block and no Field Manual slots. Field Terminal opens the book view on Home. */
 export async function verifyLandingManualLinks(evalJs, measureContrast, unlocked = false) {
   const links = await evalJs(`(() => ({
-    tty: Boolean(document.querySelector('.tty-mini-card a[href="/manual.html"]')),
-    ttyLockedNote: /locked/i.test(document.getElementById('home-manual-tty')?.textContent || ''),
-    demo: Boolean(document.querySelector('.edition-card a.comic-btn[href="/manual.html"]')),
-    door: Boolean(document.querySelector('section[aria-labelledby="entry-doors"] a.door-card[href="/manual.html"]')),
+    tty: Boolean(document.getElementById('home-manual-tty')),
+    demo: Boolean(document.getElementById('home-manual-demo-slot')),
+    doors: Boolean(document.getElementById('entry-doors') || document.querySelector('[aria-labelledby="entry-doors"]')),
+    header: document.querySelector('#hub-header a[href="/?terminal=1"]')?.textContent.trim() || '',
   }))()`);
-  if (!unlocked) {
-    assert.deepEqual(
-      { tty: links.tty, demo: links.demo, door: links.door },
-      { tty: false, demo: false, door: false },
-      'Landing / must NOT expose Field Manual links before the Old Coder gifts it at Server Hub #1',
-    );
-    assert.equal(links.ttyLockedNote, true, 'Landing / TTY card must explain Field Manual unlocks at Server Hub #1');
-    return;
-  }
+  const state = unlocked ? 'after a save import' : 'on a fresh visit';
   assert.deepEqual(
-    { tty: links.tty, demo: links.demo, door: links.door },
-    { tty: true, demo: true, door: true },
-    'Once ACH_FIELD_MANUAL is unlocked, Landing / must expose Field Manual links in TTY preview card, Demo card, and Entry Doors',
+    links,
+    { tty: false, demo: false, doors: false, header: 'Field Terminal' },
+    `Home ${state} keeps Field Terminal in the header and has no entry doors or Field Manual slots`,
   );
-  const demoRatio = await measureContrast(evalJs, '.edition-card a[href="/manual.html"]');
-  assert.ok(demoRatio >= 4.5, `.edition-card a[href="/manual.html"] contrast must be >= 4.5, got ${demoRatio.toFixed(2)}`);
+  const headerRatio = await measureContrast(evalJs, '#hub-header a[href="/?terminal=1"]');
+  assert.ok(headerRatio >= 4.5, `#hub-header a[href="/?terminal=1"] contrast must be >= 4.5, got ${headerRatio.toFixed(2)}`);
 }
 
 export async function verifyManualTargetPage(openPage, cdp, evalJs, base) {

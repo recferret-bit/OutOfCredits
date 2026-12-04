@@ -56,7 +56,7 @@ const LAYERS = [
   { area: 'laptop/', may: ['contracts/', 'laptop/', 'editor-core/', 'audio/'], three: false },
   // Audio Lab: interactive soundboard, SFX_TRIM waveform scrubber, loop mixer & AppBus tester; no three.
   { area: 'audio-lab/', may: ['contracts/', 'audio/', 'editor-core/'], three: false },
-  { area: 'hub/', may: ['contracts/', 'chapters/', 'cinematic/catalog', 'audio/'], three: false },
+  { area: 'hub/', may: ['contracts/', 'chapters/', 'cinematic/catalog', 'audio/', 'ui/'], three: false },
   // Play page composition. main.ts only starts it. Helpers live in play/ so the entry stays small.
   { area: 'play/', may: ['assets/', 'audio/', 'chapters/', 'cinematic/', 'contracts/', 'game/', 'laptop/', 'renderer/', 'sandbox/', 'ui/'], three: true },
   { area: 'main.ts', may: ['contracts/', 'play/'], three: false },

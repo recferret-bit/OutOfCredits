@@ -1,6 +1,7 @@
 import {
   CHAPTER_MANIFESTS,
   getChapterLevels,
+  openedSectorCount,
   readChapterProgress,
   type ChapterProgressStore,
   type LevelClearRecord,
@@ -130,9 +131,8 @@ export function buildMotherboardTopology(
   const summaryById = new Map(fullLevels.map((l) => [l.id, l.summary]));
   const chapterProgress = progress[manifest.id] ?? {};
 
+  const opened = openedSectorCount(manifest.levels, chapterProgress);
   const blocks = manifest.levels.map((lvl, i) => {
-    const prev = i > 0 ? manifest.levels[i - 1] : undefined;
-    const isOpened = i === 0 || Boolean(prev && chapterProgress[prev.id]?.cleared);
     return makeBlock(
       manifest,
       lvl,
@@ -140,7 +140,7 @@ export function buildMotherboardTopology(
       chapterProgress,
       currentLevelId,
       i === 0 && lvl.mechanic !== 'hub' && lvl.mechanic !== 'boss',
-      isOpened,
+      i < opened,
     );
   });
 

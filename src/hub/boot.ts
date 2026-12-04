@@ -57,8 +57,18 @@ export function refreshOnSaveChange(refresh: () => void): void {
   activeRefresh = refresh;
 }
 
+/** Runs when the page on screen is replaced: Home uses it to drop the Field Terminal book. */
+let onClear: (() => void) | null = null;
+
+export function setHubDispose(dispose: () => void): void {
+  onClear = dispose;
+}
+
 export function clearRefresh(): void {
   activeRefresh = null;
+  const dispose = onClear;
+  onClear = null;
+  dispose?.();
 }
 
 function installSaveListeners(): void {

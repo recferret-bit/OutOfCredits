@@ -5,6 +5,7 @@ import { mountChapterMap } from '../ui/chapter-map.js';
 import { mountCodeEditor } from '../ui/code-editor.js';
 import { mountDialogOrchestrator } from '../ui/dialog-orchestrator.js';
 import { mountHintDialog } from '../ui/hint-dialog.js';
+import { mountDeathCard } from '../ui/death-card.js';
 import { mountHud } from '../ui/hud.js';
 import { mountManualBook } from '../ui/manual-book.js';
 import { drawPortrait } from '../renderer/portrait.js';
@@ -34,16 +35,17 @@ function runShellLine(play: Play, line: string): { output: string; clear?: boole
   let extra: string[];
   try {
     play.events.emit({ kind: 'apply-events', events: res.events, snap: res.snapshot, printed: res.output });
+    const down = Boolean(res.snapshot.deathCard);
     if (isChapterSession(session) && play.codeEditor) {
       const edReq = session.consumeEditorRequest();
-      if (edReq) {
+      if (edReq && !down) {
         session.holdTurnTimer('editor', true);
         play.codeEditor.open(edReq);
         play.session.bus?.emit({ kind: 'menu', action: 'open' });
       }
     }
     const vimReq = session.consumeVimRequest?.();
-    if (vimReq && play.shell.openVim) {
+    if (!down && vimReq && play.shell.openVim) {
       session.holdTurnTimer?.('editor', true);
       play.session.bus?.emit({ kind: 'menu', action: 'open' });
       play.shell.openVim(vimReq, {
@@ -71,11 +73,11 @@ function runShellLine(play: Play, line: string): { output: string; clear?: boole
     const skinReq = session.consumeSkinRequest?.();
     if (skinReq) play.events.emit({ kind: 'skin-change', id: skinReq });
     const manualReq = session.consumeManualRequest?.();
-    if (manualReq !== null && manualReq !== undefined && !play.terminalLab) {
+    if (!down && manualReq !== null && manualReq !== undefined && !play.terminalLab) {
       play.events.emit({ kind: 'modal', modal: 'manual', action: 'open', query: manualReq });
     }
     const mapReq = session.consumeMapRequest?.();
-    if (mapReq !== null && mapReq !== undefined && !play.terminalLab) {
+    if (!down && mapReq !== null && mapReq !== undefined && !play.terminalLab) {
       play.events.emit({ kind: 'modal', modal: 'map', action: 'open', query: mapReq });
     }
   } finally {
@@ -279,6 +281,9 @@ export function mountPlayHud(play: Play): void {
     },
     onClose: () => handleNonPausingModalClose(play),
   });
+  if (!play.deathCard) {
+    play.deathCard = mountDeathCard(play.dom.stageWrap, () => play.events.emit({ kind: 'floor-restart' }));
+  }
   play.hud = mountHud(play.dom.hudEl, play.dom.stageWrap, play.dom.statsEl, {
     drawPortrait,
     maxFloors: chapter ? chapter.getLevels().length : 5,
@@ -329,6 +334,14 @@ export function bindPlayInput(play: Play): void {
 
   play.dom.manualBtnEl?.addEventListener('click', () => play.events.emit({ kind: 'modal', modal: 'manual', action: 'toggle' }));
   window.addEventListener('keydown', (e) => {
+    if (play.lifecycle.hasReason('death')) {
+      const inCard = e.target instanceof Element && Boolean(e.target.closest('#death-card'));
+      if (!inCard) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+    }
     if (e.key === 'Enter' && !e.repeat && play.lifecycle.hasReason('transition')) {
       e.preventDefault();
       e.stopPropagation();

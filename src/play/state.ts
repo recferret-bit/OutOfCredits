@@ -13,6 +13,7 @@ import type { DialogBox } from '../ui/dialog-box.js';
 import type { DialogOrchestrator } from '../ui/dialog-orchestrator.js';
 import type { EscMenu } from '../ui/esc-menu.js';
 import type { HintDialog } from '../ui/hint-dialog.js';
+import type { DeathCard } from '../ui/death-card.js';
 import type { Hud } from '../ui/hud.js';
 import type { ManualBook } from '../ui/manual-book.js';
 import type { Shell } from '../ui/terminal.js';
@@ -108,6 +109,8 @@ export class Play {
   /** FLOOR_ENTERED that arrived while the intro was running; shown once it ends. */
   stashedFloorCard: Extract<KernelEvent, { type: 'FLOOR_ENTERED' }> | null = null;
   hud: Hud | null = null;
+  /** Chapter death card (`#death-card`). Null until the play HUD mounts. */
+  deathCard: DeathCard | null = null;
   /** Unified corner dialog orchestrator (`DIALOG_BOX`, `AGENT_TAUNT`). */
   dialogs: DialogOrchestrator | null = null;
   /** The corner dialog box owned by `dialogs`; mounted with the HUD. */
@@ -128,7 +131,7 @@ export class Play {
   unmountAudio?: () => void;
   manualBook: ManualBook | null = null;
   /** The in-game laptop overlay while it is open (`src/play/laptop.ts`), else null. It never holds the turn timer. */
-  laptopOverlay: { close(immediate?: boolean): void; state(): string; runTask?(id: string): Promise<boolean> } | null = null;
+  laptopOverlay: { close(immediate?: boolean): void; state(): string; showTask?(id: string): void; runTask?(id: string): Promise<boolean> } | null = null;
   /** True once the in-game laptop has booted to `'desktop'` in the current level; cleared on power-off or level change/restart. */
   laptopBooted = false;
   /** Every event the session produced, newest last (capped). The chapter editor reads it through `__game.events()`. */

@@ -16,6 +16,8 @@ export interface HubItem {
   kind: HubItemKind;
   /** The `comic-btn` colour class. */
   tone: 'primary' | 'teal' | 'paper' | 'steam-cta';
+  /** `main` is the lower row; `corner` is the top-right group. */
+  place: 'main' | 'corner';
   /** Set for tab items: the page they open. */
   tab?: HubTabId;
 }
@@ -75,6 +77,28 @@ export function resolveHubTarget(url: Pick<URL, 'pathname' | 'search' | 'hash'>,
 
 const WISHLIST_HREF = '/?wishlist=1';
 
+/** Field Terminal lives on Home. This query shows the book instead of the hero. */
+export const TERMINAL_HREF = '/?terminal=1';
+
+const TERMINAL_KEYS = ['terminal', 'page', 'cmd', 'q'] as const;
+
+/** True when a Home query should show Field Terminal (`terminal`, `page`, `cmd`, or `q`). */
+export function isTerminalView(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return TERMINAL_KEYS.some((key) => params.has(key));
+}
+
+/**
+ * A click on the Field Terminal header item. When the book is already open, keep `page`, `cmd`, and `q`.
+ * Otherwise the link search is used as-is.
+ */
+export function terminalClickSearch(linkSearch: string, currentSearch: string): string {
+  if (linkSearch !== '?terminal=1' || !isTerminalView(currentSearch)) return linkSearch;
+  const next = new URLSearchParams(currentSearch);
+  next.set('terminal', '1');
+  return `?${next.toString()}`;
+}
+
 /** The game entry: the first chapter of the catalog (no chapter id is written in code). */
 function playHref(): string {
   const first = CHAPTER_MANIFESTS[0];
@@ -83,12 +107,13 @@ function playHref(): string {
 
 export function hubItems(tauri = isTauriDesktop()): HubItem[] {
   return [
-    { id: 'play', label: 'Play Free Demo', href: playHref(), kind: 'link', tone: 'primary' },
-    { id: 'steam', label: 'Steam Coming Soon', href: WISHLIST_HREF, kind: 'steam', tone: 'steam-cta' },
-    ...(tauri ? [] : [{ id: 'desktop', label: 'Desktop Builds', href: TAB_PATHS.desktop, kind: 'tab' as const, tone: 'teal' as const, tab: 'desktop' as const }]),
-    { id: 'achievements', label: 'Achievements', href: TAB_PATHS.achievements, kind: 'tab', tone: 'paper', tab: 'achievements' },
-    { id: 'comix', label: 'Comix', href: TAB_PATHS.comix, kind: 'tab', tone: 'paper', tab: 'comix' },
-    { id: 'chapters', label: 'Current Chapter', href: TAB_PATHS.chapters, kind: 'tab', tone: 'paper', tab: 'chapters' },
-    { id: 'workshop', label: 'Workshop', href: TAB_PATHS.workshop, kind: 'tab', tone: 'paper', tab: 'workshop' },
+    { id: 'play', label: 'Play Free Demo', href: playHref(), kind: 'link', tone: 'primary', place: 'main' },
+    { id: 'chapters', label: 'Current Chapter', href: TAB_PATHS.chapters, kind: 'tab', tone: 'paper', tab: 'chapters', place: 'main' },
+    { id: 'workshop', label: 'Workshop', href: TAB_PATHS.workshop, kind: 'tab', tone: 'paper', tab: 'workshop', place: 'main' },
+    { id: 'comix', label: 'Comix', href: TAB_PATHS.comix, kind: 'tab', tone: 'paper', tab: 'comix', place: 'main' },
+    { id: 'achievements', label: 'Achievements', href: TAB_PATHS.achievements, kind: 'tab', tone: 'paper', tab: 'achievements', place: 'main' },
+    { id: 'manual', label: 'Field Terminal', href: TERMINAL_HREF, kind: 'link', tone: 'paper', place: 'main' },
+    ...(tauri ? [] : [{ id: 'desktop', label: 'Desktop Builds', href: TAB_PATHS.desktop, kind: 'tab' as const, tone: 'teal' as const, tab: 'desktop' as const, place: 'main' as const }]),
+    { id: 'steam', label: 'Steam Coming Soon', href: WISHLIST_HREF, kind: 'steam', tone: 'steam-cta', place: 'corner' },
   ];
 }

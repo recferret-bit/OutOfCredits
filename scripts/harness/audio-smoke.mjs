@@ -629,7 +629,7 @@ try {
   // 3. /manual.html standalone interactive clicks (same-spread tab, corners, tabs, TOC, cover chip -> chmod checkboxes, search, Esc dismiss, clear, hit)
   await browser.open(`${base}/manual.html`);
   await browser.waitFor("document.querySelectorAll('.mb-page').length === 2", 15000, 'standalone manual');
-  await waitCue('music/manual_bed', 5000);
+  await waitCue('music/title_theme', 5000);
   await checkClickCue('Standalone manual active-spread tab', '.mb-tab-btn:first-child', 'sfx/menu_move');
   await checkClickCue('Standalone manual corner flip', '.mb-corner-right', 'sfx/page_turn');
   await sleep(120);
@@ -703,7 +703,19 @@ try {
   await browser.waitFor("!!document.querySelector('#dossier-chaos')", 15000, 'chapters page');
   await waitCue('music/title_theme', 5000);
   await checkClickCue('Chapters Chaos checkbox', '#dossier-chaos', 'sfx/menu_move');
-  await checkClickCue('Chapters Level card switch', '.level-card:not(.active)', 'sfx/menu_move');
+  await $(`(() => {
+    const grid = document.getElementById('level-grid');
+    const first = grid?.querySelector('.level-card');
+    if (!grid || !first) return;
+    localStorage.setItem('out-of-credits:progress:v1', JSON.stringify({
+      [grid.dataset.chapterId]: {
+        [first.dataset.levelId]: { cleared: true, bestRank: 'C', bestCommands: 3, bestTimeSec: 12, updatedAt: 1 },
+      },
+    }));
+  })()`);
+  await browser.open(`${base}/chapters.html`);
+  await browser.waitFor("!!document.querySelector('#level-grid .level-card:not(.locked):not(.active)')", 15000, 'opened sector card');
+  await checkClickCue('Chapters Level card switch', '.level-card:not(.locked):not(.active)', 'sfx/menu_move');
 
   await browser.open(`${base}/workshop.html`);
   await browser.waitFor("!!document.querySelector('#tab-bestiary')", 15000, 'workshop page');

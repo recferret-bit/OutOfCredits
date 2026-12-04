@@ -57,7 +57,7 @@ chapters/<chapter-slug>/     # LEVEL GEN data, one chapter for Kiroween
   chapter.manifest.json
   story/comix.spec.json, dialogs.json, out/
   levels/level-XX-<slug>/level.spec.json, LEVEL.md
-pages/                       # HTML entry pages: index.html (Home), desktop.html, achievements.html, comix.html, chapters.html (Current Chapter), workshop.html (Workshop), play.html, manual.html (/manual), hub.html, chapter-editor.html (/editor), comix-editor.html (/comix-editor), terminal-lab.html (/terminal-lab), laptop-lab.html (/laptop-lab), audio-lab.html (/audio-lab), dev.html, comic.html, cinematic.html, storybook.html
+pages/                       # HTML entry pages: index.html (Home, including the Field Terminal view), desktop.html, achievements.html, comix.html, chapters.html (Current Chapter), workshop.html (Workshop), play.html, manual.html (redirects to `/?terminal=1`), hub.html, chapter-editor.html (/editor), comix-editor.html (/comix-editor), terminal-lab.html (/terminal-lab), laptop-lab.html (/laptop-lab), audio-lab.html (/audio-lab), dev.html, comic.html, cinematic.html, storybook.html
 public/assets/               # external sprites/meshes (ai-mesh-pipeline)
 public/sfx/                  # ElevenLabs SFX v3 takes: one file per cue for most (`name.mp3`), a few numbered variants (`key_press` 3, `key_backspace` 2: `name_2.mp3`), 10 per voice line (`kiro_advice`, `taunt_<agent>_<n>.mp3`), plus manifest.json
 public/music/                # ElevenLabs Music v2.5 beds, three takes per cue from one locked plan, plus plans/ and manifest.json

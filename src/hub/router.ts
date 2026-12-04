@@ -7,7 +7,7 @@ import { mount as mountChapters } from './page-chapters.js';
 import { mount as mountComix } from './page-comix.js';
 import { mount as mountDesktop } from './page-desktop.js';
 import { mount as mountWorkshop } from './page-workshop.js';
-import { resolveHubTarget, TAB_PATHS, type HubTabId, type HubTarget } from './tabs.js';
+import { isTerminalView, resolveHubTarget, TAB_PATHS, terminalClickSearch, type HubTabId, type HubTarget } from './tabs.js';
 import { syncSteamCtaLabels } from './waitlist.js';
 
 /**
@@ -117,8 +117,12 @@ function targetOfClick(ev: MouseEvent): HubTarget | null {
   const url = new URL(raw, location.href);
   if (url.origin !== location.origin) return null;
   if (url.pathname === location.pathname && url.search === location.search && url.hash) return null;
-  if (url.pathname === '/' && url.search) return null;
-  return resolveHubTarget(url);
+  // Home queries other than the book (the waitlist link) stay a normal navigation.
+  if (url.pathname === '/' && url.search && !isTerminalView(url.search)) return null;
+  const target = resolveHubTarget(url);
+  if (!target) return null;
+  const search = terminalClickSearch(url.search, location.search);
+  return search === url.search ? target : { tab: target.tab, search, hash: target.hash };
 }
 
 /** Fetch every page in the background once the first one is drawn (the one on screen too: it is a tab to come back to). */

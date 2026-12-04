@@ -11,7 +11,7 @@ import type { Host, Step, Word } from '../game/shell.js';
 import { createAppBus, publishKernel, type AppBus } from '../contracts/app-bus.js';
 import { createSfx, type Sfx } from '../game/sfx.js';
 import { absPath } from '../game/tree.js';
-import type { CommandResult, FloorId, GameSnapshot, TickResult } from '../game/types.js';
+import type { CommandResult, DeathCardView, FloorId, GameSnapshot, TickResult } from '../game/types.js';
 import { getChapterPack } from './catalog.js';
 import { seededRandom } from './pids.js';
 import { hasOpeningGate, levelScript, openingActive } from './script.js';
@@ -86,6 +86,8 @@ class DeclarativeChapterGame implements ChapterSession, Host, ChapterState {
   fullRun = true;
   deadNow = false;
   deathText = '';
+  readonly deathCard: boolean;
+  deathHold: DeathCardView | null = null;
   battle: BattleState = createBattle();
   inventory = starterInventory();
   entryInventory = starterInventory();
@@ -112,6 +114,7 @@ class DeclarativeChapterGame implements ChapterSession, Host, ChapterState {
     this.ouch = createOuch(options.pidSeed === undefined ? Math.random : seededRandom(options.pidSeed + 1));
     this.pidRandom = options.pidSeed === undefined ? Math.random : seededRandom(options.pidSeed);
     this.preview = Boolean(options.preview);
+    this.deathCard = options.deathCard === true;
     this.levels = pack.levels;
     this.host = {
       root: () => this.rt.root,

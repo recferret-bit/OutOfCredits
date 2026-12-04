@@ -102,20 +102,20 @@ try {
   await browser.waitFor("document.querySelectorAll('.mb-page').length === 2", 20000, 'standalone 2-page spread');
   check(/OUT OF CREDITS/.test(await text('.mb-brand')) && /TERMINAL FIELD MANUAL/.test(await text('.mb-brand')), 'standalone manual brand header renders');
   check(/PAGES 1–2 \/ \d+/.test(await text('.mb-page-counter')), 'standalone opens on pages 1-2 spread');
-  const tocFit1440 = await checkSpreadFit(true);
+  const tocFit1440 = await checkSpreadFit(false);
   check(tocFit1440.ok, `standalone PAGE 01-02 & corner fit at 1440x900 (${JSON.stringify(tocFit1440)})`);
   await browser.shoot(out('01-standalone-cover'));
 
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 820, deviceScaleFactor: 1, mobile: false });
   await browser.evaluate("window.dispatchEvent(new Event('resize'))");
   await browser.waitFor("window.innerWidth === 1280", 3000, 'standalone resized to 1280x820');
-  const tocFit1280 = await checkSpreadFit(true);
+  const tocFit1280 = await checkSpreadFit(false);
   check(tocFit1280.ok, `standalone PAGE 01-02 & corner fit at 1280x820 (${JSON.stringify(tocFit1280)})`);
 
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 768, deviceScaleFactor: 1, mobile: false });
   await browser.evaluate("window.dispatchEvent(new Event('resize'))");
   await browser.waitFor("window.innerWidth === 1024", 3000, 'standalone resized to 1024x768');
-  const tocFit1024 = await checkSpreadFit(true);
+  const tocFit1024 = await checkSpreadFit(false);
   check(tocFit1024.ok, `standalone PAGE 01-02 & corner fit at 1024x768 (${JSON.stringify(tocFit1024)})`);
 
   await browser.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });

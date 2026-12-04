@@ -1,4 +1,4 @@
-import { CHAPTER_MANIFESTS, readChapterProgress } from '../chapters/catalog.js';
+import { CHAPTER_MANIFESTS, pickOpenedLevel, readChapterProgress } from '../chapters/catalog.js';
 import { refreshOnSaveChange } from './boot.js';
 import { renderLevelDossier, renderLevelGrid, type ChaptersState } from './chapters-dossier.js';
 import { captureActiveFocusSelector, restoreActiveFocus } from './focus.js';
@@ -20,12 +20,14 @@ export function mount(): void {
   const firstLevel = chapter?.levels[0];
   if (!chapter || !firstLevel) return;
 
+  const requestedId = params.get('level');
   const state: ChaptersState = {
     chapter,
-    activeLevel: chapter.levels.find((l) => l.id === params.get('level')) ?? firstLevel,
+    activeLevel: firstLevel,
     launchChaos: params.get('chaos') === '1',
   };
   let dirtyUrl = params.has('level') || params.has('chaos') || params.has('chapter');
+  let pendingRequest = true;
 
   const syncUrl = (): void => {
     const hash = window.location.hash;
@@ -47,8 +49,12 @@ export function mount(): void {
 
   const render = (): void => {
     const focusSel = captureActiveFocusSelector();
-    syncUrl();
     const progress = readChapterProgress();
+    const requestId = pendingRequest ? requestedId : state.activeLevel.id;
+    pendingRequest = false;
+    state.activeLevel = pickOpenedLevel(chapter.levels, progress[chapter.id], requestId) ?? firstLevel;
+    syncUrl();
+    gridEl.dataset.chapterId = chapter.id;
     renderLevelGrid(gridEl, state, progress, (lvl) => {
       state.activeLevel = lvl;
       dirtyUrl = true;

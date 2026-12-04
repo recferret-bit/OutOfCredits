@@ -45,7 +45,7 @@ export interface Hud {
   hideStats(): void;
 }
 
-function clock(sec: number): string {
+export function clock(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   const m = Math.floor(s / 60);
   return `${m}:${String(s % 60).padStart(2, '0')}`;

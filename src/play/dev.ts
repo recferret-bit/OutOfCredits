@@ -83,6 +83,7 @@ function exposePlayHooks(play: Play): void {
     state: () => play.laptopOverlay?.state() ?? null,
     open: () => play.events.emit({ kind: 'modal', modal: 'laptop', action: 'open' }),
     close: () => play.events.emit({ kind: 'modal', modal: 'laptop', action: 'close' }),
+    showTask: (id: string) => play.laptopOverlay?.showTask?.(id),
     runTask: (id: string) => play.laptopOverlay?.runTask?.(id) ?? Promise.resolve(false),
   };
   (window as unknown as { __term?: unknown }).__term = {

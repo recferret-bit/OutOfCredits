@@ -23,7 +23,7 @@ export function createManualBookMachine(initiallyOpen = false): StateMachine<Man
 }
 
 export interface ManualBookOptions {
-  /** True inside /play modal (shows Insert buttons & Close button); false on /manual.html. */
+  /** True inside /play modal (shows Insert buttons and Close). False on the Home Field Terminal view. */
   modal?: boolean;
   initialQuery?: string;
   initialPage?: number;

@@ -51,7 +51,9 @@
         }
         <!-- dev-only:end -->
         if (p === '/manual' || p === '/manual/') {
-          location.replace('/manual.html' + location.search + location.hash);
+          var manualParams = new URLSearchParams(location.search);
+          manualParams.set('terminal', '1');
+          location.replace('/?' + manualParams.toString() + location.hash);
           return;
         }
         if (p === '/play' || p.indexOf('/play/') === 0) {
@@ -85,6 +87,7 @@
     <header id="hub-header" class="hub-header-wrap"></header>
 
     <main class="hub-shell">
+      <div id="home-marketing">
       <section class="hero-panel funnel-hero" aria-labelledby="main-heading">
         <div class="hero-copy">
           <div class="hero-kicker-row">
@@ -123,7 +126,6 @@
             <span class="tty-mini-line"><b>$ ls -la</b> -&gt; <em>Tube Transistor sweeps room, exposing hidden .spycam</em></span>
             <span class="tty-mini-line"><b>$ chmod -x price_skimmer.bin</b> -&gt; <em>Trojan petrified to stone!</em></span>
             <span class="tty-mini-line"><b>$ kiro load qwen</b> -&gt; <em>Air-gapped .gguf silences Anti-Gravy!</em></span>
-            <span id="home-manual-tty" class="tty-mini-line"><b>$ manual -9</b> -&gt; <em>[LOCKED] Obtain Field Manual at Server Hub #1</em></span>
           </div>
         </div>
       </section>
@@ -183,7 +185,6 @@
           <div class="hero-cta-row">
             <a class="comic-btn primary" href="/play/chapter-01-kiroween">Play Chapter 1 Demo</a>
             <a class="comic-btn paper" href="/comic.html?chapter=chapter-01-kiroween">Read 6-Page Issue</a>
-            <span id="home-manual-demo-slot"></span>
           </div>
         </article>
 
@@ -273,102 +274,11 @@
           </p>
         </details>
       </section>
-
-      <div class="section-head" id="entry-doors">
-        <h2>Choose Your Entry Door</h2>
-        <span>Jump into the campaign, read Issue #1, select an exact sector, or inspect the creator studios.</span>
       </div>
 
-      <section class="door-grid" aria-labelledby="entry-doors">
-        <a class="door-card" href="/play/chapter-01-kiroween?nointro=1">
-          <div>
-            <div class="door-card-top">
-              <span class="door-kicker orange">QUICK LAUNCH</span>
-              <span>Skip Intro</span>
-            </div>
-            <h3>Issue #1: Kiroween Campaign</h3>
-            <p>
-              Drop directly onto Floor 01 with Kiro.d, raid 6 sectors for RAM &amp; GPU tensor chips, reboot open-weight
-              models with the Matrix Greybeard, and topple Clod's Kernel Boss.
-            </p>
-          </div>
-          <span class="door-go">Quick-Play Kiroween (#1)</span>
-        </a>
-
-        <a class="door-card" href="/comic.html?chapter=chapter-01-kiroween">
-          <div>
-            <div class="door-card-top">
-              <span class="door-kicker">COMIX READER</span>
-              <span>Pages 1–6</span>
-            </div>
-            <h3>6-Page Issue #1 Comic</h3>
-            <p>
-              Read the full 6-page Kiroween comic issue rendered from real 3D procedural stage actors, speech balloons, and the
-              Father-Son ending twist.
-            </p>
-          </div>
-          <span class="door-go">Read Issue #1 Comix</span>
-        </a>
-
-        <a class="door-card" href="/chapters.html">
-          <div>
-            <div class="door-card-top">
-              <span class="door-kicker teal">CURRENT CHAPTER</span>
-              <span>11 Sectors</span>
-            </div>
-            <h3>Current Chapter Sector Select</h3>
-            <p>
-              Replay any sector for an <code>S</code> Rank, toggle Chaos Contracts, inspect active threats, and deploy directly into the terminal.
-            </p>
-          </div>
-          <span class="door-go">Open Current Chapter</span>
-        </a>
-
-        <a class="door-card" href="/workshop.html">
-          <div>
-            <div class="door-card-top">
-              <span class="door-kicker teal">RIG WORKSHOP</span>
-              <span>~/.bashrc + Binder</span>
-            </div>
-            <h3>Rig Workshop, Grimoire &amp; Dossier</h3>
-            <p>
-              Spend Silicon Scrap on persistent <code>~/.bashrc</code> perks and browse the De-Vibed Command Grimoire &amp; Malware Dossier.
-            </p>
-          </div>
-          <span class="door-go">Open Workshop</span>
-        </a>
-
-        <!-- dev-only:start -->
-        <a class="door-card" href="/dev.html">
-          <div>
-            <div class="door-card-top">
-              <span class="door-kicker blue">BUILT-IN TOOLS</span>
-              <span>Studios &amp; Labs</span>
-            </div>
-            <h3>Creator Studios &amp; Asset Storybook</h3>
-            <p>
-              Explore the 3D Asset Storybook (<code>/storybook.html</code>), Laptop Lab (<code>/laptop-lab</code>), Cinematic
-              Studio, and the foundation of our upcoming Steam Workshop modding tools.
-            </p>
-          </div>
-          <span class="door-go">Inspect Creator Tools</span>
-        </a>
-        <!-- dev-only:end -->
-
-        <div id="home-manual-door-slot" class="door-card door-card-wide" aria-disabled="true">
-          <div>
-            <div class="door-card-top">
-              <span class="door-kicker">FIELD MANUAL // LOCKED</span>
-              <span>Obtain at Server Hub #1</span>
-            </div>
-            <h3>Interactive Unix Terminal Field Manual</h3>
-            <p>
-              Reach Server Hub #1 in Chapter 1 so the Old Bearded Coder hands you the hardcover Field Manual &amp;
-              Motherboard Map — unlocking this standalone book, <code>F1</code> in-game, and <code>ACH_FIELD_MANUAL</code>.
-            </p>
-          </div>
-          <span class="door-go">Locked — Reach Server Hub #1</span>
-        </div>
+      <section id="field-terminal" hidden>
+        <h1 id="field-terminal-heading" class="visually-hidden" tabindex="-1">Field Terminal</h1>
+        <div id="manual-mount"></div>
       </section>
     </main>
 

@@ -123,6 +123,21 @@ function normalizeAudioConfig(rawAudio, sceneSfx, total, root, specDir) {
     music = { src: String(mObj.src ?? mObj.cue), abs, offset, fadeIn, fadeOut, gainDb, duckDb, loop: mObj.loop !== false };
   }
 
+  let speakerGainDb = null;
+  if (cfg.speakerGainDb != null) {
+    if (typeof cfg.speakerGainDb !== 'number' || cfg.speakerGainDb < -40 || cfg.speakerGainDb > 20) fail('audio.speakerGainDb', 'must be in [-40, 20]');
+    speakerGainDb = cfg.speakerGainDb;
+  }
+
+  const dropCues = [];
+  if (cfg.dropCues != null) {
+    if (!Array.isArray(cfg.dropCues)) fail('audio.dropCues', 'must be an array of cue ids');
+    for (const name of cfg.dropCues) {
+      if (typeof name !== 'string' || !CUE_RX.test(name)) fail('audio.dropCues', `bad cue id "${name}"`);
+      dropCues.push(name);
+    }
+  }
+
   let voiceover = null;
   if (cfg.voiceover) {
     const vObj = typeof cfg.voiceover === 'string' ? { cue: cfg.voiceover } : cfg.voiceover;
@@ -145,6 +160,8 @@ function normalizeAudioConfig(rawAudio, sceneSfx, total, root, specDir) {
     voiceover,
     resolvedCues: [...topCues, ...sceneSfx].sort((a, b) => a.at - b.at),
     autoGameSfx: cfg.autoGameSfx !== false,
+    speakerGainDb,
+    dropCues,
   };
 }
 

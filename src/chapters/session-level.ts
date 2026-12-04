@@ -106,6 +106,8 @@ function buildLevelRoot(spec: LevelSpec, goneFiles: string[]): { root: VNode; cw
 
 export function loadLevel(g: ChapterState, idx: number, isRetry: boolean, events: KernelEvent[]): void {
     // A new or restarted level ends any battle; holds (an open editor) stay.
+    g.deathHold = null;
+    g.deadNow = false;
     endBattle(g.battle, 'level', events);
     g.kiro.clearRoomTransient();
     g.levelIdx = idx;
@@ -253,11 +255,12 @@ export function levelBannerText(g: ChapterState): string {
   }
 
 /**
- * Applies damage. A death sets `g.deathText` and returns ''. `exec` and `internalTick` (session-flow.ts) append
+ * Applies damage. A death sets `g.deathText` and returns ''. `exec` and `settle` (session-flow.ts) append
  * `g.deathText` once to stdout and stderr, so callers must not embed it themselves.
+ * An opted-in play session with no SSD backup leaves `deathText` empty and holds the level for the death card.
  */
 export function hurt(g: ChapterState, amount: number, source: string, events: KernelEvent[]): string {
-  if (g.rt.spec.mechanic === 'hub' || levelScript(g).safe || amount <= 0) {
+  if (g.deathHold || g.rt.spec.mechanic === 'hub' || levelScript(g).safe || amount <= 0) {
     return '';
   }
   const { amount: mitigated } = g.kiro.mitigateDamage(amount);
@@ -284,6 +287,17 @@ export function hurt(g: ChapterState, amount: number, source: string, events: Ke
     g.hp = Math.ceil(maxHpFor(g.ram) * 0.6);
     events.push({ type: 'PLAYER_RESPAWNED', from: 'ssd_backup', hp: g.hp });
     g.deathText = `\n[SSD SNAPSHOT RESTORED] ${source} crashed your shell, but your 256GB NVMe backup restored you in place!\n`;
+    return '';
+  }
+
+  if (g.deathCard) {
+    g.deathHold = {
+      source,
+      timeSec: Math.max(0, Math.floor((Date.now() - g.rt.levelStartedAt) / 1000)),
+      commands: g.rt.levelCommands,
+      deaths: g.deaths,
+      backups: Math.floor(g.ssd / SSD_PER_BACKUP),
+    };
     return '';
   }
 

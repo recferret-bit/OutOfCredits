@@ -385,6 +385,7 @@ export function snapshot(g: ChapterState): GameSnapshot {
       openingDialog: openingActive(g),
       skippableDialog: hasSkippableDialog(g),
       ...(pendingLaptop.length > 0 ? { pendingLaptopTasks: pendingLaptop } : {}),
+      ...(g.deathHold ? { deathCard: g.deathHold } : {}),
       volume: g.volume,
       level: levelInfo(g, effectiveCounts),
       hintGoals: chapterHintGoals(g),

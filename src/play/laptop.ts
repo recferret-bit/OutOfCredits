@@ -276,6 +276,11 @@ export function openLaptop(play: Play, onClose: () => void): void {
   play.laptopOverlay = {
     state: () => currentState,
     close,
+    showTask(id: string) {
+      lt.jump('desktop');
+      lt.ctx.startTask(id);
+      lt.view.frame(false);
+    },
     async runTask(id: string): Promise<boolean> {
       const task = taskById(id);
       if (!task) return false;

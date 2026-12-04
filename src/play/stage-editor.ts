@@ -27,7 +27,7 @@ import type { Play } from './state.js';
 
 const FLOOR_SNAP_Y = 0.12;
 const IGNORE_SELECTOR =
-  'button, a, input, select, textarea, #topbar, #hud, #sandbox-toggle-btn, .skip-dialog-btn, #dev-inspector, #tutorial-card, #esc-menu, #hint-dialog, #manual-book-modal, #chapter-map-dialog, #code-editor-pane, #laptop-overlay, #outro, #cinematic';
+  'button, a, input, select, textarea, #topbar, #hud, #sandbox-toggle-btn, .skip-dialog-btn, #dev-inspector, #tutorial-card, #esc-menu, #hint-dialog, #manual-book-modal, #chapter-map-dialog, #code-editor-pane, #laptop-overlay, #outro, #death-card, #cinematic';
 
 type DragKind = 'move' | 'scale' | 'rotate';
 
@@ -218,6 +218,7 @@ function buildEditorSession(
     pack,
     preview: true,
     startLevelId: levelId,
+    deathCard: true,
   });
   next.skipIntro();
   if (showHidden) next.setEditorPreviewOptions?.({ showHidden: true });

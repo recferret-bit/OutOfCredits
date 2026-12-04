@@ -325,5 +325,86 @@ await withProcgen(async (_p, vite) => {
     assert.match(hack.output, /unknown subcommand/);
   });
 
+  const opted = (enemies = [VIRUS]) => {
+    const s = createChapterSession({
+      chapterId: 'battle-unit', pack: pack(enemies), preview: true, startLevelId: 'battle-1', deathCard: true,
+    });
+    s.skipIntro();
+    return s;
+  };
+  /** In a player turn, at 1 HP: enemy turns until a death card or a respawn. */
+  const pound = (s) => {
+    s.exec('ls');
+    assert.ok(s.skipBattleIntro());
+    s.hp = 1;
+    let last = s.exec('');
+    for (let i = 0; i < 16 && s.deaths === 0; i++) {
+      last = s.snapshot().battle?.phase === 'player' ? (s.forceEnemyTurn() ?? s.exec('pwd')) : s.exec('pwd');
+    }
+    return last;
+  };
+
+  await test('death card: a no-backup hit on an opted-in session holds the level and a later tick does nothing', () => {
+    const s = opted();
+    const entryRam = s.ram;
+    const entrySsd = s.ssd;
+    s.ram = entryRam + 32;
+    s.ssd = 0;
+    const res = pound(s);
+    const card = res.snapshot.deathCard;
+    assert.ok(card, 'the death card is up');
+    assert.equal(card.source, 'virus.exe');
+    assert.equal(card.deaths, 1);
+    assert.equal(card.commands, s.rt.levelCommands);
+    assert.equal(card.backups, 0);
+    assert.ok(card.timeSec >= 0);
+    assert.equal(s.deaths, 1);
+    assert.equal(s.hp, 0);
+    assert.equal(res.snapshot.battle, null, 'the death hold does not start another battle');
+    assert.equal(res.events.some((e) => e.type === 'PLAYER_RESPAWNED'), false);
+    assert.equal(res.output.includes('KERNEL PANIC'), false);
+    const ticked = s.tick();
+    assert.equal(ticked.events.length, 0);
+    assert.equal(s.exec('pwd').output, '');
+    assert.equal(s.deaths, 1);
+    assert.equal(s.hp, 0);
+    const restarted = s.restartFloor();
+    assert.equal(s.deaths, 1, 'restart does not count a second death');
+    assert.equal(s.ram, entryRam);
+    assert.equal(s.ssd, entrySsd);
+    assert.equal(s.snapshot().deathCard, undefined);
+    assert.ok(s.hp > 0);
+    assert.match(restarted.output, /\[RETRY\]/);
+    assert.equal(restarted.events.some((e) => e.type === 'PLAYER_RESPAWNED'), false);
+    assert.ok(restarted.events.some((e) => e.type === 'FLOOR_ENTERED'));
+  });
+
+  await test('death card: two enemies still count one death, and a session with no play screen reboots at once', () => {
+    const pair = opted([VIRUS, { id: 'v2', type: 'virus', path: '/arena/virus2.exe', pid: 4003 }]);
+    pair.ssd = 0;
+    pound(pair);
+    assert.ok(pair.snapshot().deathCard);
+    assert.equal(pair.deaths, 1);
+
+    const plain = session();
+    plain.ssd = 0;
+    const res = pound(plain);
+    assert.ok(res.events.some((e) => e.type === 'PLAYER_RESPAWNED' && e.from === 'floor_restart'));
+    assert.equal(res.snapshot.deathCard, undefined);
+    assert.match(res.output, /KERNEL PANIC/);
+    assert.ok(plain.hp > 0);
+  });
+
+  await test('death card: an SSD backup still restores him in place and does not open the card', () => {
+    const s = opted();
+    s.ssd = 256;
+    const res = pound(s);
+    assert.ok(res.events.some((e) => e.type === 'PLAYER_RESPAWNED' && e.from === 'ssd_backup'));
+    assert.equal(res.snapshot.deathCard, undefined);
+    assert.equal(s.ssd, 0);
+    assert.ok(s.hp > 0);
+    assert.match(res.output, /SSD SNAPSHOT RESTORED/);
+  });
+
   console.log(`battle-unit: ${count()} checks passed`);
 });

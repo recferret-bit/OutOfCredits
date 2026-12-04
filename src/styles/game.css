@@ -905,7 +905,8 @@ body.hud-enter #hud {
 #terminal-panel .xterm { height: 100%; padding: 6px 10px 4px; }
 #terminal-panel .xterm-viewport { overflow-y: auto !important; }
 
-#outro {
+#outro,
+#death-card {
   position: absolute;
   inset: 0;
   z-index: 20;
@@ -915,9 +916,11 @@ body.hud-enter #hud {
   background: rgba(7, 8, 10, 0.72);
 }
 
-#outro.open { display: flex; }
+#outro.open,
+#death-card.open { display: flex; }
 
-#outro .kicker { letter-spacing: 0.16em; font-size: 11px; }
+#outro .kicker,
+#death-card .kicker { letter-spacing: 0.16em; font-size: 11px; }
 
 #outro .skip-row {
   display: flex;
@@ -930,7 +933,8 @@ body.hud-enter #hud {
 
 #outro .skip-row input { width: 16px; height: 16px; accent-color: var(--orange); }
 
-#outro .card {
+#outro .card,
+#death-card .card {
   width: min(440px, calc(100% - 32px));
   background: var(--paper);
   color: var(--ink);
@@ -939,11 +943,14 @@ body.hud-enter #hud {
   padding: 18px 18px 16px;
 }
 
-#outro h2 {
+#outro h2,
+#death-card h2 {
   font-family: var(--display);
   letter-spacing: 0.12em;
   font-size: 28px;
 }
+
+#death-card p { margin: 0 0 4px; }
 
 #outro .rank {
   font-family: var(--display);
@@ -952,7 +959,8 @@ body.hud-enter #hud {
   color: var(--orange);
 }
 
-#outro dl {
+#outro dl,
+#death-card dl {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 4px 12px;
@@ -960,7 +968,8 @@ body.hud-enter #hud {
   font-size: 13px;
 }
 
-#outro button {
+#outro button,
+#death-card button {
   background: var(--yellow);
   color: var(--ink);
   border: 3px solid var(--ink);

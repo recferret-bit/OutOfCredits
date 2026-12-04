@@ -100,7 +100,7 @@ export async function bootPlay(): Promise<Play> {
           startLevelId: levelParam,
           chaosMode: urlParams.get('chaos') === '1',
           chaosSeed: urlParams.get('seed') ?? undefined,
-          ...(lab ? { lab } : {}),
+          ...(lab ? { lab } : { deathCard: true }),
         })
       : createSession();
 

@@ -27,6 +27,29 @@ function syncPause(play: Play): void {
   play.hud?.update(play.session.snapshot());
 }
 
+/** Opens the death card from the snapshot and pauses on it. Closes it once the level reloads. */
+function syncDeathCard(play: Play, snap: GameSnapshot): void {
+  const view = snap.deathCard ?? null;
+  const card = play.deathCard;
+  if (!card) return;
+  if (view) {
+    card.show(view);
+    if (play.lifecycle.hasReason('death')) return;
+    play.codeEditor?.close();
+    play.lifecycle.addReason('death');
+    play.events.emit({ kind: 'sync-pause' });
+    window.setTimeout(() => card.focus(), 0);
+    return;
+  }
+  if (!play.lifecycle.hasReason('death')) return;
+  card.hide();
+  play.lifecycle.deleteReason('death');
+  play.events.emit({ kind: 'sync-pause' });
+  if (!play.editorMode && play.lifecycle.phase() === 'play') {
+    window.setTimeout(() => play.shell.focus(), 0);
+  }
+}
+
 function paint(play: Play, snap: GameSnapshot): void {
   // No terminal in his inventory (the tutorial start): no panel until it is given, then the visor boot.
   play.shell.setDialogLocked?.(Boolean(snap.openingDialog));
@@ -41,6 +64,7 @@ function paint(play: Play, snap: GameSnapshot): void {
     play.dom.manualBtnEl.classList.toggle('hidden', hideManual);
   }
   play.hud?.update(snap);
+  syncDeathCard(play, snap);
   play.menu?.update(snap);
   play.hintDialog?.update(snap);
   play.chapterMap?.update(snap);

@@ -58,6 +58,8 @@ export interface GameSnapshot {
   skippableDialog?: boolean;
   /** Incomplete laptop quest ids required on this level once the laptop is carried (for UI/automation). */
   pendingLaptopTasks?: readonly string[];
+  /** Set while a play-screen death is holding the level. Absent on classic floors and on a headless death. */
+  deathCard?: DeathCardView;
 }
 
 /** Name, objective and win-rule checklist of the current level. Classic floors have an empty checklist. */
@@ -82,6 +84,15 @@ export interface HintGoals {
   goal: string;
   tasks: HintTask[];
   exitReady: boolean;
+}
+
+/** Frozen stats for the death card. Present on a snapshot only while a play-screen death is waiting for Restart level. */
+export interface DeathCardView {
+  source: string;
+  timeSec: number;
+  commands: number;
+  deaths: number;
+  backups: number;
 }
 
 /** What the HUD and tools see of a battle (`src/game/battle.ts`). */

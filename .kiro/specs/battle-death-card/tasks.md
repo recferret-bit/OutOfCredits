@@ -1,0 +1,11 @@
+# Battle death card: tasks
+
+Status: see requirements.md
+
+- [x] 1. Session hold. Add `DeathCardView` and optional `GameSnapshot.deathCard`. Add `ChapterSessionOptions.deathCard` (default off) and `ChapterState.deathHold`. In `hurt`, an SSD backup still restores in place; a no-backup hit on an opted-in session stores the frozen stats, counts one death, sets HP to 0, and does not reboot or emit `PLAYER_RESPAWNED`. A second `hurt` while held does nothing. `loadLevel` clears the hold. `exec` and `settle` return the current snapshot while held. Snapshot copies the hold. Cover the four cases in `scripts/harness/battle-unit.mjs`: opted-in hold, `restartFloor` reloads from entry without a second death, no opt-in still reboots, SSD backup still restores. _Req 1, 2, 3, 5, 8, 13_. Gates: `node scripts/harness/battle-unit.mjs`
+
+- [x] 2. Play card. Mount `#death-card` from `src/ui/death-card.ts` into `#stage-wrapper`, sharing the `#outro` card chrome in `game.css`. Copy, stats rows, and the `Restart level` button match Req 10–12. Pause reason `death` pauses the clock and the storm, blocks the shell, and blocks Esc, the manual, the map, the hint, the laptop, the split editor, and vim. `boot.ts` and `stage-editor.ts` pass `deathCard: true` only for a non-lab chapter session. `paint` opens the card from `snap.deathCard` and closes it when the hold is gone. The button emits `floor-restart`. Focus moves to the button, then back to the terminal after the reload. _Req 4, 6, 7, 9, 10, 11, 12, 14_. Gates: `npx tsc --noEmit`
+
+- [x] 3. Docs. Add a **Death card** entry to `.kiro/steering/glossary.md`, and one pointer at `.kiro/specs/battle-death-card/` in the battle bullets of `AGENTS.md` and `CLAUDE.md`. No layer, structure, skills-map, or README change: no new area, page, command, or asset. _Req 9, 10_. Gates: `node scripts/quality/check-specs.mjs`
+
+- [x] 4. Gates and the play screen. Run `npm run quality`, `node scripts/harness/property-tests.mjs --only chapters,gameplay`, and `node scripts/harness/generate-chapter.mjs --verify`. In the browser, die in a chapter battle with no SSD backup, read the card, confirm Esc and the terminal do nothing, activate Restart level, and confirm the level reloads from entry. _Req 1–14_. Gates: the three commands above, plus the browser pass

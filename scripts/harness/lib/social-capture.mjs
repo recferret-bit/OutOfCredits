@@ -325,10 +325,17 @@ async function applyScheduledAction(b, act) {
     await b.evaluate(`window.scrollTo(0, ${Number(ev.y) || 0}); true`);
   } else if (act.kind === 'laptop') {
     await b.evaluate(`(() => {
-      const lt = window.__laptop;
-      if (!lt) return true;
       const send = ${JSON.stringify(ev.send ?? null)};
       const task = ${JSON.stringify(ev.task ?? null)};
+      const overlay = window.__laptopOverlay;
+      if (overlay) {
+        if (send === 'CLOSE') { overlay.close(); return true; }
+        if (!overlay.isOpen()) overlay.open();
+        if (task && overlay.showTask) overlay.showTask(task);
+        return true;
+      }
+      const lt = window.__laptop;
+      if (!lt) return true;
       if (send) lt.machine.send(send);
       if (task) {
         if (lt.machine.state !== 'desktop') lt.jump('desktop');
@@ -413,8 +420,11 @@ export async function captureVideoFrames(spec, framesDir, { only = null, root = 
             if (Array.isArray(newEvents) && newEvents.length) {
               eventCursor += newEvents.length;
               for (const kev of newEvents) {
+                const drop = spec.audio?.dropCues ?? [];
                 for (const cue of cuesForKernelEvent(kev)) {
-                  autoSfx.push({ at: +videoT.toFixed(4), cue, gainDb: -2 });
+                  if (drop.some((name) => cue === name || cue.startsWith(`${name}_`))) continue;
+                  const speaker = spec.audio?.speakerGainDb != null && /^(taunt_|kiro_|sting_kiro$)/.test(cue);
+                  autoSfx.push({ at: +videoT.toFixed(4), cue, gainDb: speaker ? spec.audio.speakerGainDb : -2 });
                 }
               }
             }

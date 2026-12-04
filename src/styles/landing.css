@@ -25,10 +25,32 @@ html {
   padding-bottom: 22px;
 }
 
+/* The marketing view is one wrapper so Field Terminal can hide it. A plain
+   block would drop the .hub-shell column gap, so the hero, headings, grids
+   and FAQ sit on each other. Same rhythm as .hub-shell: 22px from a heading
+   to its block, a wider break before the next heading or the FAQ. */
+#home-marketing {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Author display beats the UA [hidden] rule in this Chrome, so the book view
+   would keep the whole marketing column on screen without this. */
+#home-marketing[hidden] {
+  display: none;
+}
+
+#home-marketing > .section-head:not(:first-child),
+#home-marketing > .faq-stack {
+  margin-top: 38px;
+}
+
 .hub-footer-wrap {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 20px 56px;
+  /* 22px shell padding plus this top padding matches the 60px section break. */
+  padding: 38px 20px 56px;
 }
 
 .skip-link {
@@ -744,6 +766,26 @@ fieldset.waitlist-checks input[type="checkbox"] {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* Field Terminal swaps the Home body only. The header and the 1180px column stay as on the other tabs. */
+body.home-terminal #field-terminal:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.home-terminal #manual-mount {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.home-terminal .mb-book-shell.mb-is-standalone {
+  width: 100%;
+  /* Tall enough for the open spread. A short window scrolls under the sticky header. */
+  height: min(840px, max(760px, calc(100vh - 220px)));
+  min-height: 0;
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {

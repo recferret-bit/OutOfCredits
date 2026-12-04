@@ -3,23 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Out Of Credits — Interactive Terminal Field Manual</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23140f12'/%3E%3Crect x='2' y='3' width='12' height='9' fill='%23ffd166'/%3E%3Crect x='4' y='6' width='2' height='2' fill='%23140f12'/%3E%3Crect x='7' y='9' width='5' height='1' fill='%23ff6a13'/%3E%3C/svg%3E" />
+    <title>Out Of Credits — Field Terminal</title>
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        params.set('terminal', '1');
+        location.replace('/?' + params.toString() + location.hash);
+      })();
+    </script>
   </head>
-  <body>
-    <main class="hub-shell mb-standalone-wrap">
-      <nav class="hub-nav" aria-label="Field Manual Navigation">
-        <a class="hub-brand" href="/">
-          <span class="hub-logo-badge">← HUB</span>
-          <strong>TERMINAL <span>FIELD MANUAL</span></strong>
-        </a>
-        <div class="hub-nav-links">
-          <a class="comic-btn" href="/chapters.html">Chapters &amp; Levels</a>
-          <a class="comic-btn primary" href="/play/chapter-01-kiroween?nointro=1">Play in Terminal</a>
-        </div>
-      </nav>
-      <div id="manual-mount" class="mb-standalone-shell"></div>
-    </main>
-    <script type="module" src="/src/pages/manual-page.ts"></script>
-  </body>
+  <body></body>
 </html>

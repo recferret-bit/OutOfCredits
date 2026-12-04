@@ -68,19 +68,26 @@ await withProcgen(async (tiles) => {
 }, '/src/hub/comix-tiles.ts');
 
 await withProcgen(async (tabs) => {
-  await test('the header table: seven items, five tabs with their own pages, Steam as the action', () => {
+  await test('the header table: Field Terminal sits right of Achievements, Desktop Builds is last, Steam is top right', () => {
     const items = tabs.hubItems();
-    assert.deepEqual(items.map((i) => i.id), ['play', 'steam', 'desktop', 'achievements', 'comix', 'chapters', 'workshop']);
+    assert.deepEqual(items.map((i) => i.id), ['play', 'chapters', 'workshop', 'comix', 'achievements', 'manual', 'desktop', 'steam']);
+    assert.deepEqual(items.filter((i) => i.place === 'main').map((i) => i.id), ['play', 'chapters', 'workshop', 'comix', 'achievements', 'manual', 'desktop']);
+    assert.deepEqual(items.filter((i) => i.place === 'corner').map((i) => i.id), ['steam']);
     assert.deepEqual(
       items.filter((i) => i.kind === 'tab').map((i) => [i.tab, i.href]),
       [
-        ['desktop', '/desktop.html'],
-        ['achievements', '/achievements.html'],
-        ['comix', '/comix.html'],
         ['chapters', '/chapters.html'],
         ['workshop', '/workshop.html'],
+        ['comix', '/comix.html'],
+        ['achievements', '/achievements.html'],
+        ['desktop', '/desktop.html'],
       ],
     );
+    const manual = items.find((i) => i.id === 'manual');
+    assert.equal(manual.kind, 'link');
+    assert.equal(manual.label, 'Field Terminal');
+    assert.equal(manual.href, '/?terminal=1');
+    assert.equal(manual.tab, undefined);
     assert.equal(items.find((i) => i.kind === 'steam').href, '/?wishlist=1');
     assert.equal(items.find((i) => i.id === 'chapters').href, '/chapters.html');
     assert.equal(items.find((i) => i.id === 'workshop').href, '/workshop.html');
@@ -120,17 +127,51 @@ await withProcgen(async (tabs) => {
       hash: '#metagame-deck',
     });
     assert.equal(tabs.resolveHubTarget(parse('/manual.html')), null);
+    assert.deepEqual(tabs.resolveHubTarget(parse('/?terminal=1')), { tab: 'home', search: '?terminal=1', hash: '' });
+    assert.deepEqual(tabs.resolveHubTarget(parse('/?page=3&cmd=ls')), { tab: 'home', search: '?page=3&cmd=ls', hash: '' });
+    assert.equal(tabs.isTerminalView('?terminal=1'), true);
+    assert.equal(tabs.isTerminalView('?page=2'), true);
+    assert.equal(tabs.isTerminalView('?cmd=chmod'), true);
+    assert.equal(tabs.isTerminalView('?q=-9'), true);
+    assert.equal(tabs.isTerminalView('?wishlist=1'), false);
+    assert.equal(tabs.isTerminalView(''), false);
+    assert.equal(tabs.terminalClickSearch('?terminal=1', '?page=3&cmd=ls'), '?page=3&cmd=ls&terminal=1');
+    assert.equal(tabs.terminalClickSearch('?terminal=1', ''), '?terminal=1');
+    assert.equal(tabs.terminalClickSearch('?terminal=1', '?wishlist=1'), '?terminal=1');
     assert.deepEqual(tabs.resolveHubTarget(parse('/desktop.html'), false), { tab: 'desktop', search: '', hash: '' });
     assert.deepEqual(tabs.resolveHubTarget(parse('/desktop.html'), true), { tab: 'home', search: '', hash: '' });
   });
 
   await test('Tauri desktop omits the Desktop Builds header tab while web keeps it', () => {
     const tauriItems = tabs.hubItems(true);
-    assert.deepEqual(tauriItems.map((i) => i.id), ['play', 'steam', 'achievements', 'comix', 'chapters', 'workshop']);
+    assert.deepEqual(tauriItems.map((i) => i.id), ['play', 'chapters', 'workshop', 'comix', 'achievements', 'manual', 'steam']);
+    assert.deepEqual(tauriItems.filter((i) => i.place === 'corner').map((i) => i.id), ['steam']);
     assert.equal(tauriItems.some((i) => i.id === 'desktop'), false);
     assert.equal(tabs.hubItems(false).some((i) => i.id === 'desktop'), true);
   });
 }, '/src/hub/tabs.ts');
+
+await withProcgen(async (catalog) => {
+  const levels = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  const cleared = (id) => ({ [id]: { cleared: true } });
+
+  await test('a fresh local save opens only the first sector of the current chapter', () => {
+    assert.equal(catalog.openedSectorCount(levels, undefined), 1);
+    assert.equal(catalog.openedSectorCount(levels, {}), 1);
+    assert.equal(catalog.pickOpenedLevel(levels, {}, 'c')?.id, 'a');
+    assert.equal(catalog.pickOpenedLevel(levels, {}, null)?.id, 'a');
+  });
+
+  await test('clearing a sector opens only the next one, and a gap does not skip ahead', () => {
+    assert.equal(catalog.openedSectorCount(levels, cleared('a')), 2);
+    assert.equal(catalog.openedSectorCount(levels, { ...cleared('a'), ...cleared('b') }), 3);
+    assert.equal(catalog.openedSectorCount(levels, cleared('b')), 1);
+    assert.equal(catalog.pickOpenedLevel(levels, cleared('a'), 'b')?.id, 'b');
+    assert.equal(catalog.pickOpenedLevel(levels, cleared('a'), 'c')?.id, 'b');
+    assert.equal(catalog.pickOpenedLevel(levels, cleared('a'), 'a')?.id, 'a');
+    assert.equal(catalog.pickOpenedLevel(levels, { ...cleared('a'), ...cleared('b'), ...cleared('c') }, null)?.id, 'c');
+  });
+}, '/src/chapters/catalog.ts');
 
 // Full screen (spec .kiro/specs/fullscreen-mode/): each scenario loads the helper fresh, with its own fake page.
 function fakePage({ refuse = false, tauri = null } = {}) {

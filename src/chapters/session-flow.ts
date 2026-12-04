@@ -152,6 +152,7 @@ function markFailedActions(events: KernelEvent[], code: number | undefined): Ker
 }
 
 export function exec(g: ChapterState, host: Host, line: string): CommandResult {
+    if (g.deathHold) return { output: '', events: [], snapshot: snapshot(g) };
     g.deadNow = false;
     g.reloadedNow = false;
     g.freeAction = false;
@@ -271,6 +272,7 @@ export function clockTick(g: ChapterState, then: (events: KernelEvent[]) => stri
 
 /** Runs a step outside a command line and turns it into a TickResult: death text, achievements, sfx, lab checks. */
 function settle(g: ChapterState, step: (events: KernelEvent[]) => string): TickResult {
+    if (g.deathHold) return { output: '', events: [], snapshot: snapshot(g) };
     g.deadNow = false;
     g.deathText = '';
     const events: KernelEvent[] = [];
