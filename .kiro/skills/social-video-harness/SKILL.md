@@ -70,7 +70,7 @@ node scripts/harness/social-media.mjs audio plan vo_tiktok_hook
   - `"storybook"`: `storybook: { "inspect": "<modelId>", "bg": "floor1..5", "state": "normal|walk|attack|...", "from": 0, "to": 4, "guides": false, "ui": false }` — steps `window.__storybook` animation time across `[from, to]`.
   - `"laptop"`: `laptop: { "state": "desktop", "speed": 0, "task": "js-add" | "web-style" | ..., "ui": false }` — mounts the clamshell 486 laptop without dev sidebar chrome and optionally opens a live JS Pad / Web Weaver coding task.
   - `"page"`: `page: { "url": "/manual?cmd=chmod", "scrollY": [0, 240] }`.
-- **Overlays:** `transition` (`cut`, `flash`, `flash-amber`, `glitch`, `whip`, `zoom`, `dip`, `punch`), `bumper`, `captions[]`, `pills[]` (`pos: "top-left" | "top-center" | "top-right" | "above-caption"`), `bursts[]` (comic SFX starbursts), `dialogs[]`, `shots[]` (PiP images, responsive across `16:9`, `1:1`, `9:16`), `card`.
+- **Overlays:** `transition` (`cut`, `flash`, `flash-amber`, `glitch`, `whip`, `zoom`, `dip`, `punch`), `bumper`, `captions[]`, `pills[]` (`pos: "top-left" | "top-center" | "top-right" | "above-caption"`), `bursts[]` (comic SFX starbursts), `dialogs[]`, `shots[]` (PiP images, responsive across `16:9`, `1:1`, `9:16`), `card`, `matrix[]` (up to 4 `{ text, at, decode }` lines; black plate, comix glyph-decode, fixed character slots).
 
 ---
 

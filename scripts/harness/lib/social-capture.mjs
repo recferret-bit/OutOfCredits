@@ -230,7 +230,8 @@ async function configureLaptopScene(b, laptopCfg) {
 
 async function bootSceneOnPage(b, base, scene, spec, includeOverlay = true) {
   const unlockManual = scene.mode === 'page' && /^\/manual(?:\.html)?(?:[?#/]|$)/.test(scene.url);
-  await b.send('Page.addScriptToEvaluateOnNewDocument', { source: buildPreloadScript(spec.seed, scene.skin, { virtualTimers: scene.mode === 'laptop', unlockManual }) });
+  const laptopClock = scene.mode === 'laptop' || scene.events.some((ev) => ev.do === 'laptop' && ev.send);
+  await b.send('Page.addScriptToEvaluateOnNewDocument', { source: buildPreloadScript(spec.seed, scene.skin, { virtualTimers: laptopClock, unlockManual }) });
   await b.open(`${base}${scene.url}`);
   await b.waitFor('document.readyState === "complete"', 20000, `load ${scene.url}`);
   await b.evaluate('document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true', 10000).catch(() => {});
@@ -240,6 +241,13 @@ async function bootSceneOnPage(b, base, scene, spec, includeOverlay = true) {
     if (scene.setup.length) {
       await runSetupSteps(b, scene.setup);
       await waitPlayIdle(b, 15000);
+    }
+    if (scene.events.some((ev) => ev.do === 'laptop' && ev.send)) {
+      await b.evaluate(`(() => { document.querySelector('#skip-dialog-btn')?.click(); return true; })()`);
+      await sleep(250);
+      await waitPlayIdle(b, 10000);
+      await b.evaluate(`window.__term && window.__term.reset ? window.__term.reset() : true`);
+      await sleep(100);
     }
   } else if (scene.mode === 'comix') {
     await b.waitFor('Boolean(window.__cinematic && window.__cinematic.state === "playing" && window.__cinematic.frozen)', 25000, 'window.__cinematic ready');
@@ -257,6 +265,9 @@ async function bootSceneOnPage(b, base, scene, spec, includeOverlay = true) {
     const cleanSpec = { ...spec, specDir: undefined, audio: undefined };
     await b.evaluate(`window.__SOCIAL_SPEC = ${JSON.stringify(cleanSpec)}; true`);
     await b.evaluate(SOCIAL_OVERLAY_JS);
+    if (scene.matrix?.length) {
+      await b.evaluate('document.fonts.load(\'700 78px "Chakra Petch"\').then(() => true)', 8000).catch(() => {});
+    }
     if (scene.shots?.length) {
       const urls = scene.shots.map((sh) => `/__social_assets/${encodeURIComponent(sh.name)}`);
       await b.evaluate(`Promise.all(${JSON.stringify(urls)}.map((u) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = () => r(true); im.src = u; })))`, 10000).catch(() => {});
@@ -327,11 +338,24 @@ async function applyScheduledAction(b, act) {
     await b.evaluate(`(() => {
       const send = ${JSON.stringify(ev.send ?? null)};
       const task = ${JSON.stringify(ev.task ?? null)};
+      const js = ${JSON.stringify(ev.js ?? null)};
+      const speed = ${JSON.stringify(typeof ev.speed === 'number' ? ev.speed : null)};
       const overlay = window.__laptopOverlay;
       if (overlay) {
+        if (!document.getElementById('social-laptop-chrome')) {
+          const s = document.createElement('style');
+          s.id = 'social-laptop-chrome';
+          s.textContent = '.laptop-overlay-close,.dialog-box,#skip-dialog-btn{display:none!important}';
+          document.head.appendChild(s);
+        }
         if (send === 'CLOSE') { overlay.close(); return true; }
-        if (!overlay.isOpen()) overlay.open();
+        if (!overlay.isOpen()) overlay.open(typeof speed === 'number' ? speed : undefined);
+        else if (typeof speed === 'number' && overlay.setSpeed) overlay.setSpeed(speed);
+        if ((send === 'POWER' || send === 'OPEN') && overlay.state() === 'closed' && overlay.send) overlay.send(send);
+        else if (send === 'POWER' && overlay.send) overlay.send(send);
         if (task && overlay.showTask) overlay.showTask(task);
+        if (typeof js === 'string' && overlay.setCode) overlay.setCode(js);
+        if (window.__socialSyncAnims) window.__socialSyncAnims(0);
         return true;
       }
       const lt = window.__laptop;

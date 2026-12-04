@@ -11,7 +11,8 @@ function itemIsCurrent(item: HubItem, current: HubTabId): boolean {
 }
 
 function renderItem(item: HubItem, current: HubTabId): HTMLElement {
-  const cls = `comic-btn ${item.tone}${item.id === 'desktop' ? ' hub-nav-tail' : ''}`;
+  const marks = `${item.id === 'desktop' ? ' hub-nav-tail' : ''}${item.pulse ? ' hub-play hub-play-pulse' : ''}`;
+  const cls = `comic-btn ${item.tone}${marks}`;
   if (item.kind === 'steam') {
     // The waitlist dialog exists on every hub page (boot.ts); the button opens it in place.
     return el('button', { type: 'button', class: cls, 'data-open-waitlist': '1' }, item.label);
@@ -47,6 +48,15 @@ function hrefIsCurrent(href: string, current: HubTabId): boolean {
   if (href === HOME_HREF) return current === 'home' && !terminal;
   if (href === TERMINAL_HREF) return terminal;
   return tabOfPath(href) === current;
+}
+
+/** Keep the play control's label and sector in step with the save, without redrawing the header. */
+export function syncPlayLink(host: HTMLElement | null = document.getElementById('hub-header')): void {
+  const link = host?.querySelector<HTMLAnchorElement>('a.hub-play');
+  const play = hubItems().find((item) => item.id === 'play');
+  if (!link || !play) return;
+  link.textContent = play.label;
+  link.setAttribute('href', play.href);
 }
 
 /** Move the current-tab mark in the header already on the page, without drawing it again (the header never moves). */

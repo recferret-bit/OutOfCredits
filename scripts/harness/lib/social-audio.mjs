@@ -47,6 +47,9 @@ function buildCueBody(cue, resolvedVoiceId, resolvedFilterId) {
       '--text', cue.text,
       '--model-id', cue.model,
       ...(resolvedFilterId ? ['--audio-effects.filter-preset-id', resolvedFilterId] : []),
+      ...(Number.isFinite(cue.stability) ? ['--voice-settings.stability', String(cue.stability)] : []),
+      ...(Number.isFinite(cue.style) ? ['--voice-settings.style', String(cue.style)] : []),
+      ...(Number.isFinite(cue.speed) ? ['--voice-settings.speed', String(cue.speed)] : []),
     ];
     const estimate = Math.max(COST.speechMin, Math.ceil(cue.text.length * COST.speechPerChar));
     return { loop: false, seconds: cue.seconds, estimate, argv };

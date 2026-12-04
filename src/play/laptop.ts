@@ -24,6 +24,14 @@ const PLAY_LAPTOP_PROGRESS_KEY = 'out-of-credits:laptop-progress:v1';
 const BOOK_IO_MS = 160;
 const CLOSE_LID_MS = 220;
 
+/** Phase scale for the next open. Social capture sets it before the lid auto-opens. */
+let nextOpenSpeed = 1;
+
+/** Sets the phase scale used the next time the in-game laptop opens, then resets to 1. */
+export function primeLaptopOpenSpeed(speed: number): void {
+  nextOpenSpeed = Number.isFinite(speed) && speed >= 0 && speed <= 4 ? speed : 1;
+}
+
 /** Clears persisted in-game laptop quest progress on a fresh campaign ("Play Again"). */
 export function clearPlayLaptopProgress(): void {
   try {
@@ -240,9 +248,11 @@ export function openLaptop(play: Play, onClose: () => void): void {
   document.body.appendChild(root);
   const bus = play.session.bus;
   const resumeDesktop = play.laptopBooted;
+  const speed = nextOpenSpeed;
+  nextOpenSpeed = 1;
   const lt = mountLaptop(panel, {
     start: resumeDesktop ? 'desktop' : 'closed',
-    speed: 1,
+    speed,
     muted: snap.muted,
     storageKey,
     hear: bus ? laptopHear(bus) : undefined,
@@ -281,11 +291,25 @@ export function openLaptop(play: Play, onClose: () => void): void {
       lt.ctx.startTask(id);
       lt.view.frame(false);
     },
+    setCode(js: string) {
+      const bench = lt.desktop.view('jspad') as { setFiles?(files: { html: string; css: string; js: string }): void } | undefined;
+      bench?.setFiles?.({ html: '', css: '', js });
+    },
     async runTask(id: string): Promise<boolean> {
       const task = taskById(id);
       if (!task) return false;
       const results = await lt.runTask(id, task.solution);
       return results.length > 0 && results.every((r) => r.ok);
+    },
+    send(event: 'OPEN' | 'POWER' | 'CLOSE') {
+      if (event === 'CLOSE') {
+        close();
+        return true;
+      }
+      return lt.machine.send(event);
+    },
+    setSpeed(next: number) {
+      lt.setSpeed(next);
     },
   };
   let downInside = false;

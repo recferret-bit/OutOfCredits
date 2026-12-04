@@ -53,7 +53,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration over the lightning",
-      "text": "Midnight lightning drags you down."
+      "text": "Midnight lightning drags you down.",
+      "stability": 0.28,
+      "style": 0.62
     },
     {
       "id": "vo_blitz_wake",
@@ -64,7 +66,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration as the machine wakes",
-      "text": "The agents are self-aware."
+      "text": "The agents are self-aware.",
+      "stability": 0.22,
+      "style": 0.72
     },
     {
       "id": "vo_blitz_pull",
@@ -75,7 +79,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration as the vortex swallows him",
-      "text": "And it swallows you."
+      "text": "And it swallows you!",
+      "stability": 0.12,
+      "style": 0.85
     },
     {
       "id": "vo_blitz_wires",
@@ -86,7 +92,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration on the spawn",
-      "text": "You wake alone in the wires."
+      "text": "You wake alone in the wires.",
+      "stability": 0.38,
+      "style": 0.35
     },
     {
       "id": "vo_blitz_term",
@@ -97,7 +105,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration when the terminal is taken",
-      "text": "A terminal is all you have left."
+      "text": "A terminal is all you have left.",
+      "stability": 0.32,
+      "style": 0.5
     },
     {
       "id": "vo_blitz_world",
@@ -108,7 +118,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration over the fight",
-      "text": "Self-aware, and they want the world."
+      "text": "Self-aware, and they want the world!",
+      "stability": 0.12,
+      "style": 0.88
     },
     {
       "id": "vo_blitz_hands",
@@ -119,7 +131,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration over the old coder",
-      "text": "Bare hands, then the open weights."
+      "text": "Bare hands, then the open weights.",
+      "stability": 0.34,
+      "style": 0.55
     },
     {
       "id": "vo_blitz_manual",
@@ -130,7 +144,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration while the paper manual is open",
-      "text": "A paper manual. Read every page."
+      "text": "A paper manual. Read every page.",
+      "stability": 0.26,
+      "style": 0.65
     },
     {
       "id": "vo_blitz_config",
@@ -141,7 +157,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration over the config riddle",
-      "text": "One wrong line, and it sees you."
+      "text": "One wrong line, and it sees you.",
+      "stability": 0.18,
+      "style": 0.78
     },
     {
       "id": "vo_blitz_hurt",
@@ -152,7 +170,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration over the critical-HP battle",
-      "text": "You miss. It nearly ends you."
+      "text": "You miss. It nearly ends you!",
+      "stability": 0.1,
+      "style": 0.82
     },
     {
       "id": "vo_blitz_strike",
@@ -163,7 +183,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration as the vibecoder strikes",
-      "text": "So you strike at it."
+      "text": "So you strike at it!",
+      "stability": 0.08,
+      "style": 0.9
     },
     {
       "id": "vo_blitz_bite",
@@ -174,7 +196,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration as the gargoyle bites",
-      "text": "The creature bites back."
+      "text": "The creature bites back!",
+      "stability": 0.1,
+      "style": 0.86
     },
     {
       "id": "vo_blitz_harder",
@@ -185,7 +209,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration as the virus strikes",
-      "text": "And it hits harder."
+      "text": "And it hits harder!",
+      "stability": 0.06,
+      "style": 0.92
     },
     {
       "id": "vo_blitz_core",
@@ -196,7 +222,9 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration over the boss",
-      "text": "Then the core, PID one, still alive."
+      "text": "Then the core, PID one, still alive.",
+      "stability": 0.16,
+      "style": 0.84
     },
     {
       "id": "vo_blitz_code",
@@ -207,18 +235,22 @@
       "model": "eleven_v4",
       "filter": null,
       "description": "Old horror narration while the in-game laptop shows the code",
-      "text": "Set the open weights, write the code, and fight back."
+      "text": "Set the open weights. Write the code. Fight back!",
+      "stability": 0.2,
+      "style": 0.8
     },
     {
       "id": "vo_blitz_out",
       "kind": "voice",
       "platform": "youtube",
-      "seconds": 2.0,
+      "seconds": 2.2,
       "voice": "Bill",
       "model": "eleven_v4",
       "filter": null,
-      "description": "Old horror narration over the dawn outro",
-      "text": "You crawl your way back out."
+      "description": "Dictator edict as the first matrix line locks: No LLM",
+      "text": "No. L. L. M.",
+      "stability": 0.18,
+      "style": 0.82
     },
     {
       "id": "vo_blitz_remains",
@@ -228,29 +260,33 @@
       "voice": "Bill",
       "model": "eleven_v4",
       "filter": null,
-      "description": "Old horror narration as the machine remains",
-      "text": "It is still awake."
+      "description": "Dictator edict as the second matrix line locks: bare hands coding",
+      "text": "Bare hands coding.",
+      "stability": 0.16,
+      "style": 0.8
     },
     {
       "id": "vo_blitz_end",
       "kind": "voice",
       "platform": "youtube",
-      "seconds": 2.0,
+      "seconds": 2.2,
       "voice": "Bill",
       "model": "eleven_v4",
       "filter": null,
-      "description": "Old horror sign-off over the end card",
-      "text": "Rank S. To be continued."
+      "description": "Dictator edict as the third matrix line locks: read the manual",
+      "text": "Read the manual.",
+      "stability": 0.2,
+      "style": 0.78
     },
     {
-      "id": "music_blitz_horror",
+      "id": "music_blitz_8bit",
       "kind": "music",
       "platform": "youtube",
       "seconds": 64,
       "loop": false,
       "model": "music_v2_5",
-      "description": "48s through-composed techno horror bed for the blitz trailer",
-      "prompt": "Through-composed instrumental techno horror, one continuous minute, not a loop and not the same four bars repeated. D minor, 128 BPM. Ensemble: dry analog kick, metallic industrial hat, sub bass pulse, dissonant FM stab, distant servo whir, low synth drone. First 8 seconds: a slow heartbeat kick and a scraping metal riser. Seconds 8 to 22: a walking minor bass enters and the hat ticks in uneven groups. Seconds 22 to 36: the kick opens and a narrow dissonant stab answers every other bar, tension climbs with no cheerful hook. Seconds 36 to 50: drums thin to a single pulse plus one cold high tone over the bass. Keep that low drone sounding until the end. Do not fade to silence before 55 seconds. No vocals, no choir, no speech, no whistle, no quoted melody. Dry close studio, short room, midrange left clear for a spoken voice."
+      "description": "Fast 8-bit electric horror action bed for the 48s trailer",
+      "prompt": "Fast 8-bit electric horror action, instrumental, one continuous minute, not a slow drone and not a calm loop. A minor, 176 BPM. Square-wave lead, pulse bass, noise snare, and a sharp arpeggio. Kick and snare drive from the first second and stay fast the whole way. The lead is urgent and dissonant and changes phrase so one riff does not repeat for the whole piece. No half-time drop, no ambient pad, no fade to silence before 55 seconds. Last stretch stays a running bass and snare, just a little thinner. No vocals, no choir, no speech. Dry chip mix, short room, a pocket in the middle for a spoken voice."
     },
     {
       "id": "vo_clod_social_taunt",

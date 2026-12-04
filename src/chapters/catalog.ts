@@ -214,6 +214,28 @@ export function pickOpenedLevel<T extends { id: string }>(
   return opened[opened.length - 1];
 }
 
+export interface DemoPlayLink {
+  label: 'Play Demo' | 'Continue';
+  href: string;
+}
+
+/**
+ * The header play control. A save with no cleared sector is Play Demo at the chapter start.
+ * A save that has cleared one is Continue, on the furthest sector that save has opened.
+ */
+export function demoPlayLink(
+  manifest: { id: string; levels: readonly { id: string }[] } | undefined,
+  progress: ChapterProgressStore,
+  fallbackHref: string,
+): DemoPlayLink {
+  if (!manifest) return { label: 'Play Demo', href: fallbackHref };
+  const level = hasChapterProgress(progress, manifest.id)
+    ? pickOpenedLevel(manifest.levels, progress[manifest.id], null)
+    : undefined;
+  if (!level) return { label: 'Play Demo', href: buildPlayUrl(manifest.id) };
+  return { label: 'Continue', href: buildPlayUrl(manifest.id, level.id) };
+}
+
 export function readChapterProgress(): ChapterProgressStore {
   if (typeof localStorage === 'undefined') return memoryProgress;
   try {

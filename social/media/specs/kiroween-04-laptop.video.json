@@ -23,14 +23,16 @@
       ]
     },
     {
-      "id": "lap-02-clamshell-lifecycle",
+      "id": "lap-02-open-over-gameplay",
       "dur": 10.2,
-      "mode": "laptop",
+      "mode": "play",
+      "level": 6,
+      "skin": "iterm2",
       "transition": "cut",
       "settleMs": 300,
-      "laptop": { "state": "closed", "speed": 0.75, "ui": false },
+      "setup": [{ "ticks": 22 }, "hold terminal", "mv laptop ~"],
       "events": [
-        { "t": 0.25, "do": "laptop", "send": "OPEN" },
+        { "t": 0.25, "do": "laptop", "send": "OPEN", "speed": 0.75 },
         { "t": 1.65, "do": "laptop", "send": "POWER" },
         { "t": 6.85, "do": "laptop", "task": "js-add" },
         { "t": 8.55, "do": "laptop", "task": "web-style" }

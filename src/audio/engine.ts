@@ -16,6 +16,7 @@ import {
 import { startLoopAccents, type AccentHandle } from './loop-accents.js';
 import { LOOP_TAKES, pickTake } from './loop-takes.js';
 import { SOUND_SOURCES, TYPING_MIN_INTERVAL_MS, TYPING_SOUND_SOURCES } from './limits.js';
+import { attachTabFocus } from './tab-focus.js';
 import { pickCappedSlot } from './voices.js';
 
 export interface AudioGraph {
@@ -208,8 +209,26 @@ interface Slots {
   play(id: SfxId): void;
   loop(id: SfxId, on: boolean): void;
   hold(paused: boolean): void;
+  cutOneShots(): void;
   stopAll(): void;
 }
+
+function releaseVoices(
+  ctx: AudioContext,
+  voices: (VoiceSlot | null)[],
+  speechSlots: boolean[],
+  typingSlots: boolean[],
+  order: number[],
+): void {
+  for (let i = 0; i < voices.length; i += 1) {
+    stopVoice(ctx, voices[i]);
+    voices[i] = null;
+    order[i] = -1;
+    typingSlots[i] = false;
+    speechSlots[i] = false;
+  }
+}
+
 
 function fadeActiveSpeech(
   ctx: AudioContext,
@@ -232,6 +251,7 @@ function makeSlots(
   typingMinIntervalSec: number,
   load: Loader,
   alive: () => boolean,
+  shotsOk: () => boolean,
 ): Slots {
   let seq = 0;
   let held = false;
@@ -286,7 +306,7 @@ function makeSlots(
       }
       const { cue, rate, gain } = nextPlayStyle(id, variantSteps);
       void load('sfx', cue).then((buffer) => {
-        if (!buffer || !alive() || ctx.state === 'closed') return;
+        if (!buffer || !alive() || ctx.state === 'closed' || !shotsOk()) return;
         const isTyping = TYPING_SFX.has(cue);
         const isSpeech = SPEECH_SFX.has(cue);
         if (isSpeech) fadeActiveSpeech(ctx, voices, speechSlots);
@@ -336,6 +356,10 @@ function makeSlots(
       }
       for (const id of loopOn) startLoop(id);
     },
+    cutOneShots() {
+      lastTypingAt = -Infinity;
+      releaseVoices(ctx, voices, speechSlots, typingSlots, order);
+    },
     stopAll() {
       lastTypingAt = -Infinity;
       variantSteps.clear();
@@ -343,13 +367,7 @@ function makeSlots(
       loopPos.clear();
       for (const entry of loops.values()) stopLoopEntry(entry);
       loops.clear();
-      for (let i = 0; i < voices.length; i += 1) {
-        stopVoice(ctx, voices[i]);
-        voices[i] = null;
-        order[i] = -1;
-        typingSlots[i] = false;
-        speechSlots[i] = false;
-      }
+      releaseVoices(ctx, voices, speechSlots, typingSlots, order);
     },
   };
 }
@@ -473,22 +491,27 @@ export function createGraph(
   const ctx = context();
   if (!ctx) return SILENT;
   const master = ctx.createGain();
-  master.connect(ctx.destination);
+  const focusGain = ctx.createGain();
+  focusGain.gain.value = 1;
+  master.connect(focusGain).connect(ctx.destination);
   let muted = false;
   let volume = 1;
   let closed = false;
   let held = false;
+  let shotsOk = (): boolean => true;
   const alive = (): boolean => !closed;
   const load = makeLoader(ctx);
   const poolSize = Math.max(1, Math.floor(sources));
   const typingCap = Math.min(poolSize, Math.max(1, Math.floor(typingSources)));
   const typingMinIntervalSec = Math.max(0, typingMinIntervalMs) / 1000;
-  const slots = makeSlots(ctx, master, poolSize, typingCap, typingMinIntervalSec, load, alive);
+  const slots = makeSlots(ctx, master, poolSize, typingCap, typingMinIntervalSec, load, alive, () => shotsOk());
   const bed = makeBed(ctx, master, load, alive);
   const apply = (): void => {
     master.gain.value = muted ? 0 : volume;
   };
   let unlocked = typeof window === 'undefined';
+  let allowRun = (): boolean => true;
+  let releaseFocus = (): void => {};
   let prewarmed = false;
   const prewarm = (): void => {
     if (prewarmed || closed || ctx.state !== 'running') return;
@@ -503,6 +526,7 @@ export function createGraph(
     }
   };
   const resume = (): void => {
+    if (!allowRun()) return;
     if (ctx.state === 'running') {
       unbindUnlock();
       prewarm();
@@ -525,6 +549,16 @@ export function createGraph(
       window.addEventListener(ev, onUnlock, { capture: true, passive: true });
     }
   }
+  const tab = attachTabFocus({
+    ctx,
+    focus: focusGain,
+    cutOneShots: () => slots.cutOneShots(),
+    resume,
+    unlocked: () => unlocked,
+  });
+  shotsOk = () => tab.allowsOneShots();
+  allowRun = () => tab.allowsRunning();
+  releaseFocus = () => tab.dispose();
   const syncGain = (nextMuted: boolean, nextVol: number): void => {
     muted = nextMuted;
     volume = Number.isFinite(nextVol) ? Math.min(1, Math.max(0, nextVol)) : 1;
@@ -535,6 +569,7 @@ export function createGraph(
     setMuted: (next) => syncGain(next, volume),
     setVolume: (next) => syncGain(muted, next),
     play(id) {
+      if (!shotsOk()) return;
       resume();
       slots.play(id);
     },
@@ -555,6 +590,7 @@ export function createGraph(
     },
     dispose() {
       closed = true;
+      releaseFocus();
       unbindUnlock();
       slots.stopAll();
       bed.stopAll();

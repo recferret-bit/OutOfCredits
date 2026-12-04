@@ -233,6 +233,10 @@ export const SOCIAL_OVERLAY_JS = `(() => {
         letter-spacing: 0.09em; text-transform: uppercase;
       }
       #ooc-card-foot { margin-top: 13px; font-size: 11px; font-weight: 700; color: #342b45; text-transform: uppercase; }
+      @font-face { font-family: 'Chakra Petch'; font-weight: 700; font-display: block; src: url('/fonts/chakra-petch-700-latin.woff2') format('woff2'); }
+      #ooc-matrix { position: absolute; inset: 0; z-index: 4; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 36px; background: #07080c; }
+      .ooc-mx { display: flex; justify-content: center; align-items: center; height: 96px; font-family: 'Chakra Petch', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 78px; color: #3ddc84; text-shadow: 4px 0 #0c3d24; }
+      .ooc-mx i { display: inline-block; width: 0.64em; text-align: center; font-style: normal; }
       #ooc-flash { position: absolute; inset: 0; opacity: 0; background: #f4f1ea; }
       #ooc-whip { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, transparent, #ff6a13, #ffd166, #39d0ff, transparent); }
       #ooc-glitch { position: absolute; inset: 0; display: none; }
@@ -319,6 +323,13 @@ export const SOCIAL_OVERLAY_JS = `(() => {
   const cardBox = el('div', { id: 'ooc-card-box', className: 'ooc-box' }, [cardEye, cardT1, cardT2, cardSub, cardSteps, cardCta, cardFoot]);
   const cardEl = el('div', { id: 'ooc-card' }, [cardBox]);
 
+  const GLYPHS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*@+=<>/?';
+  const matrixEl = el('div', { id: 'ooc-matrix' });
+  const matrixRows = [0, 1, 2, 3].map(() => {
+    const row = el('div', { className: 'ooc-mx' });
+    matrixEl.appendChild(row);
+    return row;
+  });
   const glitchEl = el('div', { id: 'ooc-glitch' });
   const gbars = Array.from({ length: 6 }, (_, i) => {
     const b = el('div', { className: 'ooc-gbar', style: \`background:\${i % 2 ? 'rgba(255,106,19,0.58)' : 'rgba(57,208,255,0.5)'}\` });
@@ -328,7 +339,7 @@ export const SOCIAL_OVERLAY_JS = `(() => {
   const whipEl = el('div', { id: 'ooc-whip' });
   const flashEl = el('div', { id: 'ooc-flash' });
 
-  const safeEl = el('div', { id: 'ooc-safe' }, [topBar, pillsEl, burstEl, dialogEl, bumperEl, shotEl, capEl, cardEl]);
+  const safeEl = el('div', { id: 'ooc-safe' }, [matrixEl, topBar, pillsEl, burstEl, dialogEl, bumperEl, shotEl, capEl, cardEl]);
   const rootEl = el('div', {
     id: 'ooc-fx',
     className: \`look-\${SPEC.look}\${isPortrait ? ' is-portrait' : ''}\${isSquare ? ' is-square' : ''}\${hasPlayHud ? ' has-play-hud' : ''}\`,
@@ -377,12 +388,43 @@ export const SOCIAL_OVERLAY_JS = `(() => {
     }
   }
 
+  const paintMatrix = (s, localT, videoT) => {
+    const rows = s.matrix || [];
+    matrixEl.style.display = rows.length ? 'flex' : 'none';
+    const tick = Math.floor(videoT * 16);
+    for (let r = 0; r < matrixRows.length; r++) {
+      const row = matrixRows[r];
+      const specRow = rows[r];
+      if (!specRow) { row.style.display = 'none'; continue; }
+      const upper = specRow.text.toUpperCase();
+      const len = upper.length;
+      row.style.display = 'flex';
+      if (row.childElementCount !== len) row.replaceChildren(...Array.from(upper, () => el('i', { text: ' ' })));
+      const begun = localT >= specRow.at;
+      row.style.opacity = begun ? Math.min(1, (localT - specRow.at) / 0.12).toFixed(3) : '0';
+      const p = begun ? Math.min(1, (localT - specRow.at) / specRow.decode) : 0;
+      for (let i = 0; i < len; i++) {
+        const ch = upper[i];
+        let g = ' ';
+        if (begun && ch !== ' ') {
+          const start = (i / len) * 0.35;
+          const lock = 0.25 + (i / len) * 0.75;
+          if (p >= 1 || p >= lock) g = ch;
+          else if (p >= start) g = GLYPHS[Math.floor(hash(i * 19.3 + tick * 7.1 + r) * GLYPHS.length)] || '0';
+        }
+        const cell = row.children[i];
+        if (cell.textContent !== g) cell.textContent = g;
+      }
+    }
+  };
+
   window.__socialOverlayFrame = (sceneIdx, videoT) => {
     const s = SPEC.scenes[sceneIdx];
     if (!s) return true;
     const localT = Math.max(0, videoT - s.t0);
     if (SPEC.ticker) tickerNode.style.transform = \`translateX(\${(-(videoT * 48) % 680).toFixed(1)}px)\`;
     applyTransition(s, sceneIdx, localT);
+    paintMatrix(s, localT, videoT);
 
     // Bumper
     let bumperOp = 0;

@@ -1,6 +1,7 @@
 import { ACHIEVEMENT_SPECS } from '../chapters/achievements.js';
 import { exportPortableSaveFile, importPortableSaveBundle } from '../chapters/portable-save.js';
 import type { AppBus } from '../contracts/app-bus.js';
+import { syncPlayLink } from './nav.js';
 
 export function wirePortableSaves(refreshAll: () => void, bus: AppBus | null = null): void {
   const exportBtn = document.getElementById('export-save-btn') as HTMLButtonElement | null;
@@ -38,7 +39,10 @@ export function wirePortableSaves(refreshAll: () => void, bus: AppBus | null = n
       const res = importPortableSaveBundle(text);
       bus?.emit({ kind: 'command', result: res.ok ? 'ok' : 'fail' });
       showFeedback(res.message, !res.ok);
-      if (res.ok) refreshAll();
+      if (res.ok) {
+        syncPlayLink();
+        refreshAll();
+      }
     };
   }
 }

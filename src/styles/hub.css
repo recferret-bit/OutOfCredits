@@ -154,6 +154,24 @@ a { color: inherit; }
 }
 .comic-btn.primary { background: var(--orange); color: var(--ink); }
 .comic-btn.primary:hover { background: var(--orange-hi); color: var(--ink); }
+
+@keyframes hub-play-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.hub-nav .comic-btn.hub-play-pulse {
+  animation: hub-play-pulse 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.hub-nav .comic-btn.hub-play-pulse:active {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-nav .comic-btn.hub-play-pulse { animation: none; }
+}
 .comic-btn.teal { background: var(--teal); color: var(--ink); }
 .comic-btn.paper { background: var(--card); color: var(--ink); }
 .comic-btn.steam-cta { background: #1b2838; color: var(--yellow); border-color: var(--yellow); box-shadow: 4px 4px 0 #000; }

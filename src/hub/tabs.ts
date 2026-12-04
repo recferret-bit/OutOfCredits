@@ -1,4 +1,4 @@
-import { CHAPTER_MANIFESTS } from '../chapters/catalog.js';
+import { CHAPTER_MANIFESTS, demoPlayLink, readChapterProgress, type ChapterProgressStore } from '../chapters/catalog.js';
 import { isTauriDesktop } from '../chapters/steam-bridge.js';
 
 /**
@@ -20,6 +20,8 @@ export interface HubItem {
   place: 'main' | 'corner';
   /** Set for tab items: the page they open. */
   tab?: HubTabId;
+  /** The play control pulses so it stays the landing call to action. */
+  pulse?: boolean;
 }
 
 export interface HubTarget {
@@ -99,15 +101,10 @@ export function terminalClickSearch(linkSearch: string, currentSearch: string): 
   return `?${next.toString()}`;
 }
 
-/** The game entry: the first chapter of the catalog (no chapter id is written in code). */
-function playHref(): string {
-  const first = CHAPTER_MANIFESTS[0];
-  return first ? `/play/${encodeURIComponent(first.id)}` : TAB_PATHS.chapters;
-}
-
-export function hubItems(tauri = isTauriDesktop()): HubItem[] {
+export function hubItems(tauri = isTauriDesktop(), progress: ChapterProgressStore = readChapterProgress()): HubItem[] {
+  const play = demoPlayLink(CHAPTER_MANIFESTS[0], progress, TAB_PATHS.chapters);
   return [
-    { id: 'play', label: 'Play Free Demo', href: playHref(), kind: 'link', tone: 'primary', place: 'main' },
+    { id: 'play', label: play.label, href: play.href, kind: 'link', tone: 'primary', place: 'main', pulse: true },
     { id: 'chapters', label: 'Current Chapter', href: TAB_PATHS.chapters, kind: 'tab', tone: 'paper', tab: 'chapters', place: 'main' },
     { id: 'workshop', label: 'Workshop', href: TAB_PATHS.workshop, kind: 'tab', tone: 'paper', tab: 'workshop', place: 'main' },
     { id: 'comix', label: 'Comix', href: TAB_PATHS.comix, kind: 'tab', tone: 'paper', tab: 'comix', place: 'main' },

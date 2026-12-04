@@ -11,6 +11,7 @@ import { runOverlay, statsFrom } from './outro.js';
 import { exposeStageEditorHooks } from './stage-editor.js';
 import type { Session } from '../game/session.js';
 import type { GameSnapshot, TickResult } from '../game/types.js';
+import { primeLaptopOpenSpeed } from './laptop.js';
 import { FLOOR_NAMES, type Play } from './state.js';
 
 type GiveItem = 'energy' | 'ram' | 'ssd';
@@ -81,14 +82,21 @@ function exposePlayHooks(play: Play): void {
   (window as unknown as { __laptopOverlay?: unknown }).__laptopOverlay = {
     isOpen: () => Boolean(play.laptopOverlay),
     state: () => play.laptopOverlay?.state() ?? null,
-    open: () => play.events.emit({ kind: 'modal', modal: 'laptop', action: 'open' }),
+    open: (speed?: number) => {
+      if (typeof speed === 'number') primeLaptopOpenSpeed(speed);
+      play.events.emit({ kind: 'modal', modal: 'laptop', action: 'open' });
+    },
     close: () => play.events.emit({ kind: 'modal', modal: 'laptop', action: 'close' }),
+    send: (event: 'OPEN' | 'POWER' | 'CLOSE') => play.laptopOverlay?.send?.(event) ?? false,
+    setSpeed: (speed: number) => play.laptopOverlay?.setSpeed?.(speed),
     showTask: (id: string) => play.laptopOverlay?.showTask?.(id),
+    setCode: (js: string) => play.laptopOverlay?.setCode?.(js),
     runTask: (id: string) => play.laptopOverlay?.runTask?.(id) ?? Promise.resolve(false),
   };
   (window as unknown as { __term?: unknown }).__term = {
     submit: (line: string) => play.shell.submit(line),
     input: (data: string) => play.shell.term.input(data, true),
+    reset: () => play.shell.reset(),
     busy: () => play.shell.busy(),
     print: (text: string) => play.shell.printAbove(text),
     emit: (ev: KernelEvent) => emitKernelEvent(play, ev),

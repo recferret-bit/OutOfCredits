@@ -91,7 +91,14 @@ await withProcgen(async (tabs) => {
     assert.equal(items.find((i) => i.kind === 'steam').href, '/?wishlist=1');
     assert.equal(items.find((i) => i.id === 'chapters').href, '/chapters.html');
     assert.equal(items.find((i) => i.id === 'workshop').href, '/workshop.html');
-    assert.match(items.find((i) => i.id === 'play').href, /^\/play\/[^/]+$/);
+    const play = items.find((i) => i.id === 'play');
+    assert.equal(play.label, 'Play Demo');
+    assert.equal(play.pulse, true);
+    assert.match(play.href, /^\/play\/[^/]+$/);
+    const chapterId = decodeURIComponent(play.href.split('/')[2]);
+    const continued = tabs.hubItems(false, { [chapterId]: { reached: { cleared: true } } }).find((i) => i.id === 'play');
+    assert.equal(continued.label, 'Continue');
+    assert.match(continued.href, new RegExp(`^${play.href}/[^/]+$`));
   });
 
   await test('resolveHubTarget keeps deep links and redirects legacy /chapters.html params', () => {
@@ -154,6 +161,19 @@ await withProcgen(async (tabs) => {
 await withProcgen(async (catalog) => {
   const levels = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
   const cleared = (id) => ({ [id]: { cleared: true } });
+
+  await test('the play control is Play Demo until a sector is cleared, then Continue on the frontier', () => {
+    const levels = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    const manifest = { id: 'ch', levels };
+    const cleared = (id) => ({ [id]: { cleared: true } });
+    assert.deepEqual(catalog.demoPlayLink(undefined, {}, '/chapters.html'), { label: 'Play Demo', href: '/chapters.html' });
+    assert.deepEqual(catalog.demoPlayLink(manifest, {}, '/chapters.html'), { label: 'Play Demo', href: '/play/ch' });
+    assert.deepEqual(catalog.demoPlayLink(manifest, { ch: cleared('a') }, '/chapters.html'), { label: 'Continue', href: '/play/ch/b' });
+    assert.deepEqual(
+      catalog.demoPlayLink(manifest, { ch: { ...cleared('a'), ...cleared('b'), ...cleared('c') } }, '/chapters.html'),
+      { label: 'Continue', href: '/play/ch/c' },
+    );
+  });
 
   await test('a fresh local save opens only the first sector of the current chapter', () => {
     assert.equal(catalog.openedSectorCount(levels, undefined), 1);

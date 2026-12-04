@@ -21,6 +21,14 @@ import { checkSocialSpecs, readInfographicsSpec, readScreenshotsSpec, readVideoS
 const kb = (b) => `${(b / 1024).toFixed(0)} kB`;
 const mb = (b) => `${(b / 1048576).toFixed(2)} MB`;
 
+/** Narration is never dropped when gameplay clicks fill the mix layer cap. */
+function mixWithVoice(declared, auto, maxDuration) {
+  const all = [...declared, ...auto];
+  const voice = all.filter((c) => String(c.cue).startsWith('vo_'));
+  const rest = compactTimedCues(all.filter((c) => !String(c.cue).startsWith('vo_')), { maxDuration, maxLayers: 36 });
+  return compactTimedCues([...voice, ...rest], { maxDuration, maxLayers: voice.length + rest.length });
+}
+
 function argVal(args, flag) {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : null;
@@ -123,7 +131,7 @@ async function runVideoCmd(args, { root = projectRoot, env = process.env, log = 
     const clipDur = cap.frames / spec.fps;
     const sliceOffset = only ? Math.max(0, only[0]) : 0;
     const combinedCues = spec.audio.autoGameSfx
-      ? compactTimedCues([...(spec.audio.resolvedCues ?? []), ...cap.autoSfxCues], { maxDuration: spec.total }).map((c) => ({
+      ? mixWithVoice(spec.audio.resolvedCues ?? [], cap.autoSfxCues, spec.total).map((c) => ({
         ...c,
         abs: c.abs ?? path.join(root, 'public/sfx', `${c.cue}.mp3`),
       }))

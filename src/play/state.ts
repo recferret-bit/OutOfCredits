@@ -131,7 +131,15 @@ export class Play {
   unmountAudio?: () => void;
   manualBook: ManualBook | null = null;
   /** The in-game laptop overlay while it is open (`src/play/laptop.ts`), else null. It never holds the turn timer. */
-  laptopOverlay: { close(immediate?: boolean): void; state(): string; showTask?(id: string): void; runTask?(id: string): Promise<boolean> } | null = null;
+  laptopOverlay: {
+    close(immediate?: boolean): void;
+    state(): string;
+    showTask?(id: string): void;
+    setCode?(js: string): void;
+    runTask?(id: string): Promise<boolean>;
+    send?(event: 'OPEN' | 'POWER' | 'CLOSE'): boolean;
+    setSpeed?(speed: number): void;
+  } | null = null;
   /** True once the in-game laptop has booted to `'desktop'` in the current level; cleared on power-off or level change/restart. */
   laptopBooted = false;
   /** Every event the session produced, newest last (capped). The chapter editor reads it through `__game.events()`. */

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// App bus, SFX and music (.kiro/specs/app-events-audio/).
+// App bus, SFX and music (.kiro/specs/app-events-audio/, .kiro/specs/single-tab-audio/).
 // Every manifest cue is named by the player, the pool of 10 reuses the oldest voice,
 // and music priority matches the design.
 import assert from 'node:assert/strict';
@@ -462,6 +462,7 @@ await withProcgen(async (_procgen, vite) => {
       lifecycle: { phase: () => 'play' },
       holdMusic: false,
       terminalLab: false,
+      laptopOverlay: null,
       menu: { isOpen: () => false },
       manualBook: { isOpen: () => false },
     };
@@ -592,24 +593,35 @@ await withProcgen(async (_procgen, vite) => {
     assert.equal(holdsOff.length, 1);
   });
 
-  const withFakeWindow = async (fn, search = '') => {
-    let stopped = 0, resumes = 0, now = 0;
-    const activeSources = [], stoppedNodes = [], starts = [], gains = [], listeners = new Map(), storage = new Map();
+  const withFakeWindow = async (fn, search = '', opts = {}) => {
+    let stopped = 0, resumes = 0, suspends = 0, now = 0;
+    let hidden = Boolean(opts.hidden);
+    let focused = opts.focused !== false;
+    const activeSources = [], stoppedNodes = [], starts = [], gains = [], listeners = new Map(), docListeners = new Map(), storage = new Map();
     const abUrls = new WeakMap();
     class FakeAudioContext {
-      constructor() { this.state = 'suspended'; this.destination = {}; }
+      constructor() { this.state = 'suspended'; this.destination = {}; this.sampleRate = 44100; }
       get currentTime() { return now; }
       createGain() {
-        const g = { gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} }, connect() { return this; } };
+        const g = {
+          gain: {
+            value: 1, sets: [], ramps: [],
+            setValueAtTime(v) { this.sets.push(v); this.value = v; },
+            linearRampToValueAtTime(v) { this.ramps.push(v); this.value = v; },
+            cancelScheduledValues() {},
+          },
+          connect() { return this; },
+        };
         gains.push(g);
         return g;
       }
+      createBuffer() { return { duration: 0.15, url: '', timer: true }; }
       createBufferSource() {
         const node = {
           buffer: null, loop: false, playbackRate: { value: 1 }, onended: null, connect() { return { connect() {} }; },
           start(_w = 0, offset = 0, duration) {
             activeSources.push(node);
-            starts.push({ url: node.buffer?.url ?? '', loop: node.loop, offset, duration, rate: node.playbackRate.value });
+            starts.push({ url: node.buffer?.url ?? '', loop: node.loop, offset, duration, rate: node.playbackRate.value, timer: Boolean(node.buffer?.timer) });
           },
           stop() { stopped += 1; stoppedNodes.push(node); },
         };
@@ -617,7 +629,7 @@ await withProcgen(async (_procgen, vite) => {
       }
       async decodeAudioData(raw) { return { duration: 10, url: abUrls.get(raw) ?? '' }; }
       async resume() { resumes += 1; this.state = 'running'; }
-      async suspend() { this.state = 'suspended'; }
+      async suspend() { suspends += 1; this.state = 'suspended'; }
       async close() { this.state = 'closed'; }
     }
     const [prevWin, prevFetch, prevDoc, prevLS] = [globalThis.window, globalThis.fetch, globalThis.document, globalThis.localStorage];
@@ -627,7 +639,14 @@ await withProcgen(async (_procgen, vite) => {
       removeItem: (k) => { storage.delete(k); },
     };
     globalThis.localStorage = ls;
-    globalThis.document = { addEventListener() {}, removeEventListener() {} };
+    globalThis.document = opts.focus
+      ? {
+        get hidden() { return hidden; },
+        hasFocus: () => focused,
+        addEventListener(type, fn2) { docListeners.set(type, fn2); },
+        removeEventListener(type, fn2) { if (docListeners.get(type) === fn2) docListeners.delete(type); },
+      }
+      : { addEventListener() {}, removeEventListener() {} };
     globalThis.window = {
       AudioContext: FakeAudioContext, location: { search }, localStorage: ls,
       addEventListener(type, fn2) { listeners.set(type, fn2); },
@@ -643,9 +662,12 @@ await withProcgen(async (_procgen, vite) => {
     });
     try {
       await fn({
-        state: () => ({ stopped, stoppedNodes, resumes, activeSources, starts, gains, listeners }),
+        state: () => ({ stopped, stoppedNodes, resumes, suspends, activeSources, starts, gains, listeners }),
         advance: (sec) => { now += sec; },
         setSearch: (s) => { globalThis.window.location.search = s; },
+        blur: () => { focused = false; listeners.get('blur')?.(); },
+        focus: () => { focused = true; hidden = false; listeners.get('focus')?.(); },
+        hide: () => { hidden = true; docListeners.get('visibilitychange')?.(); },
       });
     } finally {
       globalThis.window = prevWin; globalThis.fetch = prevFetch; globalThis.document = prevDoc; globalThis.localStorage = prevLS;
@@ -795,6 +817,157 @@ await withProcgen(async (_procgen, vite) => {
     });
   });
 
+  await test('document focus gate fades out, pauses, and resumes on the same beat', async () => {
+    const { documentAudible, createFocusGate, FOCUS_FADE_SEC } = await vite.ssrLoadModule('/src/audio/tab-focus.ts');
+    assert.equal(documentAudible(undefined), null);
+    assert.equal(documentAudible({}), null);
+    assert.equal(documentAudible({ hidden: true, hasFocus: () => true }), false);
+    assert.equal(documentAudible({ hidden: false, hasFocus: () => false }), false);
+    assert.equal(documentAudible({ hidden: false, hasFocus: () => true }), true);
+    assert.equal(documentAudible({ hasFocus: () => true }), true);
+    assert.equal(documentAudible({ hidden: false }), true);
+    assert.equal(FOCUS_FADE_SEC, 0.15);
+
+    const sinkOf = (unlocked = true) => {
+      const calls = [];
+      return {
+        calls,
+        ramp: (value, sec) => calls.push(['ramp', value, sec]),
+        suspend: () => calls.push(['suspend']),
+        resume: () => calls.push(['resume']),
+        cutOneShots: () => calls.push(['cut']),
+        unlocked: () => unlocked,
+      };
+    };
+    let pending = null;
+    let cancels = 0;
+    const schedule = (sec, fn) => {
+      pending = { sec, fn };
+      return () => { cancels += 1; pending = null; };
+    };
+
+    const bypass = sinkOf();
+    const off = createFocusGate(bypass, null, schedule);
+    assert.deepEqual(bypass.calls, []);
+    assert.equal(off.allowsOneShots(), true);
+    assert.equal(off.allowsRunning(), true);
+    assert.equal(pending, null);
+
+    const hiddenSink = sinkOf();
+    const hiddenGate = createFocusGate(hiddenSink, false, schedule);
+    assert.deepEqual(hiddenSink.calls, [['ramp', 0, 0], ['suspend']]);
+    assert.equal(hiddenGate.allowsOneShots(), false);
+    assert.equal(hiddenGate.allowsRunning(), false);
+
+    const live = sinkOf();
+    const gate = createFocusGate(live, true, schedule);
+    assert.deepEqual(live.calls, []);
+    gate.setAudible(false);
+    assert.equal(pending.sec, FOCUS_FADE_SEC);
+    assert.deepEqual(live.calls, [['ramp', 0, FOCUS_FADE_SEC]]);
+    assert.equal(gate.allowsOneShots(), false);
+    assert.equal(gate.allowsRunning(), true);
+    gate.setAudible(false);
+    assert.equal(cancels, 0, 'a second blur does not schedule another fade');
+    gate.setAudible(true);
+    assert.equal(cancels, 1);
+    assert.equal(pending, null);
+    assert.deepEqual(live.calls.slice(1), [['resume'], ['ramp', 1, FOCUS_FADE_SEC]]);
+    assert.equal(gate.allowsOneShots(), true);
+    assert.equal(gate.allowsRunning(), true);
+
+    const again = sinkOf();
+    const closing = createFocusGate(again, true, schedule);
+    closing.setAudible(false);
+    pending.fn();
+    assert.deepEqual(again.calls, [['ramp', 0, FOCUS_FADE_SEC], ['cut'], ['suspend']]);
+    assert.equal(closing.allowsRunning(), false);
+    assert.equal(closing.allowsOneShots(), false);
+
+    const locked = sinkOf(false);
+    const lockedGate = createFocusGate(locked, false, schedule);
+    lockedGate.setAudible(true);
+    assert.equal(locked.calls.some((row) => row[0] === 'resume'), false);
+    assert.deepEqual(locked.calls.at(-1), ['ramp', 1, FOCUS_FADE_SEC]);
+
+    const dying = sinkOf();
+    const die = createFocusGate(dying, true, schedule);
+    die.setAudible(false);
+    const late = pending.fn;
+    die.dispose();
+    late();
+    assert.equal(dying.calls.some((row) => row[0] === 'cut'), false, 'dispose cancels the fade end');
+  });
+
+  await test('a blurred document fades out, pauses, and resumes the same bed', async () => {
+    const engineMod = await vite.ssrLoadModule('/src/audio/engine.ts');
+    const bedCount = (env) => env.state().starts.filter((row) => row.url.includes('title_theme')).length;
+    const endFade = (env) => {
+      const timer = env.state().activeSources.filter((node) => node.buffer?.timer).at(-1);
+      assert.ok(timer?.onended, 'the fade ends on the audio clock');
+      timer.onended();
+    };
+    await withFakeWindow(async (env) => {
+      const eng = engineMod.createGraph(10);
+      const focusGain = env.state().gains[1];
+      const master = env.state().gains[0];
+      env.state().listeners.get('pointerdown')();
+      await new Promise((r) => setTimeout(r, 10));
+      eng.play('menu_move');
+      eng.bed('title_theme');
+      await new Promise((r) => setTimeout(r, 25));
+      const beds = bedCount(env);
+      assert.equal(beds, 1, 'the bed starts while the document is focused');
+      const bedNode = env.state().activeSources.find((node) => String(node.buffer?.url ?? '').includes('title_theme'));
+      assert.ok(bedNode, 'the bed source is the one that will stay parked');
+      env.blur();
+      assert.ok(focusGain.gain.ramps.includes(0), 'blur ramps the focus gain to silence');
+      const during = env.state().starts.length;
+      eng.play('menu_move');
+      await new Promise((r) => setTimeout(r, 20));
+      assert.equal(env.state().starts.length, during, 'a one-shot started while closing is dropped');
+      endFade(env);
+      assert.equal(env.state().suspends, 1, 'the clock pauses after the fade');
+      assert.equal(env.state().stoppedNodes.includes(bedNode), false, 'the bed stays parked on its sample');
+      assert.equal(bedCount(env), beds, 'the fade does not restart the bed');
+      env.focus();
+      await new Promise((r) => setTimeout(r, 10));
+      assert.ok(env.state().resumes >= 2, 'focus resumes a clock that was already unlocked');
+      assert.ok(focusGain.gain.ramps.includes(1), 'focus ramps the output back in');
+      assert.equal(bedCount(env), beds, 'the same bed continues');
+      assert.equal(env.state().stoppedNodes.includes(bedNode), false);
+
+      eng.hold(true);
+      const heldBeds = bedCount(env);
+      env.blur();
+      endFade(env);
+      env.focus();
+      await new Promise((r) => setTimeout(r, 10));
+      assert.equal(bedCount(env), heldBeds, 'focus does not clear a pause hold');
+
+      eng.setMuted(true);
+      assert.equal(master.gain.value, 0);
+      env.blur();
+      env.focus();
+      assert.equal(master.gain.value, 0, 'a player mute stays mute when focus returns');
+      eng.dispose();
+    }, '', { focus: true });
+
+    await withFakeWindow(async (env) => {
+      const eng = engineMod.createGraph(10);
+      assert.equal(env.state().gains[1].gain.value, 0, 'a hidden document starts silent');
+      env.state().listeners.get('pointerdown')();
+      eng.play('menu_move');
+      await new Promise((r) => setTimeout(r, 25));
+      assert.equal(env.state().starts.some((row) => row.url.includes('menu_move')), false, 'a hidden document drops one-shots');
+      assert.equal(env.state().resumes, 0, 'a gesture in a hidden document does not start the clock');
+      env.focus();
+      await new Promise((r) => setTimeout(r, 10));
+      assert.equal(env.state().resumes, 0, 'focus alone does not unlock a document');
+      eng.dispose();
+    }, '', { focus: true, hidden: true, focused: false });
+  });
+
   await test('startPageAudio initializes muted/volume from readSoundPref unless overridden', async () => {
     const pageMod = await vite.ssrLoadModule('/src/audio/page.ts');
     const prefMod = await vite.ssrLoadModule('/src/contracts/sound-pref.ts');
@@ -809,14 +982,14 @@ await withProcgen(async (_procgen, vite) => {
       env.setSearch('?mute=1');
       const p2 = pageMod.startPageAudio('title', globalThis.document);
       assert.equal(p2.muted, true, '?mute=1 overrides persisted muted=false');
-      assert.equal(env.state().gains[1].gain.value, 0, '?mute=1 mutes master gain');
+      assert.equal(env.state().gains[2].gain.value, 0, '?mute=1 mutes master gain');
       p2.dispose();
 
       env.setSearch('');
       prefMod.writeSoundPref({ muted: true, volume: 0.3 }, globalThis.localStorage);
       const p3 = pageMod.startPageAudio('title', globalThis.document, { muted: false, volume: 0.65 });
       assert.equal(p3.muted, false, 'explicit options override persisted muted=true');
-      assert.equal(env.state().gains[2].gain.value, 0.65, 'explicit volume applies');
+      assert.equal(env.state().gains[4].gain.value, 0.65, 'explicit volume applies');
       p3.dispose();
     });
   });

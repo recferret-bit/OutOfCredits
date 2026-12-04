@@ -278,7 +278,18 @@ function normalizeOverlays(s, w, dur, specDir, sceneIndex) {
     };
   }
 
-  return { transition: { type: tr.type, dur: trDur }, bumper, captions, pills, bursts, dialogs, shots, card };
+  const matrix = (Array.isArray(s.matrix) ? s.matrix : []).map((m, k) => {
+    const mw = `${w}.matrix[${k}]`;
+    if (typeof m?.text !== 'string' || !m.text.trim() || m.text.trim().length > 32) fail(`${mw}.text`, 'must be 1..32 characters');
+    const at = m.at ?? 0;
+    const decode = m.decode ?? 0.9;
+    if (!(at >= 0 && at < dur)) fail(`${mw}.at`, `must be in [0, ${dur})`);
+    if (!(decode >= 0.25 && decode <= 8 && at + decode <= dur + 0.05)) fail(`${mw}.decode`, 'out of scene');
+    return { text: m.text.trim(), at, decode };
+  });
+  if (matrix.length > 4) fail(`${w}.matrix`, 'at most 4 lines');
+
+  return { transition: { type: tr.type, dur: trDur }, bumper, captions, pills, bursts, dialogs, shots, card, matrix };
 }
 
 function normalizeScene(s, i, { chapter, root, specDir }) {
@@ -377,7 +388,7 @@ function normalizeScene(s, i, { chapter, root, specDir }) {
     if ((ev.do === 'submit' || ev.do === 'typeAndSubmit') && typeof ev.line !== 'string') fail(`${ew}.line`, 'required');
     if (ev.do === 'modal' && (!MODALS.has(ev.modal) || !['open', 'close'].includes(ev.action ?? 'open'))) fail(`${ew}.modal`, 'invalid modal/action');
     if (ev.do === 'skin' && !SKINS.has(ev.skin)) fail(`${ew}.skin`, `unknown skin "${ev.skin}"`);
-    if (ev.do === 'laptop' && !ev.send && !ev.task) fail(`${ew}.laptop`, 'requires send or task');
+    if (ev.do === 'laptop' && !ev.send && !ev.task && typeof ev.js !== 'string') fail(`${ew}.laptop`, 'requires send, task, or js');
     if (ev.do === 'laptop' && ev.send && !['OPEN', 'POWER', 'CLOSE'].includes(ev.send)) fail(`${ew}.send`, 'must be OPEN|POWER|CLOSE');
     return {
       ...ev,
@@ -540,12 +551,19 @@ export function readSocialAudioSpec(specPath) {
     if (typeof c.seconds !== 'number' || c.seconds < 0.5 || c.seconds > 180) fail(`${cw}.seconds`, 'must be in [0.5, 180]');
     if (c.kind === 'voice' && (typeof c.voice !== 'string' || !c.voice.trim() || typeof c.text !== 'string' || !c.text.trim())) fail(cw, 'voice & text required');
     if (c.kind !== 'voice' && (typeof c.prompt !== 'string' || !c.prompt.trim())) fail(`${cw}.prompt`, 'prompt required for sfx/music');
+    const stability = c.stability == null ? null : Number(c.stability);
+    const style = c.style == null ? null : Number(c.style);
+    const speed = c.speed == null ? null : Number(c.speed);
+    if (stability != null && !(stability >= 0 && stability <= 1)) fail(`${cw}.stability`, 'must be in [0, 1]');
+    if (style != null && !(style >= 0 && style <= 1)) fail(`${cw}.style`, 'must be in [0, 1]');
+    if (speed != null && !(speed >= 0.5 && speed <= 1.5)) fail(`${cw}.speed`, 'must be in [0.5, 1.5]');
     const defModel = c.kind === 'voice' ? 'eleven_v4' : c.kind === 'music' ? 'music_v2_5' : 'eleven_text_to_sound_v3';
     return {
       id: c.id, kind: c.kind, platform: String(c.platform ?? 'all'), description: String(c.description ?? ''),
       seconds: c.seconds, loop: Boolean(c.loop), voice: c.voice ? String(c.voice) : null,
       model: String(c.model ?? defModel), filter: c.filter ? String(c.filter) : null,
       text: c.text ? String(c.text) : null, prompt: c.prompt ? String(c.prompt) : null,
+      stability, style, speed,
     };
   });
   return { cues };

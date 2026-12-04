@@ -6,7 +6,7 @@ import '../styles/landing.css';
 import '../styles/hub-tabs.css';
 import { hydrateFromDesktopSaveBundle } from '../chapters/portable-save.js';
 import { wireExternalLinksForDesktop } from '../chapters/steam-bridge.js';
-import { renderHubNav } from './nav.js';
+import { renderHubNav, syncPlayLink } from './nav.js';
 import { renderWaitlistDialog } from './waitlist-dialog.js';
 import { wireSteamWaitlist } from './waitlist.js';
 import type { HubTabId } from './tabs.js';
@@ -71,14 +71,19 @@ export function clearRefresh(): void {
   dispose?.();
 }
 
+function onSaveChanged(): void {
+  syncPlayLink();
+  activeRefresh?.();
+}
+
 function installSaveListeners(): void {
   if (listening) return;
   listening = true;
-  window.addEventListener('storage', () => activeRefresh?.());
+  window.addEventListener('storage', () => onSaveChanged());
   window.addEventListener('pageshow', (ev) => {
-    if (ev.persisted) activeRefresh?.();
+    if (ev.persisted) onSaveChanged();
   });
   void hydrateFromDesktopSaveBundle().then((hydrated) => {
-    if (hydrated) activeRefresh?.();
+    if (hydrated) onSaveChanged();
   });
 }

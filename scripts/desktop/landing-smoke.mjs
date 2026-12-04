@@ -49,7 +49,14 @@ async function verifyHeroAndWaitlistDialog(cdp, evalJs, base, externalUrls) {
   await sleep(900);
 
   const initial = await evalJs(`(() => ({
-    playHref: document.querySelector('#hub-header a.comic-btn.primary')?.getAttribute('href'),
+    playHref: document.querySelector('#hub-header a.hub-play')?.getAttribute('href'),
+    playLabel: document.querySelector('#hub-header a.hub-play')?.textContent?.trim(),
+    playPulse: document.querySelector('#hub-header a.hub-play')?.classList.contains('hub-play-pulse') === true,
+    playMotion: (() => {
+      const el = document.querySelector('#hub-header a.hub-play');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return { reduce, name: el ? getComputedStyle(el).animationName : '' };
+    })(),
     ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content'),
     fontPreloads: document.querySelectorAll('link[rel="preload"][as="font"]').length,
     skipLink: Boolean(document.querySelector('a.skip-link[href="#main-heading"]')),
@@ -64,7 +71,11 @@ async function verifyHeroAndWaitlistDialog(cdp, evalJs, base, externalUrls) {
     parodyText: document.body.textContent.includes('Anti-Gravy') && document.body.textContent.includes('kiro disclaimer'),
   }))()`);
 
+  assert.equal(initial.playLabel, 'Play Demo');
+  assert.equal(initial.playPulse, true);
   assert.equal(initial.playHref, '/play/chapter-01-kiroween');
+  if (initial.playMotion.reduce) assert.equal(initial.playMotion.name, 'none');
+  else assert.equal(initial.playMotion.name, 'hub-play-pulse');
   for (const sel of ['#hub-header a.comic-btn.primary', '#hub-header [data-open-waitlist]', '#hub-header a[href="/?terminal=1"]']) {
     const ratio = await measureContrast(evalJs, sel);
     assert.ok(ratio >= 4.5, `${sel} must meet WCAG AA >= 4.5:1 contrast, got ${ratio.toFixed(2)}`);
@@ -136,10 +147,13 @@ async function checkHeader(evalJs, path, currentLabel, steamKind) {
     dialog: Boolean(document.getElementById('steam-waitlist-dialog')),
     skip: Boolean(document.querySelector('#hub-header a.skip-link[href="#main-heading"]')) && Boolean(document.getElementById('main-heading')),
     hrefs: Object.fromEntries([...document.querySelectorAll('#hub-header .hub-nav-links a, #hub-header .hub-nav-corner a')].map((a) => [a.textContent.trim(), a.getAttribute('href')])),
+    pulse: document.querySelector('#hub-header a.hub-play')?.classList.contains('hub-play-pulse') === true,
   }))()`);
+  const playLabel = h.main[0];
+  assert.ok(playLabel === 'Play Demo' || playLabel === 'Continue', `${path}: play control is Play Demo or Continue, got ${playLabel}`);
   assert.deepEqual(
-    h.main,
-    ['Play Free Demo', 'Current Chapter', 'Workshop', 'Comix', 'Achievements', 'Field Terminal', 'Desktop Builds'],
+    h.main.slice(1),
+    ['Current Chapter', 'Workshop', 'Comix', 'Achievements', 'Field Terminal', 'Desktop Builds'],
     `${path}: main header items`,
   );
   assert.deepEqual(h.corner, ['Steam Coming Soon'], `${path}: corner header items`);
@@ -154,7 +168,9 @@ async function checkHeader(evalJs, path, currentLabel, steamKind) {
   assert.equal(h.hrefs['Current Chapter'], '/chapters.html');
   assert.equal(h.hrefs.Workshop, '/workshop.html');
   assert.equal(h.hrefs['Field Terminal'], '/?terminal=1');
-  assert.match(h.hrefs['Play Free Demo'], /^\/play\/[^/]+$/);
+  assert.equal(h.pulse, true, `${path}: the play control pulses`);
+  if (playLabel === 'Play Demo') assert.match(h.hrefs[playLabel], /^\/play\/[^/]+$/, `${path}: Play Demo opens the chapter start`);
+  else assert.match(h.hrefs[playLabel], /^\/play\/[^/]+\/[^/?#]+$/, `${path}: Continue opens the reached sector`);
   if (!currentLabel.startsWith('COMIX // TTY')) assert.deepEqual(h.active, [currentLabel], `${path}: the own tab is styled active`);
 }
 
@@ -296,11 +312,15 @@ async function verifyHomeAfterImport(cdp, evalJs, base) {
     window.dispatchEvent(new StorageEvent('storage', { key: 'out-of-credits:metagame:v1' }));
     return {
       resumeHref: document.querySelector('#hero-resume-slot a')?.getAttribute('href') || '',
+      playLabel: document.querySelector('#hub-header a.hub-play')?.textContent?.trim() || '',
+      playHref: document.querySelector('#hub-header a.hub-play')?.getAttribute('href') || '',
       telemetryAfterStorage: document.getElementById('hero-telemetry-strip').textContent,
       ipcCalls: window.__ipcCalls,
     };
   })()`);
   assert.ok(home.resumeHref.includes('/play/chapter-01-kiroween/level-02-task-ram-heist'));
+  assert.equal(home.playLabel, 'Continue');
+  assert.ok(home.playHref.includes('/play/chapter-01-kiroween/level-02-task-ram-heist'));
   assert.ok(home.telemetryAfterStorage.includes('250'), 'Cross-tab storage event must live-refresh telemetry strip');
   assert.ok(
     home.ipcCalls.some((c) => c.cmd === 'desktop_export_json_file' && c.args?.filename === 'out-of-credits-steam-waitlist.json'),
@@ -590,14 +610,9 @@ async function verifyTauriHidesDesktopTab(cdp, evalJs, base) {
       main: [...document.querySelectorAll('#hub-header .hub-nav-links > *')].map((e) => e.textContent.trim()),
       corner: [...document.querySelectorAll('#hub-header .hub-nav-corner > *')].map((e) => e.textContent.trim()),
     }))()`);
-    assert.deepEqual(
-      items,
-      {
-        main: ['Play Free Demo', 'Current Chapter', 'Workshop', 'Comix', 'Achievements', 'Field Terminal'],
-        corner: ['Steam Coming Soon'],
-      },
-      'Tauri desktop header must omit Desktop Builds',
-    );
+    assert.ok(items.main[0] === 'Play Demo' || items.main[0] === 'Continue', `Tauri play control, got ${items.main[0]}`);
+    assert.deepEqual(items.main.slice(1), ['Current Chapter', 'Workshop', 'Comix', 'Achievements', 'Field Terminal'], 'Tauri desktop header must omit Desktop Builds');
+    assert.deepEqual(items.corner, ['Steam Coming Soon']);
     await openPage(cdp, base, '/desktop.html', `document.getElementById('hero-telemetry-strip')`);
     assert.equal(await evalJs(`location.pathname`), '/', 'Tauri desktop must redirect /desktop.html to /');
   } finally {
